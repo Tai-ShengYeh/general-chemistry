@@ -227,7 +227,58 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 @media (max-width:600px){body.scroll #deck{zoom:.8;padding:6px}body.scroll .slide{padding:18px 16px 44px}}
 @media print{#mtb{display:none!important}body{padding-top:0!important}}
 </style>
-</head>
+<style id="w02-learning">
+.learn-tools{display:flex;gap:9px;flex-wrap:wrap;position:absolute;top:13px;left:72px}
+.learn-tools button,#study button{line-height:1.35;font-family:inherit;font-size:17px;font-weight:600;cursor:pointer;border-radius:7px;padding:6px 13px;border:1px solid #286684;background:#edf6fb;color:#164866}
+.learn-tools .watch,#study .primary{background:#105a50;color:white;border-color:#105a50}
+.learn-tools button:hover,#study button:hover{box-shadow:0 0 0 2px #dc942c}
+body.scroll .learn-tools{position:static;margin:0 0 12px}
+body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
+.vote{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:18px;color:#164866}
+.vote .lbtn{margin:2px 0}.vote b{font-weight:400}
+#study{margin:auto;width:min(770px,96vw);max-width:98vw;max-height:96dvh;border:0;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 18px 70px #0c2b4355}
+#study::backdrop{background:#071d33c9}
+#study.movie{width:min(1240px,98vw);background:#f0eee8}
+#study header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--primary-dark);color:white}
+#study h2{font-size:clamp(17px,2vw,23px)}#study header button{flex:none;font-size:15px;padding:6px 11px}
+#study iframe{display:block;width:100%;height:min(calc(96dvh - 60px),calc(55vw + 225px));border:none}
+#study form{padding:clamp(16px,3vw,30px);line-height:1.6;font-size:clamp(18px,2vw,23px)}
+#study label{display:block;margin:14px 0 6px;color:#165846;font-size:17px;font-weight:bold}
+#study textarea{padding:10px;font:inherit;font-size:18px;width:100%;border:1px solid #7693a3;border-radius:6px}
+#study aside{background:#e8f8f5;border-left:5px solid #0e6655;margin-top:14px;padding:12px;font-size:19px}
+#study .actions{margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}
+
+@media screen{
+ .lab[data-pending="yes"] :is(.labread,.mk,.st,.fm,.ver,.gf){visibility:hidden}
+ .lab[data-pending="yes"] .bulb{fill:white;stroke:#5a6a6b}
+ .lab .vote{margin:6px 0;font-size:17px}.vote .lbtn{padding:5px 10px}.lab .vote b{font-size:17px}.vote button:focus-visible{outline:3px solid #b35410}.slide .qbar{line-height:1.32}
+ .vote b.miss{color:#944011}
+ .vote b.hit{color:#075c48}
+}
+@media print{#study{display:none!important}}
+</style>
+<style>
+.paper-exit{display:none}
+.reason-row{display:flex;gap:12px;align-items:center;margin-top:9px;font-size:18px;color:#105a50}
+.reason-row label{flex-shrink:0;font-weight:bold}
+.reason-row input{font:inherit;flex:1;min-width:0;padding:8px 12px;border:1px solid #5d8698;border-radius:6px}
+#why-back{font-size:19px;line-height:1.38;overflow-wrap:anywhere;margin:4px 0;color:#165846}
+#study .checkwork{font-size:19px;line-height:1.48}
+#study .checkwork label{margin:7px 0 4px}
+#study .checkwork textarea{display:block;padding:8px 10px;min-height:43px;resize:vertical}
+#study .checkwork textarea:read-only{background:#f2f6f8;color:#223b50}
+#study .checkwork [hidden]{display:none!important}
+#study .checkwork .tip,#study .checkwork output{display:block;color:#8a400e;font-size:17px;margin:10px 0}
+#study .checkwork .criteria>div{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid #d1e1e4}
+#study .checkwork select{font:inherit;font-size:17px;background:white;color:#174567;padding:6px;border:1px solid #7898a6;border-radius:5px}
+#study .checkwork small{font-size:15px;display:block;margin-top:12px;color:#476179}
+#study .review aside{margin:6px 0 16px}
+#study .checkwork .review{margin-bottom:10px}
+#study .checkwork .actions button{min-height:40px}
+body.scroll .reason-row{flex-flow:column;align-items:stretch}
+@media(max-width:560px){#study .checkwork{font-size:17px}#study .checkwork label{font-size:16px}#study .checkwork textarea{font-size:16px}#study .checkwork select{max-width:43%}#study .checkwork .actions{gap:5px}}
+@media print{.paper-exit{display:block;font-size:17px;line-height:1.35;margin-top:13px;border-top:2px solid #157368;padding-top:8px}}
+</style></head>
 <body>
 <div id="bar"></div>
 <div id="stage"><div id="deck">
@@ -253,15 +304,13 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
     <li>能由<b>化合物的化學式</b>算出某元素在其中所占的比例,並用它比較補充劑</li>
     <li>說明<b>同位素比值</b>為何能用來鑑別蜂蜜摻假、產地來源與栽培方式,並指出它的<b>限制</b></li>
   </ul>
-<div class="box key"><span class="tag">本週重點</span>化學式不只是一串符號——它直接決定了「這顆錠劑裡真正有多少鈣」。本週的終點就是能自己算出這個數字。</div>
+<div class="box key">下課前請用化學式解釋，為什麼兩種鈣鹽的質量相同，含鈣量卻可能不同。再指出包裝上還需核對哪一欄。</div>
 </section>
 
 <!-- 3 -->
 <section class="slide">
-  <h2>第 2 週·食品營養錨點:「檸檬酸鈣 1000 mg」補了多少鈣? <span class="en">This Week's Anchor</span></h2>
-<div class="box def"><span class="tag">大哉問</span>架上兩瓶鈣片,一瓶寫「碳酸鈣 1000 mg」,一瓶寫「檸檬酸鈣 1000 mg」,價格差兩倍。<br>它們補到的<b>鈣</b>一樣多嗎?<br>再看一眼:有些瓶子寫的是「元素鈣 250 mg」。這三個數字,哪一個才是你要的?</div>
-<div class="box exbox"><span class="tag">先猜猜看</span>碳酸鈣 CaCO<sub>3</sub> 與檸檬酸鈣 Ca<sub>3</sub>(C<sub>6</sub>H<sub>5</sub>O<sub>7</sub>)<sub>2</sub>,同樣 1000 mg,哪一個含鈣較多?差多少?(答案在本週最後一張)</div>
-</section>
+<h2>兩瓶都寫 1000 mg，含鈣一樣多嗎？ <span class="en">先看量的是什麼</span></h2><div class="box def">下列是兩份配方紀錄，列出每份所含的純鈣鹽質量。先別查表，圈出你用來判斷的數字。</div><div class="two-col"><div class="box def"><b>甲　碳酸鈣 1000 mg</b><br>CaCO₃</div><div class="box exbox"><b>乙　無水檸檬酸鈣 1000 mg</b><br>Ca₃(C₆H₅O₇)₂</div></div><p>每份元素鈣哪一份多？若只數式中的 Ca，會漏看什麼？</p><div class="vote noprint" id="opening"><button class="lbtn">甲較多</button><button class="lbtn">乙較多</button><button class="lbtn">一樣多</button><button class="lbtn">還要計算</button><b role="status">請選一項，保留理由。</b></div>
+<div class="reason-row noprint"><label for="reason">我的理由</label><input id="reason" type="text" maxlength="48" autocomplete="off" placeholder="你的判斷用了哪些數字？"></div></section>
 
 <!-- 4 -->
 <section class="slide hook">
@@ -270,22 +319,12 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
     <div>
       <video controls preload="metadata" poster="animations/w02_calcium/poster.jpg">
         <source src="animations/w02_calcium/w02_calcium_animation.mp4" type="video/mp4">
-        <track kind="subtitles" srclang="zh-Hant" label="繁體中文" src="animations/w02_calcium/w02_calcium_animation.srt" default>
+        <track kind="subtitles" srclang="zh-Hant" label="繁體中文" data-caption="animations/w02_calcium/w02_calcium_animation.vtt" default>
         您的瀏覽器不支援影片播放。
       </video>
       <div class="animlinks">影片檔：<a href="animations/w02_calcium/w02_calcium_animation.mp4">下載 MP4</a>　字幕：<a href="animations/w02_calcium/w02_calcium_animation.srt">下載 SRT</a></div>
     </div>
-    <div class="animnote">
-      <b>看影片時請抓住三個問題：</b>
-      <ul>
-        <li>瓶身 1000 mg 常指化合物質量，不是元素鈣質量。</li>
-        <li>要用化學式與莫耳質量算元素的質量分率。</li>
-        <li>同樣 1000 mg，碳酸鈣與檸檬酸鈣補到的鈣不同。</li>
-      </ul>
-      <div class="box key" style="font-size:20px;margin:10px 0 0"><span class="tag">先看情境，再看公式</span>請注意每一步的單位與分母；這會決定答案代表什麼。</div>
-    </div>
-  </div>
-</section>
+    <div class="animnote"><b>看到兩個百分比時先停一下</b><ul><li>40.0% 的分母包含哪些元素？</li><li>另一個式子有三個 Ca，為什麼比例反而小？</li></ul><div class="box key" style="font-size:19px">片中 24.1% 用的是<b>無水</b>檸檬酸鈣。改成四水合物時，請把水的質量也放進分母。第 65 頁再一起驗算。</div><button class="lbtn noprint" id="compare-video">重看兩種鈣鹽的計算</button></div></div></section>
 
 <!-- 5 -->
 <section class="slide">
@@ -324,6 +363,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 9 -->
 <section class="slide">
   <h2>原子序、質量數與核種符號 <span class="en">Atomic Number &amp; Mass Number</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w02-01-atoms/player.html?clip=1-1">✎ 手寫動畫 · 讀三個數字</button><button type="button" class="try" data-task="9">獨立練習 · 核內有什麼</button></div>
   <div class="box def"><span class="tag">定義</span><b>原子序 (atomic number) Z</b> = 質子數,決定元素種類。<br><b>質量數 (mass number) A</b> = 質子數 + 中子數。</div>
   <div class="eq"><sup>A</sup><sub>Z</sub>X&nbsp;&nbsp;例:<sup>12</sup><sub>6</sub>C、<sup>35</sup><sub>17</sub>Cl、<sup>238</sup><sub>92</sub>U</div>
   <ul>
@@ -335,28 +375,22 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 10 -->
 <section class="slide">
-  <h2>例題 1:核種符號 <span class="en">Example 1</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>寫出下列各粒子的質子數、中子數與電子數:<br>
-  (a) <sup>56</sup><sub>26</sub>Fe&nbsp;&nbsp;(b) <sup>56</sup>Fe<sup>3+</sup>&nbsp;&nbsp;(c) <sup>32</sup>S<sup>2−</sup>(S 的原子序為 16)
-    <div class="small"><b>基礎</b> 寫出 (a) 的質子、中子、電子數　<b>進階</b> (b)(c) 帶電荷的也會算,並說明電子數為什麼變</div>
-  <div class="sol"><b>解:</b><br>
-  (a) 質子 = Z = <span class="hl">26</span>;中子 = A − Z = 56 − 26 = <span class="hl">30</span>;中性原子 → 電子 = <span class="hl">26</span><br>
-  (b) 質子 26、中子 30 不變;失去 3 個電子 → 電子 = 26 − 3 = <span class="hl">23</span><br>
-  (c) 質子 16;中子 = 32 − 16 = <span class="hl">16</span>;得到 2 個電子 → 電子 = 16 + 2 = <span class="hl">18</span></div></div>
-  <div class="box warn"><span class="tag">注意</span>形成離子時只有<b>電子數</b>改變,質子與中子數不變!</div>
+<h2>例題 1　少了三個電子，鐵還是鐵嗎？ <span class="en">核種符號與電荷</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w02-01-atoms/player.html?clip=3-4">✎ 手寫動畫 · 鐵的電子數</button><button type="button" class="try" data-task="10">獨立練習 · 改成陰離子</button></div>
+
+<div class="box def">甲 ⁵⁶Fe　乙 ⁵⁶Fe³⁺　丙 ³²S²⁻。鐵的原子序是 26，硫是 16。請先在紙上畫出質子、中子、電子三欄。</div>
+<div class="box exbox">先從甲填到乙，標出哪一欄不變、哪一欄改變。再獨立完成丙。用「質子數 − 電子數」檢查正負號。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">依序列出質子、中子、電子數。<br>甲　26、30、26。乙　26、30、23。核內仍有 26 個質子，26 − 23 ＝ ＋3。<br>丙　16、16、18。16 − 18 ＝ −2。帶負電表示電子比質子多。</div>
 </section>
 
 <!-- 11 -->
 <section class="slide">
-  <h2>同位素 <span class="en">Isotopes</span></h2>
-  <div class="box def"><span class="tag">定義</span><b>同位素 (isotopes)</b>:質子數相同(同一元素)、但<b>中子數不同</b>的原子,故質量數不同。</div>
-  <table>
-    <tr><th>氫的同位素</th><th>符號</th><th>質子</th><th>中子</th><th>天然豐度</th></tr>
-    <tr><td>氕(氫)protium</td><td><sup>1</sup>H</td><td>1</td><td>0</td><td>99.99%</td></tr>
-    <tr><td>氘 deuterium</td><td><sup>2</sup>H (D)</td><td>1</td><td>1</td><td>0.01%</td></tr>
-    <tr><td>氚 tritium</td><td><sup>3</sup>H (T)</td><td>1</td><td>2</td><td>微量(放射性)</td></tr>
-  </table>
-  <p>同位素的<span class="hlb">化學性質幾乎相同</span>(電子數相同),但質量與核性質不同。應用:碳-14 定年、醫學造影。</p>
+<h2>換一個中子，還是同一種元素嗎？ <span class="en">同位素與離子</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w02-01-atoms/player.html?clip=2-2">✎ 手寫動畫 · 核與電子</button><button type="button" class="try" data-task="11">獨立練習 · 同位素或離子</button></div>
+
+<div class="box def">三張粒子卡都寫著 17 個質子。甲有 18 個中子、17 個電子。乙有 20 個中子、17 個電子。丙有 18 個中子、18 個電子。</div>
+<div class="box exbox">請找出一對不同的同位素，再找出同一核種的中性原子與陰離子。你每一次比較的欄位相同嗎？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">甲是 ³⁵Cl，乙是 ³⁷Cl，兩者質子相同、中子不同，互為同位素。丙是 ³⁵Cl⁻，與甲的原子核相同，多一個電子。<br>氫的三種同位素 ¹H、²H、³H 也遵守這個規則。它們各有 1 個質子，中子依序為 0、1、2 個。</div>
 </section>
 
 <!-- 12 -->
@@ -377,40 +411,35 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <div class="eq">平均原子量 = Σ(同位素質量 × 豐度分率)</div>
   <ul>
     <li>豐度以小數表示:75.77% → 0.7577</li>
-    <li>平均值必介於最輕與最重同位素質量之間,且<span class="hlb">靠近豐度最高者</span></li>
+    <li>平均值落在最輕與最重之間。只有兩種同位素時，平均值會偏向占比較多的一端</li>
     <li>因此週期表的原子量幾乎都不是整數</li>
   </ul>
 </section>
 
 <!-- 14 -->
 <section class="slide">
-  <h2>例題 2:平均原子量計算 <span class="en">Example 2</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>氯有兩種穩定同位素:<sup>35</sup>Cl(34.969 amu,豐度 75.77%)與 <sup>37</sup>Cl(36.966 amu,豐度 24.23%)。求氯的平均原子量。
-    <div class="small"><b>基礎</b> 照公式把兩項乘起來相加　<b>進階</b> 不用算,先說答案會比較靠近 35 還是 37,為什麼</div>
-  <div class="sol"><b>解:</b><br>
-  平均原子量 = (34.969 amu)(0.7577) + (36.966 amu)(0.2423)<br>
-  = 26.496 amu + 8.957 amu<br>
-  = <span class="hl">35.45 amu</span>(4 位有效數字)<br>
-  檢查:35.45 介於 34.97 與 36.97 之間,且較靠近豐度高的 <sup>35</sup>Cl ✓</div></div>
+<h2>例題 2　氯的平均值在中點嗎？ <span class="en">按豐度加權</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w02-01-atoms/player.html?clip=5-5">✎ 手寫動畫 · 預測平均值</button><button type="button" class="try" data-task="14">獨立練習 · 先估再算</button></div>
+
+<div class="box def">某份氯樣品中，³⁵Cl 的質量為 34.969 u，豐度 75.77%。³⁷Cl 的質量為 36.966 u，豐度 24.23%。</div>
+<div class="box exbox">在兩個質量之間畫一條線，先標出中點，再標出你預測的平均值。若有人直接把兩數相加除以 2，他假設了什麼？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">平均原子質量 ＝ 34.969 × 0.7577 ＋ 36.966 × 0.2423 ≈ <b>35.45 u</b>。<br>兩個分率相加為 1，結果在兩個端點之間，且靠近較多的 ³⁵Cl。直接取中點相當於假設兩者各占一半。</div>
 </section>
 
 <!-- 15 -->
 <section class="slide">
-  <h2>例題 3:由平均原子量反推豐度 <span class="en">Example 3</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>銅的平均原子量為 63.55 amu,由 <sup>63</sup>Cu(62.930 amu)與 <sup>65</sup>Cu(64.928 amu)組成。求兩同位素的豐度。
-    <div class="small"><b>基礎</b> 用解答給的 x 驗算 63.55　<b>進階</b> 自己設未知數列式並解出 x</div>
-  <div class="sol"><b>解:</b>設 <sup>63</sup>Cu 豐度分率為 x,則 <sup>65</sup>Cu 為 (1 − x):<br>
-  62.930x + 64.928(1 − x) = 63.55<br>
-  64.928 − 1.998x = 63.55&nbsp;&nbsp;→&nbsp;&nbsp;1.998x = 1.378&nbsp;&nbsp;→&nbsp;&nbsp;x = 0.6897<br>
-  <sup>63</sup>Cu ≈ <span class="hl">69.0%</span>,<sup>65</sup>Cu ≈ <span class="hl">31.0%</span><br>
-  檢查:平均值靠近 <sup>63</sup>Cu → <sup>63</sup>Cu 豐度應較高 ✓</div></div>
-  <div class="box key"><span class="tag">技巧</span>兩種同位素時設 x 與 (1−x),一元一次方程式即可解。</div>
+<h2>例題 3　從平均值反推，哪種銅較多？ <span class="en">反推豐度</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="15">獨立練習 · 交換未知數</button></div>
+
+<div class="box def">銅樣品只有 ⁶³Cu 和 ⁶⁵Cu，質量分別為 62.930 u 和 64.928 u。已知平均原子質量 63.55 u。</div>
+<div class="box exbox">先判斷 ⁶³Cu 的分率是否大於 0.5。若用 x 表示它的分率，另一項為什麼要寫成 1 − x？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">兩個分率合計為 1。62.930x ＋ 64.928(1 − x) ＝ 63.55。<br>x ＝ (64.928 − 63.55) ÷ (64.928 − 62.930) ≈ 0.690。<br>⁶³Cu 約占 <b>69.0%</b>，⁶⁵Cu 約占 31.0%。這符合平均值偏向輕端的預測。</div>
 </section>
 
 <!-- LAB w2lab1 -->
 <section class="slide">
   <h2>動手試:平均原子量落在哪裡? <span class="en">Weighted Average Lab — abundance pulls the average</span></h2>
-  <div class="lab" id="w2lab1">
+  <div class="lab" id="w2lab1" data-pending="yes">
     <div class="labfig">
       <svg class="fig" viewBox="0 0 460 344" width="460" height="344" role="img" aria-labelledby="w2lab1-t w2lab1-d">
         <title id="w2lab1-t">氯的兩種同位素豐度與平均原子量在數線上的位置(示意)</title>
@@ -426,11 +455,11 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
       </svg>
     </div>
     <div class="labside">
-      <div class="box exbox"><span class="tag">先預測,再動手</span>① 34.969 與 36.966 相加除以 2 得 35.97。<sup>37</sup>Cl 豐度要調到<b>多少</b>,平均原子量才會剛好等於它?<br>② 若某一批氯的 <sup>37</sup>Cl 比天然值<b>多 0.10 個百分點</b>,週期表上的 35.45 要改嗎?</div>
+      <div class="box exbox" style="font-size:20px;line-height:1.4;padding:9px 15px"><b>先預測　</b>依目前的 ³⁷Cl 豐度，平均值會落在數線中點的哪一側？改成各半，再試一次。</div>
       <div class="labrow noprint"><label for="w2lab1-s" style="min-width:104px"><sup>37</sup>Cl 豐度</label><input type="range" id="w2lab1-s" min="0" max="100" step="0.01" value="10"><b id="w2lab1-sv" style="min-width:86px;text-align:right;color:var(--primary)">10.00%</b></div>
       <div class="labrow noprint"><button type="button" class="lbtn" data-x="nat">天然氯 24.23%</button><button type="button" class="lbtn" data-x="half">50 : 50</button><button type="button" class="lbtn" data-x="up">+0.10 個百分點</button></div>
-      <div class="labread"><span id="w2lab1-l2"></span><br><span id="w2lab1-l3"></span></div>
-      <div class="sol" style="font-size:20px;line-height:1.42"><b>你剛剛看到的:</b>① 要 <span class="hl">50 : 50</span>,平均才落在中點 35.97。天然氯的 <sup>37</sup>Cl 只占 24.23%,平均停在 35.45,比中點低約 0.5、靠近 <sup>35</sup>Cl。② 不用改:平均只從 35.453 移到 35.455(多 0.002 amu),4 位有效數字仍是 35.45。<b>「相加除以 2」只是 50 : 50 的特例;豐度的微小差異週期表看不出來,下一段就要拿它來當指紋。</b></div>
+      <div class="vote noprint"><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><b role="status"></b></div><div class="labread"><span id="w2lab1-l2"></span><br><span id="w2lab1-l3"></span></div>
+      <div class="sol" style="font-size:20px;line-height:1.4">兩者各半才會落在中點。把 ³⁷Cl 從 24.23% 調到 24.33%，平均值增加約 0.002 u。先保留中間位數，兩次最後取四位有效數字都是 35.45 u。圓點只示意整顆數目。</div>
     </div>
   </div>
 </section>
@@ -441,8 +470,8 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <div class="qbar"><b>個人作答 2 分鐘</b> → 與鄰座說明你的理由 → 全班表決 → 看解答</div>
   <div class="q"><span class="qn">1</span>下列何者互為<b>同位素</b>?<br><span class="opt">A <sup>12</sup>C 與 <sup>14</sup>N</span><span class="opt">B <sup>35</sup>Cl 與 <sup>37</sup>Cl</span><span class="opt">C O<sub>2</sub> 與 O<sub>3</sub></span><span class="opt">D Na 與 Na<sup>+</sup></span></div>
   <div class="q"><span class="qn">2</span>銅有 <sup>63</sup>Cu(69.2%)與 <sup>65</sup>Cu(30.8%)。平均原子量最接近?<br><span class="opt">A 63.0</span><span class="opt">B 63.6</span><span class="opt">C 64.0</span><span class="opt">D 65.0</span></div>
-  <div class="q"><span class="qn">3</span>氯的平均原子量是 35.45。<b>有沒有任何一個氯原子的質量是 35.45 amu?</b>為什麼?</div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 同位素 = 質子數相同、<b>中子數不同</b>。<span class="myth">選 C 是同素異形體(同元素不同分子形式);選 D 是離子(電子數不同);選 A 連元素都不同。<b>固定動作:先看質子數是否相同。</b></span></div><div class="row"><span class="ans">2. B(63.6)</span> — 63×0.692 + 65×0.308 = 63.6。<span class="myth">選 C(64.0)的同學取了<b>算術平均</b>,忽略豐度加權。加權平均一定<b>偏向豐度大的那一邊</b> —— 63 的比例較高,所以答案必須小於 64。這個判斷不必計算就能排除 C、D。</span></div><div class="row"><span class="ans">3. 沒有</span> — 任何一個氯原子不是 <sup>35</sup>Cl(約 35 amu)就是 <sup>37</sup>Cl(約 37 amu),<b>沒有 35.45 的個體</b>。<span class="myth">35.45 是<b>整群原子</b>的加權平均,是統計量不是個體屬性。<b>把平均值誤當成個體性質</b>是很常見的推理錯誤 —— 就像「平均每戶 2.3 人」不代表有 0.3 個人。</span></div></div>
+  <div class="q"><span class="qn">3</span>氯的平均原子量是 35.45。<b>有沒有這份雙同位素樣品中的每一個氯原子的質量是 35.45 amu?</b>為什麼?</div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 同位素 = 質子數相同、<b>中子數不同</b>。<span class="myth">選 C 是同素異形體(同元素不同分子形式);選 D 是離子(電子數不同);選 A 連元素都不同。<b>固定動作:先看質子數是否相同。</b></span></div><div class="row"><span class="ans">2. B(63.6)</span> — 63×0.692 + 65×0.308 = 63.6。<span class="myth">選 C(64.0)的同學取了<b>算術平均</b>,忽略豐度加權。加權平均一定<b>偏向豐度大的那一邊</b> —— 63 的比例較高,所以答案必須小於 64。這個判斷不必計算就能排除 C、D。</span></div><div class="row"><span class="ans">3. 沒有</span> — 這份雙同位素樣品中的每一個氯原子不是 <sup>35</sup>Cl(約 35 amu)就是 <sup>37</sup>Cl(約 37 amu),<b>沒有 35.45 的個體</b>。<span class="myth">35.45 是<b>整群原子</b>的加權平均,是統計量不是個體屬性。<b>把平均值誤當成個體性質</b>是很常見的推理錯誤 —— 就像「平均每戶 2.3 人」不代表有 0.3 個人。</span></div></div>
 </section>
 
 <!-- 17 -->
@@ -469,12 +498,13 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
     <li>差異來自物理與生化過程對輕重同位素的<b>偏好</b>(質量差 → 反應速率差)</li>
     <li>這個「微小差異」小到不影響化學性質,卻大到可以當<b>指紋</b></li>
   </ul>
-<div class="box key"><span class="tag">為什麼這對食品檢驗這麼有用</span>一般的成分分析只能回答「裡面有什麼」;<b>同位素比值可以回答「它從哪裡來」</b>——而摻假、產地標示不實、有機認證造假,問的正是後面這個問題。</div>
+<div class="box key"><b>如何驗證來源？</b>　同位素比值提供線索。還要有可比較的真實樣本，才能評估候選來源與檢體是否相符。</div>
 </section>
 
 <!-- 20 -->
 <section class="slide">
   <h2>同位素比值怎麼表示:δ 記號 <span class="en">The Delta Notation</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="21">獨立練習 · 千分率</button></div>
   <div class="box key" style="margin:5px 0;padding:7px 20px;font-size:19px;line-height:1.4"><span class="tag">為什麼要有 δ</span>兩個樣品的 <sup>13</sup>C/<sup>12</sup>C 比值都在 0.011 附近、常常只差小數點後第四位,直接寫比值很難比。所以改成報「比國際標準品多或少了千分之幾」——這就是 δ 記號存在的理由。</div>
   <div class="eq">δ<sup>13</sup>C (‰) = [ (R<sub>樣品</sub> / R<sub>標準</sub>) − 1 ] × 1000　　R = <sup>13</sup>C / <sup>12</sup>C</div>
   <ul style="font-size:21px;line-height:1.45;margin:4px 0 4px 34px">
@@ -488,36 +518,31 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 21 -->
 <section class="slide">
-  <h2>應用一:蜂蜜是不是摻了糖漿 <span class="en">Is This Honey Adulterated?</span></h2>
-  <div class="two-col">
-    <div>  <ul style="font-size:21px;line-height:1.45;margin:4px 0 4px 30px">
-    <li>植物把空氣中的 CO<sub>2</sub> 做成糖有兩套流程,生物學上叫 <b>C3</b> 與 <b>C4</b>(數字是流程中第一個產物的碳數,這裡不必深究)。兩套流程對較重的 <sup>13</sup>C 的「挑剔」程度不同,所以做出來的糖 δ<sup>13</sup>C 差很多</li>
-    <li><b>C3</b>(多數蜜源植物、稻麥、大豆):δ<sup>13</sup>C <b>−22 ~ −30‰</b></li>
-    <li><b>C4</b>(<b>甘蔗、玉米</b>):δ<sup>13</sup>C <b>−10 ~ −16‰</b></li>
-    <li>摻入蔗糖漿或玉米糖漿 → 整體 δ<sup>13</sup>C <b>往上偏移</b></li>
-  </ul></div>
-    <div><div class="box def"><span class="tag">關鍵設計:自帶內部標準</span>直接看蜂蜜的 δ<sup>13</sup>C 不夠——不同蜜源本來就有差異。<br>做法是把蜂蜜裡的<b>蛋白質</b>分離出來一起測:<b>加進去的糖漿不含蛋白質</b>,所以蛋白質的 δ<sup>13</sup>C 代表<b>真蜜原本的值</b>。<br>兩者的差距,就是摻假的量。</div></div>
-  </div>
-<div class="box key" style="margin:6px 0;padding:8px 20px;font-size:20px;line-height:1.4"><span class="tag">這是「內部標準」思維的漂亮示範</span>找一個<b>不會被造假動到</b>的成分當基準,拿它去比對可能被動過的部分。同一個思路在第 7 週的一級標準品、第 10 週的檢量線都會再出現。</div>
+<h2>蜂蜜與蛋白質，為什麼要分開測？ <span class="en">把不同蜜源的差異納入比較</span></h2>
+
+<div class="box def">許多 C3 蜜源植物的 δ¹³C 約為 −30 至 −22‰，甘蔗和玉米等 C4 植物常在 −16 至 −10‰。兩者混合，數值會朝較不負的一端移動。</div>
+<div class="box exbox">兩瓶蜂蜜都測得 −23.5‰。小安說它們的外加糖含量相同。你還需要哪一筆測量？如果外加的是稻米糖漿，這個方法的判別力如何？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">再測各自的蜂蜜蛋白質。在外加糖漿不影響蛋白質訊號的假設下，可用它近似原蜜的基準。<br>若糖漿也來自 C3 植物，兩端訊號可能重疊。沒有明顯偏移，仍不能排除摻入其他糖。<br><a href="handwrite/honey-isotope/index.html" target="_blank" rel="noopener">開啟蜂蜜同位素五步實驗 ↗</a></div>
 </section>
 
 <!-- 22 -->
 <section class="slide">
-  <h2>例題 4:算出摻了多少 C4 糖 <span class="en">Example 4: How Much C4 Sugar?</span></h2>
-  <div class="box key" style="margin:5px 0;padding:8px 20px;font-size:19px;line-height:1.4"><span class="tag">式子從哪來</span>摻假的蜂蜜是「真蜜 + C4 糖」的混合物,混合後的 δ 會落在兩者之間,落在哪裡取決於摻了多少——這條式子只是把「落在中間哪裡」換算成百分比(推導見計算專題)。</div>
-  <div class="eq">C4 糖 (%) = <span style="display:inline-block;text-align:center">δ<sup>13</sup>C<sub>蛋白</sub> − δ<sup>13</sup>C<sub>蜂蜜</sub><hr style="margin:2px 0;border:none;border-top:2px solid #1f5f8b">δ<sup>13</sup>C<sub>蛋白</sub> − (−9.7)</span> × 100　<span class="small">(−9.7‰ 是 AOAC 方法規定的純 C4 糖代表值)</span></div>
-    <div class="small"><b>基礎</b> 代入公式算出 C4 糖的百分比　<b>進階</b> 說明為什麼要用蜂蜜自己的蛋白質當內部標準</div>
-  <div class="sol"><b>某樣品:</b>蜂蜜 δ<sup>13</sup>C = −23.0‰、蛋白質 δ<sup>13</sup>C = −25.0‰<br>C4 糖 = (−25.0 − (−23.0)) ÷ (−25.0 − (−9.7)) × 100 = (−2.0) ÷ (−15.3) × 100 = <span class="hl">13.1%</span><br><b>依 AOAC(國際公定分析化學家協會,Association of Official Analytical Chemists)官方方法 998.12,C4 糖超過 7% 即判定摻假</b> → 這瓶不合格。<br><br><b>對照一瓶真蜜:</b>蜂蜜 −25.3‰、蛋白質 −25.0‰ → (−25.0 + 25.3) ÷ (−15.3) × 100 = <b>−2.0%</b>,約等於 0 → 合格。<br><b>注意負值不是「負的摻假」</b>,而是量測誤差落在 0 附近的正常結果。<br><b>判定標準與方法細節請以主管機關公告的檢驗方法為準。</b></div>
+<h2>例題 4　從 −25.0‰ 移到 −23.0‰，移了多遠？ <span class="en">兩來源的簡化模型</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="23">獨立練習 · 更換參考值</button></div>
+
+<div class="box def">蜂蜜蛋白質 δ¹³C 為 −25.0‰，整體為 −23.0‰。以蛋白質近似原蜜，用 −9.7‰ 表示 C4 端點。假設兩來源的 δ 隨碳貢獻近似線性混合。</div>
+<div class="box exbox">在數線上標出三個位置。先求蜂蜜離原蜜多遠，再除以兩端距離。若題設以 7% 為篩檢線，這瓶是否需要進一步查核？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">位移是 −23.0 − (−25.0) ＝ 2.0‰，兩端距離是 −9.7 − (−25.0) ＝ 15.3‰。<br>估計的 C4 來源占比為 2.0 ÷ 15.3 × 100% ≈ <b>13.1%</b>，超過本題篩檢線。<br>這是模型估值。要推論糖漿質量或作正式判定，還需核對基質、方法適用性與量測不確定度。</div>
 </section>
 
 <!-- LAB w2lab2 -->
 <section class="slide">
-  <h2>動手試:同一個 δ 值,摻得一樣多嗎? <span class="en">Honey Lab — compare with its own protein</span></h2>
-  <div class="lab" id="w2lab2">
+  <h2>動手試:整體 δ 值相同，估值也相同嗎？ <span class="en">Honey Lab — compare with its own protein</span></h2>
+  <div class="lab" id="w2lab2" data-pending="yes">
     <div class="labfig">
       <svg class="fig" viewBox="0 0 480 344" width="480" height="344" role="img" aria-labelledby="w2lab2-t w2lab2-d">
         <title id="w2lab2-t">蜂蜜與蛋白質的 δ13C 在數線上的位置,以及算出的 C4 糖百分比(示意)</title>
-        <desc id="w2lab2-d">中間是 δ13C 數線,從 −30‰ 到 −8‰,線下標出 C3 蜜源(−30 到 −22‰)與 C4 糖(−16 到 −10‰)的範圍,以及純 C4 糖的代表值 −9.7‰。綠色三角形與綠色虛線是蜂蜜蛋白質的 δ13C,不隨摻假移動;橘色三角形是蜂蜜整體的 δ13C,摻入越多 C4 糖就越往右移,橘色橫線是兩者的差距。灰色括號是公式的分母,也就是蛋白質到 −9.7‰ 的距離。最下方的橫條是由公式算出的 C4 糖百分比,紅色虛線是 7% 的判定門檻。</desc>
+        <desc id="w2lab2-d">中間是 δ13C 數線,從 −30‰ 到 −8‰,線下標出 C3 蜜源(−30 到 −22‰)與 C4 糖(−16 到 −10‰)的範圍,以及純 C4 糖的代表值 −9.7‰。綠色三角形與綠色虛線是蜂蜜蛋白質的 δ13C,在模型中保持不變;橘色三角形是蜂蜜整體的 δ13C,摻入越多 C4 糖就越往右移,橘色橫線是兩者的差距。灰色括號是公式的分母,也就是蛋白質到 −9.7‰ 的距離。最下方的橫條是由公式算出的 C4 糖百分比,紅色虛線是 題設的 7% 篩檢線。</desc>
         <path class="pl" d="" stroke="#117a65" stroke-width="2.5" stroke-dasharray="6 4"/>
         <path class="gap" d="" stroke="#a04c08" stroke-width="4" fill="none"/>
         <g class="hg"><path d="M-9,30L9,30L0,46Z" fill="#a04c08"/><path d="M0,46V88" stroke="#a04c08" stroke-width="2"/><text class="hv" x="0" y="22" font-size="18" font-weight="700" fill="#a04c08" text-anchor="middle"></text></g>
@@ -533,7 +558,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
         <text class="pv" x="0" y="182" font-size="17" font-weight="700" fill="#117a65"></text>
         <path class="den" d="" stroke="#5a6a6b" stroke-width="2" fill="none"/>
         <text class="dv" x="0" y="214" font-size="16" fill="#5a6a6b" text-anchor="middle"></text>
-        <text x="30" y="242" font-size="17" font-weight="700" fill="#2c3e50">由公式算回的 C4 糖</text>
+        <text x="30" y="242" font-size="17" font-weight="700" fill="#2c3e50">模型估計 C4 占比</text>
         <path d="M30,252H460V274H30Z" fill="#f4f6f7" stroke="#d5dbdb" stroke-width="2"/>
         <path class="gf" d="" fill="#117a65"/>
         <path d="M90.2,246V280" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="5 3"/>
@@ -542,12 +567,12 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
       </svg>
     </div>
     <div class="labside">
-      <div class="box exbox"><span class="tag">先預測,再動手</span>① 甲、乙兩瓶蜂蜜量到的 δ<sup>13</sup>C <b>都是 −23.5‰</b>。兩瓶摻的 C4 糖一樣多嗎?<br>② 門檻 7% 相當於蜂蜜比自己的蛋白質高幾 ‰?兩種蜜源一樣嗎?</div>
+      <div class="box exbox" style="font-size:20px;line-height:1.4;padding:9px 15px"><b>先預測　</b>選甲並設 20%，再選乙並設 0%。看整體與蛋白質的數值，預測模型估值是否超過題設 7% 線。</div>
       <div class="labrow noprint"><span>蜜源</span><button type="button" class="lbtn sel" data-k="a">甲:蛋白質 −27.0‰</button><button type="button" class="lbtn" data-k="b">乙:蛋白質 −23.5‰</button></div>
-      <div class="labrow noprint"><label for="w2lab2-s" style="min-width:126px">實際摻入糖漿</label><input type="range" id="w2lab2-s" min="0" max="50" step="1" value="5"><b id="w2lab2-sv" style="min-width:60px;text-align:right;color:var(--primary)">5%</b></div>
-      <div class="labread"><span id="w2lab2-l1"></span><br><span id="w2lab2-l2"></span></div>
+      <div class="labrow noprint"><label for="w2lab2-s" style="min-width:126px">設定 C4 碳占比</label><input type="range" id="w2lab2-s" min="0" max="50" step="1" value="5"><b id="w2lab2-sv" style="min-width:60px;text-align:right;color:var(--primary)">5%</b></div>
+      <div class="vote noprint"><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><b role="status"></b></div><div class="labread"><span id="w2lab2-l1"></span><br><span id="w2lab2-l2"></span></div>
       <div class="small" style="margin:2px 0">示意:真蜜 δ 設為與蛋白質相同;δ 取到 0.1‰,故 % 與滑桿略有差。</div>
-      <div class="sol" style="font-size:20px;line-height:1.42"><b>你剛剛看到的:</b>① 不一樣。乙的蛋白質也是 −23.5‰ → <span class="hl">0.0%</span>,沒摻;甲的蛋白質是 −27.0‰,同樣 −23.5‰ 代表 3.5 ÷ 17.3 = <span class="hl">20.2%</span>,摻假。② 只有約 <span class="hl">1.2‰(甲)、1.0‰(乙)</span>,而且隨蜜源不同。<b>判定看的不是蜂蜜的 δ 本身,而是它離自己的蛋白質移動了「到 −9.7 那段距離」的幾分之幾。</b></div>
+      <div class="sol" style="font-size:20px;line-height:1.4">甲、乙的整體都約為 −23.5‰。甲的基準是 −27.0‰，估值約 20.2%。乙的基準是 −23.5‰，估值為 0%。只看整體會忽略蜜源差異。</div>
     </div>
   </div>
 </section>
@@ -555,28 +580,17 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 23 -->
 <section class="slide">
   <h2>應用二:產地從哪裡來 <span class="en">Where Did It Come From?</span></h2>
-  <table><tr><th>同位素</th><th>反映什麼</th><th>為什麼有地域性</th><th>用在哪</th></tr><tr><td><b>δ<sup>2</sup>H、δ<sup>18</sup>O</b></td><td>當地<b>降水</b>的特徵</td><td>緯度越高、海拔越高、離海越遠 → 重同位素越少</td><td>葡萄酒、果汁、橄欖油、米</td></tr><tr><td><b><sup>87</sup>Sr / <sup>86</sup>Sr</b></td><td>土壤下方<b>岩層</b>的年齡與組成</td><td>生物過程<b>不會改變</b>鍶同位素比 → 忠實反映地質</td><td>葡萄酒風土、牛肉、茶</td></tr><tr><td><b>δ<sup>13</sup>C</b></td><td>飼料或作物的光合途徑</td><td>玉米(C4)餵養 vs 牧草(C3)餵養</td><td>牛肉、乳品的飼養方式</td></tr></table>
-<div class="box def"><span class="tag">為什麼要同時看好幾個</span>單一個同位素的範圍會<b>重疊</b>——兩個不同產地可能剛好有相近的 δ<sup>18</sup>O。實務上是把 4–6 個指標合起來比對<b>資料庫</b>,就像不是靠單一特徵而是靠整組特徵來辨識一個人。</div>
+  <table><tr><th>同位素</th><th>反映什麼</th><th>為什麼有地域性</th><th>用在哪</th></tr><tr><td><b>δ<sup>2</sup>H、δ<sup>18</sup>O</b></td><td>當地<b>降水</b>的特徵</td><td>降水組成會隨緯度、海拔和水氣來源改變</td><td>葡萄酒、果汁、橄欖油、米</td></tr><tr><td><b><sup>87</sup>Sr / <sup>86</sup>Sr</b></td><td>土壤下方<b>岩層</b>的年齡與組成</td><td>比值與當地可利用的鍶來源有關</td><td>葡萄酒風土、牛肉、茶</td></tr><tr><td><b>δ<sup>13</sup>C</b></td><td>飼料或作物的光合途徑</td><td>玉米(C4)餵養 vs 牧草(C3)餵養</td><td>牛肉、乳品的飼養方式</td></tr></table>
+<div class="box def"><span class="tag">為什麼要同時看好幾個</span>單一個同位素的範圍會<b>重疊</b>——兩個不同產地可能剛好有相近的 δ<sup>18</sup>O。可把多個指標與已知來源的參考資料庫比對，並檢查季節與原料差異。</div>
 </section>
 
 <!-- 24 -->
 <section class="slide">
-  <h2 style="margin-bottom:10px">應用三:有機、天然,還是合成 <span class="en">Organic, Natural, or Synthetic?</span></h2>
-  <div class="two-col" style="gap:22px">
-    <div><b style="font-size:21px">δ<sup>15</sup>N:有機肥 vs 化學肥</b><ul style="font-size:18.5px;line-height:1.42;margin:3px 0 0 22px">
-    <li>標準是大氣中的 N<sub>2</sub>,定義為 0‰</li>
-    <li>化學氮肥是工業上直接拿空氣中的 N<sub>2</sub> 合成的,所以 δ<sup>15</sup>N 也<b>接近 0‰</b></li>
-    <li>有機肥(堆肥、糞肥)被微生物分解時,<b>較輕的 <sup>14</sup>N 會以氨氣 NH<sub>3</sub> 先跑掉</b>,留下來的氮就相對富含較重的 <sup>15</sup>N,約 <b>+5 ~ +15‰</b></li>
-    <li>作物吃什麼肥料,身上的氮就長什麼樣 → 有機栽培的作物 δ<sup>15</sup>N 通常<b>較高</b></li>
-  </ul></div>
-    <div><b style="font-size:21px"><sup>14</sup>C:生物來源 vs 石化來源</b><ul style="font-size:18.5px;line-height:1.42;margin:3px 0 0 22px">
-    <li><sup>14</sup>C 是會衰變的放射性碳,半衰期 <b>5730 年</b>(每過 5730 年就只剩一半)</li>
-    <li>石油、天然氣埋了幾百萬年,<sup>14</sup>C 早就<b>衰變光了 = 0</b></li>
-    <li>穀物、水果是最近才從大氣吸收 CO<sub>2</sub> 長出來的,含有<b>現代大氣裡的 <sup>14</sup>C</b></li>
-    <li>所以釀造醋 vs 合成醋酸、天然香草醛 vs 石化香草醛,只要問「<b>有沒有 <sup>14</sup>C</b>」——是有/無的二分判定</li>
-  </ul></div>
-  </div>
-<div class="box warn" style="margin:5px 0;padding:8px 20px;font-size:19px;line-height:1.4"><span class="tag">δ<sup>15</sup>N 是證據,不是證明</span><b>豆科作物(大豆、花生)自己會從空氣抓氮來用,δ<sup>15</sup>N 本來就接近 0</b>——不論有沒有施化肥。土壤條件、微生物把硝酸鹽變回氮氣的過程(脫氮作用)也會影響。所以它是<b>支持性證據</b>,要配合其他指標與稽核紀錄,不能單獨拿來認定造假。<b>相對地,<sup>14</sup>C 的判定乾淨得多</b>,因為它問的是一個有或無的問題。</div>
+<h2>一個同位素訊號，能證明有機栽培嗎？ <span class="en">氮源與碳源的線索</span></h2>
+
+<div class="box def">甲蔬菜的 δ¹⁵N 接近 0‰，乙為 ＋9‰。工業氮肥的氮常接近大氣氮，部分有機肥在氮轉化和氨揮發後，留下的氮相對富含 ¹⁵N。</div>
+<div class="box exbox">有人把甲直接判為非有機。請提出另一種可能的解釋。再想一想，為什麼要區分近代生物碳與化石碳時，常改看 ¹⁴C？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">土壤氮源、豆科共生固氮和施肥歷史都會影響 δ¹⁵N。還要查對照樣本與栽培紀錄。<br>¹⁴C 半衰期約 5730 年。化石碳中的 ¹⁴C 通常已低到難以測得，近期生物碳仍保有可測訊號。這能協助追查碳源，不能單獨證明加工方式。</div>
 </section>
 
 <!-- 25 -->
@@ -584,9 +598,9 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <h2>隨堂快問 ②:同位素與食品鑑別 <span class="en">Quick Check 2</span></h2>
   <div class="qbar"><b>個人作答 2 分鐘</b> → 與鄰座說明你的理由 → 全班表決 → 看解答</div>
   <div class="q"><span class="qn">1</span>在真蜜裡摻入<b>玉米糖漿</b>(C4),整體的 δ<sup>13</sup>C 會?<br><span class="opt">A 往負的方向跑(更負)</span><span class="opt">B 往正的方向跑(較不負)</span><span class="opt">C 完全不變</span><span class="opt">D 變成正值</span></div>
-  <div class="q"><span class="qn">2</span>檢驗蜂蜜時,為什麼要把<b>蜂蜜裡的蛋白質</b>分離出來一起測 δ<sup>13</sup>C?<br><span class="opt">A 蛋白質比較好測</span><span class="opt">B 加進去的糖漿不含蛋白質,蛋白質代表真蜜原本的值</span><span class="opt">C 為了測蛋白質含量</span><span class="opt">D 蛋白質的同位素比較穩定</span></div>
+  <div class="q"><span class="qn">2</span>檢驗蜂蜜時,為什麼要把<b>蜂蜜裡的蛋白質</b>分離出來一起測 δ<sup>13</sup>C?<br><span class="opt">A 蛋白質比較好測</span><span class="opt">B 在模型假設下，蛋白質可近似原蜜的基準</span><span class="opt">C 為了測蛋白質含量</span><span class="opt">D 蛋白質的同位素比較穩定</span></div>
   <div class="q"><span class="qn">3</span>某批標示「有機」的蔬菜測得 δ<sup>15</sup>N = +1‰,低於一般有機作物。可以據此判定它造假嗎?請說出<b>至少一個</b>不能直接下結論的理由。</div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — C4 糖的 δ<sup>13</sup>C(−10 ~ −16‰)比 C3 蜜源(−22 ~ −30‰)高,混合後整體被拉高。<span class="myth">選 A 方向弄反。記法:<b>C4 的數值比較「不負」,摻進去就把平均往上拉</b>。這也是為什麼判定式裡的端點是 −9.7‰(純 C4 糖)。</span></div><div class="row"><span class="ans">2. B</span> — 糖漿只有糖、沒有蛋白質,所以蛋白質的同位素組成沒有被稀釋。<span class="myth">選 A/D 都不是理由。這一題的價值在於<b>內部標準的設計思維</b>:找一個造假動不到的成分當基準——這與第 7 週「一級標準品」要挑穩定、組成明確的物質是同一個道理。</span></div><div class="row"><span class="ans">3. 不能</span> — ① <b>豆科作物</b>自己固定大氣 N<sub>2</sub>,δ<sup>15</sup>N 本來就接近 0;② 土壤本底與脫氮作用會使數值移動;③ 有機肥本身的 δ<sup>15</sup>N 範圍就很寬(+5 ~ +15‰)。<span class="myth"><b>一個數字只回答它自己那一個問題。</b>δ<sup>15</sup>N 回答「氮從哪裡來」,不是「有沒有依有機規範栽培」。<b>能說出方法的邊界,比會用它更重要。</b></span></div></div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — C4 糖的 δ<sup>13</sup>C(−10 ~ −16‰)比 C3 蜜源(−22 ~ −30‰)高,混合後整體被拉高。<span class="myth">選 A 方向弄反。記法:<b>C4 的數值比較「不負」,摻進去就把平均往上拉</b>。這也是為什麼判定式裡的端點是 −9.7‰(純 C4 糖)。</span></div><div class="row"><span class="ans">2. B</span> — 若外加糖不改變蛋白質的同位素訊號，可用蛋白質近似原蜜基準。<span class="myth">若分離出的蛋白質太少或受到污染，就要重新評估這項推論。</span></div><div class="row"><span class="ans">3. 不能</span> — ① <b>豆科作物</b>自己固定大氣 N<sub>2</sub>,δ<sup>15</sup>N 本來就接近 0;② 土壤本底與脫氮作用會使數值移動;③ 有機肥本身的 δ<sup>15</sup>N 範圍就很寬(+5 ~ +15‰)。<span class="myth"><b>一個數字只回答它自己那一個問題。</b>δ<sup>15</sup>N 回答「氮從哪裡來」,不是「有沒有依有機規範栽培」。<b>能說出方法的邊界,比會用它更重要。</b></span></div></div>
 </section>
 
 <!-- 26 -->
@@ -754,6 +768,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 37 -->
 <section class="slide">
   <h2>例題 5:原子半徑排序 <span class="en">Example 5</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="39">獨立練習 · 半徑趨勢</button></div>
   <div class="box exbox"><span class="tag">例題</span>將下列元素依原子半徑由大到小排序:(a) Na、Mg、K;(b) C、N、Si。
     <div class="small"><b>基礎</b> 畫出位置,用「左下大、右上小」排序　<b>進階</b> 用 Z<sub>eff</sub> 與殼層數說明每一步為什麼</div>
   <div class="sol"><b>解:</b><br>
@@ -769,10 +784,10 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <h2>游離能 <span class="en">Ionization Energy (IE)</span></h2>
   <div class="box def"><span class="tag">定義</span><b>游離能</b>:氣態原子移走一個電子所需的最小能量(恆為正值、吸熱):X(g) → X⁺(g) + e⁻。</div>
   <ul>
-    <li><b>同週期左 → 右:IE 增大</b>(Z<sub>eff</sub> 大、半徑小,電子難移走)</li>
-    <li><b>同族上 → 下:IE 減小</b>(電子離核遠,好移走)</li>
+    <li><b>同週期左 → 右，IE 通常增大</b>(Z<sub>eff</sub> 大、半徑小,電子難移走)</li>
+    <li><b>同族上 → 下，IE 通常減小</b>(電子離核遠,好移走)</li>
     <li>IE 最大:鈍氣(He 為全元素之冠);最小:鹼金屬(Cs、Fr)</li>
-    <li class="small" style="font-size:20px">同週期有兩處小例外(Be &gt; B、N &gt; O)。原因要用到電子組態,本課程不正式教,想知道的同學看本週最後的<b>選讀頁</b></li>
+    <li class="small" style="font-size:20px">第二週期有兩處例外(Be &gt; B、N &gt; O)。原因要用到電子組態,本課程不正式教,想知道的同學看本週最後的<b>選讀頁</b></li>
   </ul>
   <div class="box key"><span class="tag">重點</span>IE 小 → 易失電子 → 金屬性;IE 大 → 難失電子 → 非金屬性。</div>
 </section>
@@ -784,14 +799,14 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
     <div>
       <h3>陽離子:比原子小</h3>
       <ul>
-        <li>失去整個外殼層 + Z<sub>eff</sub> 相對變大</li>
+        <li>Na 失去最外層唯一的電子，剩下的電子分布較靠近原子核</li>
         <li>Na (186 pm) → Na⁺ (102 pm)</li>
       </ul>
     </div>
     <div>
       <h3>陰離子:比原子大</h3>
       <ul>
-        <li>電子增加、互斥變大,核拉不住</li>
+        <li>核電荷不變，電子間排斥增加，電子雲向外擴展</li>
         <li>Cl (99 pm) → Cl⁻ (181 pm)</li>
       </ul>
     </div>
@@ -801,15 +816,12 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 40 -->
 <section class="slide">
-  <h2>例題 6:等電子系列半徑排序 <span class="en">Example 6</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>將 O²⁻、F⁻、Na⁺、Mg²⁺ 依半徑由大到小排序,並說明理由。
-    <div class="small"><b>基礎</b> 用「質子越多半徑越小」排序　<b>進階</b> 說明為什麼電子數相同時只看質子數</div>
-  <div class="sol"><b>解:</b><br>
-  四者皆為 10 電子的等電子粒子(組態 [Ne]),差別只在質子數:<br>
-  O (Z = 8)、F (Z = 9)、Na (Z = 11)、Mg (Z = 12)<br>
-  電子數相同時,<b>質子越多 → 吸引越強 → 半徑越小</b>:<br>
-  <span class="hl">O²⁻ &gt; F⁻ &gt; Na⁺ &gt; Mg²⁺</span><br>
-  (140 pm &gt; 133 pm &gt; 102 pm &gt; 72 pm)</div></div>
+<h2>例題 6　四種離子電子數相同，誰最小？ <span class="en">等電子系列</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="42">獨立練習 · 等電子再排序</button></div>
+
+<div class="box def">O²⁻、F⁻、Na⁺、Mg²⁺ 的原子序依序是 8、9、11、12。請先算出各有多少個電子，再把離子半徑由大排到小。</div>
+<div class="box exbox">小美說「Mg²⁺ 帶兩個正電，所以一定比 Na⁺ 多兩個電子」。請寫出淨電荷算式，指出她漏看了什麼。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">電子數依序為 8 ＋ 2、9 ＋ 1、11 − 1、12 − 2，都是 10。電子組態相同時，核內質子越多，對電子的吸引越強。<br>半徑由大到小為 <b>O²⁻ ＞ F⁻ ＞ Na⁺ ＞ Mg²⁺</b>。比較前先確認電子數相同。</div>
 </section>
 
 <!-- 41 -->
@@ -818,8 +830,8 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <div class="qbar"><b>個人作答 2 分鐘</b> → 與鄰座說明你的理由 → 全班表決 → 看解答</div>
   <div class="q"><span class="qn">1</span>下列何者的<b>第一游離能最大</b>?<br><span class="opt">A Li</span><span class="opt">B C</span><span class="opt">C F</span><span class="opt">D Na</span></div>
   <div class="q"><span class="qn">2</span>N<sup>3−</sup>、O<sup>2−</sup>、F<sup>−</sup>、Na<sup>+</sup>、Mg<sup>2+</sup> 皆為 10 電子。<b>半徑最小</b>的是?<br><span class="opt">A N<sup>3−</sup></span><span class="opt">B F<sup>−</sup></span><span class="opt">C Na<sup>+</sup></span><span class="opt">D Mg<sup>2+</sup></span></div>
-  <div class="q"><span class="qn">3</span>Fe<sup>3+</sup> 的半徑比 Fe<sup>2+</sup> <b>小</b>。(a) 為什麼?(b) 這對「鐵在小腸被吸收」有什麼影響?(提示:電荷密度、與水的結合強度)</div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. C(F)</span> — 同週期左 → 右遞增:Li 520 &lt; C 1086 &lt; F 1681 kJ/mol;Na 在 Li 正下方、電子離核更遠,只有 496,最小。<span class="myth">選 D 的同學把「很活潑」和「游離能大」畫上等號 — 剛好相反:Na 之所以活潑,正是因為電子<b>好丟</b>(IE 小)。(Be/B、N/O 這類小例外本週不考,想知道原因見選讀頁。)</span></div><div class="row"><span class="ans">2. D(Mg<sup>2+</sup>)</span> — 電子數都是 10,但質子數 N 7 &lt; O 8 &lt; F 9 &lt; Na 11 &lt; Mg 12。<b>質子越多,把同樣的 10 個電子拉得越緊</b>。<span class="myth">選 A 用「電荷越負半徑越小」的直覺 — 剛好相反。等電子系列裡電子數是常數,唯一變數是核電荷,<b>只看質子數就能排序</b>。</span></div><div class="row"><span class="ans">3.</span> (a) Fe<sup>3+</sup> 比 Fe<sup>2+</sup> 少一個電子,<b>質子數不變</b> → 電子間互斥變小、有效核電荷 Z<sub>eff</sub> 變大 → 電子雲被拉得更緊(六配位高自旋約 Fe<sup>2+</sup> 78 pm vs Fe<sup>3+</sup> 65 pm)。<br>(b) <span class="ans">半徑更小 + 電荷更大 = 電荷密度大得多</span>,對水分子的極化能力強,在接近中性的小腸環境容易水解聚合成 Fe(OH)<sub>3</sub> 沉澱,「掉出溶液」就無法被吸收。<span class="myth">Fe<sup>2+</sup> 電荷密度低、保持可溶,才進得了吸收通道。「電荷密度 → 水解 → 溶解度 → 生體可用率」這條鏈,營養學談礦物質吸收時反覆使用。</span></div></div>
+  <div class="q"><span class="qn">3</span>比較相同配位環境及高自旋狀態下的 Fe³⁺ 與 Fe²⁺。(a) 哪個半徑較小？(b) 能只靠半徑推算食品中鐵的吸收率嗎？</div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. C(F)</span> — 同週期左 → 右遞增:Li 520 &lt; C 1086 &lt; F 1681 kJ/mol;Na 在 Li 正下方、電子離核更遠,只有 496,最小。<span class="myth">選 D 的同學把「很活潑」和「游離能大」畫上等號 — 剛好相反:Na 之所以活潑,正是因為電子<b>好丟</b>(IE 小)。(Be/B、N/O 這類小例外本週不考,想知道原因見選讀頁。)</span></div><div class="row"><span class="ans">2. D(Mg<sup>2+</sup>)</span> — 電子數都是 10,但質子數 N 7 &lt; O 8 &lt; F 9 &lt; Na 11 &lt; Mg 12。<b>質子越多,把同樣的 10 個電子拉得越緊</b>。<span class="myth">選 A 用「電荷越負半徑越小」的直覺 — 剛好相反。等電子系列裡電子數是常數,唯一變數是核電荷,<b>只看質子數就能排序</b>。</span></div><div class="row"><span class="ans">3. (a) Fe³⁺ 較小。</span> 鐵核的質子數相同，Fe³⁺ 少一個電子，電子間排斥減少，電子雲較收縮。<br>(b) 半徑與電荷可幫助比較離子對水分子的極化作用。要估計吸收率，仍需要鐵的存在形式、食物組成和實際吸收資料。</div></div>
 </section>
 
 <!-- 42 -->
@@ -840,6 +852,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 44 -->
 <section class="slide">
   <h2>離子的形成 <span class="en">Formation of Ions</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w02-01-atoms/player.html?clip=6-7">✎ 手寫動畫 · 硫離子</button><button type="button" class="try" data-task="46">獨立練習 · 倒推電荷</button></div>
   <div class="box def"><span class="tag">定義</span><b>陽離子 (cation)</b>:原子<b>失去</b>電子後帶正電,如 Na → Na<sup>+</sup> + e<sup>−</sup>。<br><b>陰離子 (anion)</b>:原子<b>獲得</b>電子後帶負電,如 Cl + e<sup>−</sup> → Cl<sup>−</sup>。</div>
   <ul>
     <li>金屬傾向失電子 → 陽離子;非金屬傾向得電子 → 陰離子</li>
@@ -893,6 +906,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 48 -->
 <section class="slide">
   <h2>例題 7:分子式與實驗式 <span class="en">Example 7</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="50">獨立練習 · 實驗式</button></div>
   <div class="box exbox"><span class="tag">例題</span>寫出下列分子的實驗式:<br>
   (a) 葡萄糖 C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>&nbsp;&nbsp;(b) 苯 C<sub>6</sub>H<sub>6</sub>&nbsp;&nbsp;(c) 乙炔 C<sub>2</sub>H<sub>2</sub>&nbsp;&nbsp;(d) 水 H<sub>2</sub>O
     <div class="small"><b>基礎</b> (a)(d) 除以最大公因數　<b>進階</b> (b)(c) 實驗式相同卻不是同一物質,為什麼</div>
@@ -906,6 +920,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 49 -->
 <section class="slide">
   <h2>離子化合物 vs 分子化合物 <span class="en">Ionic vs. Molecular Compounds</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w02-02-formula/player.html?clip=1-1">✎ 手寫動畫 · 電中性</button></div>
   <table>
     <tr><th></th><th>離子化合物 ionic</th><th>分子化合物 molecular (covalent)</th></tr>
     <tr><td>組成</td><td>金屬 + 非金屬(或含多原子離子)</td><td>非金屬 + 非金屬</td></tr>
@@ -918,21 +933,18 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 50 -->
 <section class="slide">
-  <h2>離子化合物化學式的寫法 <span class="en">Writing Ionic Formulas</span></h2>
-  <ol>
-    <li>寫出陽離子與陰離子(含電荷)</li>
-    <li>取最小整數比使<span class="hlb">總電荷為零</span>(交叉法)</li>
-    <li>多原子離子需要下標時,加括號:Ca(NO<sub>3</sub>)<sub>2</sub></li>
-  </ol>
-  <div class="box exbox"><span class="tag">示範</span>Al<sup>3+</sup> 與 O<sup>2−</sup>:交叉電荷 → Al<sub>2</sub>O<sub>3</sub>(+6 − 6 = 0 ✓)<br>
-  NH<sub>4</sub><sup>+</sup> 與 SO<sub>4</sub><sup>2−</sup> → (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub></div>
-  <div class="box warn"><span class="tag">注意</span>化學式中不寫出電荷;下標務必化為最簡比(離子化合物),如 Mg<sup>2+</sup> + O<sup>2−</sup> → MgO 而非 Mg<sub>2</sub>O<sub>2</sub>。</div>
+<h2>兩種下標，哪一個可以改？ <span class="en">電中性與最簡比</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w02-02-formula/player.html?clip=3-4">✎ 手寫動畫 · 括號放哪裡</button><button type="button" class="try" data-task="52">獨立練習 · 保留完整離子</button></div>
+
+<div class="box def">Mg²⁺ 和 NO₃⁻ 配對。先完整抄下硝酸根，再決定要幾個。接著換成 Mg²⁺ 和 O²⁻。</div>
+<div class="box exbox">請比較 Mg(NO₃)₂、MgNO₃₂、Mg₂O₂。哪一個保留了完整的離子且已是最簡比？用正負電荷總和及原子數驗算。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">Mg²⁺ 需要兩個 NO₃⁻。<b>Mg(NO₃)₂</b> 有兩個氮、六個氧，＋2 − 2 ＝ 0。括號外的 2 乘到整個離子。<br>MgNO₃₂ 的 32 只作用於氧。Mg₂O₂ 的離子個數比 2∶2 可約為 1∶1，氧化鎂寫成 <b>MgO</b>。<br>自己試試 Al³⁺ 與 O²⁻，最小共同電量為 6，因此寫成 Al₂O₃。</div>
 </section>
 
 <!-- LAB w2lab3 -->
 <section class="slide">
   <h2>動手試:把電荷堆到一樣長 <span class="en">Charge Balance Lab — equal charge, then simplest ratio</span></h2>
-  <div class="lab" id="w2lab3">
+  <div class="lab" id="w2lab3" data-pending="yes">
     <div class="labfig">
       <svg class="fig" viewBox="0 0 460 330" width="460" height="330" role="img" aria-labelledby="w2lab3-t w2lab3-d">
         <title id="w2lab3-t">陽離子與陰離子的電荷方塊(示意)</title>
@@ -947,12 +959,12 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
       </svg>
     </div>
     <div class="labside">
-      <div class="box exbox"><span class="tag">先預測,再動手</span>① Mg<sup>2+</sup> 配 CO<sub>3</sub><sup>2−</sup>,交叉電荷得到 Mg<sub>2</sub>(CO<sub>3</sub>)<sub>2</sub>——化學式就這樣寫嗎?<br>② Al<sup>3+</sup> 配 OH<sup>−</sup>:寫成 AlOH<sub>3</sub> 和 Al(OH)<sub>3</sub> 一樣嗎?各有幾個氧?</div>
+      <div class="box exbox" style="font-size:20px;line-height:1.4;padding:9px 15px"><b>先預測　</b>現在的組合能直接寫成最簡式嗎？試試 Mg²⁺ 和 CO₃²⁻ 各兩個，再換 Al³⁺ 和 OH⁻。</div>
       <div class="labrow noprint"><span style="min-width:64px">陽離子</span><button type="button" class="lbtn sel" data-c="Na">Na<sup>+</sup></button><button type="button" class="lbtn" data-c="Mg">Mg<sup>2+</sup></button><button type="button" class="lbtn" data-c="Al">Al<sup>3+</sup></button><button type="button" class="lbtn" data-c="NH4">NH<sub>4</sub><sup>+</sup></button></div>
       <div class="labrow noprint"><span style="min-width:64px">陰離子</span><button type="button" class="lbtn sel" data-a="Cl">Cl<sup>−</sup></button><button type="button" class="lbtn" data-a="OH">OH<sup>−</sup></button><button type="button" class="lbtn" data-a="S">S<sup>2−</sup></button><button type="button" class="lbtn" data-a="CO3">CO<sub>3</sub><sup>2−</sup></button><button type="button" class="lbtn" data-a="NO3">NO<sub>3</sub><sup>−</sup></button></div>
       <div class="labrow noprint"><button type="button" class="lbtn" data-n="c">+1 個陽離子</button><button type="button" class="lbtn" data-n="a">+1 個陰離子</button><button type="button" class="lbtn" data-n="0">重來(各 1 個)</button></div>
-      <div class="labread"><span id="w2lab3-l2"></span></div>
-      <div class="sol" style="font-size:20px;line-height:1.42"><b>你剛剛看到的:</b>① 不是。2 : 2 電荷雖然平衡,離子化合物還要約成最簡比 → <span class="hl">MgCO<sub>3</sub></span>;下標 1 不寫,所以也不必加括號。② 不一樣。Al(OH)<sub>3</sub> 是 3 個完整的 OH<sup>−</sup>:<span class="hl">O 3 個、H 3 個</span>;AlOH<sub>3</sub> 只有 1 個 O、3 個 H,是另一種東西。<b>先讓正負電荷一樣多,再約成最簡比;多原子離子超過一個才加括號。</b></div>
+      <div class="vote noprint"><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><b role="status"></b></div><div class="labread"><span id="w2lab3-l2"></span></div>
+      <div class="sol" style="font-size:20px;line-height:1.4">Mg²⁺ 和 CO₃²⁻ 各兩個仍要約成 1∶1，寫成 MgCO₃。Al³⁺ 配三個 OH⁻ 得 Al(OH)₃，共有三個氧和三個氫。</div>
     </div>
   </div>
 </section>
@@ -985,6 +997,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 54 -->
 <section class="slide">
   <h2>離子化合物命名 <span class="en">Naming Ionic Compounds</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w02-02-formula/player.html?clip=2-2">✎ 手寫動畫 · 從名稱到式子</button></div>
   <ul>
     <li>英文:陽離子在前、陰離子在後 → sodium chloride (NaCl)</li>
     <li>中文:陰離子在前、陽離子在後 → <b>氯化鈉</b>;含酸根則稱「某酸某」→ 硫酸鈉 Na<sub>2</sub>SO<sub>4</sub></li>
@@ -996,21 +1009,18 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 55 -->
 <section class="slide">
-  <h2>過渡金屬:羅馬數字標電荷 <span class="en">Stock System</span></h2>
-  <div class="box def"><span class="tag">規則</span>可有多種電荷的金屬(多為過渡金屬),命名時以<b>羅馬數字</b>標明其電荷:iron(II)、iron(III)。</div>
-  <table>
-    <tr><th>化學式</th><th>金屬電荷</th><th>英文名</th><th>中文名</th></tr>
-    <tr><td>FeCl<sub>2</sub></td><td>Fe<sup>2+</sup></td><td>iron(II) chloride</td><td>氯化鐵(II)/氯化亞鐵</td></tr>
-    <tr><td>FeCl<sub>3</sub></td><td>Fe<sup>3+</sup></td><td>iron(III) chloride</td><td>氯化鐵(III)/氯化鐵</td></tr>
-    <tr><td>Cu<sub>2</sub>O</td><td>Cu<sup>+</sup></td><td>copper(I) oxide</td><td>氧化銅(I)/氧化亞銅</td></tr>
-    <tr><td>CuO</td><td>Cu<sup>2+</sup></td><td>copper(II) oxide</td><td>氧化銅(II)/氧化銅</td></tr>
-  </table>
-  <p class="small">金屬電荷由陰離子反推:FeCl<sub>3</sub> 中 3 個 Cl<sup>−</sup> 共 −3 → Fe 為 +3。Zn<sup>2+</sup>、Ag<sup>+</sup>、Al<sup>3+</sup> 電荷固定,不需羅馬數字。</p>
+<h2>FeCl₂ 和 FeCl₃ 能用同一個名稱嗎？ <span class="en">用電中性反推氧化態</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w02-02-formula/player.html?clip=6-7">✎ 手寫動畫 · 鐵的氧化態</button><button type="button" class="try" data-task="58">獨立練習 · 換成氧化物</button></div>
+
+<div class="box def">氯離子帶 −1，氧離子帶 −2。先算每個化學式中陰離子的總電荷，再除以金屬離子個數。</div>
+<div class="box exbox">寫出 FeCl₂、FeCl₃、Cu₂O、CuO 中每個金屬離子的電荷。小安把 Cu₂O 寫成氧化銅(II)，他把哪個數字看錯了？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">FeCl₂ 為氯化鐵(II)，iron(II) chloride。FeCl₃ 為氯化鐵(III)，iron(III) chloride。<br>Cu₂O 中兩個銅離子合計 ＋2，每個 ＋1，稱氧化銅(I)，copper(I) oxide。CuO 為氧化銅(II)，copper(II) oxide。<br>羅馬數字標示氧化態。下標表示組成中的個數比。</div>
 </section>
 
 <!-- 56 -->
 <section class="slide">
   <h2>例題 8:離子化合物命名 <span class="en">Example 8</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="59">獨立練習 · 銅與硝酸根</button></div>
   <div class="box exbox"><span class="tag">例題</span>命名下列化合物(中英文):<br>
   (a) Na<sub>3</sub>PO<sub>4</sub>&nbsp;&nbsp;(b) Cr<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>&nbsp;&nbsp;(c) NH<sub>4</sub>NO<sub>3</sub>
     <div class="small"><b>基礎</b> (a)(c) 查表套名稱　<b>進階</b> (b) 由總電荷為零反推 Cr 的電荷</div>
@@ -1048,6 +1058,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 58 -->
 <section class="slide">
   <h2>例題 9:分子化合物命名 <span class="en">Example 9</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="61">獨立練習 · 分子命名</button></div>
   <div class="box exbox"><span class="tag">例題</span>(a) 命名 SF<sub>6</sub> 與 N<sub>2</sub>O<sub>5</sub>;(b) 寫出 dichlorine heptoxide 與「三氧化二砷」的化學式。
     <div class="small"><b>基礎</b> (a) 數原子、套字首　<b>進階</b> (b) 反過來由名稱寫化學式</div>
   <div class="sol"><b>解:</b><br>
@@ -1073,6 +1084,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 60 -->
 <section class="slide">
   <h2>水合物的命名 <span class="en">Naming Hydrates</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="63">獨立練習 · 水合物</button></div>
   <div class="box def"><span class="tag">定義</span><b>水合物 (hydrate)</b>:晶體中含有固定比例結晶水的離子化合物,以「·nH<sub>2</sub>O」表示。</div>
   <ul>
     <li>命名:鹽名 + 字首標水數 + hydrate;中文:「n 水合某鹽」</li>
@@ -1094,19 +1106,8 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 62 -->
 <section class="slide hookback">
-  <h2>回到本週的錨點 <span class="en">Anchor Answered</span></h2>
-  <div class="recall"><b>第 2 週開場問的是:</b>「檸檬酸鈣 1000 mg」到底補了多少鈣?</div>
-  <div class="ansbox">
-    <h3>用這一週的化學回答</h3>
-    <ul>
-    <li>「1000 mg」指的是<b>整個化合物</b>的質量,不是鈣的質量。要知道補到多少鈣,得用<b>化學式</b>算出鈣在其中所占的質量分率。</li>
-    <li>碳酸鈣 CaCO<sub>3</sub>(M = 100.1):鈣占 40.08/100.1 = <b>40%</b> → 1000 mg 含<b>約 400 mg</b> 元素鈣。</li>
-    <li>檸檬酸鈣 Ca<sub>3</sub>(C<sub>6</sub>H<sub>5</sub>O<sub>7</sub>)<sub>2</sub>(M = 498.4):三個鈣占 120.2/498.4 = <b>24%</b> → 1000 mg 只含<b>約 240 mg</b> 元素鈣。</li>
-    <li>所以「先猜猜看」的答案是<b>碳酸鈣含鈣較多,約 1.7 倍</b>。(檸檬酸鈣仍有它的優點:不需胃酸即可吸收,適合胃酸不足者——但那是<b>吸收率</b>的問題,不是<b>含量</b>的問題,兩者不能混為一談。)</li>
-    </ul>
-  </div>
-  <div class="lens"><span class="lt">這個情境幫你理解的化學是</span>化學式是一份<b>組成的合約</b>。看懂它,「1000 mg」這個數字就從一個行銷詞變成一個可以驗算的量——而且你會發現標示上真正該看的是<b>元素鈣</b>那一欄。</div>
-  <div class="nextup"><b>接下來在哪裡會再用到:</b><span class="course">營養學</span>礦物質的建議攝取量與補充劑選擇　<span class="course">食品化學</span>添加物的化學式與功能　<span class="course">分析化學</span>由化學式推算理論含量</div>
+<h2>回到標示，三個 Ca 就一定含鈣較多嗎？ <span class="en">請先檢查開場理由</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w02-02-formula/player.html?clip=5-5">✎ 手寫動畫 · 碳酸鈣含量</button><button type="button" class="try" data-task="65">獨立練習 · 標示能否再乘</button></div><div class="recall" id="first-vote">回想你的預測。每份都是 1000 mg 鈣鹽。甲為 CaCO₃，乙為無水 Ca₃(C₆H₅O₇)₂。</div><div id="why-back" class="noprint" hidden></div><div class="box def">Ca 的莫耳質量為 40.078 g/mol。兩種鈣鹽分別為 100.09 和 498.43 g/mol。先算各自的元素鈣量。若乙改成四水合物，答案會怎樣？</div><div class="sol" style="font-size:21px;line-height:1.46">甲　1000 × 40.078 ÷ 100.09 ≈ <b>400 mg Ca</b>。乙　1000 × 3 × 40.078 ÷ 498.43 ≈ <b>241 mg Ca</b>。<br>若乙為<a href="https://pubchem.ncbi.nlm.nih.gov/compound/5282392" target="_blank" rel="noopener">四水合物 ↗</a>，分母增至約 570.5 g/mol，含鈣約 <b>211 mg</b>。<br>先查每份大小與元素鈣欄位。若已直接列出鈣量，就不再乘一次分率。含量也無法直接告訴我們人體吸收量。</div>
 </section>
 
 <!-- 63 -->
@@ -1114,12 +1115,12 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <h2>本週重點總結 <span class="en">Summary</span></h2>
   <ul>
     <li>核種符號 <sup>A</sup><sub>Z</sub>X:Z = 質子數、A = 質子 + 中子;<b>同位素</b>質子相同、中子不同</li>
-    <li>平均原子量 = Σ(同位素質量 × 豐度),所以週期表上的數字不是整數</li>
+    <li>平均原子量 = Σ(同位素質量 × 豐度),平均值通常不是整數</li>
     <li><b>同位素豐度會隨來源而變</b>——δ<sup>13</sup>C 抓蜂蜜摻 C4 糖、δ<sup>15</sup>N 看氮肥、<sup>14</sup>C 分辨生物與石化來源</li>
-    <li><b>有效核電荷</b>解釋一切趨勢:同週期向右變大 → 半徑變小、游離能變大</li>
+    <li><b>有效核電荷</b>與電子殼層共同影響趨勢。同週期向右，半徑通常減小，第一游離能通常增加</li>
     <li>陽離子比原子小、陰離子比原子大;等電子系列看<b>核電荷</b>排序</li>
     <li>離子化合物用<b>電荷平衡</b>寫化學式;多原子離子超過一個要加括號</li>
-    <li>命名:先陽後陰、過渡金屬加羅馬數字、二元分子用倍數字首</li>
+    <li>命名時分清化合物類型。英文離子化合物先陽後陰，多價金屬用羅馬數字標示氧化態</li>
     <li><b>「化合物 1000 mg」≠「元素 1000 mg」</b> —— 要用質量分率換算</li>
   </ul>
 <div class="box key"><span class="tag">帶走一句話</span>化學式讓你算得出「裡面到底有多少」——這是整個食品標示判讀的起點。</div>
@@ -1163,14 +1164,119 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 67 -->
 <section class="slide">
   <h2>課後練習與下週預告 <span class="en">Homework &amp; Next Week</span></h2>
-<div class="box exbox"><span class="tag">課後練習</span>① 找三種鈣或鐵的補充劑,查出化學式,算出各含多少元素鈣/鐵,並比較每毫克的價格。<br>② 從家中食品的成分表挑五個化學名稱,寫出化學式並判斷是離子還是分子化合物。<br>③ 完成課本第 2 章的同位素與命名習題。</div>
-<div class="box def"><span class="tag">下週:莫耳與化學式</span>標示「鈉 1800 mg」等於幾克鹽?<br>本週學會了「化學式告訴你比例」,下週要學的是<b>莫耳</b>——把比例變成可以實際秤出來的公克數。</div>
-</section>
-<!-- HANDWRITE:BEGIN --><section class="slide handwrite-slide" id="handwrite"><h2>手寫動畫：先想，再核對</h2><p>題目會自動停下；準備好再按「繼續」。</p><div class="handwrite-cards"><a class="handwrite-chapter" href="handwrite/w02-01-atoms/player.html">1．原子、同位素與離子</a><a class="handwrite-chapter" href="handwrite/w02-02-formula/player.html">2．離子配對、命名與元素含量</a></div><p><a href="handwrite/w02.html">本主題動畫目錄 →</a>　<a href="handwrite/index.html">全部動畫</a></p></section><!-- HANDWRITE:END --></div></div>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="70">離堂題 · 先寫初答</button><button type="button" class="try" data-task="later">下次上課 · 換題再測</button></div>
+<div class="box def"><b>今天</b>　先完成離堂題，再依序核對電子數、電荷平衡和標示量。從第一個不同的步驟訂正。</div>
+<div class="box exbox"><b>課後</b>　挑五個食品成分寫出化學式並分類，完成課本第 2 章同位素與命名練習。再挑三份鈣鹽標示，先確認每份量、水合形式和元素鈣含量，資料不全時列出缺項。</div>
+<p><a href="新W02b_計算專題.html#3">延伸練習　每 100 mg 鈣要多少錢？ ↗</a>　下週先換題再測，再用莫耳換算食鹽與鈉的質量。</p><div class="paper-exit"><b>離堂題　</b>⁴⁰Ca²⁺ 的原子序是 20。求質子、中子和電子數，再與 Cl⁻ 配對並命名。若每份含 555 mg 這種無水鹽，取 Ca 40.0、鹽 111.0 g/mol，每份有多少鈣？<br><b>延後練習　</b>²⁴Mg²⁺ 的原子序是 12。求質子、中子和電子數，再與 OH⁻ 配對並命名。每份含 291.5 mg 這種化合物，取 Mg 24.3、化合物 58.3 g/mol，求每份鎂量。</div></section>
+<!-- HANDWRITE:BEGIN --><section class="slide handwrite-slide" id="handwrite"><h2>手寫動畫：先想，再核對</h2><p>先作答，再按「看板書」跟寫。題目結束會暫停，想好理由後按「核對答案」。</p><div class="handwrite-cards"><a class="handwrite-chapter" href="handwrite/w02-01-atoms/player.html">1．原子、同位素與離子</a><a class="handwrite-chapter" href="handwrite/w02-02-formula/player.html">2．離子配對、命名與元素含量</a></div><p><a href="handwrite/w02.html">本主題動畫目錄 →</a>　<a href="handwrite/index.html">全部動畫</a></p></section><!-- HANDWRITE:END --></div></div>
+<dialog id="study" aria-labelledby="study-title"><header><h2 id="study-title"></h2><button type="button" id="close-study">回投影片 ×</button></header><div id="activity"></div></dialog>
 <script>
 const slides=[...document.querySelectorAll('.slide')];
 const DECK_INFO='普通化學|第 2 週:原子、離子與命名';
 let cur=0;
+const study=document.getElementById('study'),activity=document.getElementById('activity');
+const tasks={"9": ["核內有什麼", "³⁹K 的原子序為 19。若失去 1 個電子，核內共有幾個核子？有幾個中子？", "核子總數仍是 39。中子數 39 − 19 ＝ 20。失去電子沒有改變原子核。"], "10": ["改成陰離子", "³⁵Cl⁻ 的原子序為 17。依序寫出質子、中子、電子數，再以淨電荷檢查。", "17、18、18。質子數減電子數為 17 − 18 ＝ −1。"], "11": ["同位素或離子", "³⁷Cl⁻ 和 ³⁵Cl⁻ 的質子、中子、電子數中，哪一項不同？", "中子數不同，前者 20、後者 18。兩者都有 17 個質子和 18 個電子。"], "14": ["先估再算", "假設某元素的兩種同位素質量是 10.0 和 11.0 u，重者占 80%。平均值偏向哪端？", "偏向 11.0 u。10.0 × 0.20 ＋ 11.0 × 0.80 ＝ 10.8 u。"], "15": ["交換未知數", "兩種同位素質量為 20.0 和 22.0 u，平均 20.5 u。若 x 代表重者，請列式求解。", "20.0(1 − x) ＋ 22.0x ＝ 20.5。x ＝ 0.25，重者占 25%，平均靠近輕端。"], "21": ["千分率", "樣品的 ¹³C/¹²C 為參考值的 0.976 倍，δ¹³C 是多少？負號代表什麼？", "(0.976 − 1) × 1000 ＝ −24‰。樣品的同位素比值比參考值低 24‰，比值本身仍為正。"], "23": ["更換參考值", "蜂蜜與其蛋白質的 δ¹³C 分別為 −24.0‰ 和 −25.0‰。取 C4 端點 −9.7‰，估計占比。若低於題設 7%，能排除所有外加糖嗎？", "1.0 ÷ 15.3 × 100% ≈ 6.5%。未超過題設線，仍無法排除訊號相近的 C3 來源。"], "39": ["半徑趨勢", "Li、Na、Mg 的原子半徑誰最大？分別用同族與同週期比較。", "Na 最大。Na 比同族的 Li 多一層電子，與同週期的 Mg 相比，Na 對外層電子的有效核電荷較小。"], "42": ["等電子再排序", "N³⁻、Na⁺、F⁻ 的原子序為 7、11、9。哪個半徑最大？請先寫電子數。", "三者各有 10 個電子，N³⁻ 的質子數最少，半徑最大。依序為 N³⁻ ＞ F⁻ ＞ Na⁺。"], "46": ["倒推電荷", "原子核有 13 個質子，核外有 10 個電子。淨電荷多少？", "13 − 10 ＝ ＋3，即 Al³⁺。"], "50": ["實驗式", "乳酸的分子式為 C₃H₆O₃。求實驗式。能只靠實驗式唯一確定分子式嗎？", "下標同除以 3 得 CH₂O。不同分子可以有相同的最簡比，還需要分子量等資料。"], "52": ["保留完整離子", "用 Al³⁺ 和 SO₄²⁻ 寫出中性的化學式，並計算氧原子數。", "最小共同電量為 6。2 個 Al³⁺ 配 3 個 SO₄²⁻，寫成 Al₂(SO₄)₃，氧有 12 個。"], "58": ["換成氧化物", "Fe₂O₃ 中每個鐵離子的電荷為何？如何命名？", "3 個 O²⁻ 共 −6，每個鐵離子帶 ＋3。稱氧化鐵(III)，iron(III) oxide。"], "59": ["銅與硝酸根", "寫出硝酸銅(II) 的化學式與英文名。", "Cu²⁺ 配兩個 NO₃⁻，所以是 Cu(NO₃)₂，copper(II) nitrate。"], "61": ["分子命名", "N₂O₄ 的中文名稱是什麼？可以把分子式約成 NO₂ 嗎？", "四氧化二氮。分子式記錄實際原子數，NO₂ 是二氧化氮。"], "63": ["水合物", "CuSO₄·5H₂O 一個化學式單位中，有幾個氧原子？", "硫酸根 4 個，加 5 個水分子各 1 個，共 9 個氧原子。"], "65": ["標示能否再乘", "標示寫「每份 2 錠，鈣 360 mg，來源為碳酸鈣」。每錠有多少鈣？還要乘 40% 嗎？", "每錠 360 ÷ 2 ＝ 180 mg Ca。已標元素鈣量，不必再次乘分率。"], "70": ["離堂題", "⁴⁰Ca²⁺ 的原子序是 20。求質子、中子和電子數，再與 Cl⁻ 配對並命名。若每份含 555 mg 這種無水鹽，取 Ca 40.0、鹽 111.0 g/mol，每份有多少鈣？", "① 20、20、18，20 − 18 ＝ ＋2。② 一個 Ca²⁺ 配兩個 Cl⁻ 得 CaCl₂，氯化鈣。③ 555 × 40.0 ÷ 111.0 ＝ 200 mg 元素鈣。"], "later": ["換題再測", "²⁴Mg²⁺ 的原子序是 12。求質子、中子和電子數，再與 OH⁻ 配對並命名。每份含 291.5 mg 這種化合物，取 Mg 24.3、化合物 58.3 g/mol，求每份鎂量。", "① 12、12、10。② ＋2 需要兩個 −1，寫成 Mg(OH)₂，氫氧化鎂。③ 291.5 × 24.3 ÷ 58.3 ＝ 121.5 mg，三位有效數字約 122 mg。"]};
+const notes=new Map();
+const assessment={"exit": "70", "name": "W02", "labels": ["質子、中子、電子數", "電荷平衡、化學式與名稱", "質量分率與元素含量"]};
+const attempts=new Map();
+const reason=document.getElementById('reason'), reminder=document.getElementById('why-back');
+reason.oninput=()=>{
+  reminder.hidden=!reason.value.trim();
+  reminder.textContent='開場理由　'+reason.value.trim();
+};
+function openCheck(id){
+  const [title,question,solution]=tasks[id], labels=assessment.labels;
+  const record=attempts.get(id)||{fields:['','',''],saved:null,review:['','',''],edit:'',seen:false};
+  attempts.set(id,record);
+  document.getElementById('study-title').textContent=title+' · '+assessment.name;
+  activity.innerHTML='<form class="checkwork"><p class="problem"></p><div class="entry"></div><div class="actions"><button class="primary" type="submit">保留初答並核對</button><button class="paper" type="button">已寫在紙上</button></div><div class="tip" role="status"></div><section class="review" hidden><aside></aside><p>對照初答，逐項選擇。每項符合得 1 分。</p><div class="criteria"></div><output aria-live="polite"></output><label for="correction">訂正與理由</label><textarea id="correction" rows="2" placeholder="從第一個不同的步驟重寫。若都正確，寫出你的驗算方式。"></textarea><div class="actions"><button type="button" class="export">下載作答紀錄</button><button type="button" class="conceal">收起參考解答</button></div></section><small>只在這個頁面保留作答，重新整理就會清除。需要留存時，可下載文字檔。</small></form>';
+  const f=activity.querySelector('form'),q=sel=>f.querySelector(sel), key=q('aside');
+  q('.problem').textContent=question;
+  const fields=labels.map((text,k)=>{
+    const label=document.createElement('label'),field=document.createElement('textarea');
+    field.id='step-'+k;label.htmlFor=field.id;label.textContent=(k+1)+'　'+text;
+    field.value=record.fields[k];field.rows=1;field.oninput=()=>{record.fields[k]=field.value;};
+    q('.entry').append(label,field);return field;
+  });
+  function score(){
+    const first=record.review.indexOf('no'),done=record.review.filter(Boolean).length,points=record.review.filter(t=>t==='yes').length;
+    const text=done===3?'初答自評 '+points+' / 3':'已核對 '+done+' / 3';
+    q('output').textContent=text+(first>=0?'。請從「'+labels[first]+'」開始訂正。':done===3?'。請另寫一種驗算方式。':'');
+  }
+  labels.forEach((text,i)=>{
+    const row=document.createElement('div'),label=document.createElement('label'),opt=document.createElement('select');
+    label.textContent=text;label.htmlFor=opt.id='criterion-'+i;
+    opt.add(new Option('尚未核對',''));opt.add(new Option('符合','yes'));opt.add(new Option('需要訂正','no'));
+    opt.value=record.review[i];opt.onchange=()=>{record.review[i]=opt.value;score();};
+    row.append(label,opt);q('.criteria').append(row);
+  });
+  q('#correction').value=record.edit;q('#correction').oninput=e=>record.edit=e.target.value;
+  function reveal(scroll){
+    record.seen=true;key.textContent=solution;q('.review').hidden=false;
+    fields.forEach(v=>v.readOnly=true);q('.actions').hidden=true;
+    q('.tip').textContent=record.paper?'初答記在紙上。請依原稿核對。':'上方已保留初答。請在下方訂正。';
+    score();if(scroll)q('.tip').scrollIntoView({block:'start'});
+  }
+  f.onsubmit=e=>{
+    e.preventDefault();
+    const blank=fields.find(v=>!v.value.trim());
+    if(blank){q('.tip').textContent='請寫完三項初答。若已寫在紙上，請按「已寫在紙上」。';blank.focus();return;}
+    record.saved=record.fields.slice();reveal(true);
+  };
+  q('.paper').onclick=()=>{record.paper=true;record.saved=record.fields.slice();reveal(true);};
+  q('.conceal').onclick=e=>{key.hidden=!key.hidden;e.target.textContent=key.hidden?'再看參考解答':'收起參考解答';};
+  q('.export').onclick=()=>{
+    const lines=[assessment.name+'　'+title,question,'','開場選擇　'+(document.querySelector('#opening .sel')?.textContent||'未選擇'),'開場理由　'+(reason.value.trim()||'未填寫'),'',record.paper?'初答另記於紙上':'初答'];
+    labels.forEach((name,i)=>lines.push(name+'　'+record.saved[i]+'　'+({yes:'符合',no:'需要訂正'}[record.review[i]]||'尚未核對')));
+    lines.push(q('output').textContent,'訂正與理由',record.edit,'','參考解答',solution);
+    const link=document.createElement('a');
+    link.download=assessment.name+'-'+title+'.txt';
+    link.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+  };
+  if(record.seen)reveal(false);
+}
+function openTask(id){
+  if(id===assessment.exit||id==='later'){openCheck(id);return;}
+  const [title,question,answer]=tasks[id];
+  document.getElementById('study-title').textContent='獨立練習 · '+title;
+  activity.innerHTML='<form><p></p><label for="attempt">寫下答案與理由（僅留在本頁，重新整理即清除）</label><textarea id="attempt" rows="3"></textarea><div class="actions"><button class="primary" type="submit">核對答案</button><button type="button" class="retry">重新作答</button></div><aside hidden></aside></form>';
+  const form=activity.querySelector('form'),field=form.querySelector('textarea'),key=form.querySelector('aside'),toggle=form.querySelector('.primary');
+  form.querySelector('p').textContent=question;
+  field.value=notes.get(id)||'';
+  field.oninput=()=>notes.set(id,field.value);
+  form.onsubmit=e=>{
+    e.preventDefault();key.hidden=!key.hidden;
+    key.textContent=key.hidden?'':answer;
+    toggle.textContent=key.hidden?'核對答案':'收起解答';
+    if(!key.hidden)key.scrollIntoView({block:'nearest'});
+  };
+  form.querySelector('.retry').onclick=()=>{notes.delete(id);openTask(id);activity.querySelector('textarea').focus();};
+}
+document.querySelectorAll('.learn-tools button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('video').forEach(v=>v.pause());
+  study.classList.toggle('movie',!!b.dataset.film);
+  if(b.dataset.film){
+    const frame=document.createElement('iframe');
+    frame.title=b.textContent;frame.src=b.dataset.film;
+    document.getElementById('study-title').textContent=frame.title;
+    activity.replaceChildren(frame);
+  }else openTask(b.dataset.task);
+  study.showModal();study.scrollTop=0;
+});
+document.getElementById('close-study').onclick=()=>study.close();
+study.onclose=()=>{
+  activity.replaceChildren();
+  if(!document.body.classList.contains('scroll') && document.activeElement.matches('.learn-tools button')) document.activeElement.blur();
+};
+addEventListener('message',e=>{if(e.data==='close-w02-clip'&&e.source===activity.querySelector('iframe')?.contentWindow)study.close();});
+const opening=document.getElementById('opening'),recall=document.getElementById('first-vote');
+const intro=recall.textContent.split('。').slice(1).join('。');
+opening.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  opening.querySelectorAll('button').forEach(v=>{v.classList.toggle('sel',v===b);v.setAttribute('aria-pressed',v===b);});
+  opening.querySelector('b').textContent='已選「'+b.textContent+'」。請寫下理由，稍後再對照。';
+  recall.textContent='你預測「'+b.textContent+'」。'+intro;
+});
 slides.forEach((s,i)=>{
   const f=document.createElement('div');f.className='foot';
   f.innerHTML='<span>'+DECK_INFO+'</span><span>'+(i+1)+' / '+slides.length+'</span>';
@@ -1180,14 +1286,28 @@ slides.forEach(s=>{
   const sol=s.querySelector('.sol');
   if(!sol)return;
   const hint=document.createElement('div');hint.className='sol-hint';
+  hint.tabIndex=0;hint.setAttribute('role','button');
+  hint.setAttribute('aria-label','切換解答');
+  hint.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();s.classList.toggle('reveal');}});
+  hint.addEventListener('click',e=>{if(!document.body.classList.contains('scroll')){e.stopPropagation();s.classList.toggle('reveal');}});
   hint.innerHTML='<span class="kbd">空白鍵</span><span>先自己想／算，準備好再顯示解答</span>';
   sol.insertAdjacentElement('beforebegin',hint);
 });
+function slideHash(index){return slides[index].id||String(index+1);}
+function slideIndexFromHash(){
+  const hash=location.hash.slice(1);
+  const index=slides.findIndex(slide=>slide.id&&slide.id===hash);
+  return index>=0?index:Math.max(0,Math.min(slides.length-1,(parseInt(hash,10)||1)-1));
+}
 function show(n){
-  cur=Math.max(0,Math.min(slides.length-1,n));
+  const nextIndex=Math.max(0,Math.min(slides.length-1,n));
+  if(!document.body.classList.contains('scroll')&&nextIndex!==cur){
+    slides[cur].querySelectorAll('video').forEach(video=>video.pause());
+  }
+  cur=nextIndex;
   slides.forEach((s,i)=>{s.classList.toggle('active',i===cur);s.classList.remove('reveal');});
   document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
-  location.hash=cur+1;
+  location.hash=slideHash(cur);
   if(document.body.classList.contains('scroll'))slides[cur].scrollIntoView({block:'start'});
 }
 function next(){
@@ -1207,25 +1327,30 @@ function fit(){
 }
 addEventListener('resize',fit);
 addEventListener('keydown',e=>{
-  if(document.body.classList.contains('scroll'))return;
+  if(document.body.classList.contains('scroll')||study.open||document.querySelector("#lesson-video-dialog[open]")||e.target.closest?.('video,textarea,input,select'))return;
+  if(e.target.closest?.('button,a')&&[' ','Enter'].includes(e.key))return;
   if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();next();}
   else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();prev();}
   else if(e.key==='Home')show(0);
   else if(e.key==='End')show(slides.length-1);
 });
 addEventListener('click',e=>{
-  if(document.body.classList.contains('scroll')||e.target.closest('a,#mtb'))return;
+  if(document.body.classList.contains('scroll')||e.target.closest('a,#mtb,video,button,dialog,textarea,input,select')||study.open)return;
   (e.clientX>innerWidth/3)?next():prev();
 });
 let tx=null;
-addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+addEventListener('touchstart',e=>tx=e.target.closest('video,dialog,button,input,textarea')?null:e.touches[0].clientX);
 addEventListener('touchend',e=>{
   if(document.body.classList.contains('scroll')){tx=null;return;}
   if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;
   if(dx<-40)next();else if(dx>40)prev();tx=null;
 });
 fit();
-show(parseInt(location.hash.slice(1))-1||0);
+show(slideIndexFromHash());
+addEventListener('hashchange',()=>{
+  const index=slideIndexFromHash();
+  if(index!==cur || document.body.classList.contains('scroll'))show(index);
+});
 </script>
 <script id="lab-js">
 (function(){
@@ -1250,6 +1375,26 @@ show(parseInt(location.hash.slice(1))-1||0);
     l.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>b.blur()));
     l.querySelectorAll('input[type=range]').forEach(r=>r.addEventListener('pointerup',()=>r.blur()));
   });
+function predict(root,answer,labels,why){
+ const row=root.querySelector('.vote'),msg=row.querySelector('b'),btns=[...row.querySelectorAll('button')];
+ function refresh(pick){
+   const pending=pick===undefined;
+   root.dataset.pending=pending?'yes':'no';
+   if(pending)root.closest('.slide').classList.remove('reveal');
+   btns.forEach((b,i)=>{b.textContent=labels()[i];b.setAttribute('aria-pressed',i===pick);b.classList.toggle('sel',i===pick);});
+   const ok=pick===answer();
+   msg.className=pending?'':ok?'hit':'miss';
+   msg.textContent=pending?'選擇後核對。':(ok?'答對了。':'再比一次。')+why();
+ }
+ btns.forEach((b,i)=>b.onclick=()=>refresh(i));
+ refresh();
+ return ()=>refresh();
+}
+const captions=document.querySelector('[data-caption]');
+captions.src=location.protocol==='file:'?URL.createObjectURL(new Blob(["WEBVTT\n\n1\n00:00:00.000 --> 00:00:11.599\n瓶身 1000 mg 可能是化合物質量\n不是元素鈣 1000 mg\n\n2\n00:00:11.599 --> 00:00:23.199\n碳酸鈣 CaCO3\n鈣占約 40.0%，1000 mg 給 400 mg Ca\n\n3\n00:00:23.199 --> 00:00:34.799\n無水檸檬酸鈣\n鈣占約 24.1%，1000 mg 給 241 mg Ca\n\n4\n00:00:34.799 --> 00:00:46.399\n化學式告訴你比例\n莫耳質量把比例變成毫克\n\n5\n00:00:46.399 --> 00:00:58.000\n化合物 1000 mg 不等於元素 1000 mg\n補充劑要看元素含量\n"],{type:'text/vtt'})):captions.dataset.caption;
+document.getElementById('compare-video').onclick=()=>{
+ const video=document.querySelector('.animbox video');video.currentTime=11.6;video.play().catch(()=>video.focus());
+};
 /* w2lab1 */
 (function(){
   const root=$('w2lab1');if(!root)return;
@@ -1263,8 +1408,8 @@ show(parseInt(location.hash.slice(1))-1||0);
   function calc(){
     const c=Math.round(+s.value*100);           /* 單位 0.01% */
     const f37=c/10000,f35=(10000-c)/10000;
-    const t1=Math.round(M35*f35*1000),t2=Math.round(M37*f37*1000);  /* 單位 0.001 amu,先捨入再相加,讀數自洽 */
-    return {c,f35,f37,t1,t2,avg:(t1+t2)/1000};
+    const t1=M35*f35,t2=M37*f37;
+    return {c,f35,f37,t1,t2,avg:t1+t2};
   }
   function place(avg){
     const x=xOf(avg);
@@ -1278,7 +1423,7 @@ show(parseInt(location.hash.slice(1))-1||0);
     root.querySelector('.n37').textContent=n37+' 顆';
     mv.textContent=o.avg.toFixed(3);
     $('w2lab1-l2').textContent='34.969 × '+o.f35.toFixed(4)+' + 36.966 × '+o.f37.toFixed(4);
-    $('w2lab1-l3').innerHTML='= '+(o.t1/1000).toFixed(3)+' + '+(o.t2/1000).toFixed(3)+' = <span class="hl M">'+o.avg.toFixed(3)+' amu</span>(4 位:'+o.avg.toPrecision(4)+')';
+    $('w2lab1-l3').innerHTML='= <span class="hl M">'+o.avg.toFixed(3)+' amu</span>(4 位:'+o.avg.toPrecision(4)+')';
     root.querySelector('[data-x="up"]').disabled=o.c>9990;
     const from=shown;shown=o.avg;
     if(anim&&from!==null)tw(400,k=>place(from+(o.avg-from)*k));else place(o.avg);
@@ -1295,12 +1440,15 @@ show(parseInt(location.hash.slice(1))-1||0);
     if(x==='up')s.value=((Math.round(+s.value*100)+10)/100).toFixed(2);
     render(true);
   }));
+  const reset=predict(root,()=>+s.value<50?0:+s.value===50?1:2,()=>['中點左邊','正中間','中點右邊'],()=>+s.value===50?'兩種一樣多。':+s.value<50?'輕的較多。':'重的較多。');
+  root.addEventListener('input',e=>{if(e.target.matches('input'))reset();});
+  root.addEventListener('click',e=>{if(e.target.closest('.labrow button'))reset();});
   render(false);
 })();
 /* w2lab2 */
 (function(){
   const root=$('w2lab2');if(!root)return;
-  /* deck 例題 4 的公式:C4 糖 (%) = (δ蛋白 − δ蜂蜜) ÷ (δ蛋白 − (−9.7)) × 100;> 7% 判定摻假(AOAC 998.12)
+  /* deck 例題 4 的公式:C4 糖 (%) = (δ蛋白 − δ蜂蜜) ÷ (δ蛋白 − (−9.7)) × 100;> 7% 為本題篩檢線
      甲、乙兩個蛋白質值是情境數字,落在 deck 的 C3 範圍 −22 ~ −30‰ 內,避開例題 4 的 −25.0 */
   const C4=-9.7,SRC={a:-27.0,b:-23.5};
   const s=$('w2lab2-s');
@@ -1335,10 +1483,10 @@ show(parseInt(location.hash.slice(1))-1||0);
     const pv=root.querySelector('.pv');pv.textContent='蛋白質 '+mi(o.P)+'‰';pv.setAttribute('x',(X(o.P)-8).toFixed(1));
     root.querySelector('.dv').textContent='分母:離純 C4 糖 '+Math.abs(o.den).toFixed(1)+'‰';
     const bad=o.pct>7,ver=root.querySelector('.ver');
-    ver.textContent=bad?'C4 糖 '+o.pct.toFixed(1)+'% > 7% → 判定摻假':'C4 糖 '+o.pct.toFixed(1)+'% ≤ 7% → 合格';
+    ver.textContent=bad?'C4 占比 '+o.pct.toFixed(1)+'% > 7% → 超過題設線':'C4 占比 '+o.pct.toFixed(1)+'% ≤ 7% → 未超過';
     ver.setAttribute('fill',bad?'#c0392b':'#117a65');
     $('w2lab2-l1').textContent='蜂蜜 δ¹³C = '+mi(o.H)+'‰,比蛋白質 '+mi(o.P)+'‰ 高 '+Math.abs(o.num).toFixed(1)+'‰';
-    $('w2lab2-l2').innerHTML='C4 糖 = ('+mi(o.P)+' − '+q(o.H)+') ÷ ('+mi(o.P)+' − (−9.7)) × 100 = <span class="hl M">'+o.pct.toFixed(1)+'%</span>';
+    $('w2lab2-l2').innerHTML='C4 占比 = ('+mi(o.P)+' − '+q(o.H)+') ÷ ('+mi(o.P)+' − (−9.7)) × 100 = <span class="hl M">'+o.pct.toFixed(1)+'%</span>';
     const from=shown;shown=o;
     if(anim&&from)tw(400,t=>{const L=(a,b)=>a+(b-a)*t;draw(L(from.P,o.P),L(from.H,o.H),L(from.pct,o.pct));});
     else draw(o.P,o.H,o.pct);
@@ -1347,6 +1495,9 @@ show(parseInt(location.hash.slice(1))-1||0);
   root.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{
     k=b.dataset.k;root.querySelectorAll('[data-k]').forEach(o=>o.classList.toggle('sel',o===b));render(true);
   }));
+  const reset=predict(root,()=>state().pct>7?1:0,()=>['未超過 7%','超過 7%','無法估算'],()=>'用位移除以兩端距離。');
+  root.addEventListener('input',e=>{if(e.target.matches('input'))reset();});
+  root.addEventListener('click',e=>{if(e.target.closest('.labrow button'))reset();});
   render(false);
 })();
 /* w2lab3 */
@@ -1428,6 +1579,9 @@ show(parseInt(location.hash.slice(1))-1||0);
     if(x==='c')nc++;else if(x==='a')na++;else nc=na=1;
     render();
   }));
+  const reset=predict(root,()=>nc*CAT[c].z!==na*AN[a].z?0:gcd(nc,na)>1?1:2,()=>['未平衡','還要約分','已是最簡比'],()=>nc*CAT[c].z!==na*AN[a].z?'看正負電荷。':'再看公因數。');
+  root.addEventListener('input',e=>{if(e.target.matches('input'))reset();});
+  root.addEventListener('click',e=>{if(e.target.closest('.labrow button'))reset();});
   render();
 })();
 })();

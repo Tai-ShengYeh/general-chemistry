@@ -261,7 +261,28 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
 }
 @media print{#study{display:none!important}}
 </style>
-</head>
+<style>
+.paper-exit{display:none}
+.reason-row{display:flex;gap:12px;align-items:center;margin-top:9px;font-size:18px;color:#105a50}
+.reason-row label{flex-shrink:0;font-weight:bold}
+.reason-row input{font:inherit;flex:1;min-width:0;padding:8px 12px;border:1px solid #5d8698;border-radius:6px}
+#why-back{font-size:19px;line-height:1.38;overflow-wrap:anywhere;margin:4px 0;color:#165846}
+#study .checkwork{font-size:19px;line-height:1.48}
+#study .checkwork label{margin:7px 0 4px}
+#study .checkwork textarea{display:block;padding:8px 10px;min-height:43px;resize:vertical}
+#study .checkwork textarea:read-only{background:#f2f6f8;color:#223b50}
+#study .checkwork [hidden]{display:none!important}
+#study .checkwork .tip,#study .checkwork output{display:block;color:#8a400e;font-size:17px;margin:10px 0}
+#study .checkwork .criteria>div{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid #d1e1e4}
+#study .checkwork select{font:inherit;font-size:17px;background:white;color:#174567;padding:6px;border:1px solid #7898a6;border-radius:5px}
+#study .checkwork small{font-size:15px;display:block;margin-top:12px;color:#476179}
+#study .review aside{margin:6px 0 16px}
+#study .checkwork .review{margin-bottom:10px}
+#study .checkwork .actions button{min-height:40px}
+body.scroll .reason-row{flex-flow:column;align-items:stretch}
+@media(max-width:560px){#study .checkwork{font-size:17px}#study .checkwork label{font-size:16px}#study .checkwork textarea{font-size:16px}#study .checkwork select{max-width:43%}#study .checkwork .actions{gap:5px}}
+@media print{.paper-exit{display:block;font-size:17px;line-height:1.35;margin-top:13px;border-top:2px solid #157368;padding-top:8px}}
+</style></head>
 <body>
 <div id="bar"></div>
 <div id="stage"><div id="deck">
@@ -294,7 +315,7 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
 <div class="box def">原配方用 4.20 g 小蘇打和 9.41 g 純塔塔粉，兩者約可恰好中和。其他原料不參與酸鹼反應。</div>
 <div class="two-col"><div class="box exbox"><b>甲　照配方放大</b><br>小蘇打 84.0 g，塔塔粉 188.2 g。</div><div class="box exbox"><b>乙　塔塔粉庫存不足</b><br>小蘇打 84.0 g，塔塔粉 180.0 g。</div></div>
 <p>兩批使用相同純度的原料。哪一批在中和後會有明顯過量的小蘇打？</p><div class="vote noprint" id="opening"><button class="lbtn">只有甲</button><button class="lbtn">只有乙</button><button class="lbtn">兩批都有</button><button class="lbtn">都沒有</button><b role="status">請選一項，保留理由。</b></div><p>再想一想，若兩批都膨得不好，還要檢查哪些製程條件？</p>
-</section>
+<div class="reason-row noprint"><label for="reason">我的理由</label><input id="reason" type="text" maxlength="48" autocomplete="off" placeholder="你比較了哪些量？"></div></section>
 
 <!-- 錨點後的教學動畫；完整逐句旁白字幕 -->
 <section class="slide animation-slide">
@@ -336,14 +357,11 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
 
 <!-- 6 -->
 <section class="slide">
-  <h2>化學計量的核心 <span class="en">The Heart of Stoichiometry</span></h2>
-  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w06-01-stoich/player.html?clip=1-1">✎ 手寫動畫 · 莫耳比與質量比</button><button type="button" class="try" data-task="8">獨立練習 · 讀係數</button></div>
-  <div class="box def"><span class="tag">定義</span><b>化學計量 (stoichiometry)</b>:利用平衡反應式的<b>係數比 = 莫耳比</b>,計算反應物與生成物之間量的關係。</div>
-  <div class="eq">N<sub>2</sub>(g) + 3H<sub>2</sub>(g) → 2NH<sub>3</sub>(g)</div>
-  <ul>
-    <li>意義:每 1 mol N<sub>2</sub> 消耗 3 mol H<sub>2</sub>,生成 2 mol NH<sub>3</sub></li>
-    <li>係數比是<span class="hlb">莫耳比</span>,不是質量比(28 g N<sub>2</sub> 不會配 3 g H<sub>2</sub>!)</li>
-  </ul>
+<h2>係數 1、3、2 代表什麼？ <span class="en">化學計量</span></h2>
+<div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w06-01-stoich/player.html?clip=1-1">✎ 手寫動畫 · 莫耳比與質量比</button><button type="button" class="try" data-task="8">獨立練習 · 讀係數</button></div>
+<div class="box def"><b>N₂ ＋ 3H₂ → 2NH₃</b>　每消耗 1 mol N₂，就消耗 3 mol H₂，生成 2 mol NH₃。</div>
+<div class="box exbox">有人把配方寫成「28 g 氮氣加 3 g 氫氣」。先用近似莫耳質量 N₂ 28、H₂ 2、NH₃ 17 g/mol，檢查氫氣是否足夠。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">28 g N₂ 約為 1 mol。需要的 3 mol H₂ 約重 <b>6 g</b>，所以 3 g 不夠。<br>按係數比投料，28 g ＋ 6 g ＝ 34 g，對應 2 mol NH₃。係數表示粒子數比或莫耳比，換成質量時要用各自的莫耳質量。</div>
 </section>
 
 <!-- 7 -->
@@ -371,25 +389,20 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
 
 <!-- 8 -->
 <section class="slide">
-  <h2>例題 1:mol–mol 計算 <span class="en">Example 1</span></h2>
-  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w06-01-stoich/player.html?clip=3-4">✎ 手寫動畫 · 選換算因子</button><button type="button" class="try" data-task="10">獨立練習 · 反向換算</button></div>
-  <div class="box exbox"><span class="tag">例題</span>依反應 N<sub>2</sub>(g) + 3H<sub>2</sub>(g) → 2NH<sub>3</sub>(g),0.600 mol N<sub>2</sub> 完全反應時,(a) 需要多少 mol H<sub>2</sub>?(b) 可生成多少 mol NH<sub>3</sub>?
-  <div class="small"><b>基礎</b> 用係數比當換算因子　<b>進階</b> 不寫算式,說明 (a)(b) 兩個答案的比為什麼剛好是 3 : 2</div>
-  <div class="sol"><b>解:</b>用係數比當換算因子:<br>
-  (a) 0.600 mol N<sub>2</sub> × (3 mol H<sub>2</sub> / 1 mol N<sub>2</sub>) = <span class="hl">1.80 mol H<sub>2</sub></span><br>
-  (b) 0.600 mol N<sub>2</sub> × (2 mol NH<sub>3</sub> / 1 mol N<sub>2</sub>) = <span class="hl">1.20 mol NH<sub>3</sub></span></div></div>
-  <div class="box key"><span class="tag">技巧</span>「要求的物質」放分子、「已知的物質」放分母,單位自然相消。</div>
+<h2>例題 1　同一份氮氣，兩個目標 <span class="en">莫耳換算</span></h2>
+<div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w06-01-stoich/player.html?clip=3-4">✎ 手寫動畫 · 選換算因子</button><button type="button" class="try" data-task="10">獨立練習 · 反向換算</button></div>
+<div class="box def">N₂ ＋ 3H₂ → 2NH₃。讓 0.600 mol N₂ 完全反應。需要幾 mol H₂？最多生成幾 mol NH₃？</div>
+<div class="box exbox">先寫兩行算式，讓兩行的 mol N₂ 都能相消。接著比較兩個答案的比值。如果得到 0.200 mol H₂，請檢查哪個分數寫反了。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">① 0.600 mol N₂ × (3 mol H₂ / 1 mol N₂) ＝ <b>1.80 mol H₂</b>。<br>② 0.600 mol N₂ × (2 mol NH₃ / 1 mol N₂) ＝ <b>1.20 mol NH₃</b>。<br>兩行用了相同的氮氣量。氫氣消耗量和氨生成量之比為 1.80 ∶ 1.20 ＝ 3 ∶ 2。</div>
 </section>
 
 <!-- 9 -->
 <section class="slide">
-  <h2>例題 2:mol–mass 計算 <span class="en">Example 2</span></h2>
-  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w06-01-stoich/player.html?clip=5-5">✎ 手寫動畫 · 從莫耳到公克</button><button type="button" class="try" data-task="11">獨立練習 · 發酵產氣</button></div>
-  <div class="box exbox"><span class="tag">例題</span>氯酸鉀受熱分解:2KClO<sub>3</sub>(s) → 2KCl(s) + 3O<sub>2</sub>(g)。2.50 mol KClO<sub>3</sub> 完全分解可產生多少克 O<sub>2</sub>?(O<sub>2</sub> 32.00 g/mol)
-  <div class="small"><b>基礎</b> 先用莫耳比,再乘莫耳質量　<b>進階</b> 再算生成多少克 KCl(74.55),用質量守恆檢查(KClO<sub>3</sub> 122.55)</div>
-  <div class="sol"><b>解:</b><br>
-  步驟 1(莫耳比):n<sub>O<sub>2</sub></sub> = 2.50 mol KClO<sub>3</sub> × (3 mol O<sub>2</sub> / 2 mol KClO<sub>3</sub>) = 3.75 mol<br>
-  步驟 2(mol → g):m = 3.75 mol × 32.00 g/mol = <span class="hl">1.20 × 10² g O<sub>2</sub></span>(3 位有效數字)</div></div>
+<h2>例題 2　3.75 的單位是什麼？ <span class="en">從莫耳換到質量</span></h2>
+<div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w06-01-stoich/player.html?clip=5-5">✎ 手寫動畫 · 從莫耳到公克</button><button type="button" class="try" data-task="11">獨立練習 · 發酵產氣</button></div>
+<div class="box def">2KClO₃ → 2KCl ＋ 3O₂。2.50 mol KClO₃ 完全分解，可得多少克 O₂？莫耳質量依序為 122.55、74.55、32.00 g/mol。</div>
+<div class="box exbox">甲寫 2.50 × 3/2 ＝ 3.75 g。乙寫 2.50 × 32.00 ＝ 80.0 g。請指出兩人各漏了哪一步，並用質量守恆檢查。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">甲先換了物質，得到 <b>3.75 mol O₂</b>，再乘 32.00 g/mol 才得到 <b>1.20 × 10² g O₂</b>。乙直接把 KClO₃ 的莫耳數當成 O₂ 的莫耳數。<br>以未捨入數值驗算，2.50 × 122.55 ＝ 2.50 × 74.55 ＋ 3.75 × 32.00，兩邊質量相同。</div>
 </section>
 
 <!-- 10 -->
@@ -409,20 +422,16 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
       <div class="arrow">× B 的莫耳質量</div>
     </div>
   </div>
-  <div class="box warn" style="margin-top:18px"><span class="tag">注意</span>質量之間<b>不能直接用係數比</b>換算!一定要「先進莫耳、再出莫耳」— 莫耳比這一步是整條路的橋樑。</div>
+  <div class="box warn"><b>試著倒推</b>　知道 NH₃ 的質量，要求所需 H₂ 的質量。請在三個箭頭下方依序寫出要用的數值或分數。先選好物質，再播板書。</div><div class="sol">先除以 NH₃ 的莫耳質量，再乘 3 mol H₂ / 2 mol NH₃，最後乘 H₂ 的莫耳質量。只有中間一步使用反應係數。</div>
 </section>
 
 <!-- 11 -->
 <section class="slide">
-  <h2>例題 3:mass–mass 計算 <span class="en">Example 3</span></h2>
-  <div class="learn-tools noprint"><button type="button" class="try" data-task="13">獨立練習 · 換成二氧化碳</button></div>
-  <div class="box exbox"><span class="tag">例題</span>葡萄糖完全燃燒:C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub> → 6CO<sub>2</sub> + 6H<sub>2</sub>O。燃燒 25.0 g 葡萄糖需要多少克 O<sub>2</sub>?(C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> 180.16 g/mol)
-  <div class="small"><b>基礎</b> 照 ① g → mol ② 莫耳比 ③ mol → g　<b>進階</b> 先不算:O<sub>2</sub> 會比 25.0 g 多還是少?說出理由再算</div>
-  <div class="sol"><b>解:</b><br>
-  ① g → mol:25.0 ÷ 180.16 = 0.1388 mol 葡萄糖<br>
-  ② 莫耳比:0.1388 × (6 mol O<sub>2</sub> / 1 mol 葡萄糖) = 0.8326 mol O<sub>2</sub><br>
-  ③ mol → g:0.8326 × 32.00 = <span class="hl">26.6 g O<sub>2</sub></span><br>
-  (中間多留一位,最後取 3 位有效數字)</div></div>
+<h2>例題 3　燃燒 25.0 g 葡萄糖要多少氧氣？ <span class="en">質量換算</span></h2>
+<div class="learn-tools noprint"><button type="button" class="try" data-task="13">獨立練習 · 換成二氧化碳</button></div>
+<div class="box def">C₆H₁₂O₆ ＋ 6O₂ → 6CO₂ ＋ 6H₂O。葡萄糖的莫耳質量是 180.16 g/mol，氧氣為 32.00 g/mol。</div>
+<div class="box exbox">先用 1 mol 葡萄糖估算。需要的氧氣比葡萄糖重還是輕？再從 25.0 g 出發，寫出每一步的物質和單位。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">1 mol 葡萄糖重 180.16 g，需要 6 mol O₂，共 192.00 g。氧氣應稍重。<br>25.0 g 葡萄糖 × (1 mol 葡萄糖 / 180.16 g 葡萄糖) × (6 mol O₂ / 1 mol 葡萄糖) × (32.00 g O₂ / 1 mol O₂) ≈ <b>26.6 g O₂</b>。<br>若算出 150 g，回頭看係數 6 乘的是克數還是莫耳數。</div>
 </section>
 
 <!-- 12 -->
@@ -512,54 +521,38 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
 
 <!-- 16 -->
 <section class="slide">
-  <h2>判斷法一:需求量比較 <span class="en">Method 1: Compare Required Amounts</span></h2>
-  <ol>
-    <li>把各反應物質量都換成<b>莫耳數</b></li>
-    <li>任選一反應物 A,用莫耳比算出「完全反應需要多少 B」</li>
-    <li>需要量 &gt; 實際擁有量 → <span class="hl">B 是限量試劑</span></li>
-    <li>需要量 &lt; 實際擁有量 → B 過量,<span class="hl">A 是限量試劑</span></li>
-  </ol>
-  <div class="box exbox"><span class="tag">示範</span>2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O;有 5.0 mol H<sub>2</sub> 與 2.0 mol O<sub>2</sub>:<br>5.0 mol H<sub>2</sub> 需 O<sub>2</sub> = 5.0 × (1/2) = 2.5 mol &gt; 2.0 mol → <span class="hl">O<sub>2</sub> 是限量試劑</span></div>
-<div class="box key"><span class="tag">換你判斷</span>若 O₂ 恰有 2.5 mol 呢？需要量等於現有量時，兩者都無剩餘。</div>
+<h2>方法一　把需要量和現有量放在一起 <span class="en">限量試劑</span></h2>
+
+<div class="box def">2H₂ ＋ O₂ → 2H₂O。現有 5.0 mol H₂ 和 2.0 mol O₂。若要用光所有氫氣，氧氣夠嗎？</div>
+<div class="box exbox">先固定 5.0 mol H₂，計算需要多少 O₂。再分別假設現有 2.0、2.5、3.0 mol O₂。三種情況各剩下什麼？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">需要 5.0 mol H₂ × (1 mol O₂ / 2 mol H₂) ＝ <b>2.5 mol O₂</b>。<br>有 2.0 mol 時，O₂ 先用完，H₂ 有剩。<br>有 2.5 mol 時，兩者恰好用完。<br>有 3.0 mol 時，H₂ 先用完，剩 0.5 mol O₂。</div>
 </section>
 
 <!-- 17 -->
 <section class="slide">
-  <h2>判斷法二:分別計算產物量 <span class="en">Method 2: Compare Product Amounts</span></h2>
-  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w06-02-limiting/player.html?clip=2-2">✎ 手寫動畫 · 氫氣夠嗎</button></div>
-  <ol>
-    <li>假設每一種反應物<b>各自完全反應</b>,分別算出可生成的產物莫耳數</li>
-    <li>算出<b>產物量較小</b>者對應的反應物,即為限量試劑</li>
-    <li>產物理論最大量 = 那個<span class="hl">較小值</span></li>
-  </ol>
-  <div class="box exbox"><span class="tag">示範</span>同上例:由 H<sub>2</sub>:5.0 × (2/2) = 5.0 mol H<sub>2</sub>O;由 O<sub>2</sub>:2.0 × (2/1) = 4.0 mol H<sub>2</sub>O<br>
-  4.0 &lt; 5.0 → O<sub>2</sub> 限量，最多可生成 <span class="hl">4.0 mol H<sub>2</sub>O</span></div>
-  <div class="box key"><span class="tag">技巧</span>兩法擇一即可;法二可同時得到產物量,考試較省時間。</div>
+<h2>方法二　兩個產量，該採用哪一個？ <span class="en">用同一種產物比較</span></h2>
+
+<div class="box def">沿用 5.0 mol H₂ 和 2.0 mol O₂。依 2H₂ ＋ O₂ → 2H₂O，先假設另一種原料足夠，各算一次最多能生成多少水。</div>
+<div class="box exbox">小明把兩個答案相加。請解釋他為什麼重複計算了同一批水，再算反應後還剩多少氫氣。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">由 H₂ 推得 5.0 × 2/2 ＝ <b>5.0 mol 水</b>。由 O₂ 推得 2.0 × 2/1 ＝ <b>4.0 mol 水</b>。<br>每份水都需要兩種原料，兩個上限必須同時滿足。因此最多生成 4.0 mol 水，O₂ 限量。<br>實際耗用 4.0 mol H₂，剩下 5.0 − 4.0 ＝ <b>1.0 mol H₂</b>。</div>
 </section>
 
 <!-- 18 -->
 <section class="slide">
-  <h2>例題 4:限量試劑(莫耳) <span class="en">Example 4</span></h2>
-  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w06-02-limiting/player.html?clip=3-4">✎ 手寫動畫 · 剩多少氮氣</button><button type="button" class="try" data-task="23">獨立練習 · 換一組數字</button></div>
-  <div class="box exbox"><span class="tag">例題</span>依 2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O,以 5.0 mol H<sub>2</sub> 與 2.0 mol O<sub>2</sub> 反應,求反應後 H<sub>2</sub> 的剩餘量。
-  <div class="small"><b>基礎</b> 以 O<sub>2</sub> 為基準,算消耗與剩餘　<b>進階</b> 把結算表換成克數,檢查反應前後總質量是否相等</div>
-  <div class="sol"><b>解:</b>前頁已判斷 O<sub>2</sub> 為限量試劑,以 O<sub>2</sub> 為基準:<br>
-  消耗的 H<sub>2</sub> = 2.0 mol O<sub>2</sub> × (2 mol H<sub>2</sub> / 1 mol O<sub>2</sub>) = 4.0 mol<br>
-  剩餘 H<sub>2</sub> = 起始 − 消耗 = 5.0 − 4.0 = <span class="hl">1.0 mol</span><br>
-  結算表:H<sub>2</sub> 剩 1.0 mol、O<sub>2</sub> 剩 0、生成 H<sub>2</sub>O 4.0 mol</div></div>
+<h2>例題 4　0.667 mol 指的是什麼？ <span class="en">先判斷，再看板書</span></h2>
+<div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w06-02-limiting/player.html?clip=2-2">✎ ① 氫氣夠嗎</button><button type="button" class="watch" data-film="handwrite/w06-02-limiting/player.html?clip=3-4">✎ ② 剩多少氮氣</button><button type="button" class="try" data-task="23">獨立練習 · 換一組數字</button></div>
+<div class="box def">N₂ ＋ 3H₂ → 2NH₃。投入 1.00 mol N₂ 和 2.00 mol H₂。有人算出 2.00 ÷ 3 ≈ 0.667，便寫成 0.667 mol NH₃。</div>
+<div class="box exbox">他的除法做對了嗎？先把數字標在相應的物質旁，再寫出 NH₃ 的理論產量和 N₂ 的剩餘量。需要提示時，先看第一段板書。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">1.00/1 ＞ 2.00/3，所以 H₂ 限量。2.00 mol H₂ 能消耗約 <b>0.667 mol N₂</b>。<br>每消耗 1 mol N₂ 會生成 2 mol NH₃，故可生成 2.00 × 2/3 ≈ <b>1.33 mol NH₃</b>。<br>剩下 1.00 − 2.00/3 ≈ <b>0.33 mol N₂</b>。用未捨入的數值做減法。</div>
 </section>
 
 <!-- 19 -->
 <section class="slide">
-  <h2>例題 5:限量試劑(質量)+ 剩餘量 <span class="en">Example 5</span></h2>
-  <div class="learn-tools noprint"><button type="button" class="try" data-task="24">獨立練習 · 用質量檢查</button></div>
-  <div class="box exbox"><span class="tag">例題</span>2Mg(s) + O<sub>2</sub>(g) → 2MgO(s)。以 3.00 g Mg 與 5.00 g O<sub>2</sub> 反應,求 (a) 限量試劑 (b) MgO 生成量 (c) 過量試劑剩餘量。(Mg 24.31、O<sub>2</sub> 32.00、MgO 40.31 g/mol)
-  <div class="small"><b>基礎</b> (a)(b) 照步驟　<b>進階</b> (c) 算完後用「3.00 + 5.00 = MgO + 剩下的 O<sub>2</sub>」驗算</div>
-  <div class="sol"><b>解:</b><br>
-  (a) n<sub>Mg</sub> = 3.00/24.31 = 0.1234 mol;n<sub>O<sub>2</sub></sub> = 5.00/32.00 = 0.1563 mol<br>
-  &nbsp;&nbsp;&nbsp;&nbsp;0.1234 mol Mg 只需 O<sub>2</sub> 0.0617 mol &lt; 0.1563 mol → <span class="hl">Mg 為限量試劑</span><br>
-  (b) n<sub>MgO</sub> = 0.1234 mol;m = 0.1234 × 40.31 = <span class="hl">4.97 g MgO</span><br>
-  (c) O<sub>2</sub> 消耗 0.0617 × 32.00 = 1.97 g → 剩餘 5.00 − 1.97 = <span class="hl">3.03 g</span></div></div>
+<h2>例題 5　只有克數，怎麼找限量試劑？ <span class="en">用質量守恆驗算</span></h2>
+<div class="learn-tools noprint"><button type="button" class="try" data-task="24">獨立練習 · 用質量檢查</button></div>
+<div class="box def">2Mg ＋ O₂ → 2MgO。投入 3.00 g Mg 與 5.00 g O₂。Mg、O₂、MgO 的莫耳質量分別為 24.31、32.00、40.31 g/mol。</div>
+<div class="box exbox">把各自的莫耳數除以係數，再判斷哪一種先用完。算出 MgO 的質量及剩餘物的質量，檢查兩者相加是否等於原來的 8.00 g。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">Mg 可供 (3.00 ÷ 24.31) / 2 ≈ 0.0617 mol 的反應量。O₂ 可供 (5.00 ÷ 32.00) / 1 ≈ 0.156 mol。<b>Mg 限量</b>。<br>MgO 產量為 (3.00 ÷ 24.31) × 40.31 ≈ <b>4.97 g</b>。O₂ 用去約 1.97 g，剩 <b>3.03 g</b>。<br>驗算得 4.97 ＋ 3.03 ＝ 8.00 g。</div>
 </section>
 
 <!-- 20 -->
@@ -601,31 +594,25 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
   <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w06-02-limiting/player.html?clip=5-5">✎ 手寫動畫 · 分母放什麼</button><button type="button" class="try" data-task="29">獨立練習 · 選分母</button></div>
 <table><tr><th>要知道什麼？</th><th>從哪裡取得？</th><th>單位</th></tr><tr><td>理論產量</td><td>依限量試劑和反應係數計算的最大量</td><td>g 或 mol</td></tr><tr><td>實際產量</td><td>由實驗測得或換算的目標產物量</td><td>g 或 mol</td></tr></table>
 <div class="eq">百分產率 ＝ 實際產量 ÷ 理論產量 × 100%</div>
-<div class="box exbox">若理論上能製得 10 g 純產物，卻秤到 11 g 濕沉澱，能直接報告 110% 嗎？</div><div class="sol" style="font-size:21px;line-height:1.46">先確認分子、分母是同一種產物、同一單位。水和雜質的質量不能算入純產物。若含 2 g 水且其餘全是目標產物，產率為 (11 − 2) ÷ 10 × 100% ＝ 90%。</div>
+<div class="box exbox">若理論上能製得 10 g 純產物，卻秤到 11 g 濕沉澱，能直接報告 110% 嗎？</div><div class="sol" style="font-size:21px;line-height:1.46">先確認分子、分母是同一種產物、同一單位。水和雜質的質量不能算入純產物。還缺乾燥後的質量與純度資料。請設計一個能補足資料的步驟。</div>
 </section>
 
 <!-- 23 -->
 <section class="slide">
-  <h2>例題 6:百分產率 <span class="en">Example 6</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>承例題 5:理論上可得 4.97 g MgO,實驗實際收集到 4.50 g。求百分產率。
-  <div class="small"><b>基礎</b> 實際 ÷ 理論 × 100%　<b>進階</b> 說明為什麼可以直接用 g 相除,不必先換成 mol</div>
-  <div class="sol"><b>解:</b><br>
-  百分產率 = 實際 ÷ 理論 × 100%<br>
-  = 4.50 g ÷ 4.97 g × 100% = <span class="hl">90.5%</span>(3 位有效數字)<br>
-  注意:分子分母單位相同(g 或 mol 皆可),但必須是<b>同一種產物</b>。</div></div>
+<h2>例題 6　為什麼分母是 4.97 g？ <span class="en">百分產率</span></h2>
+
+<div class="box def">沿用第 24 頁。投料總重 8.00 g，理論上最多生成 4.97 g MgO。實際收集到乾燥純淨的 MgO 4.50 g。</div>
+<div class="box exbox">有人算 4.50 ÷ 8.00，有人算 4.50 ÷ 4.97。哪一式回答「收回了理論產量的百分之幾」？若換成 mol，結果會改變嗎？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">8.00 g 包含過量的 O₂。以題給理論產量 4.97 g 為分母，百分產率為 4.50 ÷ 4.97 × 100% ≈ <b>90.5%</b>。<br>同一種產物的兩個質量若都除以 40.31 g/mol，換算因子會相消，百分比相同。</div>
 </section>
 
 <!-- 24 -->
 <section class="slide">
-  <h2>為什麼產率小於 100%? <span class="en">Why Less than 100%?</span></h2>
-  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w06-02-limiting/player.html?clip=6-7">✎ 手寫動畫 · 濕重的陷阱</button><button type="button" class="try" data-task="31">獨立練習 · 扣掉水分</button></div>
-  <ul>
-    <li>反應不完全(達動態平衡時仍有反應物，正逆反應速率相等)</li>
-    <li>發生<b>副反應 (side reactions)</b>,消耗反應物生成別的產物</li>
-    <li>分離、純化、轉移過程的損失(過濾、再結晶……)</li>
-    <li>產物仍溶於溶液中未完全析出</li>
-  </ul>
-  <div class="box warn"><span class="tag">注意</span>若算出百分產率 &gt; 100%,通常代表產物<b>不純或未乾燥</b>(含水分、雜質),或低估了理論產量。</div>
+<h2>秤到 11 g，真的多做出了 1 g 嗎？ <span class="en">濕重與純度</span></h2>
+<div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w06-02-limiting/player.html?clip=6-7">✎ 手寫動畫 · 濕重的陷阱</button><button type="button" class="try" data-task="31">獨立練習 · 扣掉水分</button></div>
+<div class="box def">理論上最多可生成 10 g 純產物。收集到的濕沉澱重 11 g，乾燥時只失去 2 g 水。假設乾燥後只剩純產物。</div>
+<div class="box exbox">先找出秤量紀錄中能當分子的數字。算出產率後，能否只靠這個百分比判定反應不完全？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">乾燥後有 11 − 2 ＝ 9 g 純產物，產率為 9 ÷ 10 × 100% ＝ <b>90%</b>。用濕重算出的 110% 把水也計入了。<br>反應不完全、副反應、產物留在溶液中或轉移損失都可能降低產率。可再分析未反應的原料和濾液，區分原因。</div>
 </section>
 
 <!-- 25 -->
@@ -732,19 +719,16 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
 
 <!-- 31 -->
 <section class="slide">
-  <h2>例題 8:綜合(限量試劑+產率) <span class="en">Example 8</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>N<sub>2</sub>(g) + 3H<sub>2</sub>(g) → 2NH<sub>3</sub>(g)。以 100.0 g N<sub>2</sub> 與 25.0 g H<sub>2</sub> 反應,實際得到 95.0 g NH<sub>3</sub>。求百分產率。(N<sub>2</sub> 28.02、H<sub>2</sub> 2.016、NH<sub>3</sub> 17.03 g/mol)
-  <div class="small"><b>基礎</b> 照 ①–④　<b>進階</b> 若跳過 ②、直接用 H<sub>2</sub> 算理論產量,產率會變成幾 %?錯在哪?</div>
-  <div class="sol"><b>解:</b><br>
-  ① n<sub>N<sub>2</sub></sub> = 100.0/28.02 = 3.569 mol;n<sub>H<sub>2</sub></sub> = 25.0/2.016 = 12.40 mol<br>
-  ② 3.569 mol N<sub>2</sub> 需 H<sub>2</sub> = 10.71 mol &lt; 12.40 → <span class="hl">N<sub>2</sub> 為限量試劑</span><br>
-  ③ 理論產量:n<sub>NH<sub>3</sub></sub> = 3.569 × 2 = 7.138 mol → 7.138 × 17.03 = 121.6 g<br>
-  ④ 百分產率 = 95.0 ÷ (100.0 ÷ 28.02 × 2 × 17.03) × 100% = <span class="hl">78.2%</span>（未提前捨入）<br>若誤用 H₂，分母約 141 g，結果只有 67.5%。這需要更多 N₂，現有氮氣不足。</div></div>
+<h2>例題 8　78.2% 和 67.5%，哪張報表可信？ <span class="en">檢查分母</span></h2>
+
+<div class="box def">N₂ ＋ 3H₂ → 2NH₃。投入 100.0 g N₂ 和 25.0 g H₂，實得 95.0 g NH₃。莫耳質量依序為 28.02、2.016、17.03 g/mol。</div>
+<div class="box exbox">甲以全部 N₂ 推算理論產量。乙以全部 H₂ 推算。先比較兩種原料各能支撐多少反應，再說明另一張報表的分母如何影響產率。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">由 N₂ 得 100.0 ÷ 28.02 ≈ 3.569 mol。由 H₂ 得 (25.0 ÷ 2.016) ÷ 3 ≈ 4.13 mol。<b>N₂ 限量</b>。<br>甲的理論產量約為 121.6 g。用未捨入值計算，95.0 ÷ (100.0 ÷ 28.02 × 2 × 17.03) × 100% ≈ <b>78.2%</b>。<br>乙假設氮氣足夠，分母高估到約 141 g，產率因而低估為 67.5%。</div>
 </section>
 
 <!-- 32 -->
 <section class="slide">
-  <h2>例題 9:隨堂綜合練習 <span class="en">Example 9</span></h2>
+  <h2>例題 9:隨堂綜合練習 <span class="en">Example 9</span></h2><div class="learn-tools noprint"><button type="button" class="try" data-task="second">獨立練習 · 增加鹽酸</button></div>
   <div class="box exbox"><span class="tag">例題</span>大理石與鹽酸反應:CaCO<sub>3</sub>(s) + 2HCl(aq) → CaCl<sub>2</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)。以 10.0 g CaCO<sub>3</sub> 與 0.150 mol HCl 反應,最多可產生多少克 CO<sub>2</sub>?(CaCO<sub>3</sub> 100.09、CO<sub>2</sub> 44.01 g/mol)
   <div class="small"><b>基礎</b> 照 ①–④　<b>進階</b> 反應後還剩幾克 CaCO<sub>3</sub>?</div>
   <div class="sol"><b>解:</b><br>
@@ -769,7 +753,7 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
 
 <!-- 34 -->
 <section class="slide hookback">
-  <h2>放大配方，還要核對哪些紀錄？ <span class="en">從原料到製程</span></h2><div class="recall" id="first-vote">回想你的預測。兩批各用了 84.0 g 小蘇打，甲加 188.2 g、乙加 180.0 g 純塔塔粉。</div>
+  <h2>放大配方，還要核對哪些紀錄？ <span class="en">從原料到製程</span></h2><div class="recall" id="first-vote">回想你的預測。兩批各用了 84.0 g 小蘇打，甲加 188.2 g、乙加 180.0 g 純塔塔粉。</div><div id="why-back" class="noprint" hidden></div>
 <div class="box def">哪一批可能因酸不足而殘留鹼？如果甲的蛋糕也不夠膨，下一步該查什麼？</div><div class="sol" style="font-size:21px;line-height:1.46">乙的純塔塔粉比目標少約 4.36%，可中和的小蘇打較少。若剩餘小蘇打受熱分解，可能留下鹼性的 Na₂CO₃。<br>甲等比例放大，莫耳比不變。先核對原料純度、實際秤量，再比較混合均勻度、麵糊厚度、受熱和留氣情況。</div><div class="nextup"><b>接下來在哪裡會再用到:</b><span class="course">食品加工</span>配方設計與加工得率　<span class="course">食品化學</span>膨脹劑與酸鹼配比　<span class="course">分析化學</span>定量分析的化學計量基礎</div>
 </section>
 
@@ -805,10 +789,10 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
 <!-- 37 -->
 <section class="slide">
   <h2>課後練習與下週預告 <span class="en">Homework and Next Week</span></h2>
-  <div class="learn-tools noprint"><button type="button" class="try" data-task="48">獨立練習 · 離堂題</button></div>
-<div class="box exbox"><span class="tag">課後練習</span>① mass–mass 與限量試劑習題各三題。<br>② 找一份家庭烘焙配方,查出小蘇打與酸性成分的量,查明有效含量與可中和的質子數，資料不足時列出還缺什麼。<br>③ 查一項食品加工的實際得率(如榨油、製糖),與理論產量比較並解釋差距。</div>
-<div class="box def"><span class="tag">下週:滴定與定量分析</span>一瓶開過三個月的油,「壞了」沒有?<br>本週把配方變成莫耳,下週要用同一套計算去<b>量一個未知的東西</b>:酸價、過氧化價,以及為什麼標準溶液的濃度總是 0.1020 M 這種數字。</div>
-</section>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="48">離堂題 · 先寫初答</button><button type="button" class="try" data-task="later">下次上課 · 換題再測</button></div>
+<div class="box def"><b>離堂前</b>　先做完三項初答。核對時，找出第一個改變後面答案的步驟，再寫出訂正理由。</div>
+<div class="box exbox"><b>課後練習</b>　質量換算和限量試劑各三題。查一份烘焙配方的酸鹼用量、純度與中和比例，列出缺少的資料。再挑一項食品加工得率，說明分母的意義。</div>
+<p><b>下次上課</b>　先換題再測，再進入滴定與定量分析。如何從已知濃度和滴定體積推算一瓶油的酸價？</p><div class="paper-exit"><b>離堂題　</b>2H₂ + O₂ → 2H₂O。投料 3.00 mol H₂ 與 2.00 mol O₂，收集到 2.40 mol 水。找出限量試劑、剩餘量、水的理論產量及百分產率。假設反應完全，僅收集時有損失。<br><b>延後練習　</b>N₂ ＋ 3H₂ → 2NH₃。投入 1.50 mol N₂ 和 3.00 mol H₂，反應至限量試劑耗盡，僅收集時有損失，實收 1.60 mol NH₃。求限量試劑、剩餘量、理論產量及百分產率。</div></section>
 <!-- HANDWRITE:BEGIN --><section class="slide handwrite-slide" id="handwrite"><h2>手寫動畫：先想，再核對</h2><p>先作答，再按「看板書」跟寫。題目結束會暫停，想好理由後按「核對答案」。</p><div class="handwrite-cards"><a class="handwrite-chapter" href="handwrite/w06-01-stoich/player.html">1．反應係數是莫耳比</a><a class="handwrite-chapter" href="handwrite/w06-02-limiting/player.html">2．限量試劑、剩餘量與產率</a></div><p><a href="handwrite/w06.html">本主題動畫目錄 →</a>　<a href="handwrite/index.html">全部動畫</a></p></section><!-- HANDWRITE:END --></div></div>
 <dialog id="study" aria-labelledby="study-title"><header><h2 id="study-title"></h2><button type="button" id="close-study">回投影片 ×</button></header><div id="activity"></div></dialog>
 <script>
@@ -816,9 +800,69 @@ const slides=[...document.querySelectorAll('.slide')];
 const DECK_INFO='普通化學|第 6 週:化學計量與產率';
 let cur=0;
 const study=document.getElementById('study'),activity=document.getElementById('activity');
-const tasks={"8": ["讀係數", "2H₂ + O₂ → 2H₂O。若消耗 4.00 mol H₂，需幾 mol O₂？質量也按 2：1 嗎？", "氧氣需 4.00 × 1/2 ＝ 2.00 mol。兩物質的莫耳質量不同，質量比要分別乘各自的莫耳質量再比較。"], "10": ["反向換算", "N₂ + 3H₂ → 2NH₃。生成 0.800 mol NH₃，消耗多少 mol 氫氣？", "0.800 mol NH₃ × (3 mol H₂ / 2 mol NH₃) ＝ 1.20 mol H₂。已知 NH₃ 放分母。"], "11": ["發酵產氣", "C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂。0.250 mol 葡萄糖完全按此式發酵，生成幾克 CO₂？莫耳質量為 44.01 g/mol。", "0.250 × 2 ＝ 0.500 mol CO₂，再乘 44.01 g/mol，得 22.0 g。"], "12": ["找錯步驟", "有人把 6.00 g H₂ 乘 2/3 當作可生成的氨質量。請補完整串換算。氮氣足量，H₂ 與 NH₃ 莫耳質量分別為 2.016、17.03 g/mol。", "6.00 ÷ 2.016 × (2/3) × 17.03 ≈ 33.8 g NH₃。多出的質量來自氮氣。"], "13": ["換成二氧化碳", "18.0 g 葡萄糖完全燃燒，每 mol 葡萄糖產生 6 mol CO₂。莫耳質量分別為 180.16、44.01 g/mol。求 CO₂ 質量。", "18.0 ÷ 180.16 × 6 × 44.01 ≈ 26.4 g。氧氣也提供了產物的一部分質量。"], "19": ["調整投料", "2Mg + O₂ → 2MgO。6.0 mol Mg 和 2.0 mol O₂ 完全反應後，還剩什麼？", "6.0 ÷ 2 ＝ 3.0，2.0 ÷ 1 ＝ 2.0。O₂ 先耗盡，Mg 消耗 4.0 mol，剩下 2.0 mol。"], "20": ["恰好用完", "合成氨時，0.800 mol N₂ 配 2.40 mol H₂。哪一種會剩下？", "0.800 ÷ 1 ＝ 2.40 ÷ 3。恰好按係數比反應，兩者都不剩。"], "23": ["換一組數字", "N₂ + 3H₂ → 2NH₃。投入 2.00 mol N₂ 和 4.50 mol H₂，最多有多少 NH₃？剩下什麼？", "H₂ 可供反應量為 4.50/3 ＝ 1.50 mol。生成 3.00 mol NH₃，N₂ 剩 2.00 − 1.50 ＝ 0.50 mol。"], "24": ["用質量檢查", "只生成 MgO。投入 6.00 g Mg 與 10.00 g O₂，鎂完全反應，得到 9.95 g MgO。還剩多少氧氣？", "氧氣消耗 9.95 − 6.00 ＝ 3.95 g。剩餘 10.00 − 3.95 ＝ 6.05 g，前後均為 16.00 g。"], "29": ["選分母", "純產物實收 8.40 g，理論值 12.0 g。算百分產率並說明分母。", "8.40 ÷ 12.0 × 100% ＝ 70.0%。分母是依限量試劑算出的目標產物上限。"], "31": ["扣掉水分", "理論值 8.00 g，濕重 8.60 g，完全乾燥後得到 7.20 g 純產物。哪個質量應放分子？產率是多少？", "用乾燥後的 7.20 g。7.20 ÷ 8.00 × 100% ＝ 90.0%。濕重還包含水。"], "32": ["連續損失", "兩步都是 1：1，兩次產率各為 90.0%。投入 20.0 mol，最後得到多少？", "20.0 × 0.900 × 0.900 ＝ 16.2 mol，總產率 81.0%。第二步只能從第一步實收的 18.0 mol 開始。"], "36": ["比較碳去向", "2.00 mol NaHCO₃ 全部受熱分解，與全部遇足量酸反應，各生成多少 mol CO₂？", "加熱得到 1.00 mol，另 1.00 mol 碳留在碳酸鈉。足量酸中和得到 2.00 mol CO₂。"], "38": ["只加倍酸", "小蘇打與純塔塔粉原有各 0.100 mol。只把塔塔粉加倍，中和產生多少 CO₂？", "原料以 1：1 中和。小蘇打限量，仍只生成 0.100 mol CO₂，剩餘 0.100 mol 塔塔粉。"], "39": ["純度修正", "配方需要 18.8 g 純塔塔粉。現有產品純度 94.0%，應秤多少？", "18.8 ÷ 0.940 ＝ 20.0 g。反算 20.0 × 0.940 ＝ 18.8 g。"], "48": ["離堂題", "2H₂ + O₂ → 2H₂O。投料 3.00 mol H₂ 與 2.00 mol O₂，收集到 2.40 mol 水。找出限量試劑、剩餘量及百分產率。假設反應完全，僅收集時有損失。", "① 3.00/2 小於 2.00/1，H₂ 限量。② O₂ 剩 2.00 − 1.50 ＝ 0.50 mol，理論上生成 3.00 mol 水。③ 2.40 ÷ 3.00 × 100% ＝ 80.0%。"]};
+const tasks={"8": ["讀係數", "2H₂ + O₂ → 2H₂O。若消耗 4.00 mol H₂，需幾 mol O₂？質量也按 2：1 嗎？", "氧氣需 4.00 × 1/2 ＝ 2.00 mol。兩物質的莫耳質量不同，質量比要分別乘各自的莫耳質量再比較。"], "10": ["反向換算", "N₂ + 3H₂ → 2NH₃。生成 0.800 mol NH₃，消耗多少 mol 氫氣？", "0.800 mol NH₃ × (3 mol H₂ / 2 mol NH₃) ＝ 1.20 mol H₂。已知 NH₃ 放分母。"], "11": ["發酵產氣", "C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂。0.250 mol 葡萄糖完全按此式發酵，生成幾克 CO₂？莫耳質量為 44.01 g/mol。", "0.250 × 2 ＝ 0.500 mol CO₂，再乘 44.01 g/mol，得 22.0 g。"], "12": ["找錯步驟", "有人把 6.00 g H₂ 乘 2/3 當作可生成的氨質量。請補完整串換算。氮氣足量，H₂ 與 NH₃ 莫耳質量分別為 2.016、17.03 g/mol。", "6.00 ÷ 2.016 × (2/3) × 17.03 ≈ 33.8 g NH₃。多出的質量來自氮氣。"], "13": ["換成二氧化碳", "18.0 g 葡萄糖完全燃燒，每 mol 葡萄糖產生 6 mol CO₂。莫耳質量分別為 180.16、44.01 g/mol。求 CO₂ 質量。", "18.0 ÷ 180.16 × 6 × 44.01 ≈ 26.4 g。氧氣也提供了產物的一部分質量。"], "19": ["調整投料", "2Mg + O₂ → 2MgO。6.0 mol Mg 和 2.0 mol O₂ 完全反應後，還剩什麼？", "6.0 ÷ 2 ＝ 3.0，2.0 ÷ 1 ＝ 2.0。O₂ 先耗盡，Mg 消耗 4.0 mol，剩下 2.0 mol。"], "20": ["恰好用完", "合成氨時，0.800 mol N₂ 配 2.40 mol H₂。哪一種會剩下？", "0.800 ÷ 1 ＝ 2.40 ÷ 3。恰好按係數比反應，兩者都不剩。"], "23": ["換一組數字", "N₂ + 3H₂ → 2NH₃。投入 2.00 mol N₂ 和 4.50 mol H₂，最多有多少 NH₃？剩下什麼？", "H₂ 可供反應量為 4.50/3 ＝ 1.50 mol。生成 3.00 mol NH₃，N₂ 剩 2.00 − 1.50 ＝ 0.50 mol。"], "24": ["用質量檢查", "只生成 MgO。投入 6.00 g Mg 與 10.00 g O₂，鎂完全反應，得到 9.95 g MgO。還剩多少氧氣？", "氧氣消耗 9.95 − 6.00 ＝ 3.95 g。剩餘 10.00 − 3.95 ＝ 6.05 g，前後均為 16.00 g。"], "29": ["選分母", "純產物實收 8.40 g，理論值 12.0 g。算百分產率並說明分母。", "8.40 ÷ 12.0 × 100% ＝ 70.0%。分母是依限量試劑算出的目標產物上限。"], "31": ["扣掉水分", "理論值 8.00 g，濕重 8.60 g，完全乾燥後得到 7.20 g 純產物。哪個質量應放分子？產率是多少？", "用乾燥後的 7.20 g。7.20 ÷ 8.00 × 100% ＝ 90.0%。濕重還包含水。"], "32": ["連續損失", "兩步都是 1：1，兩次產率各為 90.0%。投入 20.0 mol，最後得到多少？", "20.0 × 0.900 × 0.900 ＝ 16.2 mol，總產率 81.0%。第二步只能從第一步實收的 18.0 mol 開始。"], "36": ["比較碳去向", "2.00 mol NaHCO₃ 全部受熱分解，與全部遇足量酸反應，各生成多少 mol CO₂？", "加熱得到 1.00 mol，另 1.00 mol 碳留在碳酸鈉。足量酸中和得到 2.00 mol CO₂。"], "38": ["只加倍酸", "小蘇打與純塔塔粉原有各 0.100 mol。只把塔塔粉加倍，中和產生多少 CO₂？", "原料以 1：1 中和。小蘇打限量，仍只生成 0.100 mol CO₂，剩餘 0.100 mol 塔塔粉。"], "39": ["純度修正", "配方需要 18.8 g 純塔塔粉。現有產品純度 94.0%，應秤多少？", "18.8 ÷ 0.940 ＝ 20.0 g。反算 20.0 × 0.940 ＝ 18.8 g。"], "48": ["離堂題", "2H₂ + O₂ → 2H₂O。投料 3.00 mol H₂ 與 2.00 mol O₂，收集到 2.40 mol 水。找出限量試劑、剩餘量、水的理論產量及百分產率。假設反應完全，僅收集時有損失。", "① 3.00/2 小於 2.00/1，H₂ 限量。② O₂ 剩 2.00 − 1.50 ＝ 0.50 mol，理論上生成 3.00 mol 水。③ 2.40 ÷ 3.00 × 100% ＝ 80.0%。"], "second": ["只增加鹽酸", "CaCO₃ ＋ 2HCl → CaCl₂ ＋ H₂O ＋ CO₂。用 0.100 mol CaCO₃ 和 0.150 mol HCl。若只把 HCl 增至 0.300 mol，CO₂ 的理論產量也會加倍嗎？", "原本 HCl 限量，可得 0.0750 mol CO₂。增加後改由 CaCO₃ 限量，只能得到 0.100 mol CO₂。若兩種原料都加倍，才會得到 0.150 mol CO₂。"], "later": ["換題再測", "N₂ ＋ 3H₂ → 2NH₃。投入 1.50 mol N₂ 和 3.00 mol H₂，反應至限量試劑耗盡，僅收集時有損失，實收 1.60 mol NH₃。求限量試劑、剩餘量、理論產量及百分產率。", "① 3.00/3 ＜ 1.50/1，H₂ 限量。② N₂ 剩 1.50 − 1.00 ＝ 0.50 mol，理論上得到 3.00 × 2/3 ＝ 2.00 mol NH₃。③ 1.60 ÷ 2.00 × 100% ＝ 80.0%。"]};
 const notes=new Map();
+const assessment={"exit": "48", "name": "W06", "labels": ["限量試劑與理由", "剩餘量與理論產量", "百分產率與分母"]};
+const attempts=new Map();
+const reason=document.getElementById('reason'), reminder=document.getElementById('why-back');
+reason.oninput=()=>{
+  reminder.hidden=!reason.value.trim();
+  reminder.textContent='開場理由　'+reason.value.trim();
+};
+function openCheck(id){
+  const [title,question,solution]=tasks[id], labels=assessment.labels;
+  const record=attempts.get(id)||{fields:['','',''],saved:null,review:['','',''],edit:'',seen:false};
+  attempts.set(id,record);
+  document.getElementById('study-title').textContent=title+' · '+assessment.name;
+  activity.innerHTML='<form class="checkwork"><p class="problem"></p><div class="entry"></div><div class="actions"><button class="primary" type="submit">保留初答並核對</button><button class="paper" type="button">已寫在紙上</button></div><div class="tip" role="status"></div><section class="review" hidden><aside></aside><p>對照初答，逐項選擇。每項符合得 1 分。</p><div class="criteria"></div><output aria-live="polite"></output><label for="correction">訂正與理由</label><textarea id="correction" rows="2" placeholder="從第一個不同的步驟重寫。若都正確，寫出你的驗算方式。"></textarea><div class="actions"><button type="button" class="export">下載作答紀錄</button><button type="button" class="conceal">收起參考解答</button></div></section><small>只在這個頁面保留作答，重新整理就會清除。需要留存時，可下載文字檔。</small></form>';
+  const f=activity.querySelector('form'),q=sel=>f.querySelector(sel), key=q('aside');
+  q('.problem').textContent=question;
+  const fields=labels.map((text,k)=>{
+    const label=document.createElement('label'),field=document.createElement('textarea');
+    field.id='step-'+k;label.htmlFor=field.id;label.textContent=(k+1)+'　'+text;
+    field.value=record.fields[k];field.rows=1;field.oninput=()=>{record.fields[k]=field.value;};
+    q('.entry').append(label,field);return field;
+  });
+  function score(){
+    const first=record.review.indexOf('no'),done=record.review.filter(Boolean).length,points=record.review.filter(t=>t==='yes').length;
+    const text=done===3?'初答自評 '+points+' / 3':'已核對 '+done+' / 3';
+    q('output').textContent=text+(first>=0?'。請從「'+labels[first]+'」開始訂正。':done===3?'。請另寫一種驗算方式。':'');
+  }
+  labels.forEach((text,i)=>{
+    const row=document.createElement('div'),label=document.createElement('label'),opt=document.createElement('select');
+    label.textContent=text;label.htmlFor=opt.id='criterion-'+i;
+    opt.add(new Option('尚未核對',''));opt.add(new Option('符合','yes'));opt.add(new Option('需要訂正','no'));
+    opt.value=record.review[i];opt.onchange=()=>{record.review[i]=opt.value;score();};
+    row.append(label,opt);q('.criteria').append(row);
+  });
+  q('#correction').value=record.edit;q('#correction').oninput=e=>record.edit=e.target.value;
+  function reveal(scroll){
+    record.seen=true;key.textContent=solution;q('.review').hidden=false;
+    fields.forEach(v=>v.readOnly=true);q('.actions').hidden=true;
+    q('.tip').textContent=record.paper?'初答記在紙上。請依原稿核對。':'上方已保留初答。請在下方訂正。';
+    score();if(scroll)q('.tip').scrollIntoView({block:'start'});
+  }
+  f.onsubmit=e=>{
+    e.preventDefault();
+    const blank=fields.find(v=>!v.value.trim());
+    if(blank){q('.tip').textContent='請寫完三項初答。若已寫在紙上，請按「已寫在紙上」。';blank.focus();return;}
+    record.saved=record.fields.slice();reveal(true);
+  };
+  q('.paper').onclick=()=>{record.paper=true;record.saved=record.fields.slice();reveal(true);};
+  q('.conceal').onclick=e=>{key.hidden=!key.hidden;e.target.textContent=key.hidden?'再看參考解答':'收起參考解答';};
+  q('.export').onclick=()=>{
+    const lines=[assessment.name+'　'+title,question,'','開場選擇　'+(document.querySelector('#opening .sel')?.textContent||'未選擇'),'開場理由　'+(reason.value.trim()||'未填寫'),'',record.paper?'初答另記於紙上':'初答'];
+    labels.forEach((name,i)=>lines.push(name+'　'+record.saved[i]+'　'+({yes:'符合',no:'需要訂正'}[record.review[i]]||'尚未核對')));
+    lines.push(q('output').textContent,'訂正與理由',record.edit,'','參考解答',solution);
+    const link=document.createElement('a');
+    link.download=assessment.name+'-'+title+'.txt';
+    link.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+  };
+  if(record.seen)reveal(false);
+}
 function openTask(id){
+  if(id===assessment.exit||id==='later'){openCheck(id);return;}
   const [title,question,answer]=tasks[id];
   document.getElementById('study-title').textContent='獨立練習 · '+title;
   activity.innerHTML='<form><p></p><label for="attempt">寫下答案與理由（僅留在本頁，重新整理即清除）</label><textarea id="attempt" rows="3"></textarea><div class="actions"><button class="primary" type="submit">核對答案</button><button type="button" class="retry">重新作答</button></div><aside hidden></aside></form>';

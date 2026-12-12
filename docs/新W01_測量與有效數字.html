@@ -265,7 +265,40 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
 }
 @media print{#study{display:none!important}}
 </style>
-</head>
+<style>
+.rail input.bk{font:inherit;font-size:19px;color:#104c72;border:0;border-bottom:2px dashed #2b7369;background:#edf6f8;width:146px;height:34px;text-align:center;border-radius:3px}
+body.scroll .rail td{padding:4px 2px;font-size:14px}
+body.scroll .rail input.bk{min-width:0;width:100%;font-size:16px}
+body.scroll .tblwrap>table.rail{table-layout:fixed;width:100%;max-width:100%}
+body.scroll .rail td.res{width:38px}
+body.scroll .rail td.gv{width:48px}
+body.scroll .rail td:has(input){min-width:0}
+body.scroll .rail input.bk{box-sizing:border-box;font-size:16px;padding:1px}
+body.scroll .rail input.bk:focus{position:relative;z-index:2;transform:scale(1.09);background:white}
+body.scroll .rail td{white-space:normal}
+@media print{.rail input.bk{background:white}}
+</style><style>
+.paper-exit{display:none}
+.reason-row{display:flex;gap:12px;align-items:center;margin-top:9px;font-size:18px;color:#105a50}
+.reason-row label{flex-shrink:0;font-weight:bold}
+.reason-row input{font:inherit;flex:1;min-width:0;padding:8px 12px;border:1px solid #5d8698;border-radius:6px}
+#why-back{font-size:19px;line-height:1.38;overflow-wrap:anywhere;margin:4px 0;color:#165846}
+#study .checkwork{font-size:19px;line-height:1.48}
+#study .checkwork label{margin:7px 0 4px}
+#study .checkwork textarea{display:block;padding:8px 10px;min-height:43px;resize:vertical}
+#study .checkwork textarea:read-only{background:#f2f6f8;color:#223b50}
+#study .checkwork [hidden]{display:none!important}
+#study .checkwork .tip,#study .checkwork output{display:block;color:#8a400e;font-size:17px;margin:10px 0}
+#study .checkwork .criteria>div{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid #d1e1e4}
+#study .checkwork select{font:inherit;font-size:17px;background:white;color:#174567;padding:6px;border:1px solid #7898a6;border-radius:5px}
+#study .checkwork small{font-size:15px;display:block;margin-top:12px;color:#476179}
+#study .review aside{margin:6px 0 16px}
+#study .checkwork .review{margin-bottom:10px}
+#study .checkwork .actions button{min-height:40px}
+body.scroll .reason-row{flex-flow:column;align-items:stretch}
+@media(max-width:560px){#study .checkwork{font-size:17px}#study .checkwork label{font-size:16px}#study .checkwork textarea{font-size:16px}#study .checkwork select{max-width:43%}#study .checkwork .actions{gap:5px}}
+@media print{.paper-exit{display:block;font-size:17px;line-height:1.35;margin-top:13px;border-top:2px solid #157368;padding-top:8px}}
+</style></head>
 <body>
 <div id="bar"></div>
 <div id="stage"><div id="deck">
@@ -295,8 +328,8 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
 <div class="two-col"><div class="box def"><b>甲　每份含糖 5 g</b><br>一包有 2 份</div><div class="box exbox"><b>乙　每份含糖 5.0 g</b><br>一包有 2 份</div></div>
 <p>兩包的每份重量相同。只看包裝，能判斷哪家工廠重複量測的結果比較接近嗎？</p><div class="vote noprint" id="opening"><button class="lbtn">甲較精密</button><button class="lbtn">乙較精密</button><button class="lbtn">無法判斷</button><b role="status">請選一項，保留理由。</b></div>
 <div class="box key">請寫下理由。假如改看實驗紀錄，你會想知道哪些數據？</div>
-<p>再拿一包每份含糖 5.2 g、共 2 份的餅乾。你能估計整包的糖量嗎？</p>
-</section>
+
+<div class="reason-row noprint"><label for="reason">我的理由</label><input id="reason" type="text" maxlength="48" autocomplete="off" placeholder="要比較兩家，還要看哪些資料？"></div></section>
 
 <section class="slide hook">
   <h2>兩個不同的量測值，能印成同一個數字嗎？ <span class="en">Short Explainer Video</span></h2>
@@ -338,16 +371,11 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
 
 <!-- 6 -->
 <section class="slide">
-  <h2>化學的三種表徵層次 <span class="en">Three Domains of Chemistry</span></h2>
-  <div class="learn-tools noprint"><button type="button" class="try" data-task="7">獨立練習 · 水沸騰</button></div>
-  <p style="font-size:24px;margin:0 0 6px">同一杯水,化學家會用三種方式描述它:</p>
-  <table>
-    <tr><th>層次</th><th>英文</th><th>說明</th><th>以「水」為例</th></tr>
-    <tr><td>巨觀</td><td>Macroscopic</td><td>肉眼可觀察的現象</td><td>無色液體、100 °C 沸騰</td></tr>
-    <tr><td>微觀</td><td>Microscopic</td><td>原子/分子尺度的行為</td><td>H<sub>2</sub>O 分子的運動與碰撞</td></tr>
-    <tr><td>符號</td><td>Symbolic</td><td>化學式、方程式、圖形</td><td>H<sub>2</sub>O、2H<sub>2</sub>+O<sub>2</sub>→2H<sub>2</sub>O</td></tr>
-  </table>
-  <div class="box key"><span class="tag">重點</span>化學家的思考方式:觀察巨觀現象 → 以微觀模型解釋 → 用符號表達。</div>
+<h2>水沸騰時，氣泡裡是什麼？ <span class="en">三種表徵</span></h2>
+<div class="learn-tools noprint"><button type="button" class="try" data-task="7">獨立練習 · 水沸騰</button></div>
+<div class="box def"><b>巨觀觀察</b>　純水持續沸騰，水面下冒出許多氣泡。把冷的玻璃片放在上方，玻璃片上出現小水滴。</div>
+<div class="box exbox"><b>微觀模型</b>　甲說水分子彼此分開，乙說水分子分解成氫氣和氧氣。哪個模型能解釋冷凝？畫出一個氣泡裡的粒子，再用化學式表示變化。</div>
+<div class="sol" style="font-size:21px;line-height:1.48"><b>符號表達</b>　H₂O(l) → H₂O(g)。水蒸氣遇冷可凝結回液態。<br>畫圖時，每個粒子仍是一個 H₂O，氣體中分子間距較大。若畫成 H₂ 和 O₂，就改變了物質的種類。</div>
 </section>
 
 <!-- 7 -->
@@ -522,26 +550,11 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
 
 <!-- 16 -->
 <section class="slide">
-  <h2>物理變化與化學變化 <span class="en">Physical vs. Chemical Changes</span></h2>
-  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w01-01-measure/player.html?clip=2-2">✎ 手寫動畫 · 找變化的證據</button><button type="button" class="try" data-task="18">獨立練習 · 糖的變化</button></div>
-  <div class="two-col">
-    <div>
-      <h3>物理變化</h3>
-      <ul>
-        <li>物質種類<b>不變</b>,僅狀態或外形改變</li>
-        <li>熔化、蒸發、溶解、切割、磨碎</li>
-      </ul>
-    </div>
-    <div>
-      <h3>化學變化(化學反應)</h3>
-      <ul>
-        <li>生成<b>新物質</b></li>
-        <li>燃燒、生鏽、發酵、電解、消化</li>
-      </ul>
-    </div>
-  </div>
-  <p><b>化學變化的常見徵兆:</b>放熱/吸熱、變色、產生氣體、生成沉澱、發光</p>
-  <div class="box warn"><span class="tag">注意</span>「徵兆」只是線索,不是證明 — 例如水沸騰冒泡是物理變化。</div>
+<h2>都冒泡，變化相同嗎？ <span class="en">物理變化與化學變化</span></h2>
+<div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w01-01-measure/player.html?clip=2-2">✎ 手寫動畫 · 找變化的證據</button><button type="button" class="try" data-task="18">獨立練習 · 糖的變化</button></div>
+<div class="box def">甲鍋的水沸騰，水蒸氣冷卻後凝成水。乙杯的小蘇打和醋混合，收集到的氣體經檢驗是新生成的 CO₂。</div>
+<div class="box exbox">把「看到的現象」和「判斷依據」分開寫。假如只給你兩段冒泡的影片，還能做出相同的判斷嗎？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">甲只改變狀態，仍是 H₂O，屬於<b>物理變化</b>。乙生成新物質，屬於<b>化學變化</b>。<br>氣泡、變色和溫度改變都是觀察線索。要判斷有沒有反應，還須找出物質種類改變的證據。</div>
 </section>
 
 <!-- 17 -->
@@ -589,14 +602,11 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
 
 <!-- 21 -->
 <section class="slide">
-  <h2>測量 = 數值 + 單位 <span class="en">Number + Unit</span></h2>
-  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w01-01-measure/player.html?clip=1-1">✎ 手寫動畫 · 數值與單位</button><button type="button" class="try" data-task="23">獨立練習 · 先看每份</button></div>
-  <ul>
-    <li>化學是實驗科學,一切從<span class="hlb">測量</span>開始</li>
-    <li>一個完整的測量值必須包含:<span class="hl">數值 (magnitude)</span> 與 <span class="hl">單位 (unit)</span></li>
-    <li>「體積 = 5」沒有意義;「體積 = 5 mL」才完整</li>
-  </ul>
-  <div class="box warn"><span class="tag">歷史教訓</span>1999 年 NASA 火星氣候軌道器 (Mars Climate Orbiter) 因兩組團隊分別使用英制與公制單位,導致 1.25 億美元的探測器墜毀 — 單位錯誤代價巨大!</div>
+<h2>「糖 5.0 g」還少了什麼？ <span class="en">測量值與比較基準</span></h2>
+<div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w01-01-measure/player.html?clip=1-1">✎ 手寫動畫 · 數值與單位</button><button type="button" class="try" data-task="23">獨立練習 · 先看每份</button></div>
+<div class="box def">測量值要有<b>數值和單位</b>。要比較食品，還得知道這個量對應多少食品。<br>甲每份 25 g，含糖 5.0 g。乙每份 40 g，也含糖 5.0 g。</div>
+<div class="box exbox">每人各吃一份，糖量相同嗎？改成各吃 100 g，又是哪一款糖量較高？先寫出你固定不變的量。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">各吃一份時，依標示都是 5.0 g。改用相同食品質量，甲有 4 份、乙有 2.5 份。<br>每 100 g 中，甲含糖約 20 g，乙約 12.5 g。兩次比較得到不同結論，是因為比較基準改了。</div>
 </section>
 
 <!-- 22 -->
@@ -656,14 +666,11 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
 
 <!-- 26 -->
 <section class="slide">
-  <h2>例題 2:密度計算 <span class="en">Example 2</span></h2>
-  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w01-02-units/player.html?clip=5-5">✎ 手寫動畫 · 排水法</button><button type="button" class="try" data-task="28">獨立練習 · 換一塊金屬</button></div>
-  <div class="box exbox"><span class="tag">例題</span>一塊金屬質量 57.3 g,放入裝有 25.0 mL 水的量筒後,水位升至 32.3 mL。求此金屬的密度,並判斷它可能是哪種金屬(參考上頁表格)。
-  <div class="sol"><b>解:</b><br>
-  排水法求體積:V = 32.3 − 25.0 = 7.3 mL<br>
-  d = m / V = 57.3 g ÷ 7.3 mL = <span class="hl">7.8 g/mL</span>(為什麼只寫到 7.8?因為 7.3 mL 只有兩位數字可信——這個規則下一節會講)<br>
-  與鐵的密度 7.87 g/cm³ 接近 → 此金屬可能是<span class="hl">鐵</span>。</div></div>
-  <div class="box key"><span class="tag">技巧</span>排水法 (water displacement) 須確認樣品完全浸沒、不溶於水、不和水反應，且沒有附著氣泡。</div>
+<h2>例題 2　金屬的體積是哪個讀值？ <span class="en">排水法與密度</span></h2>
+<div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w01-02-units/player.html?clip=5-5">✎ 手寫動畫 · 排水法</button><button type="button" class="try" data-task="28">獨立練習 · 換一塊金屬</button></div>
+<div class="box def">金屬重 57.3 g。量筒內原有 25.0 mL 的水，金屬完全沒入後讀值為 32.3 mL。沒有氣泡，水也沒有濺出。</div>
+<div class="box exbox">小安用 57.3 ÷ 32.3 算密度。請畫出前後兩條水位線，標出金屬排開的體積，再查上頁表格。能直接認定這是鐵嗎？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">32.3 mL 包含原來的水。金屬體積為 32.3 − 25.0 ＝ <b>7.3 mL</b>。<br>密度為 57.3 g ÷ 7.3 mL ≈ <b>7.8 g/mL</b>，由體積的兩位有效數字決定。<br>這個值接近鐵的密度。其他金屬或合金也可能接近，還要用其他性質確認。</div>
 </section>
 
 <!-- 27 -->
@@ -955,12 +962,11 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
 
 <!-- 38 -->
 <section class="slide">
-  <h2>運算規則(二):加法與減法 <span class="en">Addition &amp; Subtraction</span></h2>
-  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w01-01-measure/player.html?clip=5-5">✎ 手寫動畫 · 對齊小數位</button><button type="button" class="try" data-task="42">獨立練習 · 小數末位</button></div>
-  <div class="box def"><span class="tag">規則</span>結果的小數位數 = 各測量值中<b>小數位數最少</b>者。</div>
-  <div class="eq">20.42 + 1.322 + 83.1 = 104.842 → <span class="hl">104.8</span>(取 1 位小數)</div>
-  <div class="box key"><span class="tag">為什麼</span>20.42 + 83.1 時,83.1 的小數第二位根本沒量到,加起來的小數第二位就沒有意義——所以看小數位,不看位數。</div>
-  <div class="box warn"><span class="tag">注意</span>乘除看「有效位數」;加減看「小數位數」— 兩規則不同,最容易混淆!多步計算時,中間過程多留 1 位,最後再捨入。</div>
+<h2>相加後，最後一位寫在哪裡？ <span class="en">加法與減法</span></h2>
+<div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w01-01-measure/player.html?clip=5-5">✎ 手寫動畫 · 對齊小數位</button><button type="button" class="try" data-task="42">獨立練習 · 小數末位</button></div>
+<div class="box def">三份樣品的質量分別為 20.42 g、1.322 g 和 83.1 g。計算機顯示總和為 104.842 g。</div>
+<div class="box exbox">把小數點排成一列，圈出最後一位只量到十分位的那筆紀錄。總質量該報告成 105 g、104.8 g，還是 104.842 g？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">83.1 g 只記到十分位。加減時先統一單位，依最粗的末位捨入，報告 <b>104.8 g</b>。<br>105 g 是誤套乘除規則，104.842 g 則多報了兩位。若後面還要運算，先保留未捨入值並記下位數限制。</div>
 </section>
 
 <!-- 39 -->
@@ -976,16 +982,11 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
 
 <!-- 40 -->
 <section class="slide">
-  <h2>例題 5:綜合計算 <span class="en">Example 5</span></h2>
-  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w01-01-measure/player.html?clip=6-7">✎ 手寫動畫 · 先減再乘</button><button type="button" class="try" data-task="44">獨立練習 · 換一組差值</button></div>
-  <div class="box exbox"><span class="tag">例題</span>以正確有效數字表示下列計算結果:<br>
-  (a) 12.11 + 18.0 + 1.013<br>
-  (b) (25.36 − 25.10) × 4.20<br>
-  (c) 168.2 ÷ 0.250
-  <div class="sol"><b>解:</b><br>
-  (a) 31.123 → 小數位最少者為 18.0(1 位)→ <span class="hl">31.1</span><br>
-  (b) 先減:25.36 − 25.10 = 0.26(2 位小數→ 2 位有效);再乘:0.26 × 4.20 = 1.092 → 取 2 位 → <span class="hl">1.1</span><br>
-  (c) 168.2 ÷ 0.250 = 672.8 → 有效位最少 3 位 → <span class="hl">673</span></div></div>
+<h2>例題 5　計算機的四位數都要留下嗎？ <span class="en">混合運算</span></h2>
+<div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w01-01-measure/player.html?clip=6-7">✎ 手寫動畫 · 先減再乘</button><button type="button" class="try" data-task="44">獨立練習 · 換一組差值</button></div>
+<div class="box def">同學寫下 (25.36 − 25.10) × 4.20 ＝ 1.092。請先遮住乘號右邊，標出差值的末位和有效位數。</div>
+<div class="box exbox">輪到你判斷。① 12.11 ＋ 18.0 ＋ 1.013　② (25.36 − 25.10) × 4.20　③ 168.2 ÷ 0.250。每題先寫限制結果的那筆數字，再算。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">① 18.0 只到十分位，31.123 → <b>31.1</b>。<br>② 差值 0.26 到百分位，有兩位有效數字。再乘 4.20，1.092 → <b>1.1</b>。<br>③ 0.250 有三位有效數字，672.8 → <b>673</b>。</div>
 </section>
 
 <!-- 41 -->
@@ -1008,16 +1009,11 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
 
 <!-- 43 -->
 <section class="slide">
-  <h2>因次分析法 <span class="en">Dimensional Analysis (Factor-Label Method)</span></h2>
-  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w01-02-units/player.html?clip=1-1">✎ 手寫動畫 · 畫出單位路線</button><button type="button" class="try" data-task="47">獨立練習 · 倒轉因子</button></div>
-  <div class="box key"><span class="tag">先想想</span>為什麼 70 in 乘上一個分數,數字變了、長度卻沒變?因為 2.54 cm 和 1 in 是<b>同一個長度</b>,2.54 cm / 1 in 這個分數其實就是 1;乘 1 不會改變量本身,只是換了單位的寫法。</div>
-  <div class="box def"><span class="tag">定義</span><b>換算因子 (conversion factor)</b>:由等式關係寫成的分數,其值等於 1。<br>例:1 in = 2.54 cm → 可寫成 (2.54 cm / 1 in) 或 (1 in / 2.54 cm)。</div>
-  <div class="eq">已知量 × 換算因子 = 目標量&nbsp;&nbsp;(單位如代數般相消)</div>
-  <ul>
-    <li>選擇換算因子的原則:<span class="hlb">要消去的單位放分母,要得到的單位放分子</span></li>
-    <li>優點:單位對了,計算路徑通常就對了</li>
-  </ul>
-  <a class="lesson-video-link noprint" href="animations/w01_calculation/dimensional-analysis.mp4" data-video-title="因次分析與單位換算" aria-haspopup="dialog" aria-controls="lesson-video-dialog">▶ 播放因次分析與單位換算影片（1 分 37 秒）</a>
+<h2>換單位時，長度變了嗎？ <span class="en">因次分析法</span></h2>
+<div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w01-02-units/player.html?clip=1-1">✎ 手寫動畫 · 畫出單位路線</button><button type="button" class="try" data-task="47">獨立練習 · 倒轉因子</button></div>
+<div class="box def">1 in ＝ 2.54 cm。這是同一段長度的兩種寫法，所以 2.54 cm / 1 in 和 1 in / 2.54 cm 都等於 1。</div>
+<div class="box exbox">把 70 in 改寫成 cm。先寫出已知單位和目標單位，再選一個因子。若選反了，最後會剩下什麼單位？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">70 in × (2.54 cm / 1 in) ＝ 177.8 cm（換算值）。分母的 in 可與原來的 in 相消。<br>倒過來乘會留下 in²/cm，沒有直接得到 cm。換算因子不改變長度，選擇方向時看要消去哪個單位。</div>
 </section>
 
 <!-- 44 -->
@@ -1119,23 +1115,20 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
 
 <!-- 47 -->
 <section class="slide">
-  <h2>例題 6:多步換算 <span class="en">Example 6</span></h2>
-  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w01-02-units/player.html?clip=3-4">✎ 手寫動畫 · 換算速度</button><button type="button" class="try" data-task="51">獨立練習 · 反向換速</button></div>
-  <div class="box exbox"><span class="tag">例題</span>時速 90.0 km/h 等於多少 m/s?
-  <div class="sol"><b>解:</b>需同時換算分子(km→m)與分母(h→s):<br>
-  <div class="eq">90.0 km/h × (1000 m / 1 km) × (1 h / 3600 s) = <span class="hl">25.0 m/s</span></div>
-  檢查:1 km/h ≈ 0.28 m/s,90 × 0.28 ≈ 25 ✓ 數量級合理。</div></div>
-  <div class="box key"><span class="tag">技巧</span>複合單位(如 km/h、g/cm³)換算時,分子、分母分別處理即可。</div>
+<h2>例題 6　小時應該寫在分子還是分母？ <span class="en">複合單位</span></h2>
+<div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w01-02-units/player.html?clip=3-4">✎ 手寫動畫 · 換算速度</button><button type="button" class="try" data-task="51">獨立練習 · 反向換速</button></div>
+<div class="box def">車速 90.0 km/h，換成 m/s。兩位同學都先乘 1000 m / 1 km，接著一人乘 3600 s / 1 h，另一人乘 1 h / 3600 s。</div>
+<div class="box exbox">先把速度寫成分數，標出原來的 h。選出能讓 h 消去的因子。再估計一秒鐘能走幾十公尺。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">原來的 h 在分母，所以換算因子的 h 放在分子。<br>90.0 km/h × (1000 m / 1 km) × (1 h / 3600 s) ＝ <b>25.0 m/s</b>。<br>驗算時用 25 m 乘 3600，得到 90 000 m，正好是一小時的路程。</div>
 </section>
 
 <!-- 48 -->
 <section class="slide">
-  <h2>例題 7:密度與換算綜合 <span class="en">Example 7</span></h2>
-  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w01-02-units/player.html?clip=6-7">✎ 手寫動畫 · 由質量求體積</button><button type="button" class="try" data-task="52">獨立練習 · 油的體積</button></div>
-  <div class="box exbox"><span class="tag">例題</span>汽油密度約 0.74 g/mL。加滿 45 L 的油箱,汽油質量是多少 kg?
-  <div class="sol"><b>解:</b><br>
-  <div class="eq">45 L × (1000 mL / 1 L) × (0.74 g / 1 mL) × (1 kg / 1000 g) = <span class="hl">33 kg</span></div>
-  密度在此作為「質量↔體積」的換算因子使用 — 這是密度最重要的計算用途。</div></div>
+<h2>例題 7　同一個密度，何時要倒過來？ <span class="en">質量和體積互換</span></h2>
+<div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w01-02-units/player.html?clip=6-7">✎ 手寫動畫 · 由質量求體積</button><button type="button" class="try" data-task="52">獨立練習 · 油的體積</button></div>
+<div class="box def">汽油密度約為 0.74 g/mL。油箱裝了 45 L 汽油。先估計質量比 45 kg 大還是小，再計算。</div>
+<div class="box exbox">在紙上排出 L → mL → g → kg。若題目改成已知汽油質量，哪個分數要倒過來？先寫出自己的式子，再看手寫示範。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">45 L × (1000 mL / 1 L) × (0.74 g / 1 mL) × (1 kg / 1000 g) ≈ <b>33 kg</b>。<br>每公升只有 0.74 kg，方向符合預測。反過來從 g 求 mL，改乘 1 mL / 0.74 g，讓 g 消去。</div>
 </section>
 
 <!-- 49 -->
@@ -1144,9 +1137,9 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
   <div class="box exbox" style="margin:10px 0"><span class="tag">題目</span>一瓶運動飲料 <b>600 mL</b>,標示每 <b>100 mL 含鈉 45 mg</b>。整瓶含鈉多少 mg?
   <table class="rail">
     <tr><td class="gv">600 mL</td><td>45 mg</td><td class="res">= ?</td></tr>
-    <tr><td class="gv">&nbsp;</td><td><span class="bk"></span></td><td class="res">&nbsp;</td></tr>
+    <tr><td class="gv">&nbsp;</td><td><input class="bk" type="text" autocomplete="off" aria-label="第 1 個空白分母" maxlength="22"></td><td class="res">&nbsp;</td></tr>
   </table>
-  <div class="railnote">兩端已經幫你寫好了 —— 你只要補一格:分母要放什麼,才能把 mL 消掉?</div>
+  <div class="railnote">填入分母，讓 mL 消去。再說明這個分母對應哪一份標示。</div>
   <div class="sol"><b>解:</b>分母補 <b>100 mL</b> → 600 mL × (45 mg / 100 mL) = <span class="hl">270 mg</span><br>
   <span class="small">這是整瓶的估計量。若只喝半瓶，鈉量也減半。把 mL 消去，留下 mg 鈉。</span></div></div>
 </section>
@@ -1156,10 +1149,10 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
   <h2>例題 9:換算練習(淡出 ②) <span class="en">Faded Example 2</span></h2>
   <div class="box exbox" style="margin:10px 0"><span class="tag">題目</span>某餅乾每 <b>100 g 含糖 22 g</b>,一包淨重 <b>45 g</b>。這包的糖相當於幾顆方糖(每顆 <b>5.0 g</b>)?
   <table class="rail">
-    <tr><td class="gv">45 g 餅乾</td><td><span class="bk"></span></td><td><span class="bk"></span></td><td class="res">= ? 顆</td></tr>
-    <tr><td class="gv">&nbsp;</td><td><span class="bk"></span></td><td><span class="bk"></span></td><td class="res">&nbsp;</td></tr>
+    <tr><td class="gv">45 g 餅乾</td><td><input class="bk" type="text" autocomplete="off" aria-label="第 1 個空白分子" maxlength="22"></td><td><input class="bk" type="text" autocomplete="off" aria-label="第 2 個空白分子" maxlength="22"></td><td class="res">= ? 顆</td></tr>
+    <tr><td class="gv">&nbsp;</td><td><input class="bk" type="text" autocomplete="off" aria-label="第 1 個空白分母" maxlength="22"></td><td><input class="bk" type="text" autocomplete="off" aria-label="第 2 個空白分母" maxlength="22"></td><td class="res">&nbsp;</td></tr>
   </table>
-  <div class="railnote">這次中間兩格全空。<b>先確定右端要的單位是「顆」</b>,再倒推最後一格的分母該放什麼。</div>
+  <div class="railnote">從「顆」往回推。每格都要寫物質名稱，分清楚餅乾和糖。</div>
   <div class="sol"><b>解:</b>45 g 餅乾 × (22 g 糖 / 100 g 餅乾) × (1 顆 / 5.0 g 糖) = <span class="hl">2.0 顆</span><br>
   <span class="small">倒推法:要得到「顆」→ 最後一格分子必須是顆、分母是 g 糖 → 所以前一格必須先把「g 餅乾」換成「g 糖」。</span></div></div>
 </section>
@@ -1170,10 +1163,10 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
   <div class="learn-tools noprint"><button type="button" class="try" data-task="55">獨立練習 · 換成優格飲</button></div>
   <div class="box exbox" style="margin:10px 0"><span class="tag">題目</span>全脂牛奶密度 <b>1.03 g/mL</b>,脂肪佔 <b>3.5%</b>(每 100 g 牛奶含 3.5 g 脂肪)。一杯 <b>240 mL</b> 牛奶含脂肪幾 g?
   <table class="rail">
-    <tr><td><span class="bk"></span></td><td><span class="bk"></span></td><td><span class="bk"></span></td><td class="res">= ?</td></tr>
-    <tr><td><span class="bk"></span></td><td><span class="bk"></span></td><td><span class="bk"></span></td><td class="res">&nbsp;</td></tr>
+    <tr><td><input class="bk" type="text" autocomplete="off" aria-label="第 1 個空白分子" maxlength="22"></td><td><input class="bk" type="text" autocomplete="off" aria-label="第 2 個空白分子" maxlength="22"></td><td><input class="bk" type="text" autocomplete="off" aria-label="第 3 個空白分子" maxlength="22"></td><td class="res">= ?</td></tr>
+    <tr><td><input class="bk" type="text" autocomplete="off" aria-label="第 1 個空白分母" maxlength="22"></td><td><input class="bk" type="text" autocomplete="off" aria-label="第 2 個空白分母" maxlength="22"></td><td><input class="bk" type="text" autocomplete="off" aria-label="第 3 個空白分母" maxlength="22"></td><td class="res">&nbsp;</td></tr>
   </table>
-  <div class="railnote">這次連兩端都要自己寫。<b>先寫已知、再寫目標,最後才想中間</b> —— 順序不要顛倒。</div>
+  <div class="railnote">自己寫出起點和兩個換算因子。起點的分母可填 1。</div>
   <div class="sol"><b>解:</b>240 mL × (1.03 g 牛奶 / 1 mL) × (3.5 g 脂肪 / 100 g 牛奶) = <span class="hl">8.7 g</span><br>
   <span class="small">未捨入值為 8.652 g，依兩位有效數字報告。密度是「mL → g」的換算因子。若第一步不知道要用密度,問自己:已知是 mL、目標是 g,誰能把這兩個單位接起來?</span></div></div>
 </section>
@@ -1182,10 +1175,10 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
 <section class="slide">
   <h2>例題 11:三段串接(淡出 ④) <span class="en">Faded Example 4 — Chained Conversions</span></h2>
   <div class="box exbox" style="margin:10px 0"><span class="tag">題目</span>一盒餅乾有 <b>12 包</b>,每包 <b>45 g</b>,每 <b>100 g 餅乾含鈉 480 mg</b>。依標示估算整盒含鈉幾 <b>g</b>？本題將標示當作給定值，結果取到 0.01 g。
-  <div class="railnote" style="margin:6px 0 2px"><b>路線已經幫你畫好:</b>　包 → g 餅乾 → mg 鈉 → g 鈉　<span style="color:#5a6a6b">(4 個單位 → 3 個箭頭 → 3 個因子)</span></div>
+  <div class="railnote">包 → g 餅乾 → mg 鈉 → g 鈉。先獨立填完三個因子。核對時找出第一對不能相消的單位。</div>
   <table class="rail">
-    <tr><td class="gv">12 包</td><td><span class="bk"></span></td><td><span class="bk"></span></td><td><span class="bk"></span></td><td class="res">= ? g</td></tr>
-    <tr><td class="gv">&nbsp;</td><td><span class="bk"></span></td><td><span class="bk"></span></td><td><span class="bk"></span></td><td class="res">&nbsp;</td></tr>
+    <tr><td class="gv">12 包</td><td><input class="bk" type="text" autocomplete="off" aria-label="第 1 個空白分子" maxlength="22"></td><td><input class="bk" type="text" autocomplete="off" aria-label="第 2 個空白分子" maxlength="22"></td><td><input class="bk" type="text" autocomplete="off" aria-label="第 3 個空白分子" maxlength="22"></td><td class="res">= ? g</td></tr>
+    <tr><td class="gv">&nbsp;</td><td><input class="bk" type="text" autocomplete="off" aria-label="第 1 個空白分母" maxlength="22"></td><td><input class="bk" type="text" autocomplete="off" aria-label="第 2 個空白分母" maxlength="22"></td><td><input class="bk" type="text" autocomplete="off" aria-label="第 3 個空白分母" maxlength="22"></td><td class="res">&nbsp;</td></tr>
   </table>
   <div class="sol"><b>解:</b>12 包 × (45 g 餅乾/1 包) × (480 mg 鈉/100 g 餅乾) × (1 g/1000 mg) = <span class="hl">2.59 g</span><br>
   <span class="small">按包裝標示估計，未捨入值是 2592 mg，即 2.592 g。此題指定報到 0.01 g。先算完再捨入。</span></div></div>
@@ -1204,7 +1197,7 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
 <!-- 54 -->
 <section class="slide hookback">
   <h2>回到包裝，哪些結論有足夠的證據？ <span class="en">每份含糖 5 g 與 5.0 g</span></h2>
-<div id="first-vote" class="recall">回想你的預測。只看標示，能否判斷哪一家量得比較精密？</div>
+<div id="first-vote" class="recall">回想你的預測。只看標示，能否判斷哪一家量得比較精密？</div><div id="why-back" class="noprint" hidden></div>
 <div class="box def">一包有兩份，每份標示含糖 5.2 g。小美說「整包約有 10.4 g 糖」。小安說「這台天平只能量到 0.1 g」。你支持哪一句？</div><div class="sol" style="font-size:21px;line-height:1.46">小美的估算有標示為依據。小安還需要天平規格與測量紀錄。5.18 g 與 5.234 g 取到十分位，結果都為 5.2 g。<br>在按有效數字規則填寫的量測紀錄中，5 g 與 5.0 g 分別有一位與兩位有效數字。比較測量精密度，還要看相同條件下重複量測的分散程度。</div><div class="nextup"><b>接下來在哪裡會再用到:</b><span class="course">分析化學</span>不確定度、方法偵測極限　<span class="course">食品分析</span>標示合規性判定　<span class="course">食品衛生安全</span>風險評估的因次換算</div>
 </section>
 
@@ -1237,20 +1230,10 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
 <!-- 57 -->
 <section class="slide">
   <h2>課後練習與下週預告 <span class="en">Homework &amp; Preview</span></h2>
-  <div class="learn-tools noprint"><button type="button" class="try" data-task="61">獨立練習 · 離堂題</button></div>
-  <h3>課後練習(OpenStax Chemistry 2e, Ch.1)</h3>
-  <ul>
-    <li>物質分類與性質判斷:章末習題 1.1–1.2 節相關題</li>
-    <li>有效數字與運算:1.5 節相關題(必做)</li>
-    <li>單位換算與密度:1.6 節相關題(必做)</li>
-  </ul>
-  <h3>下週預告:原子、分子與離子(Ch.2)</h3>
-  <ul>
-    <li>道耳頓原子說、原子結構的發現史</li>
-    <li>同位素、平均原子量、離子與化學命名</li>
-  </ul>
-  <p class="small center" style="margin-top:20px">操作提示:空白鍵/→ 先顯示解答、再翻下一張|← 上一張|Home/End 跳至首末頁|Ctrl+P 列印(解答全印,供教師備課)</p>
-</section>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="61">離堂題 · 先寫初答</button><button type="button" class="try" data-task="later">下次上課 · 換題再測</button></div>
+  <div class="box def"><b>今天先獨立作答</b>　完成離堂題的三個欄位，再對照解答。圈出第一個需要訂正的步驟，寫下原因。</div>
+<div class="box exbox"><b>課後練習</b>　OpenStax Chemistry 2e 第 1 章。必做 1.5 有效數字與 1.6 單位換算、密度。複習 1.1–1.2 的物質分類與性質。</div>
+<p><b>下次上課</b>　先不看筆記，按「換題再測」。接著進入第 2 章，從原子結構談同位素、平均原子量與離子命名。</p><div class="paper-exit"><b>離堂題　</b>某飲料每份 125 mL，每 100 mL 含糖 3.6 g。喝了兩份，估計攝取多少糖？列出單位、保留適當位數，再說明能否從標示判斷天平的精密度。<br><b>延後練習　</b>每瓶飲料 250 mL，每 100 mL 含糖 4.2 g。喝完兩瓶，列式並以兩位有效數字估算總糖量。僅憑標示能判斷測量精密度嗎？</div></section>
 <!-- HANDWRITE:BEGIN --><section class="slide handwrite-slide" id="handwrite"><h2>手寫動畫：先想，再核對</h2><p>先作答，再按「看板書」跟寫。題目結束會暫停，想好理由後按「核對答案」。</p><div class="handwrite-cards"><a class="handwrite-chapter" href="handwrite/w01-01-measure/player.html">1．測量、分類與可信位數</a><a class="handwrite-chapter" href="handwrite/w01-02-units/player.html">2．單位相消與密度判斷</a></div><p><a href="handwrite/w01.html">本主題動畫目錄 →</a>　<a href="handwrite/index.html">全部動畫</a></p></section><!-- HANDWRITE:END --></div></div>
 <dialog id="lesson-video-dialog" class="lesson-video noprint" aria-labelledby="lesson-video-title">
   <div class="lesson-video-head">
@@ -1279,9 +1262,69 @@ lessonVideoDialog.addEventListener('close',()=>lessonVideo.pause());
 const DECK_INFO='普通化學|第 1 週:測量與有效數字';
 let cur=0;
 const study=document.getElementById('study'),activity=document.getElementById('activity');
-const tasks={"7": ["水沸騰", "水沸騰時，分別寫出肉眼觀察、粒子變化和化學符號。", "看見液體內有氣泡，水分子進入氣相後相距較遠，H₂O(l) → H₂O(g)。分子種類沒變。"], "18": ["糖的變化", "糖溶入水中，與糖受熱後形成新的褐色物質，各屬於哪一類變化？從哪裡判斷？", "溶解時糖分子仍存在，屬物理變化。加熱後若已生成新物質，屬化學變化。單憑變色仍須進一步查證。"], "23": ["先看每份", "包裝標示每份含糖 4.8 g，整包 3 份。吃半包攝取多少糖？按標示估算。", "吃下 1.5 份，1.5 × 4.8 ＝ 7.2 g。不要把每份含量當作每包含量。"], "27": ["體積變質量", "某油密度 0.920 g/mL。取 25.0 mL，質量是多少？先寫要消掉的單位。", "25.0 mL × 0.920 g/mL ＝ 23.0 g。mL 相消。"], "28": ["換一塊金屬", "金屬重 39.3 g，完全浸沒後水位從 12.0 升至 17.0 mL。體積和密度各是多少？", "體積 5.0 mL。39.3 ÷ 5.0 ＝ 7.86，按兩位有效數字報 7.9 g/mL。"], "31": ["切一半", "均勻的鋁塊切成兩半。各半的質量、體積和密度怎樣改變？在水中會浮起來嗎？", "各半的質量與體積都減半，密度不變。實心鋁仍比水密，會下沉。"], "37": ["檢查偏差", "參考值 10.00 g。甲組量得 9.49、9.50、9.51 g。讀數集中就表示準確嗎？下一步查什麼？", "讀數集中，重複性好。平均 9.50 g，低於參考值 0.50 g。檢查歸零、校正和操作，增加次數無法排除固定偏差。"], "39": ["哪些零要留", "測量值 0.003040 g 有幾位有效數字？改用科學記號。", "4 位。3.040 × 10⁻³ g。3 前面的零只定位，中間及小數末尾的零都算。"], "41": ["改善哪一項", "質量 12.345 g，體積 4.2 mL。密度最多報幾位？若希望多報一位，哪一項需要重測？", "只能報兩位，約 2.9 g/mL。應改善體積量測，取得至少三位有效數字，不能只在 4.2 後面補零。"], "42": ["小數末位", "8.04 g + 2.1 g + 0.335 g 的報告值是多少？哪筆資料決定末位？", "計算值 10.475 g。2.1 g 限制到十分位，報 10.5 g。"], "44": ["換一組差值", "(16.82 − 16.50) × 3.10 應報多少？分別寫出兩步的判斷規則。", "先減到小數第二位，得到 0.32。乘積 0.992 取兩位有效數字，報 0.99。"], "47": ["倒轉因子", "一瓶飲料有 0.375 L。換成 mL 時，1000 mL 應放分子還是分母？", "0.375 L × (1000 mL / 1 L) ＝ 375 mL。L 必須在分母才能消去。"], "51": ["反向換速", "12.5 m/s 等於幾 km/h？寫出兩個換算因子。", "12.5 m/s × (1 km / 1000 m) × (3600 s / 1 h) ＝ 45.0 km/h。"], "52": ["油的體積", "某油密度 0.925 g/mL。370.0 g 油占幾 mL？用科學記號表達有效數字。", "370.0 g × (1 mL / 0.925 g) ＝ 4.00 × 10² mL。密度限制為三位。"], "55": ["換成優格飲", "優格飲密度 1.04 g/mL，蛋白質占質量的 3.2%。喝了 125 mL，約攝取幾克蛋白質？", "125 mL × 1.04 g/mL × 0.032 ＝ 4.16 g。取兩位有效數字為 4.2 g。"], "61": ["離堂題", "某飲料每份 125 mL，每 100 mL 含糖 3.6 g。喝了兩份，估計攝取多少糖？列出單位、保留適當位數，再說明能否從標示判斷天平的精密度。", "① 2 份 × 125 mL/份 × 3.6 g/100 mL。② 按題示數字取兩位有效數字，得 9.0 g。③ 包裝可能經過捨入，還需查看相同條件下的重複量測紀錄。"]};
+const tasks={"7": ["水沸騰", "水沸騰時，分別寫出肉眼觀察、粒子變化和化學符號。", "看見液體內有氣泡，水分子進入氣相後相距較遠，H₂O(l) → H₂O(g)。分子種類沒變。"], "18": ["糖的變化", "糖溶入水中，與糖受熱後形成新的褐色物質，各屬於哪一類變化？從哪裡判斷？", "溶解時糖分子仍存在，屬物理變化。加熱後若已生成新物質，屬化學變化。單憑變色仍須進一步查證。"], "23": ["先看每份", "包裝標示每份含糖 4.8 g，整包 3 份。吃半包攝取多少糖？按標示估算。", "吃下 1.5 份，1.5 × 4.8 ＝ 7.2 g。不要把每份含量當作每包含量。"], "27": ["體積變質量", "某油密度 0.920 g/mL。取 25.0 mL，質量是多少？先寫要消掉的單位。", "25.0 mL × 0.920 g/mL ＝ 23.0 g。mL 相消。"], "28": ["換一塊金屬", "金屬重 39.3 g，完全浸沒後水位從 12.0 升至 17.0 mL。體積和密度各是多少？", "體積 5.0 mL。39.3 ÷ 5.0 ＝ 7.86，按兩位有效數字報 7.9 g/mL。"], "31": ["切一半", "均勻的鋁塊切成兩半。各半的質量、體積和密度怎樣改變？在水中會浮起來嗎？", "各半的質量與體積都減半，密度不變。實心鋁仍比水密，會下沉。"], "37": ["檢查偏差", "參考值 10.00 g。甲組量得 9.49、9.50、9.51 g。讀數集中就表示準確嗎？下一步查什麼？", "讀數集中，重複性好。平均 9.50 g，低於參考值 0.50 g。檢查歸零、校正和操作，增加次數無法排除固定偏差。"], "39": ["哪些零要留", "測量值 0.003040 g 有幾位有效數字？改用科學記號。", "4 位。3.040 × 10⁻³ g。3 前面的零只定位，中間及小數末尾的零都算。"], "41": ["改善哪一項", "質量 12.345 g，體積 4.2 mL。密度最多報幾位？若希望多報一位，哪一項需要重測？", "只能報兩位，約 2.9 g/mL。應改善體積量測，取得至少三位有效數字，不能只在 4.2 後面補零。"], "42": ["小數末位", "8.04 g + 2.1 g + 0.335 g 的報告值是多少？哪筆資料決定末位？", "計算值 10.475 g。2.1 g 限制到十分位，報 10.5 g。"], "44": ["換一組差值", "(16.82 − 16.50) × 3.10 應報多少？分別寫出兩步的判斷規則。", "先減到小數第二位，得到 0.32。乘積 0.992 取兩位有效數字，報 0.99。"], "47": ["倒轉因子", "一瓶飲料有 0.375 L。換成 mL 時，1000 mL 應放分子還是分母？", "0.375 L × (1000 mL / 1 L) ＝ 375 mL。L 必須在分母才能消去。"], "51": ["反向換速", "12.5 m/s 等於幾 km/h？寫出兩個換算因子。", "12.5 m/s × (1 km / 1000 m) × (3600 s / 1 h) ＝ 45.0 km/h。"], "52": ["油的體積", "某油密度 0.925 g/mL。370.0 g 油占幾 mL？用科學記號表達有效數字。", "370.0 g × (1 mL / 0.925 g) ＝ 4.00 × 10² mL。密度限制為三位。"], "55": ["換成優格飲", "優格飲密度 1.04 g/mL，蛋白質占質量的 3.2%。喝了 125 mL，約攝取幾克蛋白質？", "125 mL × 1.04 g/mL × 0.032 ＝ 4.16 g。取兩位有效數字為 4.2 g。"], "61": ["離堂題", "某飲料每份 125 mL，每 100 mL 含糖 3.6 g。喝了兩份，估計攝取多少糖？列出單位、保留適當位數，再說明能否從標示判斷天平的精密度。", "① 2 份 × 125 mL/份 × 3.6 g/100 mL。② 按題示數字取兩位有效數字，得 9.0 g。③ 包裝可能經過捨入，還需查看相同條件下的重複量測紀錄。"], "later": ["換題再測", "每瓶飲料 250 mL，每 100 mL 含糖 4.2 g。喝完兩瓶，列式並以兩位有效數字估算總糖量。僅憑標示能判斷測量精密度嗎？", "① 2 瓶 × 250 mL/瓶 × (4.2 g / 100 mL)。② 21 g。③ 標示只能用來估算糖量。要判斷精密度，需看相同條件下重複量測的分散程度。"]};
 const notes=new Map();
+const assessment={"exit": "61", "name": "W01", "labels": ["列式與單位相消", "有效數字與報告值", "判斷精密度的證據"]};
+const attempts=new Map();
+const reason=document.getElementById('reason'), reminder=document.getElementById('why-back');
+reason.oninput=()=>{
+  reminder.hidden=!reason.value.trim();
+  reminder.textContent='開場理由　'+reason.value.trim();
+};
+function openCheck(id){
+  const [title,question,solution]=tasks[id], labels=assessment.labels;
+  const record=attempts.get(id)||{fields:['','',''],saved:null,review:['','',''],edit:'',seen:false};
+  attempts.set(id,record);
+  document.getElementById('study-title').textContent=title+' · '+assessment.name;
+  activity.innerHTML='<form class="checkwork"><p class="problem"></p><div class="entry"></div><div class="actions"><button class="primary" type="submit">保留初答並核對</button><button class="paper" type="button">已寫在紙上</button></div><div class="tip" role="status"></div><section class="review" hidden><aside></aside><p>對照初答，逐項選擇。每項符合得 1 分。</p><div class="criteria"></div><output aria-live="polite"></output><label for="correction">訂正與理由</label><textarea id="correction" rows="2" placeholder="從第一個不同的步驟重寫。若都正確，寫出你的驗算方式。"></textarea><div class="actions"><button type="button" class="export">下載作答紀錄</button><button type="button" class="conceal">收起參考解答</button></div></section><small>只在這個頁面保留作答，重新整理就會清除。需要留存時，可下載文字檔。</small></form>';
+  const f=activity.querySelector('form'),q=sel=>f.querySelector(sel), key=q('aside');
+  q('.problem').textContent=question;
+  const fields=labels.map((text,k)=>{
+    const label=document.createElement('label'),field=document.createElement('textarea');
+    field.id='step-'+k;label.htmlFor=field.id;label.textContent=(k+1)+'　'+text;
+    field.value=record.fields[k];field.rows=1;field.oninput=()=>{record.fields[k]=field.value;};
+    q('.entry').append(label,field);return field;
+  });
+  function score(){
+    const first=record.review.indexOf('no'),done=record.review.filter(Boolean).length,points=record.review.filter(t=>t==='yes').length;
+    const text=done===3?'初答自評 '+points+' / 3':'已核對 '+done+' / 3';
+    q('output').textContent=text+(first>=0?'。請從「'+labels[first]+'」開始訂正。':done===3?'。請另寫一種驗算方式。':'');
+  }
+  labels.forEach((text,i)=>{
+    const row=document.createElement('div'),label=document.createElement('label'),opt=document.createElement('select');
+    label.textContent=text;label.htmlFor=opt.id='criterion-'+i;
+    opt.add(new Option('尚未核對',''));opt.add(new Option('符合','yes'));opt.add(new Option('需要訂正','no'));
+    opt.value=record.review[i];opt.onchange=()=>{record.review[i]=opt.value;score();};
+    row.append(label,opt);q('.criteria').append(row);
+  });
+  q('#correction').value=record.edit;q('#correction').oninput=e=>record.edit=e.target.value;
+  function reveal(scroll){
+    record.seen=true;key.textContent=solution;q('.review').hidden=false;
+    fields.forEach(v=>v.readOnly=true);q('.actions').hidden=true;
+    q('.tip').textContent=record.paper?'初答記在紙上。請依原稿核對。':'上方已保留初答。請在下方訂正。';
+    score();if(scroll)q('.tip').scrollIntoView({block:'start'});
+  }
+  f.onsubmit=e=>{
+    e.preventDefault();
+    const blank=fields.find(v=>!v.value.trim());
+    if(blank){q('.tip').textContent='請寫完三項初答。若已寫在紙上，請按「已寫在紙上」。';blank.focus();return;}
+    record.saved=record.fields.slice();reveal(true);
+  };
+  q('.paper').onclick=()=>{record.paper=true;record.saved=record.fields.slice();reveal(true);};
+  q('.conceal').onclick=e=>{key.hidden=!key.hidden;e.target.textContent=key.hidden?'再看參考解答':'收起參考解答';};
+  q('.export').onclick=()=>{
+    const lines=[assessment.name+'　'+title,question,'','開場選擇　'+(document.querySelector('#opening .sel')?.textContent||'未選擇'),'開場理由　'+(reason.value.trim()||'未填寫'),'',record.paper?'初答另記於紙上':'初答'];
+    labels.forEach((name,i)=>lines.push(name+'　'+record.saved[i]+'　'+({yes:'符合',no:'需要訂正'}[record.review[i]]||'尚未核對')));
+    lines.push(q('output').textContent,'訂正與理由',record.edit,'','參考解答',solution);
+    const link=document.createElement('a');
+    link.download=assessment.name+'-'+title+'.txt';
+    link.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+  };
+  if(record.seen)reveal(false);
+}
 function openTask(id){
+  if(id===assessment.exit||id==='later'){openCheck(id);return;}
   const [title,question,answer]=tasks[id];
   document.getElementById('study-title').textContent='獨立練習 · '+title;
   activity.innerHTML='<form><p></p><label for="attempt">寫下答案與理由（僅留在本頁，重新整理即清除）</label><textarea id="attempt" rows="3"></textarea><div class="actions"><button class="primary" type="submit">核對答案</button><button type="button" class="retry">重新作答</button></div><aside hidden></aside></form>';

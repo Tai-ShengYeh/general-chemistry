@@ -231,7 +231,73 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 @media (max-width:600px){body.scroll #deck{zoom:.8;padding:6px}body.scroll .slide{padding:18px 16px 44px}}
 @media print{#mtb{display:none!important}body{padding-top:0!important}}
 </style>
-</head>
+<style id="w08-learning">
+.learn-tools{display:flex;gap:9px;flex-wrap:wrap;position:absolute;top:13px;left:72px}
+.learn-tools button,#study button{line-height:1.35;font-family:inherit;font-size:17px;font-weight:600;cursor:pointer;border-radius:7px;padding:6px 13px;border:1px solid #286684;background:#edf6fb;color:#164866}
+.learn-tools .watch,#study .primary{background:#105a50;color:white;border-color:#105a50}
+.learn-tools button:hover,#study button:hover{box-shadow:0 0 0 2px #dc942c}
+body.scroll .learn-tools{position:static;margin:0 0 12px}
+body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
+.vote{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:18px;color:#164866}
+.vote .lbtn{margin:2px 0}.vote b{font-weight:400}
+#study{margin:auto;width:min(770px,96vw);max-width:98vw;max-height:96dvh;border:0;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 18px 70px #0c2b4355}
+#study::backdrop{background:#071d33c9}
+#study.movie{width:min(1240px,98vw);background:#f0eee8}
+#study header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--primary-dark);color:white}
+#study h2{font-size:clamp(17px,2vw,23px)}#study header button{flex:none;font-size:15px;padding:6px 11px}
+#study iframe{display:block;width:100%;height:min(calc(96dvh - 60px),calc(55vw + 225px));border:none}
+#study form{padding:clamp(16px,3vw,30px);line-height:1.6;font-size:clamp(18px,2vw,23px)}
+#study label{display:block;margin:14px 0 6px;color:#165846;font-size:17px;font-weight:bold}
+#study textarea{padding:10px;font:inherit;font-size:18px;width:100%;border:1px solid #7693a3;border-radius:6px}
+#study aside{background:#e8f8f5;border-left:5px solid #0e6655;margin-top:14px;padding:12px;font-size:19px}
+#study .actions{margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}
+
+@media screen{
+ .lab[data-pending="yes"] :is(.labread,.bars,.solid,.conc,.err,.col,.fliq,.drop){visibility:hidden}
+ .lab[data-pending="yes"] .bulb{fill:white;stroke:#5a6a6b}
+ .lab .vote{margin:6px 0;font-size:17px}.vote .lbtn{padding:5px 10px}.lab .vote b{font-size:17px}.vote button:focus-visible{outline:3px solid #b35410}.slide .qbar{line-height:1.32}
+ .vote b.miss{color:#944011}
+ .vote b.hit{color:#075c48}
+}
+@media print{#study{display:none!important}}
+</style>
+<style>
+#response{font-size:20px;line-height:1.4;margin:8px 0;color:#20506d}
+.animation-notes p{line-height:1.5}
+.animation-notes .vote{margin:6px 0}
+.labfig{position:relative}
+@media screen{
+.lab[data-pending=yes] .labfig:after{content:"選好答案，再看圖驗算";display:block;position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);background:#eff7fc;border:1px dashed #376e8b;border-radius:6px;font-size:18px;color:#174963;padding:12px;white-space:nowrap}
+.lab[data-pending=yes] .labread{height:55px;overflow:hidden}
+.lab .labread{line-height:1.35;font-size:19px;padding:7px 12px;margin:6px 0}
+.lab .vote b{font-size:16px}
+.lab .labrow{margin:6px 0}
+.lab .sol{font-size:18px!important;margin-top:6px;line-height:1.34!important}
+#decision button{font-size:19px}
+body.scroll .lab .labread{font-size:16px}
+}
+</style><style>
+.paper-exit{display:none}
+.reason-row{display:flex;gap:12px;align-items:center;margin-top:9px;font-size:18px;color:#105a50}
+.reason-row label{flex-shrink:0;font-weight:bold}
+.reason-row input{font:inherit;flex:1;min-width:0;padding:8px 12px;border:1px solid #5d8698;border-radius:6px}
+#why-back{font-size:19px;line-height:1.38;overflow-wrap:anywhere;margin:4px 0;color:#165846}
+#study .checkwork{font-size:19px;line-height:1.48}
+#study .checkwork label{margin:7px 0 4px}
+#study .checkwork textarea{display:block;padding:8px 10px;min-height:43px;resize:vertical}
+#study .checkwork textarea:read-only{background:#f2f6f8;color:#223b50}
+#study .checkwork [hidden]{display:none!important}
+#study .checkwork .tip,#study .checkwork output{display:block;color:#8a400e;font-size:17px;margin:10px 0}
+#study .checkwork .criteria>div{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid #d1e1e4}
+#study .checkwork select{font:inherit;font-size:17px;background:white;color:#174567;padding:6px;border:1px solid #7898a6;border-radius:5px}
+#study .checkwork small{font-size:15px;display:block;margin-top:12px;color:#476179}
+#study .review aside{margin:6px 0 16px}
+#study .checkwork .review{margin-bottom:10px}
+#study .checkwork .actions button{min-height:40px}
+body.scroll .reason-row{flex-flow:column;align-items:stretch}
+@media(max-width:560px){#study .checkwork{font-size:17px}#study .checkwork label{font-size:16px}#study .checkwork textarea{font-size:16px}#study .checkwork select{max-width:43%}#study .checkwork .actions{gap:5px}}
+@media print{.paper-exit{display:block;font-size:17px;line-height:1.35;margin-top:13px;border-top:2px solid #157368;padding-top:8px}}
+</style></head>
 <body>
 <div id="bar"></div>
 <div id="stage"><div id="deck">
@@ -249,28 +315,13 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 2 -->
 <section class="slide">
-  <h2>本週學習目標 <span class="en">Learning Objectives</span></h2>
-  <ul>
-    <li>認識能量的形式、系統與外界,並區分放熱與吸熱反應</li>
-    <li>熟悉能量單位 J、cal、Cal,並掌握比熱與 q = mcΔT 計算</li>
-    <li>了解咖啡杯量熱計(恆壓)與彈卡計量熱計(恆容)的原理</li>
-    <li>理解焓 (enthalpy) 的意義,能正確解讀熱化學方程式</li>
-    <li>會使用 Hess 定律以已知反應熱求未知反應熱</li>
-    <li>會用標準生成焓 ΔH°<sub>f</sub> 計算反應焓變 ΔH°<sub>rxn</sub></li>
-  </ul>
-  <div class="box key"><span class="tag">本週重點</span>q = mcΔT、熱化學方程式的計量、Hess 定律與 ΔH°<sub>f</sub> 是本章四大計算主軸。</div>
+<h2>本週要能解釋的三個問題 <span class="en">Learning objectives</span></h2><div class="box def"><b>誰在吸熱？</b>　先選系統，畫出熱流方向。使用 q ＝ mcΔT 或 CΔT 求熱量，區分比熱和熱容量，並換算 J、kJ 和 kcal。</div><div class="box exbox"><b>如何從溫度求反應熱？</b>　用能量守恆核對水、容器和反應的正負號。分辨恆壓與恆容量熱，說明何時求得 ΔH 或 ΔU。</div><div class="box key"><b>兩個能量值能直接比較嗎？</b>　用 Hess 定律、標準生成焓及係數求反應焓變。解釋食品總燃燒能與標示代謝能的差異。</div>
 </section>
 
 <!-- 3 -->
 <section class="slide hook">
-  <h2>第 8 週·食品營養錨點：標示的 250 大卡，是把餅乾燒掉量出來的嗎？ <span class="en">Anchor Question</span></h2>
-  <div class="bigq"><span class="qmark">?</span>營養標示上的熱量，究竟是<b>把食物拿去燒</b>量出來的，還是<b>算</b>出來的？兩者會一樣嗎？</div>
-  <div class="hookcols">
-    <div class="hk-now"><h3>這一週要用到的化學</h3><ul><li>熱量、比熱、q = mcΔT</li><li>量熱法與彈卡計</li><li>焓 ΔH 與 Hess 定律</li><li>標準生成焓</li></ul></div>
-    <div class="hk-next"><h3>之後在哪裡會再遇到</h3><ul><li><span class="course">營養學</span>Atwater 因子、能量需求估算</li><li><span class="course">食品加工</span>殺菌與烘焙的熱負荷</li><li><span class="course">生物化學</span>代謝能與生物能量學</li></ul></div>
-  </div>
-  <div class="canyou"><b>本週結束時，你應該能回答：</b>為什麼蛋白質的彈卡計數值是 5.65 kcal/g，標示卻用 4？</div><div class="canyou" style="background:#f4f6f7;border-left-color:#95a5a6"><b>先猜猜看：</b>人體和彈卡計，哪裡不一樣？</div>
-</section>
+<h2>餅乾標示 250 大卡，量熱計也會得到 250 嗎？ <span class="en">同一份食物，兩種能量</span></h2><div class="box def">這份餅乾含可利用醣類 30 g、蛋白質 10 g、脂肪 10 g。本題只考慮這三項。</div><div class="two-col"><div class="box def"><b>甲　營養標示</b><br>以各營養素的克數和能量因子估算。</div><div class="box exbox"><b>乙　彈卡計</b><br>量出同一份餅乾完全燃燒放出的能量。</div></div><p>先預測兩個數值的大小，再寫下理由。</p><div class="vote noprint" id="opening"><button class="lbtn">甲較大</button><button class="lbtn">兩者相同</button><button class="lbtn">乙較大</button><b role="status">請選一項，保留理由。</b></div>
+<div class="reason-row noprint"><label for="reason">我的理由</label><input id="reason" type="text" maxlength="48" autocomplete="off" placeholder="你比較的兩種能量，計算基準相同嗎？"></div></section>
 
 <!-- 錨點後的教學動畫；完整逐句旁白字幕 -->
 <section class="slide animation-slide">
@@ -278,11 +329,12 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <div class="animation-layout">
     <video controls preload="metadata" playsinline poster="animations/w08_thermochemistry/poster.jpg" aria-label="營養標示的大卡，是燒出來還是算出來？">
       <source src="animations/w08_thermochemistry/w08_thermochemistry_animation.mp4" type="video/mp4">
-      <track kind="subtitles" src="animations/w08_thermochemistry/w08_thermochemistry_animation.vtt" srclang="zh-Hant" label="繁體中文完整旁白">
+      <track kind="subtitles" data-caption="animations/w08_thermochemistry/w08_thermochemistry_animation.vtt" srclang="zh-Hant" label="繁體中文完整旁白">
       您的瀏覽器無法播放此影片，請下載 MP4。
     </video>
-    <div class="animation-notes"><h3>觀看時留意</h3><ul><li>量測溫度變化</li><li>區分系統與方法</li><li>換算可利用能量</li></ul>
-      <p class="small">概念短片搭配本週例題；畫面與字幕包含完整旁白。</p>
+    <div class="animation-notes"><h3>播放前先想</h3><p style="font-size:21px">餅乾標示 250 kcal。用彈卡計量同一份餅乾，結果一定相同嗎？</p><div class="box exbox" style="font-size:19px;padding:12px;margin:12px 0">先記下量熱時誰在升溫。影片停下時，說出「完全燃燒」和「人體利用」有什麼差異。</div>
+<div class="vote noprint"><button class="lbtn" id="review">重看量熱計吸熱</button><button class="lbtn" id="hold">跳到思考題</button></div>
+<p id="cue" class="small" role="status">影片會自動暫停一次，按播放鍵繼續。</p>
       <p class="small"><a href="animations/w08_thermochemistry/w08_thermochemistry_animation.mp4" download>下載 MP4</a> · <a href="animations/w08_thermochemistry/w08_thermochemistry_animation.srt" download>下載 SRT 字幕</a></p>
     </div>
   </div>
@@ -333,25 +385,24 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 7 -->
 <section class="slide">
-  <h2>系統與外界 <span class="en">System and Surroundings</span></h2>
-  <div class="box def"><span class="tag">定義</span><b>系統 (system)</b>:我們關注的研究對象(通常是反應物與生成物)。<br><b>外界 (surroundings)</b>:系統以外與之交換能量或物質的一切。</div>
-  <table>
-    <tr><th>系統種類</th><th>物質交換</th><th>能量交換</th><th>例子</th></tr>
-    <tr><td>開放系統 open</td><td>可</td><td>可</td><td>敞口燒杯中的熱水</td></tr>
-    <tr><td>封閉系統 closed</td><td>不可</td><td>可</td><td>加蓋密封的燒瓶</td></tr>
-    <tr><td>孤立系統 isolated</td><td>不可</td><td>不可</td><td>理想保溫瓶</td></tr>
-  </table>
+<h2>水溫升高，誰的熱量是正值？ <span class="en">System and surroundings</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w08-01-heat/player.html?clip=1-1">✎ 手寫動畫 · 選定系統</button><button type="button" class="try" data-task="8">獨立練習 · 哪一個系統</button></div>
+
+<div class="box def">把一塊熱金屬放進較冷的水，兩者最終同溫。先忽略容器吸熱及向外散熱。</div>
+<div class="box exbox">在紙上畫兩個框，分別標出金屬和水。把能量移動的方向畫成箭頭。若改用水當系統，箭頭會反過來嗎？</div>
+<div class="sol" style="font-size:21px;line-height:1.48"><b>系統</b>是選定來研究的部分，其他部分是<b>外界</b>。熱從金屬傳給水。<br>以金屬為系統，q金屬 ＜ 0。以水為系統，q水 ＞ 0。熱流方向相同，報告的對象不同。<br>把金屬與水合在一起看，q金屬 ＋ q水 ＝ 0。</div>
 </section>
 
 <!-- 8 -->
 <section class="slide">
   <h2>放熱與吸熱反應 <span class="en">Exothermic vs. Endothermic</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w08-01-heat/player.html?clip=2-2">✎ 手寫動畫 · 放熱的方向</button><button type="button" class="try" data-task="9">獨立練習 · 溫度下降</button></div>
   <table>
     <tr><th></th><th>放熱反應 exothermic</th><th>吸熱反應 endothermic</th></tr>
     <tr><td>熱流方向</td><td>系統 → 外界</td><td>外界 → 系統</td></tr>
-    <tr><td>外界溫度</td><td>升高(摸起來變熱)</td><td>降低(摸起來變冷)</td></tr>
+    <tr><td>外界溫度</td><td>通常升高</td><td>通常降低</td></tr>
     <tr><td>q 的正負(對系統)</td><td>q &lt; 0</td><td>q &gt; 0</td></tr>
-    <tr><td>例子</td><td>燃燒、中和、暖暖包</td><td>光合作用、冰熔化、冷敷包</td></tr>
+    <tr><td>例子</td><td>燃燒、中和、暖暖包</td><td>冰熔化、吸熱型冷敷包</td></tr>
   </table>
   <div class="box warn"><span class="tag">注意</span>正負號一律以<b>系統</b>的觀點定義:系統得到能量為正、失去能量為負。</div>
 </section>
@@ -383,10 +434,11 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 10 -->
 <section class="slide">
   <h2>能量單位 <span class="en">Units of Energy</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="11">獨立練習 · 大卡換算</button></div>
   <table>
     <tr><th>單位</th><th>符號</th><th>定義/換算</th></tr>
     <tr><td>焦耳 joule</td><td>J</td><td>SI 單位;1 J = 1 kg·m<sup>2</sup>/s<sup>2</sup></td></tr>
-    <tr><td>卡 calorie</td><td>cal</td><td>使 1 g 水升溫 1 °C 所需的熱;1 cal = 4.184 J(定義值)</td></tr>
+    <tr><td>卡 calorie</td><td>cal</td><td>約使 1 g 水升溫 1 °C 的熱量，1 cal = 4.184 J(定義值)</td></tr>
     <tr><td>大卡(食物卡)</td><td>Cal</td><td>1 Cal = 1 kcal = 1000 cal = 4184 J</td></tr>
   </table>
   <div class="box warn"><span class="tag">注意</span>營養標示的「卡路里」其實是<b>大卡 Cal</b>(千卡)。一份 250 Cal 的點心 = 250,000 cal ≈ 1.05 × 10<sup>6</sup> J!</div>
@@ -413,11 +465,12 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 13 -->
 <section class="slide">
   <h2>熱容量與比熱 <span class="en">Heat Capacity &amp; Specific Heat</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="14">獨立練習 · 熱容量</button></div>
   <div class="box def"><span class="tag">定義</span><b>熱容量 (heat capacity, C)</b>:使「整個物體」升溫 1 °C 所需的熱量(J/°C,外延性質)。<br><b>比熱 (specific heat, c)</b>:使「1 g 物質」升溫 1 °C 所需的熱量(J/g·°C,強度性質)。</div>
   <div class="eq">C = m × c&nbsp;&nbsp;;&nbsp;&nbsp;q = C·ΔT = m·c·ΔT</div>
   <ul>
-    <li>比熱是物質的特性,可用於鑑定物質</li>
-    <li>比熱大 → 同樣吸熱,溫度變化<span class="hlb">小</span>(不易升溫也不易降溫)</li>
+    <li>比熱是物質的特性,可用於比對可能的物質</li>
+    <li>質量相同時，比熱大 → 同樣吸熱,溫度變化<span class="hlb">小</span>(不易升溫也不易降溫)</li>
   </ul>
 </section>
 
@@ -436,8 +489,8 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- LAB w8lab1 -->
 <section class="slide">
-  <h2>動手試:給一樣的熱,誰升溫多? <span class="en">Heat Capacity Lab — specific heat is not the whole story</span></h2>
-  <div class="lab" id="w8lab1">
+  <h2>吸收相同熱量，誰升溫較多？ <span class="en">Heat capacity lab</span></h2>
+  <div class="lab" id="w8lab1" data-pending="yes">
     <div class="labfig">
       <svg class="fig" viewBox="0 0 440 352" width="440" height="352" role="img" aria-labelledby="w8lab1-t w8lab1-d">
         <title id="w8lab1-t">200 g 水與一塊金屬吸收同樣熱量時的熱容量與升溫比較</title>
@@ -450,45 +503,43 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
       </svg>
     </div>
     <div class="labside">
-      <div class="box exbox"><span class="tag">先預測,再動手</span>① 2 kg 的鐵鍋和鍋裡 200 g 的水吸收<b>一樣多的熱</b>。鐵的比熱不到水的 1/9,所以鐵鍋升溫比水多?<br>② 鋁塊要<b>幾克</b>,吸同樣的熱時才會和 200 g 水升溫一樣多?</div>
+      <div class="box exbox" style="font-size:20px;line-height:1.4;padding:9px 15px"><b>先預測　</b>水 200 g，c ＝ 4.184 J/(g·°C)。兩者吸收相同的熱，誰升溫較多？把鐵改為 2000 g 再試。升溫相差不到水的 0.5% 視為接近。</div>
       <div class="labrow noprint"><span style="min-width:96px">金屬</span><button type="button" class="lbtn" data-k="al">鋁 0.897</button><button type="button" class="lbtn sel" data-k="fe">鐵 0.449</button><button type="button" class="lbtn" data-k="cu">銅 0.385</button><span class="small">J/g·°C</span></div>
       <div class="labrow noprint"><label for="w8lab1-m" style="min-width:96px">金屬質量</label><input type="range" id="w8lab1-m" min="800" max="2000" step="10" value="1000"><b id="w8lab1-mv" style="min-width:96px;text-align:right;color:var(--primary)">1000 g</b></div>
       <div class="labrow noprint"><label for="w8lab1-q" style="min-width:96px">給的熱 q</label><input type="range" id="w8lab1-q" min="2000" max="10000" step="500" value="6000"><b id="w8lab1-qv" style="min-width:96px;text-align:right;color:var(--primary)">6000 J</b></div>
-      <div class="labread"><span id="w8lab1-l1">水 200 g × 4.184 = 836.8 J/°C → ΔT = 7.17 °C</span><br><span id="w8lab1-l2">鐵 1000 g × 0.449 = 449.0 J/°C → ΔT = 13.4 °C</span><br><span id="w8lab1-l3">→ 鐵升得多:是水的 1.86 倍</span></div>
-      <div class="sol" style="font-size:20px;line-height:1.42"><b>你剛剛看到的:</b>① 不是,反而<span class="hl">水升得多</span>。鐵鍋 2000 g × 0.449 = 898 J/°C,比 200 g 水的 836.8 J/°C 還大,同樣的熱只讓鐵鍋升到水的 0.93 倍。② 約 <span class="hl">933 g</span>(= 200 × 4.184 ÷ 0.897),是水的 4.66 倍重。<b>升溫多少看的是熱容量 m × c,不是只比比熱。</b></div>
+      <div class="vote noprint"><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><b role="status"></b></div><div class="labread"><span id="w8lab1-l1">水 200 g × 4.184 = 836.8 J/°C → ΔT = 7.17 °C</span><br><span id="w8lab1-l2">鐵 1000 g × 0.449 = 449.0 J/°C → ΔT = 13.4 °C</span><br><span id="w8lab1-l3">→ 鐵升得多:是水的 1.86 倍</span></div>
+      <div class="sol" style="font-size:20px;line-height:1.4">水的熱容量為 836.8 J/°C。鐵由 449 增至 898 J/°C，升溫較多的一方就會改變。兩者的 q 同時加倍，排序不變。</div>
     </div>
   </div>
 </section>
 
 <!-- 15 -->
 <section class="slide">
-  <h2>使用 q = mcΔT <span class="en">Using q = mcΔT</span></h2>
-  <div class="eq">q = m · c · ΔT&nbsp;&nbsp;,&nbsp;&nbsp;ΔT = T<sub>末</sub> − T<sub>初</sub></div>
-  <ul>
-    <li>q:熱量 (J);m:質量 (g);c:比熱 (J/g·°C)</li>
-    <li>升溫 → ΔT &gt; 0 → q &gt; 0(吸熱);降溫 → ΔT &lt; 0 → q &lt; 0(放熱)</li>
-    <li>ΔT 用 °C 或 K 計算結果相同(兩尺度的「間隔」一樣大)</li>
-  </ul>
-  <div class="box warn"><span class="tag">注意</span>ΔT 一律是「末溫減初溫」,不要習慣性寫成大減小 — 正負號本身就是資訊!</div>
+<h2>代公式以前，先寫出三個量 <span class="en">Using q = mcΔT</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="17">獨立練習 · 選公式</button></div>
+
+<div class="box def">在沒有相變、比熱近似固定的條件下，q ＝ mcΔT。若已知整個物體的熱容量 C，就用 q ＝ CΔT。</div>
+<div class="box exbox">① m 是誰的質量？② ΔT 要用哪一個溫度減哪一個？③ 題目給的是 J/(g·°C) 還是 J/°C？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">比熱 c 是每克升高一度所需的熱量。<b>C ＝ mc</b> 已包含質量。<br>ΔT ＝ 末溫 − 初溫。降溫時 ΔT 為負值，q 也為負值。<br>若有熔化或汽化，還要另計相變吸收的熱量。</div>
 </section>
 
 <!-- 16 -->
 <section class="slide">
-  <h2>例題 1:加熱水所需的熱量 <span class="en">Example 1</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>將 250.0 g 的水從 25.0 °C 加熱到 100.0 °C,需要多少熱量?(水的比熱 4.184 J/g·°C)
-  <div class="sol"><b>解:</b><br>
-  ΔT = 100.0 − 25.0 = 75.0 °C<br>
-  q = m·c·ΔT = 250.0 g × 4.184 J/g·°C × 75.0 °C<br>
-  &nbsp;&nbsp;= 78,450 J ≈ <span class="hl">7.85 × 10<sup>4</sup> J = 78.5 kJ</span>(3 位有效數字)<br>
-  q &gt; 0,代表水<span class="hl">吸熱</span>,符合「加熱升溫」的情境。</div></div>
+<h2>例題 1　煮水時，75.0 和 100.0 該用哪一個？ <span class="en">Sensible heat</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w08-01-heat/player.html?clip=3-4">✎ 手寫動畫 · 加熱水</button><button type="button" class="try" data-task="18">獨立練習 · 改成降溫</button></div>
+
+<div class="box def">把 250.0 g 水從 25.0 °C 加熱到剛好 100.0 °C，假設尚未汽化。取 c ＝ 4.184 J/(g·°C)。</div>
+<div class="box exbox">先不按計算機，預測水的 q 是正還是負。若拿這個數值當成電熱壺消耗的能量，還少考慮哪些去向？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">ΔT ＝ 100.0 − 25.0 ＝ 75.0 °C。水的 q ＝ 250.0 × 4.184 × 75.0 ＝ 78 450 J，四捨五入為 <b>＋78.5 kJ</b>。<br>這是水吸收的熱量。壺身也會吸熱，部分能量還會散到空氣中。</div>
 </section>
 
 <!-- 17 -->
 <section class="slide">
   <h2>熱平衡 <span class="en">Thermal Equilibrium</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w08-01-heat/player.html?clip=5-5">✎ 手寫動畫 · 熱平衡</button><button type="button" class="try" data-task="19">獨立練習 · 共同末溫</button></div>
   <ul>
     <li>高溫物體與低溫物體接觸 → 熱由高溫流向低溫,直到<span class="hlb">兩者末溫相同</span></li>
-    <li>若系統與外界隔絕(理想量熱計),能量守恆給出:</li>
+    <li>若只有這兩個物體交換熱量，忽略容器吸熱,能量守恆給出:</li>
   </ul>
   <div class="eq">q<sub>熱者</sub> + q<sub>冷者</sub> = 0&nbsp;&nbsp;⇒&nbsp;&nbsp;q<sub>放</sub> = −q<sub>吸</sub></div>
   <ul>
@@ -499,14 +550,11 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 18 -->
 <section class="slide">
-  <h2>例題 2:熱平衡求金屬比熱 <span class="en">Example 2</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>將 50.0 g 金屬塊加熱至 100.0 °C 後,投入 100.0 g、22.0 °C 的水中,末溫為 25.4 °C。求金屬的比熱,並推測其為何種金屬。
-  <div class="sol"><b>解:</b><br>
-  水吸熱:q<sub>水</sub> = 100.0 × 4.184 × (25.4 − 22.0) = 100.0 × 4.184 × 3.4 = 1.42 × 10<sup>3</sup> J<br>
-  金屬放熱:q<sub>金屬</sub> = −q<sub>水</sub> = −1.42 × 10<sup>3</sup> J<br>
-  金屬 ΔT = 25.4 − 100.0 = −74.6 °C<br>
-  c = q / (m·ΔT) = (−1.42 × 10<sup>3</sup>) / (50.0 × (−74.6)) = <span class="hl">0.38 J/g·°C</span>(2 位)<br>
-  與銅 (0.385 J/g·°C) 相符 → 此金屬可能是<span class="hl">銅</span>。</div></div>
+<h2>例題 2　為什麼比熱不會算成負值？ <span class="en">熱平衡與金屬比熱</span></h2>
+
+<div class="box def">50.0 g 金屬由 100.0 °C 降至 25.4 °C。100.0 g 水由 22.0 °C 升至相同末溫。取水的比熱為 4.184 J/(g·°C)，只考慮水與金屬。</div>
+<div class="box exbox">分別寫出兩個 ΔT 及兩個 q 的符號。若算出的金屬比熱是負值，要回頭查哪兩步？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">水吸熱約 1423 J，金屬放熱，q金屬 ≈ −1423 J。金屬的 ΔT ＝ −74.6 °C。<br>c金屬 ≈ (−1423) ÷ [50.0 × (−74.6)] ≈ <b>0.38 J/(g·°C)</b>。<br>數值與銅相近，僅憑比熱仍不能確認成分。若得負值，核對系統及末溫減初溫的順序。</div>
 </section>
 
 <!-- 19 -->
@@ -514,7 +562,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <h2>隨堂快問 ②:比熱與熱平衡 <span class="en">Quick Check 2</span></h2>
   <div class="qbar"><b>個人作答 2 分鐘</b> → 與鄰座說明你的理由 → 全班表決 → 看解答</div>
   <div class="q"><span class="qn">1</span>同樣吸收 100 J,下列何者<b>溫度上升最多</b>?(質量相同)<br><span class="opt">A 水 (c = 4.18)</span><span class="opt">B 鋁 (c = 0.90)</span><span class="opt">C 鐵 (c = 0.45)</span><span class="opt">D 三者相同</span></div>
-  <div class="q"><span class="qn">2</span>把 80 °C 的金屬塊丟進 20 °C 的水中,達熱平衡後:<br><span class="opt">A 金屬放出的熱 = 水吸收的熱</span><span class="opt">B 金屬與水的溫度變化量相同</span><span class="opt">C 金屬與水的比熱相同</span><span class="opt">D 水的溫度不會變</span></div>
+  <div class="q"><span class="qn">2</span>把 80 °C 的金屬塊丟進 20 °C 的水中,假設只有兩者交換熱量，達熱平衡後：<br><span class="opt">A 金屬放出的熱 = 水吸收的熱</span><span class="opt">B 金屬與水的溫度變化量相同</span><span class="opt">C 金屬與水的比熱相同</span><span class="opt">D 水的溫度不會變</span></div>
   <div class="q"><span class="qn">3</span>海邊白天比內陸涼、夜晚比內陸暖。<b>用比熱解釋</b>。</div>
   <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. C(鐵)</span> — q = mcΔT → ΔT = q/(mc)。c 越小,同樣的 q 造成的 ΔT 越大。<span class="myth">選 A 的同學把「比熱大」直覺成「容易變熱」—— 剛好相反。<b>比熱大 = 難升溫也難降溫</b>。這正是水能當冷卻劑的原因。</span></div><div class="row"><span class="ans">2. A</span> — 能量守恆:q<sub>放</sub> = −q<sub>吸</sub>(忽略對外損失)。<span class="myth">選 B 是常見錯誤:<b>熱量相等,不代表溫度變化相等</b> —— 兩者的 m 與 c 都不同。這也是例題 2 能求出金屬比熱的原理。</span></div><div class="row"><span class="ans">3. 因為水的比熱遠大於砂石與陸地</span> — 白天同樣日照下,海水升溫慢 → 海邊較涼;夜間海水降溫也慢、持續放熱 → 海邊較暖。<span class="myth">這題要的是把 q = mcΔT 用在<b>沒有數字的情境</b>。能解釋這個,才算真的懂比熱的意義,而不只是會代公式。</span></div></div>
 </section>
@@ -529,13 +577,12 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 21 -->
 <section class="slide">
-  <h2>量熱法的原理 <span class="en">Principle of Calorimetry</span></h2>
-  <div class="box def"><span class="tag">定義</span><b>量熱法 (calorimetry)</b>:藉由測量溫度變化,求反應或物理過程所交換熱量的實驗方法;所用裝置稱<b>量熱計 (calorimeter)</b>。</div>
-  <div class="eq">q<sub>反應</sub> = −q<sub>量熱計內容物</sub></div>
-  <ul>
-    <li>反應放熱 → 量熱計內溶液(或水)升溫;反應吸熱 → 降溫</li>
-    <li>兩種常見裝置:<span class="hlb">咖啡杯量熱計</span>(恆壓)與<span class="hlb">彈卡計量熱計</span>(恆容)</li>
-  </ul>
+<h2>杯子也升溫，少算的是哪一份熱？ <span class="en">Calorimetry</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="23">獨立練習 · 杯子的貢獻</button></div>
+
+<div class="box def">量熱法利用溫度變化與已知熱容量求交換熱量。反應發生後，溶液吸收 2.00 kJ，杯子吸收 0.15 kJ。假設沒有其他熱交換。</div>
+<div class="box exbox">以反應為系統，畫出兩支箭頭，再求 q反應。省略杯子的吸熱，會高估還是低估放熱量的大小？</div>
+<div class="sol" style="font-size:21px;line-height:1.48"><b>q反應 ＋ q溶液 ＋ q杯 ＝ 0</b>，故 q反應 ＝ −(2.00 ＋ 0.15) ＝ −2.15 kJ。<br>省略杯子會低估放熱量的大小。若已用整套量熱計的總熱容量，就不要再把同一份水重算一次。</div>
 </section>
 
 <!-- 22 -->
@@ -543,7 +590,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <h2>咖啡杯量熱計(恆壓) <span class="en">Coffee-Cup Calorimeter</span></h2>
   <ul>
     <li>構造:兩層保麗龍杯 + 蓋子 + 溫度計 + 攪拌棒</li>
-    <li>敞開於大氣 → <span class="hlb">恆壓</span>條件,測得的熱即 q<sub>p</sub> = ΔH</li>
+    <li>敞開於大氣 → <span class="hlb">恆壓</span>條件，僅作壓容功時，反應熱 q<sub>p</sub> = ΔH</li>
     <li>適用:溶液中的反應(中和、溶解、沉澱)</li>
     <li>常用近似:稀水溶液的密度 ≈ 1.0 g/mL、比熱 ≈ 4.184 J/g·°C</li>
   </ul>
@@ -552,47 +599,41 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 23 -->
 <section class="slide">
-  <h2>例題 3:中和熱測定 <span class="en">Example 3</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>將 50.0 mL 1.00 M HCl 與 50.0 mL 1.00 M NaOH(均為 22.00 °C)在咖啡杯量熱計中混合,末溫升至 28.90 °C。求每莫耳 H<sub>2</sub>O 生成的中和熱 ΔH。(溶液密度 1.00 g/mL、比熱 4.184 J/g·°C,忽略杯子吸熱)
-  <div class="sol"><b>解:</b><br>
-  總質量 m = (50.0 + 50.0) mL × 1.00 g/mL = 100.0 g;ΔT = 28.90 − 22.00 = 6.90 °C<br>
-  溶液吸熱:q = 100.0 × 4.184 × 6.90 = 2.89 × 10<sup>3</sup> J<br>
-  反應放熱:q<sub>rxn</sub> = −2.89 × 10<sup>3</sup> J<br>
-  n(H<sub>2</sub>O) = 0.0500 L × 1.00 mol/L = 0.0500 mol(HCl、NaOH 恰好完全反應)<br>
-  ΔH = −2.89 × 10<sup>3</sup> J ÷ 0.0500 mol = <span class="hl">−5.77 × 10<sup>4</sup> J/mol = −57.7 kJ/mol</span></div></div>
+<h2>例題 3　升溫 6.90 °C，中和焓為何是負值？ <span class="en">恆壓量熱</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w08-01-heat/player.html?clip=6-7">✎ 手寫動畫 · 反應的符號</button><button type="button" class="try" data-task="25">獨立練習 · 每莫耳</button></div>
+
+<div class="box def">各取 50.0 mL 的 1.00 M HCl 與 1.00 M NaOH 混合，溫度由 22.00 升至 28.90 °C。密度 1.00 g/mL，比熱 4.184 J/(g·°C)，忽略杯子吸熱和散熱。</div>
+<div class="box exbox">求每生成 1 mol 水的中和焓。質量要算一杯或兩杯？分母要用反應物莫耳數相加，還是生成的水量？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">溶液共約 100 g，吸熱 100 × 4.184 × 6.90 ≈ ＋2887 J。反應放熱，q反應 ≈ −2.887 kJ。<br>1∶1 反應生成 0.0500 mol 水。恆壓且只有壓容功時，ΔH 每莫耳水為 <b>−57.7 kJ/mol</b>。</div>
 </section>
 
 <!-- 24 -->
 <section class="slide">
-  <h2>彈卡計量熱計(恆容) <span class="en">Bomb Calorimeter</span></h2>
-  <ul>
-    <li>試樣置於鋼製「彈」中,充高壓 O<sub>2</sub> 點火燃燒;彈浸於已知量的水中</li>
-    <li>體積固定 → <span class="hlb">恆容</span>條件,測到的是「總能量變化」,和敞開容器量到的 ΔH 差一點點,原因下一節解釋</li>
-    <li>適用:燃燒反應(燃料熱值、食物熱量)</li>
-  </ul>
-  <div class="eq">q<sub>rxn</sub> = −C<sub>cal</sub> × ΔT</div>
-  <p>C<sub>cal</sub>:量熱計的總熱容量 (kJ/°C),事先以已知熱量的標準物質(如苯甲酸)校正求得。<br><span class="small">(彈卡計裡有鋼彈、水、溫度計,材質太多算不完,所以乾脆先用已知熱量的苯甲酸把整台機器「每升 1 °C 吃多少熱」量出來,那就是 C<sub>cal</sub>)</span></p>
+<h2>整台彈卡計的熱容量已知，還要乘水重嗎？ <span class="en">Bomb calorimeter · 恆容</span></h2>
+
+<div class="box def">彈卡計在固定體積下測量燃燒造成的溫升。用標準物質校正後，C量熱計 已包含水、容器及其他一起升溫的部分。</div>
+<div class="box exbox">比較 C量熱計 的 kJ/°C 和水比熱的 J/(g·°C)。哪一個還需要乘上質量？儀器升溫時，反應的 q 是正或負？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">q量熱計 ＝ C量熱計 × ΔT。忽略熱損與其他修正時，<b>q反應 ＝ −C量熱計 × ΔT</b>。<br>僅有壓容功且體積固定時，qᵥ ＝ ΔU。若要求 ΔH，要另考慮 Δ(PV)。</div>
 </section>
 
 <!-- 25 -->
 <section class="slide">
-  <h2>例題 4:彈卡計測葡萄糖燃燒熱 <span class="en">Example 4</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>將 1.50 g 葡萄糖 (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>,摩爾質量 180.16 g/mol) 在彈卡計中完全燃燒,溫度上升 2.36 °C。已知 C<sub>cal</sub> = 9.90 kJ/°C,求葡萄糖每克與每莫耳的燃燒熱。
-  <div class="sol"><b>解:</b><br>
-  量熱計吸熱:q<sub>cal</sub> = C<sub>cal</sub> × ΔT = 9.90 kJ/°C × 2.36 °C = 23.4 kJ<br>
-  反應放熱:q<sub>rxn</sub> = −23.4 kJ<br>
-  每克:−23.4 kJ ÷ 1.50 g = <span class="hl">−15.6 kJ/g</span><br>
-  每莫耳:−15.6 kJ/g × 180.16 g/mol = <span class="hl">−2.81 × 10<sup>3</sup> kJ/mol</span>(3 位有效數字)</div></div>
+<h2>例題 4　葡萄糖放出多少能量？ <span class="en">分清總量、每克和每莫耳</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="27">獨立練習 · 恆容讀值</button></div>
+
+<div class="box def">1.50 g 葡萄糖完全燃燒。彈卡計總熱容量 9.90 kJ/°C，溫升 2.36 °C，葡萄糖 180.16 g/mol。忽略其他修正。</div>
+<div class="box exbox">先求量熱計的 q，再寫反應的 q。若要分別報告每克和每莫耳的內能變化，兩次換算各要消去什麼單位？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">量熱計吸熱 9.90 × 2.36 ＝ 23.364 kJ，反應的 qᵥ 約 <b>−23.4 kJ</b>。<br>每克為 −23.364 ÷ 1.50 ≈ −15.6 kJ/g。用未捨入值乘 180.16 g/mol，得約 <b>−2.81 × 10³ kJ/mol</b>。<br>若只報放出的能量大小，這一份為 23.4 kJ。</div>
 </section>
 
 <!-- 26 -->
 <section class="slide quiz">
   <h2>隨堂快問 ③:量熱法 <span class="en">Quick Check 3</span></h2>
   <div class="qbar"><b>個人作答 2 分鐘</b> → 與鄰座說明你的理由 → 全班表決 → 看解答</div>
-  <div class="q"><span class="qn">1</span>咖啡杯量熱計是<b>恆壓</b>裝置,所以它直接測到的是?<br><span class="opt">A 內能變化 ΔU</span><span class="opt">B 焓變 ΔH</span><span class="opt">C 熵變 ΔS</span><span class="opt">D 功 w</span></div>
+  <div class="q"><span class="qn">1</span>咖啡杯量熱計是<b>恆壓</b>裝置,若只有壓容功，反應熱對應哪個量？<br><span class="opt">A 內能變化 ΔU</span><span class="opt">B 焓變 ΔH</span><span class="opt">C 熵變 ΔS</span><span class="opt">D 功 w</span></div>
   <div class="q"><span class="qn">2</span>量熱時把「溶液」的質量誤用成「溶質」的質量,算出的熱量會?<br><span class="opt">A 偏大</span><span class="opt">B 偏小</span><span class="opt">C 不變</span><span class="opt">D 無法判斷</span></div>
-  <div class="q"><span class="qn">3</span>彈卡計是<b>恆容</b>的。為什麼測食物熱量要用彈卡計,而不是咖啡杯量熱計?</div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — <b>恆壓</b>下的熱量變化就是定義上的 ΔH。<span class="myth">這是 ΔH 與 ΔU 的分界點:恆壓測 ΔH、恆容測 ΔU。<b>看到「量熱計的類型」就要立刻連到「測到哪一個量」</b>,兩者是綁定的。</span></div><div class="row"><span class="ans">2. B(偏小)</span> — q = mcΔT 的 m 是<b>整個溶液</b>的質量,用溶質質量會低估 m,算出的 q 偏小。<span class="myth">這與 W3 的「溶劑體積 vs 溶液體積」是同一類錯誤:<b>搞錯「誰是那個 m」</b>。量熱題第一步永遠先問:被加熱/冷卻的是哪些東西?</span></div><div class="row"><span class="ans">3. 因為要完全燃燒,且需承受高壓</span> — 食物必須在<b>過量純氧、密閉高壓</b>下才能完全燃燒;咖啡杯是開放系統,燃燒產生的氣體與熱會逸散。<span class="myth">延伸到本週錨點:彈卡計測到的是<b>燃燒熱</b>(gross energy),標示用的卻是 Atwater 代謝能 4/9/4 —— 兩者差在人體不是完全燃燒。</span></div></div>
+  <div class="q"><span class="qn">3</span>彈卡計校正所得的總熱容量已包含水，為何不能再加一次水的吸熱量？</div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 恆壓且僅有壓容功時，qₚ ＝ ΔH。<span class="myth">這是 ΔH 與 ΔU 的分界點:恆壓測 ΔH、恆容測 ΔU。<b>看到「量熱計的類型」就要立刻連到「測到哪一個量」</b>,兩者是綁定的。</span></div><div class="row"><span class="ans">2. B(偏小)</span> — q = mcΔT 的 m 是<b>整個溶液</b>的質量,用溶質質量會低估 m,算出的 q 偏小。<span class="myth">這與 W4 的「溶劑體積 vs 溶液體積」是同一類錯誤:<b>搞錯「誰是那個 m」</b>。量熱題第一步永遠先問:被加熱/冷卻的是哪些東西?</span></div><div class="row"><span class="ans">3. 會重複計入水。</span> q量熱計 ＝ C總 ΔT，已包括水與裝置的共同吸熱。若只給乾杯的熱容量，才需另計溶液。</div></div>
 </section>
 
 <!-- 27 -->
@@ -617,15 +658,12 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 29 -->
 <section class="slide">
-  <h2>焓 <span class="en">Enthalpy</span></h2>
-  <div class="box key"><span class="tag">先想這個</span>在敞開的杯子裡反應,放出的能量有一小部分拿去推開周圍的空氣(PV 功);量熱計量到的熱其實是「內能變化 + 推開空氣那一份」。把這兩份加起來,就是焓變 ΔH——所以恆壓下量到的 q 就是 ΔH。</div>
-  <div class="box def"><span class="tag">定義</span><b>焓 (enthalpy)</b>:H = U + PV,是為了方便處理「恆壓過程的熱」而定義的狀態函數。</div>
-  <div class="eq">恆壓且只作壓容功時:q<sub>p</sub> = ΔH</div>
-  <ul>
-    <li>化學反應多在敞開容器(恆定大氣壓)下進行 → ΔH 就是我們量到的反應熱</li>
-    <li>本課程只需<span class="hlb">定性理解</span> H 的定義;計算都從 ΔH 出發</li>
-    <li>ΔH 是狀態函數的差值 → 只看「始態、末態」,這正是 Hess 定律的基礎</li>
-  </ul>
+<h2>恆壓和恆容，為什麼對應不同的量？ <span class="en">Enthalpy · 焓</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="31">獨立練習 · 內能與焓</button></div>
+
+<div class="box def">焓的定義是 H ＝ U ＋ PV。假設封閉系統只作壓容功，且外壓固定，w ＝ −P外 ΔV。</div>
+<div class="box exbox">從 ΔU ＝ q ＋ w 出發。固定體積時，哪一項消失？固定壓力且始末壓力等於外壓時，要把哪一項加回去？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">恆容時 ΔV ＝ 0，<b>qᵥ ＝ ΔU</b>。<br>恆壓時 ΔH ＝ ΔU ＋ PΔV ＝ <b>qₚ</b>。<br>H 是狀態函數。同一反應若始態和末態都相同，換一條路徑也會得到相同的 ΔH。</div>
 </section>
 
 <!-- 30 -->
@@ -657,6 +695,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 32 -->
 <section class="slide">
   <h2>熱化學方程式的規則(二) <span class="en">Rules (continued)</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w08-02-hess/player.html?clip=3-4">✎ 手寫動畫 · 反向與倍數</button><button type="button" class="try" data-task="34">獨立練習 · 反向減半</button></div>
   <ul>
     <li><b>逆反應:</b>方程式反寫,ΔH <span class="hl">變號</span></li>
     <li><b>倍數關係:</b>方程式乘以 n,ΔH 也<span class="hl">乘以 n</span></li>
@@ -668,13 +707,12 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 33 -->
 <section class="slide">
-  <h2>例題 5:熱化學計量 <span class="en">Example 5</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>已知 CH<sub>4</sub>(g) + 2O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2H<sub>2</sub>O(l),ΔH = −890.4 kJ。燃燒 10.0 g 甲烷 (CH<sub>4</sub>,摩爾質量 16.04 g/mol) 可放出多少熱量?
-  <div class="sol"><b>解:</b><br>
-  n(CH<sub>4</sub>) = 10.0 g ÷ 16.04 g/mol = 0.623 mol<br>
-  由方程式:每 1 mol CH<sub>4</sub> 放熱 890.4 kJ<br>
-  q = 0.623 mol × 890.4 kJ/mol = <span class="hl">555 kJ</span>(放熱,3 位有效數字)<br>
-  ΔH 在此如同「換算因子」:(890.4 kJ / 1 mol CH<sub>4</sub>)。</div></div>
+<h2>例題 5　放出 555 kJ，反應熱該寫哪個符號？ <span class="en">Thermochemical stoichiometry</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="35">獨立練習 · 放熱量</button></div>
+
+<div class="box def">CH₄(g) ＋ 2 O₂(g) → CO₂(g) ＋ 2 H₂O(l)，ΔH ＝ −890.4 kJ。甲烷的莫耳質量為 16.04 g/mol。</div>
+<div class="box exbox">恆壓下完全燃燒 10.0 g 甲烷，假設只有壓容功。請各寫一行，分別回答「反應的 q」和「放出多少熱」。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">每 1 mol 甲烷對應 −890.4 kJ。q反應 ＝ (10.0 ÷ 16.04) × (−890.4) ≈ <b>−555 kJ</b>。<br>描述放出的能量大小時寫 <b>555 kJ</b>。若產物改為水蒸氣，末態已改變，須另查反應焓。</div>
 </section>
 
 <!-- 34 -->
@@ -698,7 +736,8 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 36 -->
 <section class="slide">
   <h2>Hess 定律 <span class="en">Hess's Law</span></h2>
-  <div class="box def"><span class="tag">定義</span><b>Hess 定律</b>:若一反應可寫成數個步驟反應之和,則其 ΔH 等於各步驟 ΔH 之<b>和</b> — 反應熱與路徑無關。</div>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w08-02-hess/player.html?clip=1-1">✎ 手寫動畫 · 看始態與末態</button></div>
+  <div class="box def"><span class="tag">定義</span><b>Hess 定律</b>:若一反應可寫成數個步驟反應之和,則其 ΔH 等於各步驟 ΔH 之<b>和</b> — 相同始末態的總焓變與路徑無關。</div>
   <ul>
     <li>理論基礎:H 是<span class="hlb">狀態函數</span>,只看始態與末態</li>
     <li>用途:直接測量困難的反應(太慢、有副反應),可用其他已知反應「拼」出來</li>
@@ -741,16 +780,12 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 38 -->
 <section class="slide">
-  <h2>例題 6:Hess 定律(一) <span class="en">Example 6</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>求 C(s) + ½O<sub>2</sub>(g) → CO(g) 的 ΔH。已知:<br>
-  (1) C(s) + O<sub>2</sub>(g) → CO<sub>2</sub>(g)&nbsp;&nbsp;ΔH₁ = −393.5 kJ<br>
-  (2) CO(g) + ½O<sub>2</sub>(g) → CO<sub>2</sub>(g)&nbsp;&nbsp;ΔH₂ = −283.0 kJ
-  <div class="sol"><b>解:</b>目標中 CO 在右側 → 把 (2) 反寫:<br>
-  (1) C(s) + O<sub>2</sub>(g) → CO<sub>2</sub>(g)&nbsp;&nbsp;ΔH₁ = −393.5 kJ<br>
-  (2′) CO<sub>2</sub>(g) → CO(g) + ½O<sub>2</sub>(g)&nbsp;&nbsp;ΔH₂′ = +283.0 kJ<br>
-  相加消去 CO<sub>2</sub>,O<sub>2</sub> 剩 ½:C(s) + ½O<sub>2</sub>(g) → CO(g)<br>
-  ΔH = −393.5 + 283.0 = <span class="hl">−110.5 kJ</span><br>
-  (CO 燃燒不易「恰好停在 CO」,故此值難直接測量,Hess 定律正好派上用場。)</div></div>
+<h2>例題 6　怎麼讓 CO₂ 在兩側消去？ <span class="en">Hess 定律</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w08-02-hess/player.html?clip=2-2">✎ 手寫動畫 · 合併兩段路徑</button><button type="button" class="try" data-task="40">獨立練習 · 反推路徑</button></div>
+
+<div class="box def">目標　C(石墨) ＋ ½ O₂(g) → CO(g)<br>① C(石墨) ＋ O₂(g) → CO₂(g)　−393.5 kJ<br>② CO(g) ＋ ½ O₂(g) → CO₂(g)　−283.0 kJ</div>
+<div class="box exbox">先看 CO 在目標式的哪一邊。應如何調整已知反應？</div>
+<div class="vote noprint" id="decision"><button type="button" class="lbtn" data-hint="兩個 CO₂ 都在右邊，不能消去。再看 CO 的位置。">① 和 ② 直接相加</button><button type="button" class="lbtn" data-hint="CO 到了右邊。請檢查 ② 的焓變是否也改成正值。">只把 ② 反向</button><button type="button" class="lbtn" data-hint="CO₂ 可以消去，但得到的是目標式的逆反應。">只把 ① 反向</button></div><p class="noprint" id="response" role="status">先選一項，說明理由，再開啟解答。</p><div class="sol" style="font-size:21px;line-height:1.48">② 反向後，CO₂(g) → CO(g) ＋ ½ O₂(g)，焓變為 ＋283.0 kJ。<br>消去兩側 CO₂ 和 ½ O₂，ΔH ＝ −393.5 ＋ 283.0 ＝ <b>−110.5 kJ</b>。</div>
 </section>
 
 <!-- 39 -->
@@ -762,7 +797,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   (3) H<sub>2</sub>(g) + ½O<sub>2</sub>(g) → H<sub>2</sub>O(l)&nbsp;&nbsp;ΔH₃ = −285.8 kJ
   <div class="sol"><b>解:</b>C<sub>2</sub>H<sub>2</sub> 需在右側 → (1) 反寫;C 需 2 個 → (2) 乘 2;H<sub>2</sub> 保留 → (3) 不變:<br>
   ΔH = −ΔH₁ + 2ΔH₂ + ΔH₃ = +1299.5 + 2(−393.5) + (−285.8)<br>
-  &nbsp;&nbsp;= 1299.5 − 787.0 − 285.8 = <span class="hl">+226.7 kJ</span>(吸熱 → 乙炔是高能量燃料)</div></div>
+  &nbsp;&nbsp;= 1299.5 − 787.0 − 285.8 = <span class="hl">+226.7 kJ</span>(由元素生成乙炔為吸熱過程)</div></div>
 </section>
 
 <!-- 40 -->
@@ -772,7 +807,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <div class="q"><span class="qn">1</span>用 Hess 定律時,把某方程式<b>乘以 2</b>,它的 ΔH 要?<br><span class="opt">A 不變</span><span class="opt">B 乘以 2</span><span class="opt">C 除以 2</span><span class="opt">D 變號</span></div>
   <div class="q"><span class="qn">2</span>Hess 定律成立的理論基礎是?<br><span class="opt">A 質量守恆</span><span class="opt">B 焓是狀態函數</span><span class="opt">C 能量最低原理</span><span class="opt">D 反應速率定律</span></div>
   <div class="q"><span class="qn">3</span>C(s) + ½O<sub>2</sub>(g) → CO(g) 的 ΔH <b>很難直接測量</b>。為什麼?Hess 定律怎麼幫你繞過這個問題?</div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — ΔH 是<b>外延性質</b>,與物質量成正比。<span class="myth">選 A 的同學把 ΔH 當強度性質(像密度)。判準:ΔH 的單位是 kJ(總量)而非 kJ/mol 的固有值 —— 量變兩倍,熱就變兩倍。</span></div><div class="row"><span class="ans">2. B</span> — 狀態函數<b>只看始態與末態,與路徑無關</b>,所以怎麼繞路,總和都一樣。<span class="myth">這是 Hess 定律的全部理由。理解這一句,就不必背「可以相加減」這種操作規則。</span></div><div class="row"><span class="ans">3. 因為碳燃燒難以停在 CO</span> — 實際燃燒會有一部分繼續生成 CO<sub>2</sub>,無法得到純粹的 CO。<br>做法:量得到 C → CO<sub>2</sub> 與 CO → CO<sub>2</sub> 兩個反應,<b>相減</b>即得。<span class="myth">這題示範了 Hess 定律真正的用途:<b>算出你做不到的實驗</b>。這也是本週錨點「營養標示的熱量是算出來的」背後同一個邏輯。</span></div></div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — ΔH 是<b>外延性質</b>,與物質量成正比。<span class="myth">選 A 的同學把 ΔH 當強度性質(像密度)。判準:ΔH 的單位是 kJ(總量)而非 kJ/mol 的固有值 —— 量變兩倍,熱就變兩倍。</span></div><div class="row"><span class="ans">2. B</span> — 狀態函數<b>只看始態與末態,與路徑無關</b>,所以怎麼繞路,總和都一樣。<span class="myth">這是 Hess 定律的全部理由。理解這一句,就不必背「可以相加減」這種操作規則。</span></div><div class="row"><span class="ans">3. 因為碳燃燒難以停在 CO</span> — 實際燃燒會有一部分繼續生成 CO<sub>2</sub>,無法得到純粹的 CO。<br>做法:量得到 C → CO<sub>2</sub> 與 CO → CO<sub>2</sub> 兩個反應,<b>相減</b>即得。<span class="myth">這題示範了 Hess 定律真正的用途:<b>算出你做不到的實驗</b>。本題能相加，是因為各反應的物質與狀態能逐項核對。</span></div></div>
 </section>
 
 <!-- 41 -->
@@ -786,6 +821,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 42 -->
 <section class="slide">
   <h2>標準生成焓 ΔH°<sub>f</sub> <span class="en">Standard Enthalpy of Formation</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="44">獨立練習 · 標準狀態</button></div>
   <div class="box def"><span class="tag">定義</span><b>標準生成焓 (ΔH°<sub>f</sub>)</b>:在標準狀態(1 bar、通常 25 °C)下,由<b>最穩定形式的元素</b>生成 1 mol 化合物的焓變。</div>
   <ul>
     <li>「°」表示標準狀態 (standard state)</li>
@@ -806,7 +842,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
     <tr><td>CO(g)</td><td>−110.5</td><td>C<sub>2</sub>H<sub>5</sub>OH(l)</td><td>−277.6</td></tr>
     <tr><td>NaCl(s)</td><td>−411.2</td><td>O<sub>2</sub>(g)、N<sub>2</sub>(g)、C(石墨)</td><td>0</td></tr>
   </table>
-  <p class="small">多數化合物 ΔH°<sub>f</sub> &lt; 0(生成時放熱、比元素穩定);NO 等少數為正。</p>
+  <p class="small">請對照同一物質的不同物態。H₂O(l) 與 H₂O(g) 的數值相差 44.0 kJ/mol，查表時別漏看括號。</p>
 </section>
 
 <!-- 44 -->
@@ -823,14 +859,12 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 45 -->
 <section class="slide">
-  <h2>例題 8:甲烷燃燒的 ΔH°<sub>rxn</sub> <span class="en">Example 8</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>利用 ΔH°<sub>f</sub> 值,計算 CH<sub>4</sub>(g) + 2O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2H<sub>2</sub>O(l) 的 ΔH°<sub>rxn</sub>。
-  <div class="sol"><b>解:</b><br>
-  生成物:ΔH°<sub>f</sub>[CO<sub>2</sub>(g)] = −393.5;ΔH°<sub>f</sub>[H<sub>2</sub>O(l)] = −285.8(× 2)<br>
-  反應物:ΔH°<sub>f</sub>[CH<sub>4</sub>(g)] = −74.6;O<sub>2</sub>(g) 為元素 = 0<br>
-  ΔH°<sub>rxn</sub> = [(−393.5) + 2(−285.8)] − [(−74.6) + 2(0)]<br>
-  &nbsp;&nbsp;= (−965.1) − (−74.6) = <span class="hl">−890.5 kJ</span><br>
-  與實驗測得的燃燒熱 −890.4 kJ 一致(小差異來自數據修約)。</div></div>
+<h2>例題 8　水的狀態改了，答案差多少？ <span class="en">標準生成焓與甲烷燃燒</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="47">獨立練習 · 換物態</button></div>
+
+<div class="box def">CH₄(g) ＋ 2 O₂(g) → CO₂(g) ＋ 2 H₂O(l)。標準生成焓（kJ/mol）依序為 −74.6、0、−393.5、−285.8。水蒸氣為 −241.8。</div>
+<div class="box exbox">先求生成液態水時的 ΔH°，再把兩莫耳水都改成氣態。先預測哪個反應放熱較多。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">生成物總和減反應物總和，液態水時為 [−393.5 ＋ 2(−285.8)] − (−74.6) ＝ <b>−890.5 kJ</b>。<br>改成水蒸氣得到 <b>−802.5 kJ</b>。少放出 2 × 44.0 ＝ 88.0 kJ。前題採用的 −890.4 kJ 與本表數據的取位略有不同。</div>
 </section>
 
 <!-- 46 -->
@@ -846,41 +880,37 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 47 -->
 <section class="slide">
-  <h2>燃料熱值 vs 食物代謝能 <span class="en">Fuel Heating Value vs Food Metabolizable Energy</span></h2>
-  <table style="font-size:19px">
-    <tr><th>燃料 / 食物成分</th><th>約略能量</th><th>類型與備註</th></tr>
-    <tr><td>氫氣 H<sub>2</sub></td><td>142 kJ/g</td><td>燃燒熱 gross;產物只有水</td></tr>
-    <tr><td>甲烷(天然氣)</td><td>55 kJ/g</td><td>燃燒熱 gross</td></tr>
-    <tr><td>脂肪 fat</td><td>9 kcal/g ≈ 38 kJ/g</td><td>Atwater 代謝能(營養標示用)</td></tr>
-    <tr><td>醣類 carbohydrate</td><td>4 kcal/g ≈ 17 kJ/g</td><td>Atwater 代謝能(營養標示用)</td></tr>
-    <tr><td>蛋白質 protein</td><td>標示 4;彈卡計 gross ≈ 5.65</td><td>兩者不同!(kcal/g)</td></tr>
-  </table>
-  <div class="box warn"><span class="tag">科學修正</span><b>食物熱量 ≠ 燃燒熱。</b>彈卡計測「總燃燒能量 gross energy」;人體不是彈卡計 — 蛋白質的氮以尿素排出、膳食纖維難消化、吸收 &lt; 100%,故營養標示採「代謝能 metabolizable energy」,以 Atwater 因子計:醣 4、蛋白 4、脂 9、酒精 7 kcal/g(經驗平均值)。</div>
+<h2>同樣用 kcal，為何會有兩種數值？ <span class="en">總燃燒能與代謝能</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w08-02-hess/player.html?clip=5-5">✎ 手寫動畫 · 燃燒能與代謝能</button><button type="button" class="try" data-task="49">獨立練習 · 等克替換</button></div>
+
+<div class="box def">彈卡計量得完全燃燒釋出的能量。一般 Atwater 因子則估算食物可提供的代謝能，考慮消化吸收及排泄的能量損失。</div>
+<div class="box exbox">可利用醣類、蛋白質、脂肪的簡化因子依序為 4、4、9 kcal/g。完全燃燒的概略平均值依序為 4.1、5.65、9.4 kcal/g。哪一項每克差距最大？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">蛋白質每克差約 1.65 kcal，原因包含含氮產物經尿液排出。<br>這些是<b>教學用平均因子</b>。實際食品的成分與消化率有差異。若有酒精、膳食纖維等，需另外考慮適用的換算方式。</div>
 </section>
 
 <!-- LAB w8lab2 -->
 <section class="slide">
-  <h2>動手試:標示的大卡怎麼算? <span class="en">Food Energy Lab — grams × factor, label vs bomb</span></h2>
-  <div class="lab" id="w8lab2">
+  <h2>相同的標示熱量，燃燒能也相同嗎？ <span class="en">Food energy lab</span></h2>
+  <div class="lab" id="w8lab2" data-pending="yes">
     <div class="labfig">
       <svg class="fig" viewBox="0 0 400 388" width="400" height="388" role="img" aria-labelledby="w8lab2-t w8lab2-d">
         <title id="w8lab2-t">同一份食物的標示熱量與彈卡計燃燒熱(堆疊長條)</title>
-        <desc id="w8lab2-d">左邊的長條是營養標示的算法:醣與蛋白質每克 4 大卡、脂肪每克 9 大卡;右邊的長條是彈卡計的燃燒熱:醣 4.1、蛋白質 5.65、脂肪 9.4 大卡每克。每條由下而上分成醣、蛋白質、脂肪三段,段的高度就是該營養素貢獻的大卡數;右邊長條上方的括號是比標示多出的大卡數。</desc>
-        <g font-size="16" fill="#2c3e50"><text x="20" y="22" font-weight="700" fill="#1a5276">每克 kcal:標示 → 彈卡計</text><text x="44" y="48">醣　　4 → 4.1</text><text x="44" y="72">蛋白質 4 → 5.65</text><text x="236" y="48">脂肪 9 → 9.4</text></g>
+        <desc id="w8lab2-d">左邊的長條是營養標示的算法:醣與蛋白質每克 4 大卡、脂肪每克 9 大卡;右邊的長條是用平均因子估算的總燃燒能:醣 4.1、蛋白質 5.65、脂肪 9.4 大卡每克。每條由下而上分成醣、蛋白質、脂肪三段,段的高度就是該營養素貢獻的大卡數;兩欄皆為估算，括號為取整後的差值。</desc>
+        <g font-size="16" fill="#2c3e50"><text x="20" y="22" font-weight="700" fill="#1a5276">每克 kcal:標示 → 燃燒能估值</text><text x="44" y="48">醣　　4 → 4.1</text><text x="44" y="72">蛋白質 4 → 5.65</text><text x="236" y="48">脂肪 9 → 9.4</text></g>
         <path d="M20,35h16v16h-16Z" fill="#8a6d00"/><path d="M20,59h16v16h-16Z" fill="#1a5276"/><path d="M212,35h16v16h-16Z" fill="#a04c08"/>
         <line x1="30" y1="350" x2="390" y2="350" stroke="#2c3e50" stroke-width="2"/>
         <g class="bars" font-size="16" text-anchor="middle"></g>
-        <g font-size="17" font-weight="700" fill="#2c3e50" text-anchor="middle"><text x="130" y="374">標示值</text><text x="290" y="374">彈卡計燒出</text></g>
+        <g font-size="17" font-weight="700" fill="#2c3e50" text-anchor="middle"><text x="130" y="374">標示值</text><text x="290" y="374">燃燒能估值</text></g>
       </svg>
     </div>
     <div class="labside">
-      <div class="box exbox"><span class="tag">先預測,再動手</span>① 蛋糕一塊:醣 30 g、脂肪 15 g、蛋白質 5 g。醣最多,熱量最大的一塊也是醣?<br>② 食品 A、B <b>標示熱量一樣</b>,丟進彈卡計燒出來也一樣嗎?</div>
-      <div class="labrow noprint"><button type="button" class="lbtn" data-x="a">食品 A:醣 10、蛋白質 30、脂肪 2 g</button><button type="button" class="lbtn" data-x="b">食品 B:醣 10、蛋白質 3、脂肪 14 g</button></div>
-      <div class="labrow noprint"><label for="w8lab2-c" style="min-width:72px">醣</label><input type="range" id="w8lab2-c" min="0" max="30" step="1" value="28"><b id="w8lab2-cv" style="min-width:60px;text-align:right;color:var(--primary)">28 g</b></div>
+      <div class="box exbox" style="font-size:20px;line-height:1.4;padding:9px 15px"><b>先預測　</b>先比較蛋白質與脂肪對標示熱量的貢獻，哪一項較大？再選 A、B，比較兩欄總量。</div>
+      <div class="labrow noprint"><button type="button" class="lbtn" data-x="cookie">開場餅乾</button><button type="button" class="lbtn" data-x="a">食品 A</button><button type="button" class="lbtn" data-x="b">食品 B</button></div>
+      <div class="labrow noprint"><label for="w8lab2-c" style="min-width:72px">醣</label><input type="range" id="w8lab2-c" min="0" max="30" step="1" value="30"><b id="w8lab2-cv" style="min-width:60px;text-align:right;color:var(--primary)">30 g</b></div>
       <div class="labrow noprint"><label for="w8lab2-p" style="min-width:72px">蛋白質</label><input type="range" id="w8lab2-p" min="0" max="30" step="1" value="10"><b id="w8lab2-pv" style="min-width:60px;text-align:right;color:var(--primary)">10 g</b></div>
-      <div class="labrow noprint"><label for="w8lab2-f" style="min-width:72px">脂肪</label><input type="range" id="w8lab2-f" min="0" max="30" step="1" value="12"><b id="w8lab2-fv" style="min-width:60px;text-align:right;color:var(--primary)">12 g</b></div>
-      <div class="labread"><span id="w8lab2-l1">標示 = 28×4 + 10×4 + 12×9 = 112 + 40 + 108 = 260 kcal</span><br><span id="w8lab2-l2">→ 最大的一塊:醣 112 kcal(43%)</span></div>
-      <div class="sol" style="font-size:20px;line-height:1.42"><b>你剛剛看到的:</b>① 不是。醣 30 × 4 = 120,脂肪 15 × 9 = <span class="hl">135 kcal</span>:克數只有一半,熱量卻最大。② 不一樣。標示都是 178 kcal,彈卡計燒出 A <span class="hl">229</span>、B 190 kcal;A 的 30 g 蛋白質每克燒出 5.65、標示只算 4,這一項就差 49.5 kcal。<b>熱量 = 克數 × 每克係數;燒出來的和標示的是兩個數。</b></div>
+      <div class="labrow noprint"><label for="w8lab2-f" style="min-width:72px">脂肪</label><input type="range" id="w8lab2-f" min="0" max="30" step="1" value="10"><b id="w8lab2-fv" style="min-width:60px;text-align:right;color:var(--primary)">10 g</b></div>
+      <div class="vote noprint"><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><b role="status"></b></div><div class="labread"><span id="w8lab2-l1">標示 = 30×4 + 10×4 + 10×9 = 120 + 40 + 90 = 250 kcal</span><br><span id="w8lab2-l2">→ 最大的一塊:醣 120 kcal(48%)</span></div>
+      <div class="sol" style="font-size:20px;line-height:1.4">A、B 都是 178 kcal。用圖中的平均因子估算總燃燒能，A 約 229、B 約 190 kcal。右欄為估計，並非實測。</div>
     </div>
   </div>
 </section>
@@ -892,37 +922,18 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <div class="q"><span class="qn">1</span>下列何者的 ΔH°<sub>f</sub> <b>定義為零</b>?<br><span class="opt">A O<sub>3</sub>(g)</span><span class="opt">B O<sub>2</sub>(g)</span><span class="opt">C H<sub>2</sub>O(l)</span><span class="opt">D C(diamond)</span></div>
   <div class="q"><span class="qn">2</span>ΔH°<sub>rxn</sub> = Σ ΔH°<sub>f</sub>(產物) − Σ ΔH°<sub>f</sub>(反應物)。若順序寫反了,結果會?<br><span class="opt">A 偏大</span><span class="opt">B 偏小</span><span class="opt">C 只差正負號</span><span class="opt">D 完全無關</span></div>
   <div class="q"><span class="qn">3</span>蛋白質的彈卡計數值是 5.65 kcal/g,營養標示卻用 <b>4</b>。<b>這兩個數字為什麼不同?</b></div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B(O<sub>2</sub>)</span> — ΔH°<sub>f</sub> = 0 的是<b>該元素在標準狀態下最穩定的形式</b>。<span class="myth">選 A 錯在 O<sub>3</sub> 不是最穩定形式;選 D 錯在碳的標準狀態是<b>石墨</b>不是鑽石。<b>「元素」不等於「零」—— 還要是最穩定的那個同素異形體。</b></span></div><div class="row"><span class="ans">2. C(只差正負號)</span> — 相減順序顛倒,結果變號。<span class="myth">所以算完務必檢查:<b>放熱反應應該得到負值</b>。若算甲烷燃燒卻得到正的 890 kJ,不必檢查過程就知道順序寫反了。</span></div><div class="row"><span class="ans">3. 因為人體不是完全燃燒</span> — 彈卡計測<b>總燃燒熱</b>;人體有消化率損失,且蛋白質的氮以尿素排出,那部分能量沒被利用。<span class="myth">所以標示用的是 <b>Atwater 代謝能係數 4/9/4</b>,不是彈卡計值。<b>同一個食物、兩個數字,差別在「誰在燃燒」。</b></span></div></div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B(O<sub>2</sub>)</span> — ΔH°<sub>f</sub> = 0 的是<b>該元素在標準狀態下最穩定的形式</b>。<span class="myth">選 A 錯在 O<sub>3</sub> 不是最穩定形式;選 D 錯在碳的標準狀態是<b>石墨</b>不是鑽石。<b>「元素」不等於「零」—— 還要是最穩定的那個同素異形體。</b></span></div><div class="row"><span class="ans">2. C(只差正負號)</span> — 相減順序顛倒,結果變號。<span class="myth">所以算完務必檢查:<b>放熱反應應該得到負值</b>。若算甲烷燃燒卻得到正的 890 kJ,不必檢查過程就知道順序寫反了。</span></div><div class="row"><span class="ans">3. 能量的計算基準不同。</span> 彈卡計量總燃燒能，代謝能估算另考慮消化與排泄造成的能量損失，包含蛋白質代謝後的含氮產物。</div></div>
 </section>
 
 <!-- 49 -->
 <section class="slide hookback">
-  <h2>回到本週的錨點 <span class="en">Anchor Answered</span></h2>
-  <div class="recall"><b>第 8 週開場問的是:</b>營養標示上的熱量,究竟是把食物拿去燒量出來的,還是算出來的?</div>
-  <div class="ansbox">
-    <h3>用這一週的化學回答</h3>
-    <ul>
-    <li><b>是算出來的。</b>彈卡計量的是<b>燃燒熱</b>(蛋白質 5.65、脂肪 9.4、醣 4.1 kcal/g);標示用的是 <b>Atwater 代謝能係數 4 / 9 / 4</b>。</li>
-    <li>差在哪:人體<b>不是完全燃燒</b> —— 一部分養分沒被消化吸收,而且蛋白質的氮以尿素排出,那段能量人體拿不到,彈卡計卻算進去了。</li>
-    <li>所以蛋白質從 5.65 掉到 4,落差最大的正是含氮的那一項。</li>
-    <li>廠商不必每包去燒:先分析出蛋白質、脂肪、醣的<b>含量</b>,再乘以 Atwater 係數相加即可。</li>
-    </ul>
-  </div>
-  <div class="lens"><span class="lt">這個情境幫你理解的化學是</span>焓是<b>狀態函數</b>,只看起點與終點 —— 所以「食物完全氧化成 CO<sub>2</sub> 與 H<sub>2</sub>O」的總能量,在彈卡計裡和在人體裡是一樣的。Hess 定律讓你<b>算出沒做過的實驗</b>,這正是營養標示能用計算取代量測的理由。</div>
-  <div class="nextup"><b>接下來在哪裡會再用到:</b><span class="course">營養學</span>能量代謝與 Atwater 係數　<span class="course">生物化學</span>ATP(三磷酸腺苷,adenosine triphosphate)產率與代謝路徑</div>
+<h2>回到餅乾　250 大卡和 274 大卡，哪個合理？ <span class="en">檢查當初的理由</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w08-02-hess/player.html?clip=6-7">✎ 手寫動畫 · 脂肪的熱量</button><button type="button" class="try" data-task="52">獨立練習 · 同熱量食物</button></div><div class="recall" id="first-vote">回想你的預測。醣類 30 g、蛋白質 10 g、脂肪 10 g。</div><div id="why-back" class="noprint" hidden></div><div class="box def">甲用 4、4、9 計算，乙用 4.1、5.65、9.4 估算完全燃燒能。各算一次，說明兩個數值的用途。這會違反 Hess 定律嗎？</div><div class="sol" style="font-size:21px;line-height:1.46">甲為 120 ＋ 40 ＋ 90 ＝ <b>250 kcal</b>。乙為 123 ＋ 56.5 ＋ 94 ＝ <b>273.5 kcal</b>，是燃燒能估值。<br>乙較大。人體未必吸收全部成分，含氮產物也會排出。比較的過程和最終產物不同，不能直接用 Hess 定律要求這兩個數值相等。</div>
 </section>
 
 <!-- 50 -->
 <section class="slide">
-  <h2>本週重點總結 <span class="en">Summary</span></h2>
-  <ul>
-    <li><b>能量與符號:</b>以系統為準,放熱 q、ΔH &lt; 0;吸熱 q、ΔH &gt; 0</li>
-    <li><b>熱量計算:</b>q = mcΔT;熱平衡時 q<sub>放</sub> = −q<sub>吸</sub>;水的比熱 4.184 J/g·°C 特別大</li>
-    <li><b>量熱法:</b>咖啡杯(恆壓,q<sub>p</sub> = ΔH)vs 彈卡計(恆容,q = −C<sub>cal</sub>ΔT)</li>
-    <li><b>熱化學方程式:</b>係數對應莫耳數、狀態必標、反寫變號、乘倍同乘</li>
-    <li><b>Hess 定律:</b>ΔH 與路徑無關,可疊加方程式求未知反應熱</li>
-    <li><b>標準生成焓:</b>ΔH°<sub>rxn</sub> = Σn ΔH°<sub>f</sub>(生成物) − Σm ΔH°<sub>f</sub>(反應物);元素標準態為 0</li>
-  </ul>
+<h2>每行算式都能回答一個問題 <span class="en">Summary</span></h2><table><tr><th>先核對</th><th>再列式或解釋</th></tr><tr><td>哪一部分升溫？</td><td>q ＝ mcΔT，若已知總熱容量則用 CΔT。</td></tr><tr><td>誰把熱傳給誰？</td><td>忽略散熱，反應的 q 與外界合計的 q 互為相反數。</td></tr><tr><td>只有壓容功時</td><td>恆壓 qₚ ＝ ΔH，恆容 qᵥ ＝ ΔU。</td></tr><tr><td>怎麼得到目標反應？</td><td>反向變號，倍率同步。消去前確認化學式和物態。</td></tr><tr><td>已知標準生成焓</td><td>各乘係數後，用生成物總和減反應物總和。</td></tr></table><div class="box key">同樣標 kcal，先說明是總燃燒能或代謝能，再比較大小。</div>
 </section>
 
 <!-- 51 -->
@@ -941,25 +952,118 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 52 -->
 <section class="slide">
-  <h2>課後練習與下週預告 <span class="en">Homework &amp; Preview</span></h2>
-  <h3>課後練習(OpenStax Chemistry 2e, Ch.5)</h3>
-  <ul>
-    <li>q = mcΔT 與熱平衡:5.1–5.2 節相關題(必做)</li>
-    <li>量熱法與熱化學方程式:5.2–5.3 節相關題(必做)</li>
-    <li>Hess 定律與 ΔH°<sub>f</sub>:5.3 節相關題(必做)</li>
-  </ul>
-  <h3>下週預告:化學鍵、官能基與分子結構</h3>
-  <ul>
-    <li>離子鍵、共價鍵與電負度;Lewis 結構</li>
-    <li>價鍵理論與混成軌域;官能基與分子的命運</li>
-  </ul>
-  <p class="small center" style="margin-top:20px">操作提示:← → 或空白鍵翻頁|Home/End 跳至首末頁|Ctrl+P 可列印成講義</p>
-</section>
-<!-- HANDWRITE:BEGIN --><section class="slide handwrite-slide" id="handwrite"><h2>手寫動畫：先想，再核對</h2><p>題目會自動停下；準備好再按「繼續」。</p><div class="handwrite-cards"><a class="handwrite-chapter" href="handwrite/w08-01-heat/player.html">1．熱量、系統與正負號</a><a class="handwrite-chapter" href="handwrite/w08-02-hess/player.html">2．Hess定律與食品熱量</a></div><p><a href="handwrite/w08.html">本主題動畫目錄 →</a>　<a href="handwrite/index.html">全部動畫</a></p></section><!-- HANDWRITE:END --></div></div>
+<h2>離堂前　從一杯水到一份點心 <span class="en">獨立作答與延後練習</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="55">離堂題 · 先寫初答</button><button type="button" class="try" data-task="later">下次上課 · 換題再測</button></div><div class="box def"><b>先寫再核對</b>　把水吸收的熱量、反應的熱量和標示估算分三行寫。每行都寫出對象與單位。</div><div class="box exbox"><b>課後練習</b>　完成 OpenStax Chemistry 2e 第 5 章的熱平衡、量熱、Hess 定律及標準生成焓練習。各挑一題，寫出驗算理由。</div><p>期中複習時，請找一題曾經弄反符號或單位的題目，換一組數據再算。</p>
+<div class="paper-exit"><b>離堂題　</b>反應使 100.0 g 水升溫 5.00 °C，c ＝ 4.184 J/(g·°C)，杯子另吸收 0.108 kJ，無散熱。求水和反應的 q。另有一份點心含醣 20 g、蛋白質 5 g、脂肪 4 g。用 4、4、9 估算 kcal，並解釋為何不能直接當成總燃燒能。<br><b>延後練習　</b>反應使 200.0 g 水降溫 2.00 °C，c ＝ 4.184 J/(g·°C)。杯子另放出 0.126 kJ，無其他熱交換。求水與反應的 q。另有一份優格含醣 12 g、蛋白質 8 g、脂肪 3 g。用 4、4、9 估算 kcal，能當作彈卡計實測值嗎？</div></section>
+<!-- HANDWRITE:BEGIN --><section class="slide handwrite-slide" id="handwrite"><h2>手寫動畫：先想，再核對</h2><p>先作答，再按「看板書」跟寫。題目結束會暫停，想好理由後按「核對答案」。</p><div class="handwrite-cards"><a class="handwrite-chapter" href="handwrite/w08-01-heat/player.html">1．熱量、系統與正負號</a><a class="handwrite-chapter" href="handwrite/w08-02-hess/player.html">2．Hess定律與食品熱量</a></div><p><a href="handwrite/w08.html">本主題動畫目錄 →</a>　<a href="handwrite/index.html">全部動畫</a></p></section><!-- HANDWRITE:END --></div></div>
+<dialog id="study" aria-labelledby="study-title"><header><h2 id="study-title"></h2><button type="button" id="close-study">回投影片 ×</button></header><div id="activity"></div></dialog>
 <script>
 const slides=[...document.querySelectorAll('.slide')];
 const DECK_INFO='普通化學|第 8 週:熱化學';
 let cur=0;
+const study=document.getElementById('study'),activity=document.getElementById('activity');
+const tasks={"8": ["哪一個系統", "一杯熱湯把 1.2 kJ 傳給碗，忽略其他熱交換。分別寫出湯和碗的 q。", "湯的 q ＝ −1.2 kJ，碗的 q ＝ ＋1.2 kJ。兩者合計為零。"], "9": ["溫度下降", "溶解後杯中溶液降溫，忽略容器與室內熱交換。溶解過程的 q 如何判斷？", "溶液降溫，溶液的 q 為負。溶解過程吸熱，q 為正。"], "11": ["大卡換算", "點心 120 kcal 相當於多少 kJ？若把它看成 120 cal，會差幾倍？", "120 × 4.184 ≈ 502 kJ。看成 cal 會讓答案只有正確值的千分之一。"], "14": ["熱容量", "甲有 100 g 水，乙有 300 g 水，溫度相同。比較比熱和熱容量。", "同條件下比熱相同。C ＝ mc，所以乙的熱容量是甲的 3 倍。"], "17": ["選公式", "整套裝置的熱容量 3.50 kJ/°C，升溫 2.00 °C，總質量 800 g。求吸熱量。", "3.50 × 2.00 ＝ 7.00 kJ。整套熱容量已包含質量，不用再乘 800。"], "18": ["改成降溫", "100.0 g 水從 45.0 °C 降到 25.0 °C，c ＝ 4.184 J/(g·°C)，求水的 q。", "ΔT ＝ −20.0 °C。q ＝ 100.0 × 4.184 × (−20.0) J ≈ −8.37 kJ。"], "19": ["共同末溫", "同為 100 g 的水分別為 20 °C、60 °C，絕熱混合且忽略容器。末溫為何？若熱水較多呢？", "兩份水熱容量相同，末溫為 40 °C。若熱水較多，末溫更接近 60 °C，會高於 40 °C。"], "23": ["杯子的貢獻", "反應使水吸收 550 J、容器吸收 40 J，無其他熱交換。求反應的 q。", "q反應 ＝ −(550 ＋ 40) ＝ −590 J。若只計水會低估放熱量。"], "25": ["每莫耳", "恆壓且僅作壓容功。中和生成 0.0200 mol 水，溶液與杯共吸收 1.14 kJ，忽略散熱。每莫耳水的中和焓？", "反應熱為 −1.14 kJ。除以 0.0200 mol 得 −57.0 kJ/mol。"], "27": ["恆容讀值", "彈卡計總熱容量 8.00 kJ/°C，升溫 1.50 °C。忽略損失與其他功，反應 ΔU 是多少？", "量熱計吸收 12.0 kJ。體積固定，反應的 ΔU ＝ −12.0 kJ。"], "31": ["內能與焓", "某恆壓過程吸熱 12 kJ，系統向外作膨脹功 3 kJ，無其他功。求 ΔU 和 ΔH。", "q ＝ ＋12 kJ，w ＝ −3 kJ。ΔU ＝ 9 kJ，恆壓時 ΔH ＝ ＋12 kJ。"], "34": ["反向減半", "2 H₂(g) ＋ O₂(g) → 2 H₂O(l)，ΔH ＝ −571.6 kJ。逆向分解 1 mol 液態水的 ΔH？", "反向改為正值，再除以 2，得到 ＋285.8 kJ。"], "35": ["放熱量", "每燃燒 1 mol 甲烷生成液態水時 ΔH 為 −890.4 kJ。燃燒 0.250 mol 時的 ΔH 及放熱量各是多少？", "ΔH 約 −223 kJ，放出的能量大小約 223 kJ。"], "40": ["反推路徑", "甲到丙為 −125 kJ，乙到丙為 −40 kJ。條件和物態一致，甲到乙為何？", "甲到丙加上丙到乙，−125 ＋ 40 ＝ −85 kJ。注意第二段反向。"], "44": ["標準狀態", "在 25 °C、1 bar 下，O₂(g)、O₃(g)、石墨、鑽石中，哪兩項的標準生成焓按慣例為零？", "O₂(g) 和石墨。要看元素的參考態，不能只看是否為單質。"], "47": ["換物態", "H₂O(l)、H₂O(g) 的標準生成焓為 −285.8 和 −241.8 kJ/mol。1 mol 水由液態變為氣態的標準焓變？", "生成物減反應物，−241.8 − (−285.8) ＝ ＋44.0 kJ。水汽化吸熱。"], "49": ["等克替換", "一份配方以 5 g 可利用醣取代 5 g 脂肪，用 4 與 9 kcal/g 估算熱量改變。", "減少 5 × 9 ＝ 45 kcal，增加 5 × 4 ＝ 20 kcal。合計少 25 kcal。"], "52": ["同熱量食物", "甲有 9 g 蛋白質，乙有 4 g 脂肪。用 4、9 算兩者熱量，再用 5.65、9.4 比較總燃燒能估值。", "兩者皆為 36 kcal。燃燒能估值約為 50.9 與 37.6 kcal，標示相同仍可能有不同燃燒能。"], "55": ["離堂題", "反應使 100.0 g 水升溫 5.00 °C，c ＝ 4.184 J/(g·°C)，杯子另吸收 0.108 kJ，無散熱。求水和反應的 q。另有一份點心含醣 20 g、蛋白質 5 g、脂肪 4 g。用 4、4、9 估算 kcal，並解釋為何不能直接當成總燃燒能。", "① 水吸熱 100.0 × 4.184 × 5.00 ＝ 2092 J，約 ＋2.09 kJ。② 反應 q ＝ −(2.092 ＋ 0.108) ≈ −2.20 kJ。③ 80 ＋ 20 ＋ 36 ＝ 136 kcal。估算的是代謝能，消化及排泄會影響可利用能量。"], "later": ["換題再測", "反應使 200.0 g 水降溫 2.00 °C，c ＝ 4.184 J/(g·°C)。杯子另放出 0.126 kJ，無其他熱交換。求水與反應的 q。另有一份優格含醣 12 g、蛋白質 8 g、脂肪 3 g。用 4、4、9 估算 kcal，能當作彈卡計實測值嗎？", "① 水的 q ＝ 200.0 × 4.184 × (−2.00) J，約 −1.67 kJ。② 反應 q ＝ −(−1.6736 − 0.126) ≈ ＋1.80 kJ。③ 48 ＋ 32 ＋ 27 ＝ 107 kcal。這是用一般因子估算的代謝能，彈卡計量的是總燃燒能。"]};
+const notes=new Map();
+const assessment={"exit": "55", "name": "W08", "labels": ["水的溫差、熱量與單位", "杯子與反應的熱量及符號", "標示熱量與燃燒能的差異"]};
+const attempts=new Map();
+const reason=document.getElementById('reason'), reminder=document.getElementById('why-back');
+reason.oninput=()=>{
+  reminder.hidden=!reason.value.trim();
+  reminder.textContent='開場理由　'+reason.value.trim();
+};
+function openCheck(id){
+  const [title,question,solution]=tasks[id], labels=assessment.labels;
+  const record=attempts.get(id)||{fields:['','',''],saved:null,review:['','',''],edit:'',seen:false};
+  attempts.set(id,record);
+  document.getElementById('study-title').textContent=title+' · '+assessment.name;
+  activity.innerHTML='<form class="checkwork"><p class="problem"></p><div class="entry"></div><div class="actions"><button class="primary" type="submit">保留初答並核對</button><button class="paper" type="button">已寫在紙上</button></div><div class="tip" role="status"></div><section class="review" hidden><aside></aside><p>對照初答，逐項選擇。每項符合得 1 分。</p><div class="criteria"></div><output aria-live="polite"></output><label for="correction">訂正與理由</label><textarea id="correction" rows="2" placeholder="從第一個不同的步驟重寫。若都正確，寫出你的驗算方式。"></textarea><div class="actions"><button type="button" class="export">下載作答紀錄</button><button type="button" class="conceal">收起參考解答</button></div></section><small>只在這個頁面保留作答，重新整理就會清除。需要留存時，可下載文字檔。</small></form>';
+  const f=activity.querySelector('form'),q=sel=>f.querySelector(sel), key=q('aside');
+  q('.problem').textContent=question;
+  const fields=labels.map((text,k)=>{
+    const label=document.createElement('label'),field=document.createElement('textarea');
+    field.id='step-'+k;label.htmlFor=field.id;label.textContent=(k+1)+'　'+text;
+    field.value=record.fields[k];field.rows=1;field.oninput=()=>{record.fields[k]=field.value;};
+    q('.entry').append(label,field);return field;
+  });
+  function score(){
+    const first=record.review.indexOf('no'),done=record.review.filter(Boolean).length,points=record.review.filter(t=>t==='yes').length;
+    const text=done===3?'初答自評 '+points+' / 3':'已核對 '+done+' / 3';
+    q('output').textContent=text+(first>=0?'。請從「'+labels[first]+'」開始訂正。':done===3?'。請另寫一種驗算方式。':'');
+  }
+  labels.forEach((text,i)=>{
+    const row=document.createElement('div'),label=document.createElement('label'),opt=document.createElement('select');
+    label.textContent=text;label.htmlFor=opt.id='criterion-'+i;
+    opt.add(new Option('尚未核對',''));opt.add(new Option('符合','yes'));opt.add(new Option('需要訂正','no'));
+    opt.value=record.review[i];opt.onchange=()=>{record.review[i]=opt.value;score();};
+    row.append(label,opt);q('.criteria').append(row);
+  });
+  q('#correction').value=record.edit;q('#correction').oninput=e=>record.edit=e.target.value;
+  function reveal(scroll){
+    record.seen=true;key.textContent=solution;q('.review').hidden=false;
+    fields.forEach(v=>v.readOnly=true);q('.actions').hidden=true;
+    q('.tip').textContent=record.paper?'初答記在紙上。請依原稿核對。':'上方已保留初答。請在下方訂正。';
+    score();if(scroll)q('.tip').scrollIntoView({block:'start'});
+  }
+  f.onsubmit=e=>{
+    e.preventDefault();
+    const blank=fields.find(v=>!v.value.trim());
+    if(blank){q('.tip').textContent='請寫完三項初答。若已寫在紙上，請按「已寫在紙上」。';blank.focus();return;}
+    record.saved=record.fields.slice();reveal(true);
+  };
+  q('.paper').onclick=()=>{record.paper=true;record.saved=record.fields.slice();reveal(true);};
+  q('.conceal').onclick=e=>{key.hidden=!key.hidden;e.target.textContent=key.hidden?'再看參考解答':'收起參考解答';};
+  q('.export').onclick=()=>{
+    const lines=[assessment.name+'　'+title,question,'','開場選擇　'+(document.querySelector('#opening .sel')?.textContent||'未選擇'),'開場理由　'+(reason.value.trim()||'未填寫'),'',record.paper?'初答另記於紙上':'初答'];
+    labels.forEach((name,i)=>lines.push(name+'　'+record.saved[i]+'　'+({yes:'符合',no:'需要訂正'}[record.review[i]]||'尚未核對')));
+    lines.push(q('output').textContent,'訂正與理由',record.edit,'','參考解答',solution);
+    const link=document.createElement('a');
+    link.download=assessment.name+'-'+title+'.txt';
+    link.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+  };
+  if(record.seen)reveal(false);
+}
+function openTask(id){
+  if(id===assessment.exit||id==='later'){openCheck(id);return;}
+  const [title,question,answer]=tasks[id];
+  document.getElementById('study-title').textContent='獨立練習 · '+title;
+  activity.innerHTML='<form><p></p><label for="attempt">寫下答案與理由（僅留在本頁，重新整理即清除）</label><textarea id="attempt" rows="3"></textarea><div class="actions"><button class="primary" type="submit">核對答案</button><button type="button" class="retry">重新作答</button></div><aside hidden></aside></form>';
+  const form=activity.querySelector('form'),field=form.querySelector('textarea'),key=form.querySelector('aside'),toggle=form.querySelector('.primary');
+  form.querySelector('p').textContent=question;
+  field.value=notes.get(id)||'';
+  field.oninput=()=>notes.set(id,field.value);
+  form.onsubmit=e=>{
+    e.preventDefault();key.hidden=!key.hidden;
+    key.textContent=key.hidden?'':answer;
+    toggle.textContent=key.hidden?'核對答案':'收起解答';
+    if(!key.hidden)key.scrollIntoView({block:'nearest'});
+  };
+  form.querySelector('.retry').onclick=()=>{notes.delete(id);openTask(id);activity.querySelector('textarea').focus();};
+}
+document.querySelectorAll('.learn-tools button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('video').forEach(v=>v.pause());
+  study.classList.toggle('movie',!!b.dataset.film);
+  if(b.dataset.film){
+    const frame=document.createElement('iframe');
+    frame.title=b.textContent;frame.src=b.dataset.film;
+    document.getElementById('study-title').textContent=frame.title;
+    activity.replaceChildren(frame);
+  }else openTask(b.dataset.task);
+  study.showModal();study.scrollTop=0;
+});
+document.getElementById('close-study').onclick=()=>study.close();
+study.onclose=()=>{
+  activity.replaceChildren();
+  if(!document.body.classList.contains('scroll') && document.activeElement.matches('.learn-tools button')) document.activeElement.blur();
+};
+addEventListener('message',e=>{if(e.data==='close-w08-clip'&&e.source===activity.querySelector('iframe')?.contentWindow)study.close();});
+const opening=document.getElementById('opening'),recall=document.getElementById('first-vote');
+const intro=recall.textContent.split('。').slice(1).join('。');
+opening.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  opening.querySelectorAll('button').forEach(v=>{v.classList.toggle('sel',v===b);v.setAttribute('aria-pressed',v===b);});
+  opening.querySelector('b').textContent='已選「'+b.textContent+'」。請寫下理由，稍後再對照。';
+  recall.textContent='你預測「'+b.textContent+'」。'+intro;
+});
 slides.forEach((s,i)=>{
   const f=document.createElement('div');f.className='foot';
   f.innerHTML='<span>'+DECK_INFO+'</span><span>'+(i+1)+' / '+slides.length+'</span>';
@@ -969,14 +1073,28 @@ slides.forEach(s=>{
   const sol=s.querySelector('.sol');
   if(!sol)return;
   const hint=document.createElement('div');hint.className='sol-hint';
+  hint.tabIndex=0;hint.setAttribute('role','button');
+  hint.setAttribute('aria-label','切換解答');
+  hint.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();s.classList.toggle('reveal');}});
+  hint.addEventListener('click',e=>{if(!document.body.classList.contains('scroll')){e.stopPropagation();s.classList.toggle('reveal');}});
   hint.innerHTML='<span class="kbd">空白鍵</span><span>先自己想／算，準備好再顯示解答</span>';
   sol.insertAdjacentElement('beforebegin',hint);
 });
+function slideHash(index){return slides[index].id||String(index+1);}
+function slideIndexFromHash(){
+  const hash=location.hash.slice(1);
+  const index=slides.findIndex(slide=>slide.id&&slide.id===hash);
+  return index>=0?index:Math.max(0,Math.min(slides.length-1,(parseInt(hash,10)||1)-1));
+}
 function show(n){
-  cur=Math.max(0,Math.min(slides.length-1,n));
-  slides.forEach((s,i)=>{if(i!==cur)s.querySelectorAll('video').forEach(v=>v.pause());s.classList.toggle('active',i===cur);s.classList.remove('reveal');});
+  const nextIndex=Math.max(0,Math.min(slides.length-1,n));
+  if(!document.body.classList.contains('scroll')&&nextIndex!==cur){
+    slides[cur].querySelectorAll('video').forEach(video=>video.pause());
+  }
+  cur=nextIndex;
+  slides.forEach((s,i)=>{s.classList.toggle('active',i===cur);s.classList.remove('reveal');});
   document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
-  location.hash=cur+1;
+  location.hash=slideHash(cur);
   if(document.body.classList.contains('scroll'))slides[cur].scrollIntoView({block:'start'});
 }
 function next(){
@@ -996,27 +1114,30 @@ function fit(){
 }
 addEventListener('resize',fit);
 addEventListener('keydown',e=>{
-  if(e.target.closest('video,a,button,input,select,textarea'))return;
-  if(document.body.classList.contains('scroll'))return;
+  if(document.body.classList.contains('scroll')||study.open||document.querySelector("#lesson-video-dialog[open]")||e.target.closest?.('video,textarea,input,select'))return;
+  if(e.target.closest?.('button,a')&&[' ','Enter'].includes(e.key))return;
   if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();next();}
   else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();prev();}
   else if(e.key==='Home')show(0);
   else if(e.key==='End')show(slides.length-1);
 });
 addEventListener('click',e=>{
-  if(document.body.classList.contains('scroll')||e.target.closest('a,#mtb,video,button,input,select,textarea'))return;
+  if(document.body.classList.contains('scroll')||e.target.closest('a,#mtb,video,button,dialog,textarea,input,select')||study.open)return;
   (e.clientX>innerWidth/3)?next():prev();
 });
 let tx=null;
-addEventListener('touchstart',e=>{tx=e.target.closest('video,a,button,input,select,textarea')?null:e.touches[0].clientX;});
+addEventListener('touchstart',e=>tx=e.target.closest('video,dialog,button,input,textarea')?null:e.touches[0].clientX);
 addEventListener('touchend',e=>{
-  if(e.target.closest('video,a,button,input,select,textarea')){tx=null;return;}
   if(document.body.classList.contains('scroll')){tx=null;return;}
   if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;
   if(dx<-40)next();else if(dx>40)prev();tx=null;
 });
 fit();
-show(parseInt(location.hash.slice(1))-1||0);
+show(slideIndexFromHash());
+addEventListener('hashchange',()=>{
+  const index=slideIndexFromHash();
+  if(index!==cur || document.body.classList.contains('scroll'))show(index);
+});
 </script>
 <script id="lab-js">
 (function(){
@@ -1041,6 +1162,46 @@ show(parseInt(location.hash.slice(1))-1||0);
     l.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>b.blur()));
     l.querySelectorAll('input[type=range]').forEach(r=>r.addEventListener('pointerup',()=>r.blur()));
   });
+function predict(root,answer,labels,why){
+ const row=root.querySelector('.vote'),msg=row.querySelector('b'),btns=[...row.querySelectorAll('button')];
+ function refresh(pick){
+   const pending=pick===undefined;
+   root.dataset.pending=pending?'yes':'no';
+   if(pending)root.closest('.slide').classList.remove('reveal');
+   btns.forEach((b,i)=>{b.textContent=labels()[i];b.setAttribute('aria-pressed',i===pick);b.classList.toggle('sel',i===pick);});
+   const ok=pick===answer();
+   msg.className=pending?'':ok?'hit':'miss';
+   msg.textContent=pending?'選擇後核對。':(ok?'答對了。':'再比一次。')+why();
+ }
+ btns.forEach((b,i)=>b.onclick=()=>refresh(i));
+ refresh();
+ return ()=>refresh();
+}
+(function(){
+ const track=document.querySelector('[data-caption]'), video=track.parentElement, label=$('cue');
+ track.src=location.protocol==='file:'?URL.createObjectURL(new Blob(["WEBVTT\n\n1\n00:00:00.000 --> 00:00:05.280\n營養標示上的大卡，不一定是把那一包食品直接燒掉量出來的。\n\n2\n00:00:05.280 --> 00:00:13.600\n量熱時，水的質量、比熱和溫度變化，可以用 q 等於 m c delta T 連到吸收的熱量。\n\n3\n00:00:13.600 --> 00:00:18.960\n若只計算水的吸熱，還不能忘記量熱計本身也可能吸熱。\n\n4\n00:00:18.960 --> 00:00:25.520\n彈卡計在恆容條件下讓樣品完全燃燒，測到的是燃燒的能量變化。\n\n5\n00:00:25.520 --> 00:00:33.120\n營養標示常使用蛋白質、脂肪和醣類的 Atwater 因子，估算人體可利用的能量。\n\n6\n00:00:33.120 --> 00:00:40.720\n蛋白質在人體代謝後會留下含氮廢物，所以可利用能量不等於完全燃燒的能量。\n\n7\n00:00:40.720 --> 00:00:46.560\n食品的大卡是千卡，不是小卡，換算單位時要特別小心。\n\n8\n00:00:46.560 --> 00:00:54.080\n結論是：比較熱量數字前，先確認系統、單位，以及它是量到的還是估算的。\n"],{type:'text/vtt'})):track.dataset.caption;
+ track.track.mode='hidden';
+ const [at,restart,question]=[25.31, 5.28, "人體能利用全部燃燒能嗎？"];
+ let held=false;
+ function hold(){held=true;video.pause();video.currentTime=at;label.textContent=question+'　按播放鍵核對。';}
+ let frame;
+ function monitor(){
+   cancelAnimationFrame(frame);
+   if(video.paused)return;
+   if(video.currentTime<at-.35)held=false;
+   if(!held&&video.currentTime>=at&&video.currentTime<at+1.5){hold();return;}
+   if(video.currentTime<at)frame=requestAnimationFrame(monitor);
+ }
+ video.addEventListener('seeked',monitor);
+ video.addEventListener('play',()=>{label.textContent='播放中，隨時可重看或跳回思考題。';monitor();});
+ $('hold').onclick=hold;
+ $('review').onclick=()=>{held=false;video.currentTime=restart;video.play().catch(()=>video.focus());};
+ const choices=[...$('decision').querySelectorAll('button')];
+ choices.forEach(b=>b.onclick=()=>{
+   choices.forEach(c=>{c.setAttribute('aria-pressed',c===b);c.classList.toggle('sel',c===b)});
+   $('response').textContent=b.dataset.hint;
+ });
+})();
 /* w8lab1 */
 (function(){
   const root=$('w8lab1');if(!root)return;
@@ -1051,7 +1212,7 @@ show(parseInt(location.hash.slice(1))-1||0);
   const BASE=300,H=220,CMAX=1800,TMAX=35,W=62,X=[70,160,290,380];
   const bar=(cx,h)=>'M'+(cx-W/2)+','+BASE+'h'+W+'v'+(-h)+'h'+(-W)+'Z';
   const f3=x=>x>=100?x.toFixed(0):x>=10?x.toFixed(1):x.toFixed(2);
-  let k='fe',shown=null;
+  let k='fe';
   function draw(o){
     g.innerHTML='';
     const ch=[o.Cw/CMAX*H,o.Cm/CMAX*H],th=[o.Tw/TMAX*H,o.Tm/TMAX*H],col=['#1a5276','#a04c08'];
@@ -1067,7 +1228,7 @@ show(parseInt(location.hash.slice(1))-1||0);
       if(b)el('text',{x:x,y:BASE+44,fill:'#5a6a6b'},g).textContent=b;
     });
   }
-  function render(anim){
+  function render(){
     const [nm,c]=MAT[k],m=+sm.value,q=+sq.value,Cw=MW*CW,Cm=m*c,o={nm,c,m,q,Cw,Cm,Tw:q/Cw,Tm:q/Cm};
     hd.textContent='兩者各吸收 q = '+q+' J';
     $('w8lab1-mv').textContent=m+' g';$('w8lab1-qv').textContent=q+' J';
@@ -1078,17 +1239,18 @@ show(parseInt(location.hash.slice(1))-1||0);
     else if(r>1)h='→ <span class="hl M">'+nm+'升得多</span>:是水的 '+r.toFixed(2)+' 倍';
     else h='→ <span class="hl M">水升得多</span>:'+nm+'只升到水的 '+r.toFixed(2)+' 倍';
     $('w8lab1-l3').innerHTML=h;
-    const from=shown;shown=o;
-    if(anim&&from)tw(450,t=>{const L=key=>from[key]+(o[key]-from[key])*t;draw(Object.assign({},o,{Cm:L('Cm'),Tw:L('Tw'),Tm:L('Tm')}));});
-    else draw(o);
+    draw(o);
   }
   sm.addEventListener('input',()=>render(false));sq.addEventListener('input',()=>render(false));
   root.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{
     if(b.dataset.k===k)return;k=b.dataset.k;
     root.querySelectorAll('[data-k]').forEach(o=>o.classList.toggle('sel',o===b));
-    render(true);
+    render();
   }));
-  render(false);
+  const reset=predict(root,()=>Math.abs(MW*CW/(+sm.value*MAT[k][1])-1)<0.005?2:+sm.value*MAT[k][1]>MW*CW?0:1,()=>['水',MAT[k][0],'很接近'],()=>Math.abs(MW*CW/(+sm.value*MAT[k][1])-1)<0.005?'兩者熱容量接近。':'熱容量小，升溫較多。');
+  root.addEventListener('input',e=>{if(e.target.matches('input'))reset();});
+  root.addEventListener('click',e=>{if(e.target.closest('.labrow button'))reset();});
+  render();
 })();
 /* w8lab2 */
 (function(){
@@ -1100,7 +1262,7 @@ show(parseInt(location.hash.slice(1))-1||0);
   const BASE=350,SC=250/600,W=96,XL=130,XB=290;
   const r100=x=>Math.floor((x+50)/100);           /* 0.01 kcal → 整數 kcal,四捨五入 */
   const d1=x=>(Math.floor((x+5)/10)/10).toFixed(1); /* 0.01 kcal → 一位小數 */
-  let shown=null;
+
   function draw(v,gap){
     g.innerHTML='';
     [[XL,0],[XB,1]].forEach(([cx,bomb])=>{
@@ -1116,8 +1278,12 @@ show(parseInt(location.hash.slice(1))-1||0);
       el('text',{x:cx,y:y-8,fill:'#2c3e50','font-weight':700},g).textContent=(bomb?r100(Math.round(tot*100)):Math.round(tot))+' kcal'+(bomb&&gap?'(+'+gap+')':'');
     });
   }
-  function render(anim){
+  function render(){
     const v={c:+S.c.value,p:+S.p.value,f:+S.f.value};
+    root.querySelectorAll('[data-x]').forEach(b=>{
+      const current=Object.keys(v).every(k=>v[k]===PRE[b.dataset.x][k]);
+      b.classList.toggle('sel',current);b.setAttribute('aria-pressed',current);
+    });
     N.forEach(([k])=>{$('w8lab2-'+k+'v').textContent=v[k]+' g';});
     const part=N.map(([k,nm,a])=>v[k]*a),lab=part[0]+part[1]+part[2];
     const g100=N.reduce((s,[k,nm,a,b])=>s+v[k]*b,0),gross=r100(g100);
@@ -1128,19 +1294,20 @@ show(parseInt(location.hash.slice(1))-1||0);
       const mx=Math.max(...part),who=N.filter((n,i)=>part[i]===mx).map(n=>n[1]);
       h='→ 最大的一塊:<span class="hl M">'+who.join('與')+' '+mx+' kcal</span>('+(who.length>1?'各 ':'')+Math.round(100*mx/lab)+'%'+')';
     }
-    $('w8lab2-l2').innerHTML=h;
+    $('w8lab2-l2').innerHTML=h+'<br>總燃燒能估值約 '+gross+' kcal';
     const d=gross-lab;
-    const from=shown;shown=v;
-    if(anim&&from)tw(450,t=>{const L=k=>from[k]+(v[k]-from[k])*t;draw({c:L('c'),p:L('p'),f:L('f')},0);},()=>draw(v,d));
-    else draw(v,d);
+    draw(v,d);
   }
   N.forEach(([k])=>S[k].addEventListener('input',()=>render(false)));
-  const PRE={a:{c:10,p:30,f:2},b:{c:10,p:3,f:14}};
+  const PRE={cookie:{c:30,p:10,f:10},a:{c:10,p:30,f:2},b:{c:10,p:3,f:14}};
   root.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>{
     const p=PRE[b.dataset.x];N.forEach(([k])=>{S[k].value=p[k];});
-    render(true);
+    render();
   }));
-  render(false);
+  const reset=predict(root,()=>+S.p.value*4>+S.f.value*9?0:+S.p.value*4<+S.f.value*9?1:2,()=>['蛋白質','脂肪','相同'],()=>'分別乘 4 和 9。');
+  root.addEventListener('input',e=>{if(e.target.matches('input'))reset();});
+  root.addEventListener('click',e=>{if(e.target.closest('.labrow button'))reset();});
+  render();
 })();
 })();
 </script>

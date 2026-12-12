@@ -231,7 +231,73 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 @media (max-width:600px){body.scroll #deck{zoom:.8;padding:6px}body.scroll .slide{padding:18px 16px 44px}}
 @media print{#mtb{display:none!important}body{padding-top:0!important}}
 </style>
-</head>
+<style id="w07-learning">
+.learn-tools{display:flex;gap:9px;flex-wrap:wrap;position:absolute;top:13px;left:72px}
+.learn-tools button,#study button{line-height:1.35;font-family:inherit;font-size:17px;font-weight:600;cursor:pointer;border-radius:7px;padding:6px 13px;border:1px solid #286684;background:#edf6fb;color:#164866}
+.learn-tools .watch,#study .primary{background:#105a50;color:white;border-color:#105a50}
+.learn-tools button:hover,#study button:hover{box-shadow:0 0 0 2px #dc942c}
+body.scroll .learn-tools{position:static;margin:0 0 12px}
+body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
+.vote{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:18px;color:#164866}
+.vote .lbtn{margin:2px 0}.vote b{font-weight:400}
+#study{margin:auto;width:min(770px,96vw);max-width:98vw;max-height:96dvh;border:0;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 18px 70px #0c2b4355}
+#study::backdrop{background:#071d33c9}
+#study.movie{width:min(1240px,98vw);background:#f0eee8}
+#study header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--primary-dark);color:white}
+#study h2{font-size:clamp(17px,2vw,23px)}#study header button{flex:none;font-size:15px;padding:6px 11px}
+#study iframe{display:block;width:100%;height:min(calc(96dvh - 60px),calc(55vw + 225px));border:none}
+#study form{padding:clamp(16px,3vw,30px);line-height:1.6;font-size:clamp(18px,2vw,23px)}
+#study label{display:block;margin:14px 0 6px;color:#165846;font-size:17px;font-weight:bold}
+#study textarea{padding:10px;font:inherit;font-size:18px;width:100%;border:1px solid #7693a3;border-radius:6px}
+#study aside{background:#e8f8f5;border-left:5px solid #0e6655;margin-top:14px;padding:12px;font-size:19px}
+#study .actions{margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}
+
+@media screen{
+ .lab[data-pending="yes"] :is(.labread,.bars,.solid,.conc,.err,.col,.fliq,.drop){visibility:hidden}
+ .lab[data-pending="yes"] .bulb{fill:white;stroke:#5a6a6b}
+ .lab .vote{margin:6px 0;font-size:17px}.vote .lbtn{padding:5px 10px}.lab .vote b{font-size:17px}.vote button:focus-visible{outline:3px solid #b35410}.slide .qbar{line-height:1.32}
+ .vote b.miss{color:#944011}
+ .vote b.hit{color:#075c48}
+}
+@media print{#study{display:none!important}}
+</style>
+<style>
+#response{font-size:20px;line-height:1.4;margin:8px 0;color:#20506d}
+.animation-notes p{line-height:1.5}
+.animation-notes .vote{margin:6px 0}
+.labfig{position:relative}
+@media screen{
+.lab[data-pending=yes] .labfig:after{content:"選好答案，再看圖驗算";display:block;position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);background:#eff7fc;border:1px dashed #376e8b;border-radius:6px;font-size:18px;color:#174963;padding:12px;white-space:nowrap}
+.lab[data-pending=yes] .labread{height:55px;overflow:hidden}
+.lab .labread{line-height:1.35;font-size:19px;padding:7px 12px;margin:6px 0}
+.lab .vote b{font-size:16px}
+.lab .labrow{margin:6px 0}
+.lab .sol{font-size:18px!important;margin-top:6px;line-height:1.34!important}
+#decision button{font-size:19px}
+body.scroll .lab .labread{font-size:16px}
+}
+</style><style>
+.paper-exit{display:none}
+.reason-row{display:flex;gap:12px;align-items:center;margin-top:9px;font-size:18px;color:#105a50}
+.reason-row label{flex-shrink:0;font-weight:bold}
+.reason-row input{font:inherit;flex:1;min-width:0;padding:8px 12px;border:1px solid #5d8698;border-radius:6px}
+#why-back{font-size:19px;line-height:1.38;overflow-wrap:anywhere;margin:4px 0;color:#165846}
+#study .checkwork{font-size:19px;line-height:1.48}
+#study .checkwork label{margin:7px 0 4px}
+#study .checkwork textarea{display:block;padding:8px 10px;min-height:43px;resize:vertical}
+#study .checkwork textarea:read-only{background:#f2f6f8;color:#223b50}
+#study .checkwork [hidden]{display:none!important}
+#study .checkwork .tip,#study .checkwork output{display:block;color:#8a400e;font-size:17px;margin:10px 0}
+#study .checkwork .criteria>div{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid #d1e1e4}
+#study .checkwork select{font:inherit;font-size:17px;background:white;color:#174567;padding:6px;border:1px solid #7898a6;border-radius:5px}
+#study .checkwork small{font-size:15px;display:block;margin-top:12px;color:#476179}
+#study .review aside{margin:6px 0 16px}
+#study .checkwork .review{margin-bottom:10px}
+#study .checkwork .actions button{min-height:40px}
+body.scroll .reason-row{flex-flow:column;align-items:stretch}
+@media(max-width:560px){#study .checkwork{font-size:17px}#study .checkwork label{font-size:16px}#study .checkwork textarea{font-size:16px}#study .checkwork select{max-width:43%}#study .checkwork .actions{gap:5px}}
+@media print{.paper-exit{display:block;font-size:17px;line-height:1.35;margin-top:13px;border-top:2px solid #157368;padding-top:8px}}
+</style></head>
 <body>
 <div id="bar"></div>
 <div id="stage"><div id="deck">
@@ -247,29 +313,13 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 2 -->
 <section class="slide">
-  <h2>本週學習目標 <span class="en">Learning Objectives</span></h2>
-  <ul>
-    <li>完成溶液中的化學計量計算,並熟練<b>滴定</b>的計算步驟</li>
-    <li>區分<b>當量點</b>與<b>終點</b>,說明指示劑選擇的原則</li>
-    <li>理解<b>一級標準品</b>與標定,並解釋標準液濃度為何是 0.1020 M 這種數字</li>
-    <li>會計算<b>酸價 AV</b> 與<b>過氧化價 PV</b>,並說明它們各自量的是什麼</li>
-    <li>看懂<b>碘量法</b>的三種用法,能算果汁的維生素 C 與油的過氧化價</li>
-    <li>了解<b>重量分析</b>的原理與它對「秤到的固體必須純」的依賴</li>
-    <li>能判斷一個定量結果<b>可不可信</b>,而不只是算出數字</li>
-  </ul>
-<div class="box key"><span class="tag">本週重點</span>定量分析真正的問題不是「算不算得出來」,而是<b>「這個數字量到的是什麼」</b>。</div>
+<h2>本週要能解釋的三個問題 <span class="en">Learning objectives</span></h2><div class="box def"><b>體積怎麼變成濃度？</b>　從滴定管讀數算出莫耳數，用反應係數求樣品的量，再以取樣體積求濃度。解釋終點和當量點的差別。</div><div class="box exbox"><b>這個數字可信嗎？</b>　用一級標準品標定 NaOH。從空白、回收率及重量分析的沉澱純度判斷誤差方向。</div><div class="box key"><b>同一瓶油能下什麼結論？</b>　計算酸價與過氧化價，比較兩者反映的化學變化。再以果汁的維生素 C 為例，解釋干擾物的影響。</div>
 </section>
 
 <!-- 3 -->
 <section class="slide hook">
-  <h2>第 7 週·食品營養錨點：一瓶開過三個月的油，「壞了」沒有？ <span class="en">Anchor Question</span></h2>
-  <div class="bigq"><span class="qmark">?</span>同一瓶沙拉油，開封三個月後聞起來有點怪。食品廠<b>怎麼用一次滴定</b>把「有沒有壞」變成一個數字？</div>
-  <div class="hookcols">
-    <div class="hk-now"><h3>這一週要用到的化學</h3><ul><li>莫耳比與化學計量</li><li>限量試劑與百分產率</li><li>滴定的原理與計算</li><li>當量點 vs 終點</li></ul></div>
-    <div class="hk-next"><h3>之後在哪裡會再遇到</h3><ul><li><span class="course">分析化學</span>酸鹼滴定、氧化還原滴定、一級標準品</li><li><span class="course">食品化學</span>酸價 AV、過氧化價 PV</li><li><span class="course">食品加工</span>配方放大與得率</li></ul></div>
-  </div>
-  <div class="canyou"><b>本週結束時，你應該能回答：</b>酸價的定義為什麼是「中和 1 g 油脂所需 KOH 的 mg 數」？</div><div class="canyou" style="background:#f4f6f7;border-left-color:#95a5a6"><b>先猜猜看：</b>家庭配方直接放大 20 倍，為什麼常常失敗？</div>
-</section>
+<h2>開封三個月，過氧化價低就能說油新鮮嗎？ <span class="en">油脂品質的兩項證據</span></h2><div class="box def">同一瓶沙拉油，開封時和三個月後的過氧化價（PV）都很低。第二次取樣時，檢驗員另記下異味。</div><div class="two-col"><div class="box def"><b>甲</b>　兩次 PV 接近，油的品質沒有改變。</div><div class="box exbox"><b>乙</b>　只有兩次 PV，還缺其他證據。</div></div><p>你會在報告上支持哪個說法？</p><div class="vote noprint" id="opening"><button class="lbtn">支持甲</button><button class="lbtn">支持乙</button><button class="lbtn">還不確定</button><b role="status">請選一項，保留理由。</b></div>
+<div class="reason-row noprint"><label for="reason">我的理由</label><input id="reason" type="text" maxlength="48" autocomplete="off" placeholder="低 PV 可能有哪幾種解釋？"></div></section>
 
 <!-- 錨點後的教學動畫；完整逐句旁白字幕 -->
 <section class="slide animation-slide">
@@ -277,11 +327,12 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <div class="animation-layout">
     <video controls preload="metadata" playsinline poster="animations/w07_titration/poster.jpg" aria-label="一瓶油壞了沒有，滴定量到的是什麼？">
       <source src="animations/w07_titration/w07_titration_animation.mp4" type="video/mp4">
-      <track kind="subtitles" src="animations/w07_titration/w07_titration_animation.vtt" srclang="zh-Hant" label="繁體中文完整旁白">
+      <track kind="subtitles" data-caption="animations/w07_titration/w07_titration_animation.vtt" srclang="zh-Hant" label="繁體中文完整旁白">
       您的瀏覽器無法播放此影片，請下載 MP4。
     </video>
-    <div class="animation-notes"><h3>觀看時留意</h3><ul><li>標定滴定劑</li><li>由體積算莫耳</li><li>辨認酸價與過氧化價</li></ul>
-      <p class="small">概念短片搭配本週例題；畫面與字幕包含完整旁白。</p>
+    <div class="animation-notes"><h3>播放前先想</h3><p style="font-size:21px">滴定管上的體積，怎麼變成一瓶油的檢驗結果？</p><div class="box exbox" style="font-size:19px;padding:12px;margin:12px 0">先記下哪一個訊號能看見。影片停下時，再寫出「過氧化物很少」的兩種可能原因。</div>
+<div class="vote noprint"><button class="lbtn" id="review">重看終點與當量點</button><button class="lbtn" id="hold">跳到思考題</button></div>
+<p id="cue" class="small" role="status">影片會自動暫停一次，按播放鍵繼續。</p>
       <p class="small"><a href="animations/w07_titration/w07_titration_animation.mp4" download>下載 MP4</a> · <a href="animations/w07_titration/w07_titration_animation.srt" download>下載 SRT 字幕</a></p>
     </div>
   </div>
@@ -290,8 +341,8 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 4 -->
 <section class="slide">
   <h2>本週知識地圖 <span class="en">Roadmap</span></h2>
-  <table><tr><th>段落</th><th>在問什麼</th><th>關鍵詞</th></tr><tr><td>PART 1</td><td>溶液裡怎麼做化學計量?</td><td>M × V = mol・滴定</td></tr><tr><td>PART 2</td><td>為什麼標準液是 0.1020 M?</td><td>一級標準品・標定</td></tr><tr><td>PART 3</td><td>油壞了怎麼量?</td><td>酸價 AV・過氧化價 PV・碘量法</td></tr><tr><td>PART 4</td><td>第 5 週的食品檢驗怎麼算?</td><td>維生素 C・還原糖・方法決定答案</td></tr><tr><td>PART 5</td><td>不能滴定的怎麼辦?</td><td>重量分析</td></tr></table>
-<div class="box def"><span class="tag">這一週是分析化學的預告</span>食品品質檢驗幾乎都建立在滴定與重量分析上。本週學到的每一個步驟,下學期的分析化學實驗會實際做一次。</div>
+  <table><tr><th>段落</th><th>在問什麼</th><th>關鍵詞</th></tr><tr><td>PART 1</td><td>溶液裡怎麼做化學計量?</td><td>M × V = mol・滴定</td></tr><tr><td>PART 2</td><td>為什麼標準液是 0.1020 M?</td><td>一級標準品・標定</td></tr><tr><td>PART 3</td><td>油壞了怎麼量?</td><td>酸價 AV・過氧化價 PV・碘量法</td></tr><tr><td>PART 4</td><td>其他成分也會參與反應嗎？</td><td>維生素 C・還原糖・方法決定答案</td></tr><tr><td>PART 5</td><td>如何由沉澱的質量求含量？</td><td>重量分析</td></tr></table>
+<div class="box def">每一段都留下一行紀錄。寫下直接讀到的數值、用來換算的反應式，以及結果能支持的結論。</div>
 </section>
 
 <!-- 5 -->
@@ -305,6 +356,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 6 -->
 <section class="slide">
   <h2>溶液中的化學計量 <span class="en">Solution Stoichiometry</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w07-01-titration/player.html?clip=1-1">✎ 手寫動畫 · 已知量與未知量</button></div>
   <div class="flow">
     <div class="frow">
       <div class="fbox"><b>A 溶液的 M 與 V</b></div>
@@ -323,12 +375,12 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 7 -->
 <section class="slide">
-  <h2>例題 1:溶液化學計量 <span class="en">Example 1</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>取 50.0 mL 的 0.100 M AgNO<sub>3</sub> 溶液,加入過量 NaCl 溶液使 Ag<sup>+</sup> 完全沉澱:Ag<sup>+</sup> + Cl<sup>−</sup> → AgCl(s)。可得 AgCl 沉澱多少克?(AgCl 143.32 g/mol)
-  <div class="sol"><b>解:</b><br>
-  ① n<sub>Ag<sup>+</sup></sub> = M × V = 0.100 mol/L × 0.0500 L = 5.00 × 10<sup>−3</sup> mol<br>
-  ② 莫耳比 1:1 → n<sub>AgCl</sub> = 5.00 × 10<sup>−3</sup> mol<br>
-  ③ m = 5.00 × 10<sup>−3</sup> × 143.32 = <span class="hl">0.717 g AgCl</span></div></div>
+<h2>例題 1　先找出限制沉澱量的物質 <span class="en">Solution stoichiometry</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="8">獨立練習 · 沉澱量</button></div>
+
+<div class="box def">50.0 mL、0.100 M AgNO₃ 溶液遇到過量 NaCl。已知 Ag⁺ ＋ Cl⁻ → AgCl(s)，AgCl 為 143.32 g/mol。</div>
+<div class="box exbox">哪個離子的量決定最多能得到多少 AgCl？若把 50.0 直接乘 0.100，結果應寫 mol 還是 mmol？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">Ag⁺ 決定上限。0.100 mol/L × 0.0500 L ＝ 0.00500 mol，也就是 5.00 mmol。<br>係數為 1∶1，完全沉澱時可得 0.00500 × 143.32 ≈ <b>0.717 g AgCl</b>。若只收集到一部分，秤得的質量會較小。</div>
 </section>
 
 <!-- 8 -->
@@ -350,23 +402,24 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 9 -->
 <section class="slide">
   <h2>指示劑與終點 <span class="en">Indicators and Endpoint</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w07-01-titration/player.html?clip=2-2">✎ 手寫動畫 · 終點訊號</button><button type="button" class="try" data-task="10">獨立練習 · 誤差方向</button></div>
   <ul>
     <li><b>指示劑 (indicator)</b>:在特定 pH 範圍變色的染料,如酚酞 (phenolphthalein):酸中無色 → 鹼中粉紅</li>
-    <li><b>終點 (endpoint)</b>:指示劑<b>變色</b>的時刻 — 實驗上判定「滴定完成」的訊號</li>
+    <li><b>終點 (endpoint)</b>:依方法規定判定顏色改變的時刻 — 實驗上判定「滴定完成」的訊號</li>
     <li>理想情況:終點 ≈ 當量點;選錯指示劑會造成誤差</li>
-    <li>操作:接近終點時逐滴(甚至半滴)加入,變色維持 30 秒即停</li>
+    <li>操作:接近終點時逐滴(甚至半滴)加入,本例取淡粉紅維持約 30 秒為終點，實際依方法規定</li>
   </ul>
   <div class="box warn"><span class="tag">注意</span>當量點是「化學計量的事實」,終點是「實驗觀察的訊號」,兩者概念不同。</div>
 </section>
 
 <!-- LAB w7lab1 -->
 <section class="slide">
-  <h2>動手試:一滴一滴滴到終點 <span class="en">Titration Lab — watch the flask, count the moles</span></h2>
-  <div class="lab" id="w7lab1">
+  <h2>體積相同，酸鹼就剛好中和嗎？ <span class="en">Titration lab</span></h2>
+  <div class="lab" id="w7lab1" data-pending="yes">
     <div class="labfig">
       <svg class="fig" viewBox="0 0 440 400" width="440" height="400" role="img" aria-labelledby="w7lab1-t w7lab1-d">
         <title id="w7lab1-t">NaOH 滴定 HCl:滴定管液面、錐形瓶顏色與兩者莫耳數的比較(示意)</title>
-        <desc id="w7lab1-d">左邊是裝 0.08000 M NaOH 的滴定管,刻度 0 到 40 mL,加入越多液面越低;下方的錐形瓶裝 10.00 mL HCl 加酚酞。右邊兩條直條比較瓶中 HCl 的莫耳數(固定 2.400 × 10⁻³ mol)與已加入 NaOH 的莫耳數,一條虛線標出兩者依 1 : 1 剛好對上的高度,也就是當量點。瓶中還有酸剩下時是無色,NaOH 一過量就變粉紅,過量越多顏色越深。顏色深淺為示意。</desc>
+        <desc id="w7lab1-d">左邊是裝 0.08000 M NaOH 的滴定管,刻度 0 到 40 mL,加入越多液面越低;下方的錐形瓶裝 10.00 mL HCl 加酚酞。右邊兩條直條比較原有 HCl 的莫耳數(固定 2.400 × 10⁻³ mol)與已加入 NaOH 的莫耳數,一條虛線標出兩者依 1 : 1 剛好對上的高度,也就是當量點。瓶中還有酸剩下時是無色,NaOH 一過量就變粉紅,過量越多顏色越深。顏色深淺為示意。</desc>
         <defs><clipPath id="w7lab1-clip"><path d="M60,318 V334 L18,396 H126 L84,334 V318 Z"/></clipPath></defs>
         <text x="72" y="22" font-size="16" font-weight="700" fill="#1a5276" text-anchor="middle">NaOH 0.08000 M</text>
         <path class="bliq" d="M62,40 H82 V280 H62 Z" fill="#1a5276" fill-opacity=".18"/>
@@ -388,45 +441,42 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
       </svg>
     </div>
     <div class="labside">
-      <div class="box exbox"><span class="tag">先預測,再動手</span>① 瓶裡是 <b>10.00 mL</b> HCl,滴定管是 0.08000 M NaOH。加到 <b>10.00 mL</b>(體積相等)時,酸被中和完、瓶子變粉紅了嗎?<br>② 從無色到粉紅,是隨著 NaOH 慢慢變紅,還是在某一刻<b>突然</b>變?</div>
-      <div class="labrow noprint"><button type="button" class="lbtn" data-v="500">+5.00 mL</button><button type="button" class="lbtn" data-v="100">+1.00 mL</button><button type="button" class="lbtn" data-v="10">+0.10 mL</button><button type="button" class="lbtn" data-v="0">重來</button></div>
-      <div class="labread"><span id="w7lab1-l1">已加 NaOH:0.00 mL → 0 mol</span><br><span id="w7lab1-l2">瓶中 HCl 0.2400 M × 0.01000 L = 2.400 × 10⁻³ mol(設定值)</span><br><span id="w7lab1-l3">→ <span class="hl M">還沒開始</span></span></div>
-      <div class="sol" style="font-size:20px;line-height:1.42"><b>你剛剛看到的:</b>① 沒有。10.00 mL 只送進 0.8000 × 10<sup>−3</sup> mol NaOH,瓶裡有 2.400 × 10<sup>−3</sup> mol HCl;依 1 : 1 要加到 <span class="hl">30.00 mL</span> 才對上。② <span class="hl">突然</span>:只要還剩一點酸就是無色,酸一用完、多出一點 OH<sup>−</sup> 就變色——所以接近終點要逐滴加。<b>當量點是「mol 依係數比對上」,不是「體積相等」;終點是你看到變色的那一刻。</b></div>
+      <div class="box exbox" style="font-size:20px;line-height:1.4;padding:9px 15px"><b>先預測　</b>10.00 mL 的 0.2400 M HCl，用 0.08000 M NaOH 滴定。比較加入的鹼和原有的酸，誰過量？</div>
+      <div class="labrow noprint"><b id="added"></b></div><div class="labrow noprint"><button type="button" class="lbtn" data-v="500">+5.00 mL</button><button type="button" class="lbtn" data-v="100">+1.00 mL</button><button type="button" class="lbtn" data-v="10">+0.10 mL</button><button type="button" class="lbtn" data-v="0">重來</button></div>
+      <div class="vote noprint"><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><b role="status"></b></div><div class="labread"><span id="w7lab1-l1">已加 NaOH:0.00 mL → 0 mol</span><br><span id="w7lab1-l2">瓶中 HCl 0.2400 M × 0.01000 L = 2.400 × 10⁻³ mol(設定值)</span><br><span id="w7lab1-l3">→ <span class="hl M">還沒開始</span></span></div>
+      <div class="sol" style="font-size:20px;line-height:1.4">當量點在 30.00 mL。再加 0.10 mL，顏色改變。若用 30.10 mL 回算，會高估酸的濃度。此處顏色為示意。</div>
     </div>
   </div>
 </section>
 
 <!-- 10 -->
 <section class="slide">
-  <h2>滴定計算步驟 <span class="en">Titration Calculations</span></h2>
-  <ol>
-    <li>寫出<b>平衡</b>的中和反應式,確定酸鹼莫耳比</li>
-    <li>由滴定劑:n = M × V(用滴定管讀數)</li>
-    <li>用莫耳比換成待測物的莫耳數</li>
-    <li>待測物濃度 M = n ÷ V<sub>待測</sub>(取樣體積)</li>
-  </ol>
-  <div class="eq">關鍵:n<sub>酸</sub> 與 n<sub>鹼</sub> 依<span class="hl">係數比</span>相關,不總是 1:1!</div>
+<h2>兩個體積，哪個要放在分母？ <span class="en">Titration calculations</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w07-01-titration/player.html?clip=5-5">✎ 手寫動畫 · 先寫係數</button><button type="button" class="try" data-task="12">獨立練習 · 讀數差</button></div>
+
+<div class="box def">a mol 酸完全反應需 b mol 鹼。已知鹼的濃度和滴定管起、末讀數，還要記下哪一個體積？</div>
+<div class="box exbox">把式子寫成三行。① 求送出的鹼量。② 用係數換成酸量。③ 用樣品體積求酸濃度。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">V鹼 ＝ 末讀數 − 初讀數。以 L 計算，n鹼 ＝ M鹼 × V鹼。<br>n酸 ＝ n鹼 × a/b。最後 <b>M酸 ＝ n酸 ÷ V取樣</b>。<br>沖洗瓶壁的蒸餾水不改變原取樣的酸量。要算原液濃度，請保留原取樣體積。</div>
 </section>
 
 <!-- 11 -->
 <section class="slide">
-  <h2>例題 2:滴定計算(一) <span class="en">Example 2</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>取 25.00 mL 未知濃度 HCl,以 0.1020 M NaOH 滴定,達終點共用去 32.56 mL。求 HCl 濃度。
-  <div class="sol"><b>解:</b>反應:HCl + NaOH → NaCl + H<sub>2</sub>O(1:1)<br>
-  ① n<sub>NaOH</sub> = 0.1020 mol/L × 0.03256 L = 3.321 × 10<sup>−3</sup> mol<br>
-  ② 1:1 → n<sub>HCl</sub> = 3.321 × 10<sup>−3</sup> mol<br>
-  ③ M<sub>HCl</sub> = 3.321 × 10<sup>−3</sup> mol ÷ 0.02500 L = <span class="hl">0.1328 M</span>(4 位有效數字)</div></div>
+<h2>例題 2　多加一點水，鹽酸濃度會算錯嗎？ <span class="en">HCl ＋ NaOH → NaCl ＋ H₂O</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w07-01-titration/player.html?clip=3-4">✎ 手寫動畫 · 鹽酸濃度</button><button type="button" class="try" data-task="13">獨立練習 · 取樣體積</button></div>
+
+<div class="box def">取 25.00 mL 鹽酸，加入 15 mL 蒸餾水沖洗瓶壁。0.1020 M NaOH 的起、末讀數為 0.60 和 33.16 mL。假設終點足夠接近當量點。</div>
+<div class="box exbox">同學把 33.16 mL 當成用量，再除以加水後的體積。請逐一指出兩處錯誤，算出原鹽酸濃度。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">NaOH 用量 ＝ 33.16 − 0.60 ＝ 32.56 mL。鹽酸與鹼是 1∶1，酸量為 0.1020 × 0.03256 ＝ 0.00332112 mol。<br>原鹽酸濃度 ＝ 0.00332112 ÷ 0.02500 ≈ <b>0.1328 M</b>。加水後酸的總量未變。</div>
 </section>
 
 <!-- 12 -->
 <section class="slide">
-  <h2>例題 3:滴定計算(二)雙質子酸 <span class="en">Example 3</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>取 20.00 mL 未知濃度 H<sub>2</sub>SO<sub>4</sub>,以 0.1500 M NaOH 滴定,終點用去 28.44 mL。求 H<sub>2</sub>SO<sub>4</sub> 濃度。
-  <div class="sol"><b>解:</b>反應:H<sub>2</sub>SO<sub>4</sub> + 2NaOH → Na<sub>2</sub>SO<sub>4</sub> + 2H<sub>2</sub>O(1:<b>2</b>)<br>
-  ① n<sub>NaOH</sub> = 0.1500 × 0.02844 = 4.266 × 10<sup>−3</sup> mol<br>
-  ② n<sub>H<sub>2</sub>SO<sub>4</sub></sub> = 4.266 × 10<sup>−3</sup> × (1/2) = 2.133 × 10<sup>−3</sup> mol<br>
-  ③ M = 2.133 × 10<sup>−3</sup> ÷ 0.02000 L = <span class="hl">0.1067 M</span></div></div>
-  <div class="box warn"><span class="tag">注意</span>雙質子酸最常見的錯誤就是忘了除以 2 — 先寫平衡反應式再計算!</div>
+<h2>例題 3　為什麼同學的硫酸濃度多了一倍？ <span class="en">完全中和兩個質子</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w07-01-titration/player.html?clip=6-7">✎ 手寫動畫 · 硫酸換題</button><button type="button" class="try" data-task="14">獨立練習 · 雙質子酸</button></div>
+
+<div class="box def">取 H₂SO₄ 20.00 mL，以 0.1500 M NaOH 完全中和，用去 28.44 mL。小傑直接用兩邊的 MV 相等，得到 0.2133 M。</div>
+<div class="box exbox">先配平 H₂SO₄ ＋ NaOH → Na₂SO₄ ＋ H₂O。指出哪個步驟要補上係數比，再試手寫動畫的另一組數據。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">H₂SO₄ ＋ 2 NaOH → Na₂SO₄ ＋ 2 H₂O。<br>鹼有 4.266 mmol，硫酸有 4.266 ÷ 2 ＝ 2.133 mmol。<br>2.133 mmol ÷ 20.00 mL ＝ 0.10665 M，採四捨五入約 <b>0.1067 M</b>。</div>
 </section>
 
 <!-- 13 -->
@@ -436,7 +486,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <div class="q"><span class="qn">1</span>取 20.00 mL H<sub>2</sub>SO<sub>4</sub>,以 0.1000 M NaOH 滴定,終點用去 25.00 mL。H<sub>2</sub>SO<sub>4</sub> 濃度是?<br><span class="opt">A 0.1250 M</span><span class="opt">B 0.06250 M</span><span class="opt">C 0.2500 M</span><span class="opt">D 0.05000 M</span></div>
   <div class="q"><span class="qn">2</span>某次滴定,滴定管初讀 <b>24.15</b> mL、終讀 <b>24.60</b> mL。用去 0.45 mL。這個 0.45 有幾位有效數字?<br><span class="opt">A 4 位</span><span class="opt">B 3 位</span><span class="opt">C 2 位</span><span class="opt">D 1 位</span></div>
   <div class="q"><span class="qn">3</span>(a) <b>當量點</b>與<b>終點</b>差在哪?(b) 若指示劑選錯,變色比當量點<b>晚</b>,算出的酸濃度會偏高還是偏低?寫出你的推理鏈。</div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — H<sub>2</sub>SO<sub>4</sub> + 2NaOH → Na<sub>2</sub>SO<sub>4</sub> + 2H<sub>2</sub>O(1 : <b>2</b>)。n<sub>NaOH</sub> = 0.1000 × 0.02500 = 2.500×10<sup>−3</sup>;n<sub>acid</sub> = 半 = 1.250×10<sup>−3</sup>;M = 1.250×10<sup>−3</sup>/0.02000 = <b>0.06250 M</b>。<span class="myth">選 A 的同學忘了除以 2 — 雙質子酸的頭號陷阱。防呆做法:<b>先把平衡反應式寫出來再動筆算</b>,不要憑「酸 × 體積 = 鹼 × 體積」硬套。</span></div><div class="row"><span class="ans">2. C(2 位)</span> — 加減法看<b>小數位數</b>:兩讀數都到小數第二位,差也到小數第二位 = 0.45,而 0.45 只有 <b>2 位</b>有效數字。<span class="myth">選 A 的同學以為「讀數 4 位,結果就 4 位」。這就是<b>有效數字的災難性損失</b>:兩個相近的大數相減,精確度瞬間掉兩位。<b>實務結論:滴定要設計成消耗量落在 20–40 mL</b>,不能只用 0.45 mL,否則整個實驗的精確度被這一步鎖死。同一個陷阱 W1 出現過,W16 依數性質還會再出現。<b>[M02]</b></span></div><div class="row"><span class="ans">3.</span> (a) <b>當量點</b>是化學計量上酸鹼恰好等當量的<b>理論點</b>;<b>終點</b>是指示劑變色、我們<b>實際停下來</b>的點。兩者的差距叫<b>滴定誤差</b>。<br>(b) <span class="ans">偏高</span>。推理鏈:變色晚 → 多滴了 NaOH → V<sub>NaOH</sub> 偏大 → n<sub>NaOH</sub> 偏大 → 算出的 n<sub>acid</sub> 偏大 → 濃度偏高。<span class="myth">要求寫「推理鏈」而不是答案,是因為考試會換方向問(變色早、滴定管漏液、酸吸了水氣……)。記住四個字的答案沒有用,<b>能沿著 V → n → M 走一遍才有用</b>。</span></div></div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — H<sub>2</sub>SO<sub>4</sub> + 2NaOH → Na<sub>2</sub>SO<sub>4</sub> + 2H<sub>2</sub>O(1 : <b>2</b>)。n<sub>NaOH</sub> = 0.1000 × 0.02500 = 2.500×10<sup>−3</sup>;n<sub>acid</sub> = 半 = 1.250×10<sup>−3</sup>;M = 1.250×10<sup>−3</sup>/0.02000 = <b>0.06250 M</b>。<span class="myth">選 A 的同學忘了除以 2 — 雙質子酸的頭號陷阱。防呆做法:<b>先把平衡反應式寫出來再動筆算</b>,不要憑「酸 × 體積 = 鹼 × 體積」硬套。</span></div><div class="row"><span class="ans">2. C(2 位)</span> — 加減法看<b>小數位數</b>:兩讀數都到小數第二位,差也到小數第二位 = 0.45,而 0.45 只有 <b>2 位</b>有效數字。<span class="myth">選 A 的同學以為「讀數 4 位,結果就 4 位」。這就是<b>有效數字的災難性損失</b>:兩個相近的大數相減,精確度瞬間掉兩位。<b>應依滴定管容量及所需精度選擇適當用量</b>,本例只用 0.45 mL，讀數的相對誤差較大。同一個陷阱 W1 出現過,W16 依數性質還會再出現。<b>[M02]</b></span></div><div class="row"><span class="ans">3.</span> (a) <b>當量點</b>是化學計量上酸鹼恰好等當量的<b>理論點</b>;<b>終點</b>是指示劑變色、我們<b>實際停下來</b>的點。兩者的差距叫<b>滴定誤差</b>。<br>(b) <span class="ans">偏高</span>。推理鏈:變色晚 → 多滴了 NaOH → V<sub>NaOH</sub> 偏大 → n<sub>NaOH</sub> 偏大 → 算出的 n<sub>acid</sub> 偏大 → 濃度偏高。<span class="myth">要求寫「推理鏈」而不是答案,是因為考試會換方向問(變色早、滴定管漏液、酸吸了水氣……)。記住四個字的答案沒有用,<b>能沿著 V → n → M 走一遍才有用</b>。</span></div></div>
 </section>
 
 <!-- 14 -->
@@ -449,20 +499,18 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 15 -->
 <section class="slide">
-  <h2>為什麼標準液是 0.1020 M 這種數字 <span class="en">Why Not Exactly 0.1000 M</span></h2>
-  <ul>
-    <li>NaOH 固體會<b>吸水、吸二氧化碳</b>,秤出來的重量不等於實際的 NaOH 量</li>
-    <li>所以<b>不可能</b>直接秤出精確的 0.1000 M NaOH</li>
-    <li>做法:先配一個「大約 0.1 M」的溶液,再用<b>一級標準品</b>把它的真實濃度<b>量出來</b></li>
-    <li>量出來是多少就寫多少——於是得到 <span class="hl">0.1020 M</span> 這種數字</li>
-  </ul>
-<div class="box key"><span class="tag">這一步叫「標定」(standardization)</span><b>標準液的濃度是「測得的」,不是「配出來的」。</b>看到 0.1020 M 這種不漂亮的數字,代表這瓶溶液<b>被認真標定過</b>——它是可信度的記號,不是隨便寫的。</div>
+<h2>0.1000 M 和 0.1020 M，哪瓶比較可信？ <span class="en">Standardization</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="17">獨立練習 · 標籤可信嗎</button></div>
+
+<div class="box def">兩瓶 NaOH，一瓶寫 0.1000 M，一瓶寫 0.1020 M。兩瓶都只剩濃度標籤。你會要求看什麼紀錄？</div>
+<div class="box exbox">固體 NaOH 容易吸水，也會與空氣中的 CO₂ 反應。若只按秤取質量計算，哪一項假設可能不成立？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">秤到的固體未必全是 NaOH。先配成近似濃度，再用純度已知的一級標準品<b>標定</b>。<br>兩個數字都可能是標定結果。請核對標定日期、標準品、平行測定及保存條件。僅憑小數是否整齊無法判定。</div>
 </section>
 
 <!-- LAB w7lab2 -->
 <section class="slide">
-  <h2>動手試:天平這麼準,濃度為什麼還不準? <span class="en">Weighing Lab — where the error really comes from</span></h2>
-  <div class="lab" id="w7lab2">
+  <h2>秤得更多，就能抵消吸水的影響嗎？ <span class="en">Weighing lab</span></h2>
+  <div class="lab" id="w7lab2" data-pending="yes">
     <div class="labfig">
       <svg class="fig" viewBox="0 0 440 372" width="440" height="372" role="img" aria-labelledby="w7lab2-t w7lab2-d">
         <title id="w7lab2-t">秤到的 NaOH 固體組成、想配與實際的濃度、以及兩種誤差來源的大小(示意)</title>
@@ -482,11 +530,11 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
       </svg>
     </div>
     <div class="labside">
-      <div class="box exbox"><span class="tag">先預測,再動手</span>① 秤 <b>1.0000 g</b> NaOH(天平 ±0.0001 g)配「0.1000 M」。若固體有 <b>2.0%</b> 是吸進的水,濃度誤差約是天平誤差的<b>幾倍</b>?<br>② 改秤 <b>5.0000 g</b>,天平的相對誤差變 1/5;吸水的誤差也變 1/5 嗎?</div>
-      <div class="labrow noprint"><label for="w7lab2-p" style="min-width:150px">假設 NaOH 占</label><input type="range" id="w7lab2-p" min="90" max="100" step="0.5" value="100"><b id="w7lab2-pv" style="min-width:80px;text-align:right;color:var(--primary)">100.0%</b></div>
+      <div class="box exbox" style="font-size:20px;line-height:1.4;padding:9px 15px"><b>先預測　</b>目標 0.1000 M，按秤取量調整定容體積。假設雜質只有水，預測實際濃度與目標的關係。</div>
+      <div class="labrow noprint"><label for="w7lab2-p" style="min-width:150px">假設 NaOH 占</label><input type="range" id="w7lab2-p" min="90" max="100" step="0.5" value="98"><b id="w7lab2-pv" style="min-width:80px;text-align:right;color:var(--primary)">100.0%</b></div>
       <div class="labrow noprint"><label for="w7lab2-m" style="min-width:150px">秤取量</label><input type="range" id="w7lab2-m" min="1" max="5" step="0.5" value="1"><b id="w7lab2-mv" style="min-width:80px;text-align:right;color:var(--primary)">1.0000 g</b></div>
-      <div class="labread"><span id="w7lab2-l1">天平:±0.0001 g ÷ 1.0000 g = 0.010%</span><br><span id="w7lab2-l2">吸水:沒有(假設全是 NaOH)</span><br><span id="w7lab2-l3">→ <span class="hl M">實際 0.1000 M</span></span></div>
-      <div class="sol" style="font-size:20px;line-height:1.42"><b>你剛剛看到的:</b>① 約 <span class="hl">200 倍</span>:天平 0.0001 ÷ 1.0000 = 0.010%,吸水卻少 2.0%(實際 0.09800 M)。② 不會:2.0% 是<b>比例</b>,秤多少都一樣,秤多只縮小天平那一項。<b>天平量的是「秤到幾克」,不是「其中多少是 NaOH」——濃度只能靠一級標準品標定量出來(例題 4)。</b></div>
+      <div class="vote noprint"><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><b role="status"></b></div><div class="labread"><span id="w7lab2-l1">天平:±0.0001 g ÷ 1.0000 g = 0.010%</span><br><span id="w7lab2-l2">吸水:沒有(假設全是 NaOH)</span><br><span id="w7lab2-l3">→ <span class="hl M">實際 0.1000 M</span></span></div>
+      <div class="sol" style="font-size:20px;line-height:1.4">純度 98.0% 時實際為 0.0980 M。秤量由 1 g 增至 5 g 可減少天平的相對影響，吸水造成的比例偏差仍為 2%。</div>
     </div>
   </div>
 </section>
@@ -496,7 +544,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <h2>一級標準品的條件 <span class="en">What Makes a Primary Standard</span></h2>
   <div class="two-col">
     <div>  <ul>
-    <li><b>純度高</b>且已知(≥ 99.9%)</li>
+    <li>純度高且已知，依標準品證書校正</li>
     <li><b>穩定</b>:不吸水、不吸 CO<sub>2</sub>、不氧化</li>
     <li><b>莫耳質量大</b> → 秤量的相對誤差小</li>
     <li>容易溶解、反應完全且計量明確</li>
@@ -508,14 +556,17 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
     <li>草酸鈉(標定 KMnO<sub>4</sub>)</li>
   </ul></div>
   </div>
-<div class="box warn"><span class="tag">兩個容易忽略的細節</span><b>① 莫耳質量大是優點:</b>天平的絕對誤差固定(±0.0001 g),莫耳質量越大、同樣莫耳數要秤的重量越大,<b>相對</b>誤差就越小(KHP 的 M = 204.22)。<br><b>② 含結晶水的試劑要用含水的式量</b>(第 4 週):草酸 H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>·2H<sub>2</sub>O 是 126.06 不是 90.03,差 40%。而且<b>水合鹽不能烘乾</b>——一烘就失去結晶水,組成就不明確了。</div>
+<div class="box warn"><span class="tag">兩個容易忽略的細節</span><b>① 莫耳質量大是優點:</b>天平的絕對誤差固定(±0.0001 g),莫耳質量越大、同樣莫耳數要秤的重量越大,<b>相對</b>誤差就越小(KHP 的 M = 204.22)。<br><b>② 含結晶水的試劑要用含水的式量</b>(第 4 週):草酸 H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>·2H<sub>2</sub>O 是 126.06 不是 90.03,差 40%。乾燥條件須依指定方法，確認秤量時的水合形式。</div>
 </section>
 
 <!-- 17 -->
 <section class="slide">
-  <h2>例題 4:用 KHP 標定 NaOH <span class="en">Example 4: Standardizing NaOH</span></h2>
-  <p>秤取 KHP 0.5106 g(M = 204.22),溶於水後以待標定的 NaOH 滴定,終點用去 24.52 mL。NaOH 的真實濃度為何?(1 : 1 反應)</p>
-  <div class="sol"><b>解答:</b><br>KHP 莫耳數 = 0.5106 ÷ 204.22 = 2.500 × 10<sup>−3</sup> mol<br>1 : 1 → NaOH 也是 2.500 × 10<sup>−3</sup> mol<br>M = 2.500 × 10<sup>−3</sup> ÷ 0.02452 L = <span class="hl">0.1020 M</span><br><b>有效數字:</b>四個輸入都是 4 位 → 答案寫 4 位。<br><b>這就是那個「不漂亮的數字」的來源。</b>之後用這瓶 NaOH 去測樣品時,就要用 0.1020 而不是 0.1000——差 2%,在食品檢驗上是會被抓到的。</div>
+<h2>例題 4　用 KHP 標定這瓶 NaOH <span class="en">Standardizing NaOH</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="20">獨立練習 · KHP 標定</button></div>
+
+<div class="box def">取乾燥、視為純品的鄰苯二甲酸氫鉀（KHP）0.5106 g，莫耳質量 204.22 g/mol。滴定用去 NaOH 24.52 mL。</div>
+<div class="box exbox">KHP 與 NaOH 為 1∶1。這次是誰的莫耳數已知？求標定濃度，說明下一次滴定要改用哪個值。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">n(KHP) ＝ 0.5106 ÷ 204.22 ≈ 0.002500 mol。<br>M(NaOH) ＝ (0.5106 ÷ 204.22) ÷ 0.02452 ≈ <b>0.1020 M</b>。<br>若誤用配製目標 0.1000 M 求酸量，結果會比使用標定值低約 2%。</div>
 </section>
 
 <!-- 18 -->
@@ -525,7 +576,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <div class="q"><span class="qn">1</span>為什麼不能直接秤 NaOH 配出精確的 0.1000 M 溶液?<br><span class="opt">A NaOH 太貴</span><span class="opt">B NaOH 會吸水與吸收 CO<sub>2</sub>,秤到的重量不等於實際 NaOH 量</span><span class="opt">C NaOH 不溶於水</span><span class="opt">D 因為 NaOH 是弱鹼</span></div>
   <div class="q"><span class="qn">2</span>一級標準品為什麼偏好<b>莫耳質量大</b>的物質?<br><span class="opt">A 比較便宜</span><span class="opt">B 反應比較快</span><span class="opt">C 同樣莫耳數要秤的重量較大,秤量的<b>相對</b>誤差較小</span><span class="opt">D 比較容易溶解</span></div>
   <div class="q"><span class="qn">3</span>某同學看到試藥瓶上寫「NaOH 0.1020 M」,覺得「這一定是配錯了,應該要 0.1000 才對」。請說明他錯在哪裡。</div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — NaOH 是潮解性物質,又會與空氣中的 CO<sub>2</sub> 反應生成 Na<sub>2</sub>CO<sub>3</sub>。<span class="myth">選 D 混淆了「強弱」與「能不能精確秤量」——NaOH 是<b>強</b>鹼,問題出在它的<b>物理化學穩定性</b>,不是強度。</span></div><div class="row"><span class="ans">2. C</span> — 天平的絕對誤差固定,秤的重量越大,相對誤差越小。<span class="myth">選 A/B/D 都不是選擇一級標準品的理由。這一題把 W1 的「準確度與有效數字」實際用上了:<b>誤差要看相對大小,不是絕對大小。</b></span></div><div class="row"><span class="ans">3. 他把「配製」與「標定」搞混了</span> — 0.1020 M 不是配出來的目標值,而是<b>用一級標準品量出來的真實值</b>。一個寫著 0.1000 M 的 NaOH 反而更可疑——它可能根本沒被標定過。<span class="myth">這一題要建立的是一個專業習慣:<b>看到「太漂亮」的數字要問它是怎麼來的。</b>在定量分析裡,誠實的數字通常不整齊。</span></div></div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — NaOH 是潮解性物質,又會與空氣中的 CO<sub>2</sub> 反應生成 Na<sub>2</sub>CO<sub>3</sub>。<span class="myth">選 D 混淆了「強弱」與「能不能精確秤量」——NaOH 是<b>強</b>鹼,問題出在它的<b>物理化學穩定性</b>,不是強度。</span></div><div class="row"><span class="ans">2. C</span> — 天平的絕對誤差固定,秤的重量越大,相對誤差越小。<span class="myth">選 A/B/D 都不是選擇一級標準品的理由。這一題把 W1 的「準確度與有效數字」實際用上了:<b>誤差要看相對大小,不是絕對大小。</b></span></div><div class="row"><span class="ans">3. 看標定紀錄。</span> 配製目標與標定結果可能不同，也可能恰巧相同。兩個數值都須有標準品與原始數據支持。</div></div>
 </section>
 
 <!-- 19 -->
@@ -538,63 +589,57 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 20 -->
 <section class="slide">
-  <h2>酸價 AV <span class="en">Acid Value</span></h2>
-<div class="box def"><span class="tag">定義</span>中和 <b>1 g 油脂</b>中的游離脂肪酸所需 <b>KOH 的 mg 數</b>。</div>
-  <div class="eq">AV = V<sub>KOH</sub>(mL) × M<sub>KOH</sub>(mol/L) × 56.11 ÷ 油重(g)</div>
-  <p class="small" style="margin:0 0 6px;text-align:center">V 一律用 <b>mL</b>:mL × mol/L = mmol,再 × 56.11 mg/mmol(KOH 的莫耳質量)就直接是 mg,不必再換單位。</p>
-  <ul>
-    <li>游離脂肪酸來自油脂的<b>水解</b>(高溫、水分、脂解酶)</li>
-    <li>AV 上升代表油被<b>水解</b>了,不是被氧化了</li>
-    <li>油炸油的管理常以 AV 為汰換依據</li>
-  </ul>
-<div class="box warn"><span class="tag">定義裡的分母最常被忘記</span><b>「每 1 g 油脂」</b>——算到 KOH 的毫克數就停下來,是這一題最典型的錯誤。這與風險評估忘記「÷ 體重」是同一個結構:定義裡的分母被漏掉了。</div>
+<h2>酸價的分母為什麼是油重？ <span class="en">Acid value · AV</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w07-02-quality/player.html?clip=1-1">✎ 手寫動畫 · 方法和單位</button><button type="button" class="try" data-task="23">獨立練習 · 每克油</button></div>
+
+<div class="box def">酸價是中和每克油脂中游離酸所需的 KOH 毫克數，主要反映游離脂肪酸。水解可以釋出游離脂肪酸。</div>
+<div class="box exbox">同一份均勻油樣分取 2 g 和 4 g，後者扣除空白後多用一倍 KOH。兩份油的酸價有差嗎？</div>
+<div class="sol" style="font-size:21px;line-height:1.48"><b>AV ＝ (V樣品 − V空白) × c(KOH) × 56.11 ÷ m油</b>。<br>mL × mol/L 得 mmol，再乘 56.11 mg/mmol，最後除以油重（g）。<br>淨用量和油重同時加倍，酸價相同。比較油樣時要同時核對方法和單位。</div>
 </section>
 
 <!-- 21 -->
 <section class="slide">
-  <h2 style="margin-bottom:10px">過氧化價 PV <span class="en">Peroxide Value</span></h2>
-  <div class="box key" style="margin:5px 0;padding:8px 20px;font-size:20px;line-height:1.42"><span class="tag">問題</span>油「開始壞」的最早階段還沒有味道。要怎麼量它已經壞到哪裡了?</div>
-  <div class="box def" style="margin:5px 0;padding:8px 20px;font-size:19.5px;line-height:1.42"><span class="tag">定義</span>油脂氧化的第一個產物是<b>氫過氧化物 ROOH</b>(R 代表脂肪酸的長碳鏈,–OOH 是多接上去的「氧–氧–氫」基團)。<b>過氧化價 PV = 每 1 kg 油脂裡有多少 ROOH</b>,單位 meq O<sub>2</sub>/kg(meq = 毫當量,是分析化學的習慣單位;1 meq 過氧化物 = 0.5 mmol)。</div>
-  <ul style="font-size:20px;line-height:1.45;margin:4px 0 4px 30px">
-    <li>ROOH 本身<b>無味</b>;真正的油耗味來自它後來裂解出的醛類——所以 PV 量的是「初級」階段,在聞到味道之前</li>
-    <li>怎麼量(兩步):① 油裡的 ROOH 把加進去的碘化鉀 KI 氧化成碘 I<sub>2</sub>;② 用硫代硫酸鈉滴定放出的 I<sub>2</sub> 有多少——I<sub>2</sub> 越多,ROOH 越多(這是氧化還原滴定,計算見例題 6)</li>
-  </ul>
-  <div class="box warn" style="margin:5px 0;padding:8px 20px;font-size:19px;line-height:1.4"><span class="tag">PV 低不代表新鮮</span>ROOH 一邊生成一邊分解,氧化到後期 PV 反而<b>下降</b>。所以 <b>PV 低有兩種可能:還沒開始壞,或已經壞透了。</b>要判斷必須配合次級產物指標或感官評估。</div>
+<h2>過氧化物減少，能推論氧化較少嗎？ <span class="en">Peroxide value · PV</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w07-02-quality/player.html?clip=2-2">✎ 手寫動畫 · 同一瓶油</button></div>
+
+<div class="box def">過氧化價反映在指定條件下能氧化碘離子的物質，主要是脂質氫過氧化物 ROOH，以 meq O₂/kg 油表示。</div>
+<div class="box exbox">同一批油在三個時點的 PV 依序為 2、12、2。只保留第一筆和最後一筆，會漏掉什麼？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">ROOH 可生成也可分解，分解後可能產生醛類等次級氧化物。首尾 PV 相同，氧化歷程仍可能不同。<br>以 KI 反應釋出碘，再用硫代硫酸鈉測碘量。若要進一步判斷，可補測次級氧化產物並查保存紀錄。</div>
 </section>
 
 <!-- 22 -->
 <section class="slide">
-  <h2>例題 5:算酸價 <span class="en">Example 5: Acid Value</span></h2>
-  <p>取沙拉油 5.00 g,以 0.0500 M KOH 滴定至終點用去 2.10 mL。酸價為何?</p>
-  <div class="sol" style="font-size:20px;line-height:1.5"><b>解答(照公式的單位走):</b><br>① KOH 的毫莫耳數 = 2.10 mL × 0.0500 mol/L = <b>0.105 mmol</b><br>② 換成毫克:0.105 mmol × 56.11 mg/mmol = <b>5.89 mg</b><br>③ AV = 5.89 mg ÷ 5.00 g = <span class="hl">1.18 mg KOH/g</span><br><b>三個常見錯誤:</b>① 停在 5.89 mg(忘了除以油重);② 把 V 換成 L 再算,得到 5.89 × 10<sup>−3</sup> g 卻忘了換回 mg(差 1000 倍);③ mL 與 L 換算時小數點錯一位。<br><b>合理性檢查:</b>新鮮食用油的 AV 通常小於 1;超過就要注意。<b>法規限值請以現行公告為準。</b></div>
+<h2>例題 5　多出的 0.10 mL 算在誰身上？ <span class="en">酸價與空白校正</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w07-02-quality/player.html?clip=3-4">✎ 手寫動畫 · 扣除空白</button><button type="button" class="try" data-task="25">獨立練習 · 漏扣空白</button></div>
+
+<div class="box def">取油 5.00 g，以 0.0500 M KOH 滴定。樣品讀得 2.20 mL，只有溶劑及試劑的空白消耗 0.10 mL。KOH 為 56.11 mg/mmol。</div>
+<div class="box exbox">哪一式求得每克油的酸價？選出算式，再換做板書中的 2.00 g 油樣。</div>
+<div class="vote noprint" id="decision"><button type="button" class="lbtn" data-hint="空白也消耗 KOH，不能全部歸給油樣。">2.20 × 0.0500 × 56.11 ÷ 5.00</button><button type="button" class="lbtn" data-hint="這是整份油的消耗量，單位只有 mg。">2.10 × 0.0500 × 56.11</button><button type="button" class="lbtn" data-hint="已扣空白也換成每克。請用單位再驗算一次。">2.10 × 0.0500 × 56.11 ÷ 5.00</button></div><p class="noprint" id="response" role="status">先選一項，說明理由，再開啟解答。</p><div class="sol" style="font-size:21px;line-height:1.48">淨體積 2.10 mL，KOH 為 0.105 mmol，質量約 5.89 mg。除以 5.00 g 得 <b>1.18 mg KOH/g</b>。</div>
 </section>
 
 <!-- 23 -->
 <section class="slide">
   <h2 style="margin-bottom:10px">碘量法:一個反應,三種用法 <span class="en">Iodometry: Three Modes</span></h2>
-  <div class="box key" style="margin:5px 0;padding:8px 20px;font-size:20px;line-height:1.42"><span class="tag">把滴定劑換成碘</span>前半週用的是酸鹼滴定。第 5 週說過很多食品成分本身是還原劑或氧化劑——把滴定劑換成碘 I<sub>2</sub>,同一套「滴到終點、算莫耳」的步驟就能量它們。</div>
+  <div class="box key" style="margin:5px 0;padding:8px 20px;font-size:20px;line-height:1.42"><span class="tag">追蹤碘的去向</span>樣品會消耗碘，還是先讓碘離子釋出碘？看清滴定管裡裝的是碘液或硫代硫酸鈉，再判斷終點。</div>
   <table><tr><th>用法</th><th>怎麼做</th><th>測的是</th><th>例子</th></tr><tr><td><b>直接碘滴定</b><br>(iodimetry)</td><td>用 I<sub>2</sub> 標準液<b>滴</b>樣品</td><td>樣品是<b>還原劑</b></td><td>維生素 C、SO<sub>2</sub></td></tr><tr><td><b>間接碘量法</b><br>(iodometry)</td><td>樣品先把 I<sup>−</sup> 氧化成 I<sub>2</sub>,再用硫代硫酸鈉滴 I<sub>2</sub></td><td>樣品是<b>氧化劑</b></td><td><b>過氧化價</b>、餘氯</td></tr><tr><td><b>迴滴</b></td><td>加過量 I<sub>2</sub>,再滴回未反應的部分</td><td>反應慢或終點不清時</td><td>某些還原糖法</td></tr></table>
   <div class="eq" style="margin:8px 0">澱粉指示劑:有 I<sub>2</sub> 時<b>藍</b>,I<sub>2</sub> 被用完就<b>褪色</b></div>
-<div class="box warn" style="margin:5px 0;padding:8px 20px;font-size:19px;line-height:1.4"><span class="tag">澱粉要<b>接近終點</b>才加</span>太早加,澱粉會把大量 I<sub>2</sub> 包住不放,終點拖延、結果偏高。<b>指示劑加的時機也是方法的一部分。</b></div>
-</section>
+<div class="box warn" style="font-size:19px">間接碘量法常等碘色變淡再加澱粉，避免大量碘與澱粉形成難解離的複合物。直接碘滴定可按方法預先加澱粉，觀察持久藍色出現。</div></section>
 
 <!-- 24 -->
 <section class="slide">
-  <h2 style="margin-bottom:10px">例題 6:油的過氧化價(間接碘量法) <span class="en">Example 6: Peroxide Value</span></h2>
-  <div class="eq" style="font-size:22px;margin:4px 0">① ROOH + 2I<sup>−</sup> + 2H<sup>+</sup> → ROH + I<sub>2</sub> + H<sub>2</sub>O　　② I<sub>2</sub> + 2S<sub>2</sub>O<sub>3</sub><sup>2−</sup> → 2I<sup>−</sup> + S<sub>4</sub>O<sub>6</sub><sup>2−</sup></div>
-  <p style="font-size:20px;margin:4px 0">油 <b>5.00 g</b>,加 KI 後以 <b>0.0100 M</b> 硫代硫酸鈉滴定,用去 <b>1.50 mL</b>;不放油、其他都一樣的<b>空白試驗</b>用去 <b>0.05 mL</b>。過氧化價為何?</p>
-  <div class="sol" style="font-size:19.5px;line-height:1.45"><b>解答(三步):</b><br>
-  ① 真正用在油上的硫代硫酸鈉:(1.50 − 0.05) mL × 0.0100 M = <b>0.0145 mmol</b><br>
-  ② 換成過氧化物:反應 ② 是 2 個 S<sub>2</sub>O<sub>3</sub><sup>2−</sup> 對 1 個 I<sub>2</sub>、反應 ① 是 1 個 ROOH 放出 1 個 I<sub>2</sub> → ROOH = 0.0145 ÷ 2 = 0.00725 mmol。過氧化價的習慣單位是<b>毫當量 meq</b>:1 個 ROOH 在反應 ① 拿走 2 個電子,算 2 meq → 0.00725 × 2 = <b>0.0145 meq</b>(剛好等於硫代硫酸鈉的 mmol 數,所以常見公式裡看不到 ×2 ÷2)<br>
-  ③ 換成每公斤油:0.0145 meq ÷ 5.00 g × 1000 g/kg = <span class="hl">2.90 meq O<sub>2</sub>/kg</span>　<span class="small">寫成一行就是:PV = (V<sub>樣</sub> − V<sub>空白</sub>) × M × 1000 ÷ 油重(g)</span><br>
-  <b>判讀:</b>新鮮食用油通常 &lt; 10 meq/kg → 這批是新鮮的。<b>為什麼要扣空白:</b>試劑與空氣本身就會產生一點 I<sub>2</sub>,不扣的話結果<b>系統性偏高</b>,做再多平行樣也不會消失(見本週最後「誤差來源」)。<br>
-  <b>反算練習:</b>要達到 PV = 10,需用去 10 × 5.00 ÷ (0.0100 × 1000) + 0.05 = <b>5.05 mL</b>——把門檻翻譯成「滴定管上的刻度」,做實驗時心裡才有底。</div>
+<h2>例題 6　求過氧化價，為何不再除以 2？ <span class="en">間接碘量法</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="27">獨立練習 · 改變油重</button></div>
+
+<div class="box def">ROOH ＋ 2 I⁻ ＋ 2 H⁺ → ROH ＋ I₂ ＋ H₂O<br>I₂ ＋ 2 S₂O₃²⁻ → 2 I⁻ ＋ S₄O₆²⁻</div>
+<div class="box exbox">油 5.00 g，0.0100 M 硫代硫酸鈉用去 1.50 mL，空白 0.05 mL。分別求 ROOH 的 mmol 數與 PV。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">淨消耗 (1.50 − 0.05) × 0.0100 ＝ 0.0145 mmol 硫代硫酸根。<br>2 mol 硫代硫酸根對 1 mol ROOH，得 0.00725 mmol ROOH。每 mmol ROOH 對應 2 meq，故為 0.0145 meq。<br>PV ＝ 0.0145 ÷ 0.00500 ＝ <b>2.90 meq O₂/kg</b>。</div>
 </section>
 
 <!-- 25 -->
 <section class="slide">
   <h2>AV 與 PV:兩條不同的劣變路徑 <span class="en">Two Different Pathways</span></h2>
-  <table><tr><th></th><th>酸價 AV</th><th>過氧化價 PV</th></tr><tr><td>量什麼</td><td>游離脂肪酸</td><td>氫過氧化物 ROOH</td></tr><tr><td>對應的反應</td><td><b>水解</b>酸敗</td><td><b>氧化</b>酸敗</td></tr><tr><td>促成因素</td><td>水分、高溫、脂解酶</td><td>O<sub>2</sub>、光、金屬、不飽和度</td></tr><tr><td>有沒有味道</td><td>游離脂肪酸可能有味</td><td>ROOH 無味,裂解後才有</td></tr><tr><td>隨時間</td><td>單調上升</td><td><b>先升後降</b></td></tr></table>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w07-02-quality/player.html?clip=5-5">✎ 手寫動畫 · 低 PV</button><button type="button" class="try" data-task="28">獨立練習 · 判讀趨勢</button></div>
+  <table><tr><th></th><th>酸價 AV</th><th>過氧化價 PV</th></tr><tr><td>量什麼</td><td>游離脂肪酸</td><td>氫過氧化物 ROOH</td></tr><tr><td>對應的反應</td><td><b>水解</b>酸敗</td><td><b>氧化</b>酸敗</td></tr><tr><td>促成因素</td><td>水分、高溫、脂解酶</td><td>O<sub>2</sub>、光、金屬、不飽和度</td></tr><tr><td>有沒有味道</td><td>游離脂肪酸可能有味</td><td>裂解產物可能帶有異味</td></tr><tr><td>隨時間</td><td>水解時常上升</td><td><b>可能先升後降</b></td></tr></table>
 <div class="box key"><span class="tag">為什麼兩個都要測</span>它們量的是<b>兩條不同的劣變路徑</b>,不能互相取代。一瓶油可以 AV 很低但 PV 很高(密封但受光),也可以相反(油炸油含水)。<b>方法決定了你量到什麼</b>——這是本週最重要的一句話。</div>
 </section>
 
@@ -605,7 +650,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <div class="q"><span class="qn">1</span>酸價 AV 上升,主要代表油脂發生了什麼?<br><span class="opt">A 氧化酸敗</span><span class="opt">B 水解酸敗,產生游離脂肪酸</span><span class="opt">C 產生了過氧化物</span><span class="opt">D 顏色變深</span></div>
   <div class="q"><span class="qn">2</span>某油品 PV 很低。可以據此判定它新鮮嗎?<br><span class="opt">A 可以</span><span class="opt">B 不一定,可能是氧化後期 ROOH 已大量分解</span><span class="opt">C 可以,PV 是唯一指標</span><span class="opt">D 不能,因為 PV 與氧化無關</span></div>
   <div class="q"><span class="qn">3</span>一瓶油「AV 低但 PV 高」,另一瓶「AV 高但 PV 低」。各自最可能經歷了什麼?</div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — AV 量的是游離脂肪酸,它來自酯鍵的水解。<span class="myth">選 A/C 是把兩個指標搞混——那是 PV 量的東西。<b>先問「這個指標量的是哪一種產物」</b>,就不會弄反。</span></div><div class="row"><span class="ans">2. B</span> — ROOH 一邊生成一邊分解,後期 PV 會回落。<span class="myth">選 A/C 把單一指標當結論。這與 W1 的「精密度高不代表準確度高」是同一種思路:<b>一個數字只回答它自己那一個問題。</b></span></div><div class="row"><span class="ans">3. 前者受光受氧、後者含水受熱</span> — <b>AV 低 PV 高</b>:密封良好但<b>受光或受氧</b>,走的是氧化路徑(常見於透明瓶裝油)。<br><b>AV 高 PV 低</b>:接觸<b>水分與高溫</b>,走水解路徑(常見於反覆使用的油炸油),而且高溫下 ROOH 分解得快,PV 反而不高。<span class="myth">這一題要求你把兩個指標當成<b>兩個獨立的診斷維度</b>來讀。能從一組數字反推出「這瓶油經歷過什麼」,才是定量分析真正的用途——不是產生數字,是<b>解釋數字</b>。</span></div></div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — AV 量的是游離脂肪酸,它來自酯鍵的水解。<span class="myth">選 A/C 是把兩個指標搞混——那是 PV 量的東西。<b>先問「這個指標量的是哪一種產物」</b>,就不會弄反。</span></div><div class="row"><span class="ans">2. B</span> — ROOH 一邊生成一邊分解,後期 PV 會回落。<span class="myth">選 A/C 把單一指標當結論。這與 W1 的「精密度高不代表準確度高」是同一種思路:<b>一個數字只回答它自己那一個問題。</b></span></div><div class="row"><span class="ans">3. 分開報告兩種證據。</span> 前者累積較多初級氧化物。後者可滴定的游離酸較多，低 PV 仍不能排除氧化後期。僅憑這兩項數據不能還原確切的保存經歷。</div></div>
 </section>
 
 <!-- 27 -->
@@ -618,16 +663,18 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 28 -->
 <section class="slide">
-  <h2>例題 7:果汁的維生素 C(直接碘滴定) <span class="en">Example 7</span></h2>
-  <div class="eq">C<sub>6</sub>H<sub>8</sub>O<sub>6</sub> + I<sub>2</sub> → C<sub>6</sub>H<sub>6</sub>O<sub>6</sub> + 2I<sup>−</sup> + 2H<sup>+</sup>　<span class="small">(莫耳比 1 : 1)</span></div>
-  <p>取果汁 <b>25.00 mL</b>,以 <b>0.0100 M I<sub>2</sub></b> 滴定至澱粉轉藍,用去 <b>7.10 mL</b>。維生素 C 含量為多少 mg/100 mL?(抗壞血酸 176.12)</p>
-  <div class="sol"><b>解答:</b><br>① n(I<sub>2</sub>) = 0.0100 M × 0.00710 L = 7.10 × 10<sup>−5</sup> mol<br>② 1 : 1 → n(抗壞血酸) = 7.10 × 10<sup>−5</sup> mol<br>③ 質量 = 7.10 × 10<sup>−5</sup> × 176.12 = 0.01250 g = <b>12.50 mg</b><br>④ 換算成每 100 mL:12.50 ÷ 25.00 × 100 = <span class="hl">50.0 mg/100 mL</span><br><b>合理性檢查:</b>新鮮柳橙汁約 40–60 mg/100 mL,落在範圍內。<br><b>易錯:</b>停在第 ③ 步就交卷——題目問的是<b>每 100 mL</b>,不是這 25 mL 裡有多少。<b>看清楚分母。</b></div>
+<h2>例題 7　25 mL 的結果怎麼寫成每 100 mL？ <span class="en">維生素 C 的直接碘滴定</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="31">獨立練習 · 換算基準</button></div>
+
+<div class="box def">C₆H₈O₆ ＋ I₂ → C₆H₆O₆ ＋ 2 I⁻ ＋ 2 H⁺。果汁 25.00 mL 用去 0.0100 M 碘液 7.10 mL，抗壞血酸為 176.12 g/mol。</div>
+<div class="box exbox">先假設只有抗壞血酸消耗碘。求每 100 mL 的含量。若另有亞硫酸鹽也會耗碘，估計值會往哪裡偏？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">1∶1 反應，0.0100 × 7.10 ＝ 0.0710 mmol。乘 176.12 mg/mmol 得約 12.5 mg。<br>每 100 mL 為 12.5 × 100 ÷ 25.00 ＝ <b>50.0 mg</b>。若其他還原劑也耗碘，全部當作抗壞血酸會高估。</div>
 </section>
 
 <!-- 29 -->
 <section class="slide">
   <h2>還原糖:三種做法,三種答案 <span class="en">Reducing Sugars: Three Approaches</span></h2>
-  <table><tr><th>方法</th><th>化學</th><th>得到什麼</th><th>限制</th></tr><tr><td><b>費林 / 本氏</b></td><td>Cu<sup>2+</sup>(藍) → Cu<sub>2</sub>O(磚紅沉澱)</td><td>定性或半定量</td><td>終點靠目視,沉澱會遮色</td></tr><tr><td><b>Lane-Eynon 滴定</b></td><td>同上,但用標準糖液反滴</td><td><b>定量</b></td><td>操作繁瑣、需沸騰</td></tr><tr><td><b>DNS 比色</b></td><td>3,5-二硝基水楊酸被還原 → 紅棕色</td><td><b>定量</b>,540 nm 比色</td><td>不同糖的呈色力不同</td></tr></table>
+  <table><tr><th>方法</th><th>化學</th><th>得到什麼</th><th>限制</th></tr><tr><td><b>費林 / 本氏</b></td><td>Cu<sup>2+</sup>(藍) → Cu<sub>2</sub>O(磚紅沉澱)</td><td>定性或半定量</td><td>終點靠目視,沉澱會遮色</td></tr><tr><td><b>Lane-Eynon 滴定</b></td><td>用待測糖液滴定定量費林試液</td><td><b>定量</b></td><td>操作繁瑣、需沸騰</td></tr><tr><td><b>DNS 比色</b></td><td>3,5-二硝基水楊酸被還原 → 紅棕色</td><td><b>定量</b>,540 nm 比色</td><td>不同糖的呈色力不同</td></tr></table>
 <div class="box def"><span class="tag">注意它同時是兩類反應</span>費林反應裡銅由 +2 被<b>還原</b>成 +1(糖被氧化)→ 氧化還原;生成的 Cu<sub>2</sub>O 是難溶固體 → 沉澱。<b>反應分類是看問題的角度,不是互斥的抽屜。</b></div>
 <div class="box key"><span class="tag">接第 10 週</span>DNS 法量的是<b>吸光度</b>,要靠檢量線換算成濃度——那就是 Beer–Lambert 定律 A = εbc。</div>
 </section>
@@ -635,9 +682,9 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 30 -->
 <section class="slide">
   <h2>同一個成分,不同方法量到不同東西 <span class="en">The Method Defines the Answer</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="33">獨立練習 · 干擾物</button></div>
   <table><tr><th>測維生素 C 的兩種方法</th><th>原理</th><th>會不會被干擾</th></tr><tr><td><b>碘滴定</b></td><td>I<sub>2</sub> 氧化抗壞血酸</td><td><b>會</b>——SO<sub>2</sub>、多酚等其他還原劑也會消耗 I<sub>2</sub> → 結果<b>偏高</b></td></tr><tr><td><b>DCPIP 滴定</b></td><td>抗壞血酸把藍色的 DCPIP 還原成無色</td><td>較<b>專一</b>,但深色樣品的終點難判</td></tr></table>
-<div class="box warn"><span class="tag">這是本課程反覆出現的同一句話</span><b>方法決定了你量到什麼。</b>碘滴定量的是「總還原力」,DCPIP 量的比較接近「抗壞血酸」。兩個都對,但回答的是<b>不同的問題</b>——報告數字時要一起寫出用的是哪一個方法。</div>
-</section>
+<div class="box key">若兩法結果不同，先查樣品顏色、其他還原劑和回收率。DCPIP 也可能受到干擾。報告含量時應註明方法及換算基準。</div></section>
 
 <!-- 31 -->
 <section class="slide quiz">
@@ -645,8 +692,8 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <div class="qbar"><b>個人作答 2 分鐘</b> → 與鄰座說明你的理由 → 全班表決 → 看解答</div>
   <div class="q"><span class="qn">1</span>測油脂的過氧化價時,油裡的過氧化物扮演什麼角色?<br><span class="opt">A 還原劑,被 I<sup>−</sup> 還原</span><span class="opt">B 氧化劑,把 I<sup>−</sup> 氧化成 I<sub>2</sub></span><span class="opt">C 指示劑</span><span class="opt">D 催化劑</span></div>
   <div class="q"><span class="qn">2</span>用碘滴定測果汁的維生素 C,若果汁裡另含亞硫酸鹽,結果會?<br><span class="opt">A 偏低</span><span class="opt">B 偏高,因為亞硫酸鹽也會消耗 I<sub>2</sub></span><span class="opt">C 不受影響</span><span class="opt">D 無法滴定</span></div>
-  <div class="q"><span class="qn">3</span>滴定時澱粉指示劑要<b>接近終點才加</b>。如果一開始就加,結果會偏高還是偏低?為什麼?</div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 過氧化物把碘離子氧化成碘,自己被還原 —— 所以它是<b>氧化劑</b>。<span class="myth">選 A 把角色弄反了。固定動作:<b>先問誰的氧化數上升</b>。I<sup>−</sup>(−1)→ I<sub>2</sub>(0)是上升 → I<sup>−</sup> 被氧化 → 過氧化物是氧化劑。</span></div><div class="row"><span class="ans">2. B</span> — 碘滴定量的是<b>總還原力</b>,任何還原劑都會被算進去。<span class="myth">這一題與凱氏定氮測到「粗蛋白」是同一個結構:<b>方法有它量得到與量不到的範圍</b>。要專一測抗壞血酸,要改用 DCPIP 或高效液相層析 HPLC(high-performance liquid chromatography)。</span></div><div class="row"><span class="ans">3. 偏高</span> — 澱粉太早加時,大量 I<sub>2</sub> 會被<b>包進澱粉的螺旋結構裡</b>,不容易釋放出來與滴定劑反應 → <b>終點被拖延</b> → 多滴了滴定劑 → 算出的結果偏高。<span class="myth">這一題的重點是:<b>指示劑不是旁觀者。</b>它也參與體系,加的時機、用量都會影響結果——這與本週「滴定管有氣泡」一樣,是<b>操作細節造成的系統誤差</b>,每一次都往同一個方向偏,做再多平行樣也不會消失。</span></div></div>
+  <div class="q"><span class="qn">3</span>用硫代硫酸鈉滴定游離碘，與用碘液直接滴定抗壞血酸，終點的藍色變化有何不同？</div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 過氧化物把碘離子氧化成碘,自己被還原 —— 所以它是<b>氧化劑</b>。<span class="myth">選 A 把角色弄反了。固定動作:<b>先問誰的氧化數上升</b>。I<sup>−</sup>(−1)→ I<sub>2</sub>(0)是上升 → I<sup>−</sup> 被氧化 → 過氧化物是氧化劑。</span></div><div class="row"><span class="ans">2. B</span> — 碘滴定量的是<b>總還原力</b>,在測定條件下也會與碘反應的還原劑會被算進去。<span class="myth">這一題與凱氏定氮測到「粗蛋白」是同一個結構:<b>方法有它量得到與量不到的範圍</b>。可用經驗證的層析方法進一步分離干擾物。</span></div><div class="row"><span class="ans">3. 間接法藍色消失，直接法出現持久藍色。</span> 前者剩餘的碘逐漸耗盡，後者在還原劑耗盡後才有過量碘。澱粉加入時機依方法而定。</div></div>
 </section>
 
 <!-- 32 -->
@@ -677,19 +724,19 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 34 -->
 <section class="slide">
-  <h2>例題 8:重量分析 <span class="en">Example 8</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>0.4550 g 可溶性鹽樣品溶於水,加入過量 AgNO<sub>3</sub>,得乾燥 AgCl 沉澱 1.0026 g。求樣品中氯的質量百分率。(AgCl 143.32、Cl 35.45 g/mol)
-  <div class="sol"><b>解:</b><br>
-  ① n<sub>AgCl</sub> = 1.0026 ÷ 143.32 = 6.996 × 10<sup>−3</sup> mol<br>
-  ② 每 1 mol AgCl 含 1 mol Cl → n<sub>Cl</sub> = 6.996 × 10<sup>−3</sup> mol<br>
-  ③ m<sub>Cl</sub> = 6.996 × 10<sup>−3</sup> × 35.45 = 0.2480 g<br>
-  ④ %Cl = 0.2480 ÷ 0.4550 × 100% = <span class="hl">54.51%</span></div></div>
+<h2>例題 8　沉澱比樣品重，合理嗎？ <span class="en">Gravimetric analysis</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="37">獨立練習 · 沉澱流失</button></div>
+
+<div class="box def">可溶性鹽 0.4550 g 加過量 AgNO₃，得到純而乾燥的 AgCl 1.0026 g。AgCl、Cl 分別取 143.32、35.45 g/mol。</div>
+<div class="box exbox">先說明多出的質量可能來自哪裡，再求原樣品的氯質量百分率。若沉澱夾帶水分，結果如何改變？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">AgCl 含試劑提供的 Ag。氯的質量 ＝ 1.0026 × 35.45 ÷ 143.32 ≈ 0.2480 g。<br>保留中間值，氯占原樣品 <b>54.50%</b>。水分若也算成 AgCl，氯含量會偏高。</div>
 </section>
 
 <!-- 35 -->
 <section class="slide">
   <h2>定量分析的誤差來源 <span class="en">Where the Error Comes From</span></h2>
-  <table><tr><th>類型</th><th>特徵</th><th>例子</th><th>能不能靠多做幾次消除</th></tr><tr><td><b>系統誤差</b></td><td>每次偏向<b>同一個方向</b></td><td>滴定管有氣泡、儀器沒歸零、指示劑選錯</td><td><b>不能</b></td></tr><tr><td><b>隨機誤差</b></td><td>正負皆有、平均後變小</td><td>讀數估讀、終點判斷的個人差異</td><td>可以</td></tr><tr><td><b>粗差</b></td><td>單次明顯離群</td><td>滴過頭、記錯數字、樣品灑出</td><td>不能,要找出原因後才可捨棄</td></tr></table>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w07-02-quality/player.html?clip=6-7">✎ 手寫動畫 · 精密與偏差</button><button type="button" class="try" data-task="38">獨立練習 · 回收率</button></div>
+  <table><tr><th>類型</th><th>特徵</th><th>例子</th><th>能不能靠多做幾次消除</th></tr><tr><td><b>系統誤差</b></td><td>每次偏向<b>同一個方向</b></td><td>滴定管有氣泡、儀器沒歸零、指示劑選錯</td><td><b>不能</b></td></tr><tr><td><b>隨機誤差</b></td><td>正負皆有、平均後變小</td><td>讀數估讀、終點判斷的個人差異</td><td>可降低平均值的不確定度</td></tr><tr><td><b>粗差</b></td><td>單次明顯離群</td><td>滴過頭、記錯數字、樣品灑出</td><td>不能,要找出原因後才可捨棄</td></tr></table>
 <div class="box warn"><span class="tag">最重要的一條</span><b>系統誤差做再多平行樣也不會消失。</b>看到三次結果都很接近但與真值差很多,不要再多做一次——要去找原因。(這就是 W1「精密度高但準確度低」在實驗桌上的樣子。)</div>
 </section>
 
@@ -700,40 +747,20 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <div class="q"><span class="qn">1</span>重量分析測牛奶中的鈣,若沉澱<b>沒有洗滌乾淨</b>,殘留了雜質,結果會?<br><span class="opt">A 偏高</span><span class="opt">B 偏低</span><span class="opt">C 不受影響</span><span class="opt">D 隨機誤差,可抵銷</span></div>
   <div class="q"><span class="qn">2</span>重量分析的沉澱必須「乾燥至<b>恆重</b>」才秤,為什麼?<br><span class="opt">A 讓沉澱變得更純</span><span class="opt">B 確保秤到的是乾燥固體,而不是固體加上殘留的水</span><span class="opt">C 讓沉澱的顏色變深比較好判斷</span><span class="opt">D 加快過濾速度</span></div>
   <div class="q"><span class="qn">3</span>滴定管尖端有氣泡沒排掉,會讓結果偏高還是偏低?這屬於哪一類誤差?多做幾次能不能解決?</div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. A</span> — 重量分析的核心假設是「秤到的固體全部都是目標化合物」。<span class="myth">選 B 想的是「洗太多次會溶掉沉澱」——那是方向相反的另一個誤差,兩者都要控制。選 D 錯在這是<b>系統</b>誤差:每一批都往同一方向偏。</span></div><div class="row"><span class="ans">2. B</span> — 「恆重」= 反覆乾燥與秤重直到重量不再改變,代表水分已經趕乾淨。<span class="myth">選 A 混淆了<b>純度</b>與<b>乾燥</b>——洗滌處理純度,乾燥處理水分,是兩個不同的步驟。殘留的水會被算成沉澱的一部分,使結果<b>偏高</b>,與第一題的雜質殘留是<b>同一個結構的錯誤</b>:秤到了不屬於目標化合物的東西。</span></div><div class="row"><span class="ans">3. 偏高;系統誤差;不能</span> — 氣泡在滴定中被液體取代,記錄到的體積<b>比實際多</b> → 算出的濃度或酸價<b>偏高</b>。每一次都往同一方向偏 → <b>系統誤差</b> → 做再多平行樣也不會消失,只有排掉氣泡才能解決。<span class="myth">這一題把三件事接起來:<b>操作細節 → 誤差方向 → 誤差類型</b>。能推出方向,代表你真的知道那個體積數字進到算式的哪一格;<b>只會代公式的人推不出方向。</b></span></div></div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. A</span> — 重量分析的核心假設是「秤到的固體全部都是目標化合物」。<span class="myth">選 B 想的是「洗太多次會溶掉沉澱」——那是方向相反的另一個誤差,兩者都要控制。選 D 錯在這是<b>系統</b>誤差:每一批都往同一方向偏。</span></div><div class="row"><span class="ans">2. B</span> — 「恆重」= 反覆乾燥與秤重直到重量不再改變,表示相鄰秤量差符合規定，仍須確認乾燥條件與純度。<span class="myth">選 A 混淆了<b>純度</b>與<b>乾燥</b>——洗滌處理純度,乾燥處理水分,是兩個不同的步驟。殘留的水會被算成沉澱的一部分,使結果<b>偏高</b>,與第一題的雜質殘留是<b>同一個結構的錯誤</b>:秤到了不屬於目標化合物的東西。</span></div><div class="row"><span class="ans">3. 偏高;系統誤差;不能</span> — 氣泡在滴定中被液體取代,記錄到的體積<b>比實際多</b> → 算出的濃度或酸價<b>偏高</b>。每一次都往同一方向偏 → <b>系統誤差</b> → 做再多平行樣也不會消失,只有排掉氣泡才能解決。<span class="myth">這一題把三件事接起來:<b>操作細節 → 誤差方向 → 誤差類型</b>。能推出方向,代表你真的知道那個體積數字進到算式的哪一格;<b>只會代公式的人推不出方向。</b></span></div></div>
 </section>
 
 <!-- 37 -->
 <section class="slide hookback">
-  <h2>回到本週的錨點 <span class="en">Anchor Answered</span></h2>
-  <div class="recall"><b>第 7 週開場問的是:</b>一瓶開過三個月的油,「壞了」沒有?</div>
-  <div class="ansbox">
-    <h3>用這一週的化學回答</h3>
-    <ul>
-    <li>「壞了」不是一個是非題,要問<b>哪一種壞法</b>。油脂有<b>兩條</b>劣變路徑,各有各的指標。</li>
-    <li><b>水解酸敗</b>:酯鍵被水解出游離脂肪酸 → 用<b>酸價 AV</b> 量(中和 1 g 油所需 KOH 的 mg 數)。</li>
-    <li><b>氧化酸敗</b>:不飽和脂肪酸與氧生成氫過氧化物 → 用<b>過氧化價 PV</b> 量。但 ROOH 無味,而且<b>先升後降</b>,所以 PV 低不等於新鮮。</li>
-    <li>要得到可信的數字,標準液必須先用<b>一級標準品標定</b>——這就是為什麼瓶身寫的是 0.1020 M 而不是 0.1000 M。</li>
-    </ul>
-  </div>
-  <div class="lens"><span class="lt">這個情境幫你理解的化學是</span>定量分析是把「壞了沒有」這種主觀判斷,換成一個<b>有定義、可重複、可稽核</b>的數字。而每一個指標都只回答它自己那一個問題——<b>選對方法,比算對數字更決定結論。</b></div>
-  <div class="nextup"><b>接下來在哪裡會再用到:</b><span class="course">分析化學</span>滴定、標定與定量方法的選擇　<span class="course">食品分析</span>油脂品質指標與法規判定　<span class="course">食品化學</span>脂質水解與氧化的機制　<span class="course">食品衛生安全</span>檢驗數據的判讀與風險溝通</div>
+<h2>同樣是低 PV，還缺哪一筆證據？ <span class="en">回看開場的油樣</span></h2><div class="recall" id="first-vote">回想你的預測。開封及三個月後的 PV 都低，第二次記錄到異味。</div><div id="why-back" class="noprint" hidden></div><div class="box def">補回中間一次量測，三次 PV 為 2、12、2 meq O₂/kg。末次 AV 為 1.18 mg KOH/g。哪一項能說明中間的變化？你還會要求什麼資料？</div><div class="sol" style="font-size:21px;line-height:1.46"><b>支持乙。</b> PV 曾升高，之後的下降可能與氫過氧化物分解有關。AV 反映可中和的游離酸，無法補回氧化歷程。<br>核對空白、標定與取樣紀錄，補測次級氧化指標，例如對茴香胺價。這些數據不足以單獨判定新鮮度或是否合格。</div>
 </section>
 
 <!-- 38 -->
 <section class="slide">
-  <h2>本週重點總結 <span class="en">Summary</span></h2>
-  <ul>
-    <li>溶液化學計量:<b>M × V = mol</b>,一切從這裡開始</li>
-    <li><b>當量點</b>是理論值、<b>終點</b>是觀察值;指示劑要讓兩者盡量接近</li>
-    <li>標準液的濃度是<b>標定量出來的</b>,所以是 0.1020 M 這種數字</li>
-    <li>一級標準品要純、穩定、<b>莫耳質量大</b>(相對誤差小)</li>
-    <li><b>AV</b> 量游離脂肪酸(水解)、<b>PV</b> 量氫過氧化物(氧化)</li>
-    <li><b>PV 先升後降</b>,低值有兩種可能;兩個指標不能互相取代</li>
-    <li><b>碘量法</b>:樣品是還原劑就直接用 I<sub>2</sub> 滴;是氧化劑就先讓它放出 I<sub>2</sub> 再滴(間接);澱粉接近終點才加</li>
-    <li>重量分析的前提是「秤到的固體全部都是目標化合物」</li>
-  </ul>
-<div class="box key"><span class="tag">帶走一句話</span><b>方法決定了你量到什麼。</b>拿到一個數字,先問它是用什麼方法得到的。</div>
+<h2>寫檢驗報告前，逐項驗算 <span class="en">Summary</span></h2><table><tr><th>先問</th><th>要找到的證據</th></tr>
+<tr><td>這次滴定用多少？</td><td>末讀數減初讀數，按方法扣空白。看標定紀錄。</td></tr><tr><td>量到誰的量？</td><td>從滴定劑換到樣品，先寫平衡反應式與係數比。</td></tr>
+<tr><td>分母是什麼？</td><td>原液濃度用取樣體積，AV 用 g 油，PV 用 kg 油。</td></tr><tr><td>反應夠專一嗎？</td><td>其他還原劑也可能耗碘，沉澱也可能夾帶雜質。</td></tr>
+<tr><td>有沒有偏差？</td><td>重複性、標準品回收與空白各回答一個問題。</td></tr></table><div class="box key">請同桌替你的結論找一個其他可能的解釋。</div>
 </section>
 
 <!-- 39 -->
@@ -742,26 +769,129 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <table>
     <tr><th>中文</th><th>English</th><th>中文</th><th>English</th></tr>
     <tr><td>化學計量</td><td>stoichiometry</td><td>滴定</td><td>titration</td></tr>
-    <tr><td>限量試劑</td><td>limiting reactant</td><td>當量點</td><td>equivalence point</td></tr>
-    <tr><td>過量試劑</td><td>excess reactant</td><td>終點</td><td>endpoint</td></tr>
-    <tr><td>理論產率</td><td>theoretical yield</td><td>指示劑</td><td>indicator</td></tr>
-    <tr><td>實際產率</td><td>actual yield</td><td>滴定管</td><td>burette</td></tr>
-    <tr><td>百分產率</td><td>percent yield</td><td>重量分析</td><td>gravimetric analysis</td></tr>
+    <tr><td>標定</td><td>standardization</td><td>當量點</td><td>equivalence point</td></tr>
+    <tr><td>一級標準品</td><td>primary standard</td><td>終點</td><td>endpoint</td></tr>
+    <tr><td>酸價</td><td>acid value</td><td>指示劑</td><td>indicator</td></tr>
+    <tr><td>過氧化價</td><td>peroxide value</td><td>滴定管</td><td>burette</td></tr>
+    <tr><td>回收率</td><td>recovery</td><td>重量分析</td><td>gravimetric analysis</td></tr>
     <tr><td>碘量法</td><td>iodometry</td><td>空白試驗</td><td>blank</td></tr>
   </table>
 </section>
 
 <!-- 40 -->
 <section class="slide">
-  <h2>課後練習與下週預告 <span class="en">Homework and Next Week</span></h2>
-<div class="box exbox"><span class="tag">課後練習</span>① 滴定計算習題三題(含雙質子酸)。<br>② 由 KHP 標定數據算 NaOH 濃度,並寫出正確的有效數字。<br>③ 查一項食用油的 AV 與 PV 法規限值,說明各自管的是哪一種劣變。<br>④ 用例題 6 的方法,把你查到的 PV 限值反算成滴定管上的體積。</div>
-<div class="box def"><span class="tag">下週:熱化學</span>標示的大卡,是把食物燒掉量出來的嗎?<br>本週量的是「有多少物質」,下週要量<b>「有多少能量」</b>——而且你會發現,彈卡計量到的數字與標示上的並不一樣。</div>
-</section>
-<!-- HANDWRITE:BEGIN --><section class="slide handwrite-slide" id="handwrite"><h2>手寫動畫：先想，再核對</h2><p>題目會自動停下；準備好再按「繼續」。</p><div class="handwrite-cards"><a class="handwrite-chapter" href="handwrite/w07-01-titration/player.html">1．滴定：從體積到未知濃度</a><a class="handwrite-chapter" href="handwrite/w07-02-quality/player.html">2．酸價、過氧化價與可信結果</a></div><p><a href="handwrite/w07.html">本主題動畫目錄 →</a>　<a href="handwrite/index.html">全部動畫</a></p></section><!-- HANDWRITE:END --></div></div>
+<h2>離堂前　審查一份油樣報告 <span class="en">獨立作答與延後練習</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="43">離堂題 · 先寫初答</button><button type="button" class="try" data-task="later">下次上課 · 換題再測</button></div><div class="box def"><b>先寫再核對</b>　先扣空白、計算每克油的酸價，再寫出對低 PV 的判讀與建議。</div><div class="box exbox"><b>課後練習</b>　完成一元酸、雙質子酸與 KHP 各一題。另選一組 PV 資料反算滴定量，列出空白和單位。</div><p>下週看食品熱量。量熱計的讀數可以直接印上營養標示嗎？</p>
+<div class="paper-exit"><b>離堂題　</b>4.00 g 油用去 0.1000 M KOH 1.70 mL，空白 0.10 mL。求淨體積及 AV（KOH 56.11 mg/mmol）。同時測得低 PV，可以判為新鮮嗎？寫一項可補查的證據。<br><b>延後練習　</b>另一批油 5.00 g，樣品和空白分別耗用 2.60 和 0.10 mL 的 0.0500 M KOH。求淨體積與 AV（KOH 56.11 mg/mmol）。PV 從 16 降到 3，能判定油變新鮮嗎？還需什麼資料？</div></section>
+<!-- HANDWRITE:BEGIN --><section class="slide handwrite-slide" id="handwrite"><h2>手寫動畫：先想，再核對</h2><p>先作答，再按「看板書」跟寫。題目結束會暫停，想好理由後按「核對答案」。</p><div class="handwrite-cards"><a class="handwrite-chapter" href="handwrite/w07-01-titration/player.html">1．滴定：從體積到未知濃度</a><a class="handwrite-chapter" href="handwrite/w07-02-quality/player.html">2．酸價、過氧化價與可信結果</a></div><p><a href="handwrite/w07.html">本主題動畫目錄 →</a>　<a href="handwrite/index.html">全部動畫</a></p></section><!-- HANDWRITE:END --></div></div>
+<dialog id="study" aria-labelledby="study-title"><header><h2 id="study-title"></h2><button type="button" id="close-study">回投影片 ×</button></header><div id="activity"></div></dialog>
 <script>
 const slides=[...document.querySelectorAll('.slide')];
 const DECK_INFO='普通化學|第 7 週:滴定與定量分析';
 let cur=0;
+const study=document.getElementById('study'),activity=document.getElementById('activity');
+const tasks={"8": ["沉澱量", "取 20.0 mL 的 0.100 M AgNO₃，加入過量 NaCl，可得幾克 AgCl？取 143.32 g/mol。", "Ag⁺ 2.00 mmol，AgCl 也是 2.00 mmol。0.00200 × 143.32 ≈ 0.287 g。"], "10": ["誤差方向", "用標準 NaOH 求鹽酸濃度。指示劑太晚變色，會高估還是低估？", "終點體積偏大，使算得的鹼量偏大。取樣體積固定，推得的酸濃度偏高。"], "12": ["讀數差", "滴定管初讀數 1.25 mL，末讀數 21.65 mL。0.1000 M 鹼共送出多少 mmol？", "21.65 − 1.25 ＝ 20.40 mL。20.40 × 0.1000 ＝ 2.040 mmol。"], "13": ["取樣體積", "20.00 mL HCl 加 10 mL 水，用去 0.1000 M NaOH 15.00 mL。原鹽酸濃度？", "酸鹼 1∶1。0.1000 × 15.00 ÷ 20.00 ＝ 0.07500 M。分母用原取樣體積。"], "14": ["雙質子酸", "15.00 mL 硫酸完全中和需要 0.1200 M NaOH 25.00 mL。求硫酸濃度。", "3.000 mmol 鹼對應 1.500 mmol 硫酸，除以 15.00 mL 得 0.1000 M。"], "17": ["標籤可信嗎", "同學認為標定後不可能得到 0.1000 M。你會要求哪兩項證據？", "可能恰好得到這個數值。可查一級標準品的質量與純度、滴定體積及平行標定結果。"], "20": ["KHP 標定", "KHP 0.4084 g，204.22 g/mol，按 1∶1 反應用去 NaOH 19.80 mL。求濃度。", "(0.4084 ÷ 204.22) ÷ 0.01980 ≈ 0.1010 M。"], "23": ["每克油", "4.00 g 油耗用 8.40 mg KOH，已扣空白。取同批油 2.00 g，預期 AV 是多少？", "AV ＝ 8.40 ÷ 4.00 ＝ 2.10 mg KOH/g。取一半油，KOH 也減半，每克用量相同。"], "25": ["漏扣空白", "樣品 2.60 mL，空白 0.20 mL，直接用 2.60 計算的 AV 比正確值高幾 %？", "正確淨體積 2.40 mL。相對高估 0.20 ÷ 2.40 × 100% ≈ 8.3%。"], "27": ["改變油重", "10.00 g 油，樣品與空白分別用去 2.15 和 0.15 mL 的 0.0100 M 硫代硫酸鈉。求 PV。", "淨用量 2.00 mL 對應 0.0200 meq。除以 0.01000 kg 得 2.00 meq O₂/kg。"], "28": ["判讀趨勢", "兩批油末次 PV 都是 3，先前分別是 2 和 18。可以說它們氧化歷程相同嗎？", "不能。第二批曾累積較多初級產物，現在可能已分解。可比較次級氧化指標與取樣紀錄。"], "31": ["換算基準", "10.00 mL 果汁含 4.20 mg 抗壞血酸。一瓶 250 mL 含多少？假設樣品均勻。", "4.20 × 250 ÷ 10.00 ≈ 105 mg。瓶裝總量與每 100 mL 含量要分開報告。"], "33": ["干擾物", "同一果汁添加少量可與碘反應的亞硫酸鹽，抗壞血酸量不變。用碘液估算會怎麼變？", "額外還原劑也耗碘，若全按抗壞血酸換算會偏高。"], "37": ["沉澱流失", "過濾時損失 4% 的 AgCl，其他步驟無偏差。估得的氯含量如何改變？", "氯質量與收集到的 AgCl 成正比。只剩原量的 96%，相對低估 4%。"], "38": ["回收率", "標準品指定值 50.0 mg，三次測得 45.0、45.1、44.9 mg，允收 95% 至 105%。能直接採用結果嗎？", "平均 45.0 mg，回收 90.0%，低於本題範圍。即使結果集中，仍應查標定、空白及損失。"], "43": ["離堂題", "4.00 g 油用去 0.1000 M KOH 1.70 mL，空白 0.10 mL。求淨體積及 AV（KOH 56.11 mg/mmol）。同時測得低 PV，可以判為新鮮嗎？寫一項可補查的證據。", "① 1.70 − 0.10 ＝ 1.60 mL。② 1.60 × 0.1000 × 56.11 ÷ 4.00 ≈ 2.24 mg KOH/g。③ 低 PV 也可能來自過氧化物分解。再查次級氧化指標或前次紀錄。"], "later": ["換題再測", "另一批油 5.00 g，樣品和空白分別耗用 2.60 和 0.10 mL 的 0.0500 M KOH。求淨體積與 AV（KOH 56.11 mg/mmol）。PV 從 16 降到 3，能判定油變新鮮嗎？還需什麼資料？", "① 淨用量 2.50 mL。② 2.50 × 0.0500 × 56.11 ÷ 5.00 ≈ 1.40 mg KOH/g。③ 不能。過氧化物可能分解，可補測次級氧化產物。"]};
+const notes=new Map();
+const assessment={"exit": "43", "name": "W07", "labels": ["空白校正與淨體積", "酸價算式、數值和單位", "PV 判讀及補查證據"]};
+const attempts=new Map();
+const reason=document.getElementById('reason'), reminder=document.getElementById('why-back');
+reason.oninput=()=>{
+  reminder.hidden=!reason.value.trim();
+  reminder.textContent='開場理由　'+reason.value.trim();
+};
+function openCheck(id){
+  const [title,question,solution]=tasks[id], labels=assessment.labels;
+  const record=attempts.get(id)||{fields:['','',''],saved:null,review:['','',''],edit:'',seen:false};
+  attempts.set(id,record);
+  document.getElementById('study-title').textContent=title+' · '+assessment.name;
+  activity.innerHTML='<form class="checkwork"><p class="problem"></p><div class="entry"></div><div class="actions"><button class="primary" type="submit">保留初答並核對</button><button class="paper" type="button">已寫在紙上</button></div><div class="tip" role="status"></div><section class="review" hidden><aside></aside><p>對照初答，逐項選擇。每項符合得 1 分。</p><div class="criteria"></div><output aria-live="polite"></output><label for="correction">訂正與理由</label><textarea id="correction" rows="2" placeholder="從第一個不同的步驟重寫。若都正確，寫出你的驗算方式。"></textarea><div class="actions"><button type="button" class="export">下載作答紀錄</button><button type="button" class="conceal">收起參考解答</button></div></section><small>只在這個頁面保留作答，重新整理就會清除。需要留存時，可下載文字檔。</small></form>';
+  const f=activity.querySelector('form'),q=sel=>f.querySelector(sel), key=q('aside');
+  q('.problem').textContent=question;
+  const fields=labels.map((text,k)=>{
+    const label=document.createElement('label'),field=document.createElement('textarea');
+    field.id='step-'+k;label.htmlFor=field.id;label.textContent=(k+1)+'　'+text;
+    field.value=record.fields[k];field.rows=1;field.oninput=()=>{record.fields[k]=field.value;};
+    q('.entry').append(label,field);return field;
+  });
+  function score(){
+    const first=record.review.indexOf('no'),done=record.review.filter(Boolean).length,points=record.review.filter(t=>t==='yes').length;
+    const text=done===3?'初答自評 '+points+' / 3':'已核對 '+done+' / 3';
+    q('output').textContent=text+(first>=0?'。請從「'+labels[first]+'」開始訂正。':done===3?'。請另寫一種驗算方式。':'');
+  }
+  labels.forEach((text,i)=>{
+    const row=document.createElement('div'),label=document.createElement('label'),opt=document.createElement('select');
+    label.textContent=text;label.htmlFor=opt.id='criterion-'+i;
+    opt.add(new Option('尚未核對',''));opt.add(new Option('符合','yes'));opt.add(new Option('需要訂正','no'));
+    opt.value=record.review[i];opt.onchange=()=>{record.review[i]=opt.value;score();};
+    row.append(label,opt);q('.criteria').append(row);
+  });
+  q('#correction').value=record.edit;q('#correction').oninput=e=>record.edit=e.target.value;
+  function reveal(scroll){
+    record.seen=true;key.textContent=solution;q('.review').hidden=false;
+    fields.forEach(v=>v.readOnly=true);q('.actions').hidden=true;
+    q('.tip').textContent=record.paper?'初答記在紙上。請依原稿核對。':'上方已保留初答。請在下方訂正。';
+    score();if(scroll)q('.tip').scrollIntoView({block:'start'});
+  }
+  f.onsubmit=e=>{
+    e.preventDefault();
+    const blank=fields.find(v=>!v.value.trim());
+    if(blank){q('.tip').textContent='請寫完三項初答。若已寫在紙上，請按「已寫在紙上」。';blank.focus();return;}
+    record.saved=record.fields.slice();reveal(true);
+  };
+  q('.paper').onclick=()=>{record.paper=true;record.saved=record.fields.slice();reveal(true);};
+  q('.conceal').onclick=e=>{key.hidden=!key.hidden;e.target.textContent=key.hidden?'再看參考解答':'收起參考解答';};
+  q('.export').onclick=()=>{
+    const lines=[assessment.name+'　'+title,question,'','開場選擇　'+(document.querySelector('#opening .sel')?.textContent||'未選擇'),'開場理由　'+(reason.value.trim()||'未填寫'),'',record.paper?'初答另記於紙上':'初答'];
+    labels.forEach((name,i)=>lines.push(name+'　'+record.saved[i]+'　'+({yes:'符合',no:'需要訂正'}[record.review[i]]||'尚未核對')));
+    lines.push(q('output').textContent,'訂正與理由',record.edit,'','參考解答',solution);
+    const link=document.createElement('a');
+    link.download=assessment.name+'-'+title+'.txt';
+    link.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+  };
+  if(record.seen)reveal(false);
+}
+function openTask(id){
+  if(id===assessment.exit||id==='later'){openCheck(id);return;}
+  const [title,question,answer]=tasks[id];
+  document.getElementById('study-title').textContent='獨立練習 · '+title;
+  activity.innerHTML='<form><p></p><label for="attempt">寫下答案與理由（僅留在本頁，重新整理即清除）</label><textarea id="attempt" rows="3"></textarea><div class="actions"><button class="primary" type="submit">核對答案</button><button type="button" class="retry">重新作答</button></div><aside hidden></aside></form>';
+  const form=activity.querySelector('form'),field=form.querySelector('textarea'),key=form.querySelector('aside'),toggle=form.querySelector('.primary');
+  form.querySelector('p').textContent=question;
+  field.value=notes.get(id)||'';
+  field.oninput=()=>notes.set(id,field.value);
+  form.onsubmit=e=>{
+    e.preventDefault();key.hidden=!key.hidden;
+    key.textContent=key.hidden?'':answer;
+    toggle.textContent=key.hidden?'核對答案':'收起解答';
+    if(!key.hidden)key.scrollIntoView({block:'nearest'});
+  };
+  form.querySelector('.retry').onclick=()=>{notes.delete(id);openTask(id);activity.querySelector('textarea').focus();};
+}
+document.querySelectorAll('.learn-tools button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('video').forEach(v=>v.pause());
+  study.classList.toggle('movie',!!b.dataset.film);
+  if(b.dataset.film){
+    const frame=document.createElement('iframe');
+    frame.title=b.textContent;frame.src=b.dataset.film;
+    document.getElementById('study-title').textContent=frame.title;
+    activity.replaceChildren(frame);
+  }else openTask(b.dataset.task);
+  study.showModal();study.scrollTop=0;
+});
+document.getElementById('close-study').onclick=()=>study.close();
+study.onclose=()=>{
+  activity.replaceChildren();
+  if(!document.body.classList.contains('scroll') && document.activeElement.matches('.learn-tools button')) document.activeElement.blur();
+};
+addEventListener('message',e=>{if(e.data==='close-w07-clip'&&e.source===activity.querySelector('iframe')?.contentWindow)study.close();});
+const opening=document.getElementById('opening'),recall=document.getElementById('first-vote');
+const intro=recall.textContent.split('。').slice(1).join('。');
+opening.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  opening.querySelectorAll('button').forEach(v=>{v.classList.toggle('sel',v===b);v.setAttribute('aria-pressed',v===b);});
+  opening.querySelector('b').textContent='已選「'+b.textContent+'」。請寫下理由，稍後再對照。';
+  recall.textContent='你預測「'+b.textContent+'」。'+intro;
+});
 slides.forEach((s,i)=>{
   const f=document.createElement('div');f.className='foot';
   f.innerHTML='<span>'+DECK_INFO+'</span><span>'+(i+1)+' / '+slides.length+'</span>';
@@ -771,14 +901,28 @@ slides.forEach(s=>{
   const sol=s.querySelector('.sol');
   if(!sol)return;
   const hint=document.createElement('div');hint.className='sol-hint';
+  hint.tabIndex=0;hint.setAttribute('role','button');
+  hint.setAttribute('aria-label','切換解答');
+  hint.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();s.classList.toggle('reveal');}});
+  hint.addEventListener('click',e=>{if(!document.body.classList.contains('scroll')){e.stopPropagation();s.classList.toggle('reveal');}});
   hint.innerHTML='<span class="kbd">空白鍵</span><span>先自己想／算，準備好再顯示解答</span>';
   sol.insertAdjacentElement('beforebegin',hint);
 });
+function slideHash(index){return slides[index].id||String(index+1);}
+function slideIndexFromHash(){
+  const hash=location.hash.slice(1);
+  const index=slides.findIndex(slide=>slide.id&&slide.id===hash);
+  return index>=0?index:Math.max(0,Math.min(slides.length-1,(parseInt(hash,10)||1)-1));
+}
 function show(n){
-  cur=Math.max(0,Math.min(slides.length-1,n));
-  slides.forEach((s,i)=>{if(i!==cur)s.querySelectorAll('video').forEach(v=>v.pause());s.classList.toggle('active',i===cur);s.classList.remove('reveal');});
+  const nextIndex=Math.max(0,Math.min(slides.length-1,n));
+  if(!document.body.classList.contains('scroll')&&nextIndex!==cur){
+    slides[cur].querySelectorAll('video').forEach(video=>video.pause());
+  }
+  cur=nextIndex;
+  slides.forEach((s,i)=>{s.classList.toggle('active',i===cur);s.classList.remove('reveal');});
   document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
-  location.hash=cur+1;
+  location.hash=slideHash(cur);
   if(document.body.classList.contains('scroll'))slides[cur].scrollIntoView({block:'start'});
 }
 function next(){
@@ -798,27 +942,30 @@ function fit(){
 }
 addEventListener('resize',fit);
 addEventListener('keydown',e=>{
-  if(e.target.closest('video,a,button,input,select,textarea'))return;
-  if(document.body.classList.contains('scroll'))return;
+  if(document.body.classList.contains('scroll')||study.open||document.querySelector("#lesson-video-dialog[open]")||e.target.closest?.('video,textarea,input,select'))return;
+  if(e.target.closest?.('button,a')&&[' ','Enter'].includes(e.key))return;
   if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();next();}
   else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();prev();}
   else if(e.key==='Home')show(0);
   else if(e.key==='End')show(slides.length-1);
 });
 addEventListener('click',e=>{
-  if(document.body.classList.contains('scroll')||e.target.closest('a,#mtb,video,button,input,select,textarea'))return;
+  if(document.body.classList.contains('scroll')||e.target.closest('a,#mtb,video,button,dialog,textarea,input,select')||study.open)return;
   (e.clientX>innerWidth/3)?next():prev();
 });
 let tx=null;
-addEventListener('touchstart',e=>{tx=e.target.closest('video,a,button,input,select,textarea')?null:e.touches[0].clientX;});
+addEventListener('touchstart',e=>tx=e.target.closest('video,dialog,button,input,textarea')?null:e.touches[0].clientX);
 addEventListener('touchend',e=>{
-  if(e.target.closest('video,a,button,input,select,textarea')){tx=null;return;}
   if(document.body.classList.contains('scroll')){tx=null;return;}
   if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;
   if(dx<-40)next();else if(dx>40)prev();tx=null;
 });
 fit();
-show(parseInt(location.hash.slice(1))-1||0);
+show(slideIndexFromHash());
+addEventListener('hashchange',()=>{
+  const index=slideIndexFromHash();
+  if(index!==cur || document.body.classList.contains('scroll'))show(index);
+});
 </script>
 <script id="lab-js">
 (function(){
@@ -843,6 +990,46 @@ show(parseInt(location.hash.slice(1))-1||0);
     l.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>b.blur()));
     l.querySelectorAll('input[type=range]').forEach(r=>r.addEventListener('pointerup',()=>r.blur()));
   });
+function predict(root,answer,labels,why){
+ const row=root.querySelector('.vote'),msg=row.querySelector('b'),btns=[...row.querySelectorAll('button')];
+ function refresh(pick){
+   const pending=pick===undefined;
+   root.dataset.pending=pending?'yes':'no';
+   if(pending)root.closest('.slide').classList.remove('reveal');
+   btns.forEach((b,i)=>{b.textContent=labels()[i];b.setAttribute('aria-pressed',i===pick);b.classList.toggle('sel',i===pick);});
+   const ok=pick===answer();
+   msg.className=pending?'':ok?'hit':'miss';
+   msg.textContent=pending?'選擇後核對。':(ok?'答對了。':'再比一次。')+why();
+ }
+ btns.forEach((b,i)=>b.onclick=()=>refresh(i));
+ refresh();
+ return ()=>refresh();
+}
+(function(){
+ const track=document.querySelector('[data-caption]'), video=track.parentElement, label=$('cue');
+ track.src=location.protocol==='file:'?URL.createObjectURL(new Blob(["WEBVTT\n\n1\n00:00:00.000 --> 00:00:07.200\n開封三個月的油聞起來怪，滴定能提供品質指標，但要先問量到的是什麼。\n\n2\n00:00:07.200 --> 00:00:14.560\n酸價反映游離脂肪酸的量，過氧化價反映初期氧化產物，兩者不能混為一談。\n\n3\n00:00:14.560 --> 00:00:20.480\n當量點是待測物與滴定劑依反應係數剛好完全反應的狀態。\n\n4\n00:00:20.480 --> 00:00:27.520\n指示劑變色叫終點，它應盡量接近當量點，但兩者不一定完全相同。\n\n5\n00:00:27.520 --> 00:00:34.480\n計算時，濃度乘以公升體積得到莫耳數，再用反應係數比找到待測物的量。\n\n6\n00:00:34.480 --> 00:00:44.240\n標準液要用適當的一級標準品標定，因此濃度可能是零點一零二零 M，而不是預設的\n零點一零零零 M。\n\n7\n00:00:44.240 --> 00:00:51.920\n油脂氧化後期，過氧化物可能分解，所以過氧化價低也不能單獨證明油很新鮮。\n\n8\n00:00:51.920 --> 00:00:59.280\n結論是：終點顏色是觀察工具，可靠的品質判斷還要知道分析指標和方法。\n"],{type:'text/vtt'})):track.dataset.caption;
+ track.track.mode='hidden';
+ const [at,restart,question]=[44.01, 14.56, "PV 低就能證明油新鮮嗎？"];
+ let held=false;
+ function hold(){held=true;video.pause();video.currentTime=at;label.textContent=question+'　按播放鍵核對。';}
+ let frame;
+ function monitor(){
+   cancelAnimationFrame(frame);
+   if(video.paused)return;
+   if(video.currentTime<at-.35)held=false;
+   if(!held&&video.currentTime>=at&&video.currentTime<at+1.5){hold();return;}
+   if(video.currentTime<at)frame=requestAnimationFrame(monitor);
+ }
+ video.addEventListener('seeked',monitor);
+ video.addEventListener('play',()=>{label.textContent='播放中，隨時可重看或跳回思考題。';monitor();});
+ $('hold').onclick=hold;
+ $('review').onclick=()=>{held=false;video.currentTime=restart;video.play().catch(()=>video.focus());};
+ const choices=[...$('decision').querySelectorAll('button')];
+ choices.forEach(b=>b.onclick=()=>{
+   choices.forEach(c=>{c.setAttribute('aria-pressed',c===b);c.classList.toggle('sel',c===b)});
+   $('response').textContent=b.dataset.hint;
+ });
+})();
 /* w7lab1 */
 (function(){
   const root=$('w7lab1');if(!root)return;
@@ -880,7 +1067,7 @@ show(parseInt(location.hash.slice(1))-1||0);
     el('text',{x:XA,y:yq-8,fill:'#a04c08','font-weight':700},g).textContent='2.400';
     let ly=BASE-u*SC-8;if(ly>yq-6&&ly<yq+20)ly=yq-8;
     el('text',{x:XB,y:ly,fill:ux>0?'#c0392b':'#1a5276','font-weight':700},g).textContent=f3(Math.round(u));
-    el('text',{x:XA,y:BASE+22,fill:'#2c3e50'},g).textContent='瓶中 HCl';
+    el('text',{x:XA,y:BASE+22,fill:'#2c3e50'},g).textContent='原有 HCl';
     el('text',{x:XB,y:BASE+22,fill:'#2c3e50'},g).textContent='已加 NaOH';
     const st=u===0?['還沒加 NaOH','#5a6a6b']:Math.round(u)<ACID?['還有酸剩下','#5a6a6b']:Math.round(u)===ACID?['mol 剛好對上','#117a65']:['NaOH 過量','#c0392b'];
     el('text',{x:335,y:BASE+52,fill:st[1],'font-size':18,'font-weight':700},g).textContent=st[0];
@@ -888,21 +1075,21 @@ show(parseInt(location.hash.slice(1))-1||0);
   function read(){
     const u=nu(V),v=(V/100).toFixed(2),L=(V/100000).toFixed(5);
     $('w7lab1-l1').textContent=V===0?'已加 NaOH:0.00 mL → 0 mol':'已加 NaOH '+v+' mL:0.08000 × '+L+' L = '+ns(V)+' × 10⁻³ mol';
-    const h='瓶中 HCl 2.400 × 10⁻³ mol';
+    const h='原有 HCl 2.400 mmol';
     let l2,l3;
     if(V===0){l2='瓶中 HCl 0.2400 M × 0.01000 L = 2.400 × 10⁻³ mol(設定值)';l3='→ <span class="hl M">還沒開始</span>';}
-    else if(u<ACID){l2=h+' → 還剩 '+f3(ACID-u)+' × 10⁻³ mol 酸';l3='→ <span class="hl M">無色</span>:還有酸,不能停';}
+    else if(u<ACID){l2=h+' → 還剩 '+f3(ACID-u)+' mmol 酸';l3='→ <span class="hl M">無色</span>:還有酸,不能停';}
     else if(u===ACID){l2=h+' → 依 1 : 1 剛好對上';l3='→ <span class="hl M">當量點</span>:仍無色,再多一點點就變色';}
     else{
       const e=Math.round((u-ACID)*10/24)/10;
-      l2=h+' → NaOH 過量 '+f3(u-ACID)+' × 10⁻³ mol';
+      l2=h+' → NaOH 過量 '+f3(u-ACID)+' mmol';
       l3='→ <span class="hl M">'+shade(u).t+'</span>:用 '+v+' mL 算,HCl = '+(u/10000).toFixed(4)+' M(偏高 '+e.toFixed(1)+'%)';
     }
     $('w7lab1-l2').textContent=l2;$('w7lab1-l3').innerHTML=l3;
     root.querySelectorAll('[data-v]').forEach(b=>{const d=+b.dataset.v;b.disabled=d===0?V===0:V+d>VMAX;});
   }
   function go(to,anim){
-    const my=++run,from=V;V=to;read();
+    const my=++run,from=V;V=to;read();$('added').textContent='已加 NaOH '+(V/100).toFixed(2)+' mL';
     if(!anim||to<=from){draw(V,null);return;}
     const v1=to/100;
     tw(600,k=>{if(my!==run)return;draw(from+(to-from)*k,k<1?310+(385-v1-310)*Math.min(1,k*1.6):null);},()=>{if(my===run)draw(V,null);});
@@ -913,7 +1100,9 @@ show(parseInt(location.hash.slice(1))-1||0);
   let keep=0;
   addEventListener('beforeprint',()=>{keep=V;go(3000,false);});
   addEventListener('afterprint',()=>go(keep,false));
-  go(0,false);
+  const reset=predict(root,()=>V<3000?0:V===3000?1:2,()=>['酸過量','恰好中和','鹼過量'],()=>V===3000?'兩者各 2.400 mmol。':'比較兩者的 mmol 數。');
+  root.addEventListener('click',e=>{if(e.target.closest('[data-v]'))reset();});
+  go(1000,false);
 })();
 /* w7lab2 */
 (function(){
@@ -925,7 +1114,7 @@ show(parseInt(location.hash.slice(1))-1||0);
   function render(){
     const a=Math.round((100-(+sp.value))*2),b=Math.round(+sm.value*2);
     const p=100-a/2,m=b/2,water=a/2;
-    const conc=a===0?'0.1000':'0.0'+(Math.round(p*10)*10);
+    const conc=(p/1000).toFixed(4);
     const bal=(0.01/m).toPrecision(2);
     $('w7lab2-pv').textContent=p.toFixed(1)+'%';$('w7lab2-mv').textContent=m.toFixed(4)+' g';
     /* 固體組成 */
@@ -961,6 +1150,9 @@ show(parseInt(location.hash.slice(1))-1||0);
   let keep=null;
   addEventListener('beforeprint',()=>{keep=[sp.value,sm.value];sp.value=98;sm.value=1;render();});
   addEventListener('afterprint',()=>{if(keep){sp.value=keep[0];sm.value=keep[1];keep=null;render();}});
+  const reset=predict(root,()=>+sp.value===100?1:0,()=>['低於目標','等於目標','高於目標'],()=>'比較純 NaOH 的質量。');
+  root.addEventListener('input',e=>{if(e.target.matches('input'))reset();});
+  root.addEventListener('click',e=>{if(e.target.closest('.labrow button'))reset();});
   render();
 })();
 })();

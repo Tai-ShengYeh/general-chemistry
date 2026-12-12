@@ -231,6 +231,36 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 @media (max-width:600px){body.scroll #deck{zoom:.8;padding:6px}body.scroll .slide{padding:18px 16px 44px}}
 @media print{#mtb{display:none!important}body{padding-top:0!important}}
 </style>
+<style id="w06-learning">
+.learn-tools{display:flex;gap:9px;flex-wrap:wrap;position:absolute;top:13px;left:72px}
+.learn-tools button,#study button{line-height:1.35;font-family:inherit;font-size:17px;font-weight:600;cursor:pointer;border-radius:7px;padding:6px 13px;border:1px solid #286684;background:#edf6fb;color:#164866}
+.learn-tools .watch,#study .primary{background:#105a50;color:white;border-color:#105a50}
+.learn-tools button:hover,#study button:hover{box-shadow:0 0 0 2px #dc942c}
+body.scroll .learn-tools{position:static;margin:0 0 12px}
+body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
+.vote{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:18px;color:#164866}
+.vote .lbtn{margin:2px 0}.vote b{font-weight:400}
+#study{margin:auto;width:min(770px,96vw);max-width:98vw;max-height:96dvh;border:0;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 18px 70px #0c2b4355}
+#study::backdrop{background:#071d33c9}
+#study.movie{width:min(1240px,98vw);background:#f0eee8}
+#study header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--primary-dark);color:white}
+#study h2{font-size:clamp(17px,2vw,23px)}#study header button{flex:none;font-size:15px;padding:6px 11px}
+#study iframe{display:block;width:100%;height:min(calc(96dvh - 60px),calc(55vw + 225px));border:none}
+#study form{padding:clamp(16px,3vw,30px);line-height:1.6;font-size:clamp(18px,2vw,23px)}
+#study label{display:block;margin:14px 0 6px;color:#165846;font-size:17px;font-weight:bold}
+#study textarea{padding:10px;font:inherit;font-size:18px;width:100%;border:1px solid #7693a3;border-radius:6px}
+#study aside{background:#e8f8f5;border-left:5px solid #0e6655;margin-top:14px;padding:12px;font-size:19px}
+#study .actions{margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}
+
+@media screen{
+ .lab[data-pending="yes"] :is(.labread,.bars,.r1,.r2,.dots){visibility:hidden}
+ .lab[data-pending="yes"] .bulb{fill:white;stroke:#5a6a6b}
+ .lab .vote{margin:6px 0;font-size:17px}.vote .lbtn{padding:5px 10px}.lab .vote b{font-size:17px}.vote button:focus-visible{outline:3px solid #b35410}.slide .qbar{line-height:1.32}
+ .vote b.miss{color:#944011}
+ .vote b.hit{color:#075c48}
+}
+@media print{#study{display:none!important}}
+</style>
 </head>
 <body>
 <div id="bar"></div>
@@ -252,17 +282,18 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <ul>
     <li>把平衡反應式讀成<b>莫耳比</b>,完成 mol–mol、mol–mass、mass–mass 三種計算</li>
     <li>用兩種方法判斷<b>限量試劑</b>,並算出過量試劑的剩餘量</li>
-    <li>區分理論產量、實際產量與<b>百分產率</b>,並解釋產率為何小於 100%</li>
-    <li>能用限量試劑的觀念解釋<b>配方放大失敗</b>與烘焙品的鹼味來源</li>
+    <li>區分理論產量、實際產量與<b>百分產率</b>,並找出表觀產率超過 100% 的可能原因</li>
+    <li>用配方紀錄區分<b>原料比例、原料純度與製程</b>對成品的影響</li>
   </ul>
 <div class="box key"><span class="tag">本週重點</span>反應式讀的是<b>莫耳</b>,不是公克。這一句話是本週所有計算的起點,也是最常被跳過的一步。</div>
 </section>
 
 <!-- 3 -->
 <section class="slide">
-  <h2>第 6 週·食品營養錨點:配方放大 20 倍為什麼失敗? <span class="en">This Week Anchor</span></h2>
-<div class="box def"><span class="tag">大哉問</span>一份家庭配方的蛋糕很成功。中央廚房把每一項材料都<b>乘以 20</b>,烤出來卻有明顯的<b>鹼味</b>,顏色偏黃,口感也不對。<br>材料比例明明完全沒變,為什麼會失敗?</div>
-<div class="box exbox"><span class="tag">先猜猜看</span>如果泡打粉裡的<b>酸</b>相對於小蘇打不足,多出來的小蘇打會變成什麼?那個東西嘗起來是什麼味道?(答案在本週最後一張)</div>
+<h2>配方放大 20 倍，酸就會不夠嗎？ <span class="en">先做預測，最後回到這兩批蛋糕</span></h2>
+<div class="box def">原配方用 4.20 g 小蘇打和 9.41 g 純塔塔粉，兩者約可恰好中和。其他原料不參與酸鹼反應。</div>
+<div class="two-col"><div class="box exbox"><b>甲　照配方放大</b><br>小蘇打 84.0 g，塔塔粉 188.2 g。</div><div class="box exbox"><b>乙　塔塔粉庫存不足</b><br>小蘇打 84.0 g，塔塔粉 180.0 g。</div></div>
+<p>兩批使用相同純度的原料。哪一批在中和後會有明顯過量的小蘇打？</p><div class="vote noprint" id="opening"><button class="lbtn">只有甲</button><button class="lbtn">只有乙</button><button class="lbtn">兩批都有</button><button class="lbtn">都沒有</button><b role="status">請選一項，保留理由。</b></div><p>再想一想，若兩批都膨得不好，還要檢查哪些製程條件？</p>
 </section>
 
 <!-- 錨點後的教學動畫；完整逐句旁白字幕 -->
@@ -274,7 +305,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
       <track kind="subtitles" src="animations/w06_stoich/w06_stoich_animation.vtt" srclang="zh-Hant" label="繁體中文完整旁白">
       您的瀏覽器無法播放此影片，請下載 MP4。
     </video>
-    <div class="animation-notes"><h3>觀看時留意</h3><ul><li>公克換成莫耳</li><li>比較反應係數</li><li>檢查限量與產率</li></ul>
+    <div class="animation-notes"><h3>看完短片，請分成兩欄</h3><ul><li>能用反應式算出什麼？</li><li>哪些條件必須到現場確認？</li></ul>
       <p class="small">概念短片搭配本週例題；畫面與字幕包含完整旁白。</p>
       <p class="small"><a href="animations/w06_stoich/w06_stoich_animation.mp4" download>下載 MP4</a> · <a href="animations/w06_stoich/w06_stoich_animation.srt" download>下載 SRT 字幕</a></p>
     </div>
@@ -284,7 +315,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 4 -->
 <section class="slide">
   <h2>本週知識地圖 <span class="en">Roadmap</span></h2>
-  <table><tr><th>段落</th><th>在問什麼</th><th>關鍵詞</th></tr><tr><td>PART 1</td><td>反應式怎麼換算成重量?</td><td>莫耳比・mass–mass</td></tr><tr><td>PART 2</td><td>誰先用完?</td><td>限量試劑・剩餘量</td></tr><tr><td>PART 3</td><td>為什麼做不到理論值?</td><td>三種產率</td></tr><tr><td>PART 4</td><td>放大配方為什麼會壞?</td><td>泡打粉的酸鹼配比</td></tr></table>
+  <table><tr><th>段落</th><th>在問什麼</th><th>關鍵詞</th></tr><tr><td>PART 1</td><td>反應式怎麼換算成重量?</td><td>莫耳比・mass–mass</td></tr><tr><td>PART 2</td><td>誰先用完?</td><td>限量試劑・剩餘量</td></tr><tr><td>PART 3</td><td>為什麼做不到理論值?</td><td>理論產量、實際產量、百分產率</td></tr><tr><td>PART 4</td><td>放大配方為什麼會壞?</td><td>泡打粉的酸鹼配比</td></tr></table>
 <div class="box def"><span class="tag">接上一週</span>上週學會判斷「會發生什麼反應」,本週要問<b>「會發生多少」</b>——這是食品配方、加工得率與品質控制的共同語言。</div>
 </section>
 
@@ -306,6 +337,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 6 -->
 <section class="slide">
   <h2>化學計量的核心 <span class="en">The Heart of Stoichiometry</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w06-01-stoich/player.html?clip=1-1">✎ 手寫動畫 · 莫耳比與質量比</button><button type="button" class="try" data-task="8">獨立練習 · 讀係數</button></div>
   <div class="box def"><span class="tag">定義</span><b>化學計量 (stoichiometry)</b>:利用平衡反應式的<b>係數比 = 莫耳比</b>,計算反應物與生成物之間量的關係。</div>
   <div class="eq">N<sub>2</sub>(g) + 3H<sub>2</sub>(g) → 2NH<sub>3</sub>(g)</div>
   <ul>
@@ -317,12 +349,13 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 7 -->
 <section class="slide">
   <h2>反應式就像食譜 <span class="en">Equations as Recipes</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w06-01-stoich/player.html?clip=2-2">✎ 手寫動畫 · 縮小一半</button></div>
   <div class="two-col">
     <div>
       <h3>食譜</h3>
       <ul>
         <li>2 片吐司 + 1 片起司 → 1 份三明治</li>
-        <li>6 片吐司可做 3 份(吐司:三明治 = 2:1)</li>
+        <li>起司足量時，6 片吐司可做 3 份(吐司:三明治 = 2:1)</li>
       </ul>
     </div>
     <div>
@@ -339,6 +372,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 8 -->
 <section class="slide">
   <h2>例題 1:mol–mol 計算 <span class="en">Example 1</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w06-01-stoich/player.html?clip=3-4">✎ 手寫動畫 · 選換算因子</button><button type="button" class="try" data-task="10">獨立練習 · 反向換算</button></div>
   <div class="box exbox"><span class="tag">例題</span>依反應 N<sub>2</sub>(g) + 3H<sub>2</sub>(g) → 2NH<sub>3</sub>(g),0.600 mol N<sub>2</sub> 完全反應時,(a) 需要多少 mol H<sub>2</sub>?(b) 可生成多少 mol NH<sub>3</sub>?
   <div class="small"><b>基礎</b> 用係數比當換算因子　<b>進階</b> 不寫算式,說明 (a)(b) 兩個答案的比為什麼剛好是 3 : 2</div>
   <div class="sol"><b>解:</b>用係數比當換算因子:<br>
@@ -350,16 +384,18 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 9 -->
 <section class="slide">
   <h2>例題 2:mol–mass 計算 <span class="en">Example 2</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w06-01-stoich/player.html?clip=5-5">✎ 手寫動畫 · 從莫耳到公克</button><button type="button" class="try" data-task="11">獨立練習 · 發酵產氣</button></div>
   <div class="box exbox"><span class="tag">例題</span>氯酸鉀受熱分解:2KClO<sub>3</sub>(s) → 2KCl(s) + 3O<sub>2</sub>(g)。2.50 mol KClO<sub>3</sub> 完全分解可產生多少克 O<sub>2</sub>?(O<sub>2</sub> 32.00 g/mol)
   <div class="small"><b>基礎</b> 先用莫耳比,再乘莫耳質量　<b>進階</b> 再算生成多少克 KCl(74.55),用質量守恆檢查(KClO<sub>3</sub> 122.55)</div>
   <div class="sol"><b>解:</b><br>
   步驟 1(莫耳比):n<sub>O<sub>2</sub></sub> = 2.50 mol KClO<sub>3</sub> × (3 mol O<sub>2</sub> / 2 mol KClO<sub>3</sub>) = 3.75 mol<br>
-  步驟 2(mol → g):m = 3.75 mol × 32.00 g/mol = <span class="hl">120. g O<sub>2</sub></span>(3 位有效數字)</div></div>
+  步驟 2(mol → g):m = 3.75 mol × 32.00 g/mol = <span class="hl">1.20 × 10² g O<sub>2</sub></span>(3 位有效數字)</div></div>
 </section>
 
 <!-- 10 -->
 <section class="slide">
   <h2>mass–mass 計算:四步驟 <span class="en">Mass-to-Mass Conversions</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w06-01-stoich/player.html?clip=6-7">✎ 手寫動畫 · 反推氫氣質量</button><button type="button" class="try" data-task="12">獨立練習 · 找錯步驟</button></div>
   <div class="flow">
     <div class="frow">
       <div class="fbox"><b>① A 的質量 (g)</b></div>
@@ -379,6 +415,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 11 -->
 <section class="slide">
   <h2>例題 3:mass–mass 計算 <span class="en">Example 3</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="13">獨立練習 · 換成二氧化碳</button></div>
   <div class="box exbox"><span class="tag">例題</span>葡萄糖完全燃燒:C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub> → 6CO<sub>2</sub> + 6H<sub>2</sub>O。燃燒 25.0 g 葡萄糖需要多少克 O<sub>2</sub>?(C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> 180.16 g/mol)
   <div class="small"><b>基礎</b> 照 ① g → mol ② 莫耳比 ③ mol → g　<b>進階</b> 先不算:O<sub>2</sub> 會比 25.0 g 多還是少?說出理由再算</div>
   <div class="sol"><b>解:</b><br>
@@ -402,8 +439,8 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <div class="qbar"><b>個人作答 2 分鐘</b> → 與鄰座說明你的理由 → 全班表決 → 看解答</div>
   <div class="q"><span class="qn">1</span>對於 2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O,下列敘述何者<b>正確</b>?<br><span class="opt">A 2 g H<sub>2</sub> 配 1 g O<sub>2</sub></span><span class="opt">B 2 mol H<sub>2</sub> 配 1 mol O<sub>2</sub></span><span class="opt">C 2 L H<sub>2</sub> 配 1 L O<sub>2</sub>(任何狀態)</span><span class="opt">D 係數就是質量比</span></div>
   <div class="q"><span class="qn">2</span>mass → mass 的四步驟中,<b>哪一步必須用到平衡反應式的係數</b>?<br><span class="opt">A g A → mol A</span><span class="opt">B mol A → mol B</span><span class="opt">C mol B → g B</span><span class="opt">D 每一步都要</span></div>
-  <div class="q"><span class="qn">3</span><b>回到本週錨點:</b>家庭配方「2 顆蛋 + 100 g 麵粉」,工廠要放大 20 倍。(a) 用化學計量的語言說,這裡的「係數比」是什麼?(b) 為什麼實際放大 20 倍常常失敗?<b>什麼東西沒有照比例放大?</b></div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 平衡係數是<b>莫耳比</b>(也是同溫同壓下的<b>氣體體積比</b>)。<span class="myth">選 A 或 D 的同學把係數當質量比 — 這是化學計量整章最致命的錯誤。質量守恆但質量比 ≠ 係數比:2 mol H<sub>2</sub> = 4.03 g、1 mol O<sub>2</sub> = 32.00 g,質量比是 1 : 7.94。選 C 的問題在「任何狀態」四個字:體積比只在<b>同溫同壓的氣體</b>才成立,液態水不算。<b>[M03]</b></span></div><div class="row"><span class="ans">2. B</span> — 只有 mol A → mol B 這一步跨越了「不同物質」,其餘兩步都只是同一物質的質量↔莫耳換算,用莫耳質量即可。<span class="myth">這題的用意是:<b>係數比只在一個地方登場</b>。想清楚這件事,就不會在第一步或最後一步亂乘係數。</span></div><div class="row"><span class="ans">3.</span> (a) 係數比 = 2 顆蛋 : 100 g 麵粉,放大 20 倍 → 40 顆蛋 : 2.00 kg 麵粉。這部分<b>化學計量完全算得準</b>。<br>(b) <span class="ans">算不準的是「不隨比例放大的量」</span>:表面積/體積比(體積 ×20,表面積只 ×7.4)→ 傳熱與水分蒸發速率完全不同;還有攪拌均勻度、烤箱受熱、麵糊自重壓縮。<span class="myth">重點不是背原因,而是建立一個判斷:<b>化學計量給的是物質量的上限,不保證製程可行</b>。這正是食品加工「配方放大 (scale-up)」要做中試的原因。</span></div></div>
+  <div class="q"><span class="qn">3</span>家庭配方用 2 顆蛋和 100 g 麵粉。放大 20 倍各需多少？這個比例可以直接當成反應式的莫耳比嗎？</div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 平衡係數是<b>莫耳比</b>(也是同溫同壓下的<b>氣體體積比</b>)。<span class="myth">選 A 或 D 的同學把係數當質量比 — 這是化學計量整章最致命的錯誤。質量守恆但質量比 ≠ 係數比:2 mol H<sub>2</sub> = 4.03 g、1 mol O<sub>2</sub> = 32.00 g,質量比是 1 : 7.94。選 C 的問題在「任何狀態」四個字:體積比只在<b>同溫同壓的氣體</b>才成立,液態水不算。</span></div><div class="row"><span class="ans">2. B</span> — 只有 mol A → mol B 這一步跨越了「不同物質」,其餘兩步都只是同一物質的質量↔莫耳換算,用莫耳質量即可。<span class="myth">這題的用意是:<b>係數比只在一個地方登場</b>。想清楚這件事,就不會在第一步或最後一步亂乘係數。</span></div><div class="row"><span class="ans">3. 40 顆蛋與 2.00 kg 麵粉。</span>這是配方的數量比，雞蛋和麵粉都是混合物。必須知道參與反應的成分與含量，才能進一步做化學計量。</div></div>
 </section>
 
 <!-- 13 -->
@@ -427,16 +464,17 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <div class="eq">2 片吐司 + 1 片起司 → 1 份三明治</div>
   <ul>
     <li>手上有 <b>10 片吐司</b>與 <b>3 片起司</b>,能做幾份三明治?</li>
-    <li>10 片吐司「理論上」可做 5 份,但起司只夠做 3 份</li>
+    </ul><p>先各自算出吐司、起司最多能做幾份。你會選較大值還是較小值？</p><div class="sol" style="font-size:22px"><ul><li>10 片吐司「理論上」可做 5 份,但起司只夠做 3 份</li>
     <li>→ 只能做 <span class="hl">3 份</span>;起司用完了,吐司還剩 10 − 6 = 4 片</li>
   </ul>
   <div class="box key"><span class="tag">重點</span>起司 = <b>限量試劑</b>(先用完、決定產量);吐司 = <b>過量試劑</b>(有剩)。</div>
-</section>
+</div></section>
 
 <!-- LAB w6lab1 -->
 <section class="slide">
   <h2>動手試:誰先用完? <span class="en">Limiting Lab — divide by the coefficient first</span></h2>
-  <div class="lab" id="w6lab1">
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="19">獨立練習 · 調整投料</button></div>
+  <div class="lab" id="w6lab1" data-pending="yes">
     <div class="labfig">
       <svg class="fig" viewBox="0 0 440 344" width="440" height="344" role="img" aria-labelledby="w6lab1-t w6lab1-d">
         <title id="w6lab1-t">手上的量與「除以係數後夠做幾份」的比較</title>
@@ -450,12 +488,12 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
       </svg>
     </div>
     <div class="labside">
-      <div class="box exbox"><span class="tag">先預測,再動手</span>① 有 <b>6 片吐司、4 片起司</b>:起司比較少,所以是起司先用完嗎?<br>② 換成 2Mg + O<sub>2</sub> → 2MgO,O<sub>2</sub> 固定 2.0 mol:Mg 要<b>超過幾 mol</b>,先用完的才換成 O<sub>2</sub>?</div>
+      <div class="box exbox"><span class="tag">先選誰用完</span>調整兩種原料。吐司和 Mg 的係數都是 2。各自除以係數後，再比較哪個值較小。</div>
       <div class="labrow noprint"><button type="button" class="lbtn sel" data-m="s">三明治</button><button type="button" class="lbtn" data-m="r">2Mg + O<sub>2</sub> → 2MgO(mol)</button></div>
-      <div class="labrow noprint"><label for="w6lab1-a" id="w6lab1-la" style="min-width:64px">吐司</label><input type="range" id="w6lab1-a" min="0" max="20" step="2" value="10"><b id="w6lab1-av" style="min-width:92px;text-align:right;color:var(--primary)">10 片</b></div>
-      <div class="labrow noprint"><label for="w6lab1-b" id="w6lab1-lb" style="min-width:64px">起司</label><input type="range" id="w6lab1-b" min="0" max="10" step="1" value="3"><b id="w6lab1-bv" style="min-width:92px;text-align:right;color:var(--primary)">3 片</b></div>
-      <div class="labread"><span id="w6lab1-l1">吐司 10 片 ÷ 2 = 5 份　起司 3 片 ÷ 1 = 3 份</span><br><span id="w6lab1-l2">→ 起司先用完:做 3 份,吐司剩 4 片</span></div>
-      <div class="sol" style="font-size:20px;line-height:1.42"><b>你剛剛看到的:</b>① 不是:吐司 6 ÷ 2 = 3 份、起司 4 ÷ 1 = 4 份,<span class="hl">吐司</span>先用完,起司剩 1 片。② 超過 <span class="hl">4.0 mol</span>(= 2.0 × 2);Mg 有 3 mol 時雖比 O<sub>2</sub> 多,仍是 Mg 先用完。<b>比的不是「有幾個」,是「除以係數後夠做幾份」。</b></div>
+      <div class="labrow noprint"><label for="w6lab1-a" id="w6lab1-la" style="min-width:64px">吐司</label><input type="range" id="w6lab1-a" min="2" max="20" step="2" value="6"><b id="w6lab1-av" style="min-width:92px;text-align:right;color:var(--primary)">10 片</b></div>
+      <div class="labrow noprint"><label for="w6lab1-b" id="w6lab1-lb" style="min-width:64px">起司</label><input type="range" id="w6lab1-b" min="1" max="10" step="1" value="4"><b id="w6lab1-bv" style="min-width:92px;text-align:right;color:var(--primary)">3 片</b></div>
+      <div class="vote noprint"><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><b role="status"></b></div><div class="labread"><span id="w6lab1-l1">吐司 10 片 ÷ 2 = 5 份　起司 3 片 ÷ 1 = 3 份</span><br><span id="w6lab1-l2">→ 起司先用完:做 3 份,吐司剩 4 片</span></div>
+      <div class="sol" style="font-size:20px;line-height:1.4">把 O₂ 固定為 2.0 mol，再將 Mg 從 3.0 調到 4.0、5.0 mol。兩者在 4.0 mol Mg 時同時用完。再加 Mg 也無法多得到 MgO，因為 O₂ 已耗盡。</div>
     </div>
   </div>
 </section>
@@ -463,10 +501,11 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 15 -->
 <section class="slide">
   <h2>限量試劑與過量試劑 <span class="en">Limiting &amp; Excess Reactants</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w06-02-limiting/player.html?clip=1-1">✎ 手寫動畫 · 除以係數</button><button type="button" class="try" data-task="20">獨立練習 · 恰好用完</button></div>
   <div class="box def"><span class="tag">定義</span><b>限量試劑 (limiting reactant)</b>:最先被消耗完的反應物,<b>決定產物的最大生成量</b>。<br><b>過量試劑 (excess reactant)</b>:反應結束後仍有剩餘的反應物。</div>
   <ul>
     <li>實際反應中,反應物很少恰好按係數比投料</li>
-    <li>所有化學計量計算必須<span class="hlb">以限量試劑為基準</span></li>
+    <li>求最大產量時，以限量試劑的量為基準。若剛好依係數比投料，兩者同時用完</li>
     <li>「量多的不一定過量」— 要看莫耳數與係數比,不是質量大小</li>
   </ul>
 </section>
@@ -481,50 +520,27 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
     <li>需要量 &lt; 實際擁有量 → B 過量,<span class="hl">A 是限量試劑</span></li>
   </ol>
   <div class="box exbox"><span class="tag">示範</span>2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O;有 5.0 mol H<sub>2</sub> 與 2.0 mol O<sub>2</sub>:<br>5.0 mol H<sub>2</sub> 需 O<sub>2</sub> = 5.0 × (1/2) = 2.5 mol &gt; 2.0 mol → <span class="hl">O<sub>2</sub> 是限量試劑</span></div>
-<svg class="fig" role="img" aria-labelledby="w05f1-t w05f1-d" width="1000" height="150" viewBox="0 0 1000 150" xmlns="http://www.w3.org/2000/svg">
-        <title id="w05f1-t">限量試劑要先除以係數再比較</title>
-        <desc id="w05f1-d">以氮氣加三倍氫氣合成氨為例。氮氣 1.0 莫耳、氫氣 2.0 莫耳。直接比莫耳數會誤判氮氣為限量；除以係數後氮氣為 1.0、氫氣為 0.67，較小者氫氣才是真正的限量試劑。</desc>
-        <text x="148" y="26" font-size="18" fill="#2c3e50" text-anchor="middle" font-weight="700">直接比 mol（錯）</text>
-        <line x1="40" y1="104" x2="256" y2="104" stroke="#d5dbdb" stroke-width="2" stroke-linecap="round"/>
-        <rect x="72" y="58.0" width="68" height="46.0" fill="#c0392b" rx="4" opacity="0.88"/>
-        <text x="106" y="50.0" font-size="17" fill="#c0392b" text-anchor="middle" font-weight="700">1.0</text>
-        <text x="106" y="126" font-size="18" fill="#2c3e50" text-anchor="middle">N₂</text>
-        <rect x="180" y="12.0" width="68" height="92.0" fill="#c0392b" rx="4" opacity="0.88"/>
-        <text x="214" y="4.0" font-size="17" fill="#c0392b" text-anchor="middle" font-weight="700">2.0</text>
-        <text x="214" y="126" font-size="18" fill="#2c3e50" text-anchor="middle">H₂</text>
-        <text x="148" y="148" font-size="17" fill="#c0392b" text-anchor="middle" font-weight="700">→ 誤判 N₂ 是限量</text>
-        <text x="508" y="26" font-size="18" fill="#2c3e50" text-anchor="middle" font-weight="700">mol ÷ 係數（對）</text>
-        <line x1="400" y1="104" x2="616" y2="104" stroke="#d5dbdb" stroke-width="2" stroke-linecap="round"/>
-        <rect x="432" y="58.0" width="68" height="46.0" fill="#5a6a6b" rx="4" opacity="0.88"/>
-        <text x="466" y="50.0" font-size="17" fill="#5a6a6b" text-anchor="middle" font-weight="700">1.0</text>
-        <text x="466" y="126" font-size="18" fill="#2c3e50" text-anchor="middle">N₂</text>
-        <rect x="540" y="73.18" width="68" height="30.82" fill="#117a65" rx="4" opacity="0.88"/>
-        <text x="574" y="65.18" font-size="17" fill="#117a65" text-anchor="middle" font-weight="700">0.67</text>
-        <text x="574" y="126" font-size="18" fill="#2c3e50" text-anchor="middle">H₂</text>
-        <text x="508" y="148" font-size="17" fill="#117a65" text-anchor="middle" font-weight="700">→ H₂ 才是限量</text>
-        <line x1="360" y1="20" x2="360" y2="130" stroke="#d5dbdb" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
-        <text x="830" y="60" font-size="18" fill="#2c3e50" text-anchor="middle" font-weight="700">N₂ + 3H₂ → 2NH₃</text>
-        <text x="830" y="86" font-size="17" fill="#5a6a6b" text-anchor="middle">係數大的消耗得快</text>
-        <text x="830" y="110" font-size="17" fill="#117a65" text-anchor="middle" font-weight="700">→ 一定要先除以係數</text>
-      </svg>
+<div class="box key"><span class="tag">換你判斷</span>若 O₂ 恰有 2.5 mol 呢？需要量等於現有量時，兩者都無剩餘。</div>
 </section>
 
 <!-- 17 -->
 <section class="slide">
   <h2>判斷法二:分別計算產物量 <span class="en">Method 2: Compare Product Amounts</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w06-02-limiting/player.html?clip=2-2">✎ 手寫動畫 · 氫氣夠嗎</button></div>
   <ol>
     <li>假設每一種反應物<b>各自完全反應</b>,分別算出可生成的產物莫耳數</li>
     <li>算出<b>產物量較小</b>者對應的反應物,即為限量試劑</li>
-    <li>產物實際生成量 = 那個<span class="hl">較小值</span></li>
+    <li>產物理論最大量 = 那個<span class="hl">較小值</span></li>
   </ol>
   <div class="box exbox"><span class="tag">示範</span>同上例:由 H<sub>2</sub>:5.0 × (2/2) = 5.0 mol H<sub>2</sub>O;由 O<sub>2</sub>:2.0 × (2/1) = 4.0 mol H<sub>2</sub>O<br>
-  4.0 &lt; 5.0 → O<sub>2</sub> 限量,實際生成 <span class="hl">4.0 mol H<sub>2</sub>O</span></div>
+  4.0 &lt; 5.0 → O<sub>2</sub> 限量，最多可生成 <span class="hl">4.0 mol H<sub>2</sub>O</span></div>
   <div class="box key"><span class="tag">技巧</span>兩法擇一即可;法二可同時得到產物量,考試較省時間。</div>
 </section>
 
 <!-- 18 -->
 <section class="slide">
   <h2>例題 4:限量試劑(莫耳) <span class="en">Example 4</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w06-02-limiting/player.html?clip=3-4">✎ 手寫動畫 · 剩多少氮氣</button><button type="button" class="try" data-task="23">獨立練習 · 換一組數字</button></div>
   <div class="box exbox"><span class="tag">例題</span>依 2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O,以 5.0 mol H<sub>2</sub> 與 2.0 mol O<sub>2</sub> 反應,求反應後 H<sub>2</sub> 的剩餘量。
   <div class="small"><b>基礎</b> 以 O<sub>2</sub> 為基準,算消耗與剩餘　<b>進階</b> 把結算表換成克數,檢查反應前後總質量是否相等</div>
   <div class="sol"><b>解:</b>前頁已判斷 O<sub>2</sub> 為限量試劑,以 O<sub>2</sub> 為基準:<br>
@@ -536,6 +552,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 19 -->
 <section class="slide">
   <h2>例題 5:限量試劑(質量)+ 剩餘量 <span class="en">Example 5</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="24">獨立練習 · 用質量檢查</button></div>
   <div class="box exbox"><span class="tag">例題</span>2Mg(s) + O<sub>2</sub>(g) → 2MgO(s)。以 3.00 g Mg 與 5.00 g O<sub>2</sub> 反應,求 (a) 限量試劑 (b) MgO 生成量 (c) 過量試劑剩餘量。(Mg 24.31、O<sub>2</sub> 32.00、MgO 40.31 g/mol)
   <div class="small"><b>基礎</b> (a)(b) 照步驟　<b>進階</b> (c) 算完後用「3.00 + 5.00 = MgO + 剩下的 O<sub>2</sub>」驗算</div>
   <div class="sol"><b>解:</b><br>
@@ -557,10 +574,10 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <section class="slide quiz">
   <h2>隨堂快問 ②:限量試劑 <span class="en">Quick Check 2</span></h2>
   <div class="qbar"><b>個人作答 2 分鐘</b> → 與鄰座說明你的理由 → 全班表決 → 看解答</div>
-  <div class="q"><span class="qn">1</span>N<sub>2</sub> + 3H<sub>2</sub> → 2NH<sub>3</sub>。投入 <b>1.0 mol N<sub>2</sub> 與 2.0 mol H<sub>2</sub></b>,限量試劑是?<br><span class="opt">A N<sub>2</sub>(莫耳數比較少)</span><span class="opt">B H<sub>2</sub></span><span class="opt">C 兩者恰好完全反應</span><span class="opt">D 無法判斷</span></div>
-  <div class="q"><span class="qn">2</span>承上題,反應完全後<b>剩下多少 mol N<sub>2</sub></b>?<br><span class="opt">A 0</span><span class="opt">B 0.33</span><span class="opt">C 0.67</span><span class="opt">D 1.0</span></div>
-  <div class="q"><span class="qn">3</span><b>回到本週錨點:</b>酸價的定義是「中和 <b>1 g</b> 油脂所需 KOH 的 mg 數」。(a) 為什麼要除以 1 g 油脂,而不是直接報「用掉幾 mL KOH」?(b) 這個動作和判斷限量試劑時做的事,共同的邏輯是什麼?</div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 比的是 <b>莫耳數 ÷ 係數</b>:N<sub>2</sub> = 1.0/1 = 1.0;H<sub>2</sub> = 2.0/3 = 0.67 → 較小者 H<sub>2</sub> 先用完。<span class="myth">選 A 的同學直接比莫耳數大小。<b>係數大的物質消耗得快</b>,所以一定要先除以係數再比。這是期中考失分排行榜的第二名。</span></div><div class="row"><span class="ans">2. B</span> — 2.0 mol H<sub>2</sub> 只需要 2.0 × (1/3) = 0.67 mol N<sub>2</sub>,故剩 1.0 − 0.67 = <b>0.33 mol</b>。<span class="myth">選 A 的同學把「兩種反應物都會用完」當預設。只有恰好按係數比投料時才會同時用完,那是特例不是通例。</span></div><div class="row"><span class="ans">3.</span> (a) <span class="ans">為了讓不同取樣量的結果可以互相比較</span>。直接報 mL 只是一個外延量:取 1 g 油和取 5 g 油,用掉的 KOH 當然不同,兩個數字沒有可比性。除以樣品質量之後,酸價變成<b>強度性質</b>(回想 W1 的密度),才能拿來判斷「這瓶油壞了沒有」。<br>(b) <span class="ans">共同邏輯是「先歸一化,再比較」</span>。<span class="myth">限量試劑:莫耳數 ÷ <b>係數</b> 再比大小;酸價:mg KOH ÷ <b>樣品質量</b> 再比標準。兩者都是因為「原始數字的基準不同,不能直接比」。認出這個共同結構,比記住兩個公式有用得多。</span></div></div>
+  <div class="q"><span class="qn">1</span>N<sub>2</sub> + 3H<sub>2</sub> → 2NH<sub>3</sub>。投入 <b>1.00 mol N<sub>2</sub> 與 2.00 mol H<sub>2</sub></b>,限量試劑是?<br><span class="opt">A N<sub>2</sub>(莫耳數比較少)</span><span class="opt">B H<sub>2</sub></span><span class="opt">C 兩者恰好完全反應</span><span class="opt">D 無法判斷</span></div>
+  <div class="q"><span class="qn">2</span>將 1.00 mol N₂ 與 2.00 mol H₂ 依上式反應至限量試劑耗盡，<b>剩下多少 mol N<sub>2</sub></b>?<br><span class="opt">A 0</span><span class="opt">B 0.33</span><span class="opt">C 0.67</span><span class="opt">D 1.0</span></div>
+  <div class="q"><span class="qn">3</span>若 N₂ 固定為 1.00 mol，H₂ 從 2.00 增至 3.00、4.00 mol，NH₃ 的理論產量如何變化？</div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 比的是 <b>莫耳數 ÷ 係數</b>:N<sub>2</sub> = 1.00/1 = 1.00;H<sub>2</sub> = 2.00/3 ≈ 0.667 → 較小者 H<sub>2</sub> 先用完。<span class="myth">選 A 的同學直接比莫耳數大小。<b>係數大的物質消耗得快</b>,所以一定要先除以係數再比。</span></div><div class="row"><span class="ans">2. B</span> — 2.0 mol H<sub>2</sub> 只需要 2.0 × (1/3) = 0.67 mol N<sub>2</sub>,故剩 1.00 − 0.67 = <b>0.33 mol</b>。<span class="myth">選 A 的同學把「兩種反應物都會用完」當預設。只有恰好按係數比投料時才會同時用完,那是特例不是通例。</span></div><div class="row"><span class="ans">3. 先增加，再維持不變。</span>對應的 NH₃ 理論產量依序為 1.33、2.00、2.00 mol。H₂ 到 3.00 mol 時兩者恰好用完，再加氫氣會剩下。</div></div>
 </section>
 
 <!-- 21 -->
@@ -568,25 +585,23 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <div class="secnum">PART 6.3</div>
   <h1>反應產率</h1>
   <div class="en-sub">Reaction Yields</div>
-  <div class="items">理論產率・實際產率・百分產率</div>
+  <div class="items">理論產量・實際產量・百分產率</div>
 </section>
 
 <!-- w06-scaffold -->
 <section class="slide">
   <h2>你需要先知道:PART 6.3 <span class="en">Before You Start</span></h2>
-  <table><tr><th>先知道</th><th>一句話</th><th>例子</th></tr><tr><td>百分率</td><td>部分 ÷ 全部 × 100%</td><td>45 ÷ 50 × 100% = 90%</td></tr><tr><td>計算值 vs 量測值</td><td>算出來的是上限的預測;秤出來的是實際發生的</td><td>食譜寫做 12 個,實際烤出 10 個</td></tr><tr><td>限量試劑</td><td>先用完的那一個決定最多能做多少(PART 6.2)</td><td>吐司只夠做 3 份,起司再多也是 3 份</td></tr><tr><td>同一種東西才能相除</td><td>分子分母必須是同一個產物、同一個單位</td><td>g ÷ g、mol ÷ mol</td></tr></table>
+  <table><tr><th>先知道</th><th>一句話</th><th>例子</th></tr><tr><td>百分率</td><td>部分 ÷ 全部 × 100%</td><td>45 ÷ 50 × 100% = 90%</td></tr><tr><td>計算值 vs 量測值</td><td>算出來的是上限的預測;量得的值還要確認純度與含水量</td><td>食譜寫做 12 個,實際烤出 10 個</td></tr><tr><td>限量試劑</td><td>先用完的那一個決定最多能做多少(PART 6.2)</td><td>吐司只夠做 3 份,起司再多也是 3 份</td></tr><tr><td>同一種東西才能相除</td><td>分子分母必須是同一個產物、同一個單位</td><td>g ÷ g、mol ÷ mol</td></tr></table>
 <div class="box def"><span class="tag">起點</span>這一頁<b>不考</b>。每一格都熟的人直接往下;有任何一格陌生,就是你今天要特別聽的地方。</div>
 </section>
 
 <!-- 22 -->
 <section class="slide">
-  <h2>三種產率 <span class="en">Theoretical, Actual, Percent Yield</span></h2>
-  <div class="box def"><span class="tag">定義</span><b>理論產率 (theoretical yield)</b>:由限量試劑<b>計算</b>出的最大產物量。<br><b>實際產率 (actual yield)</b>:實驗中<b>真正得到</b>的產物量。<br><b>百分產率 (percent yield)</b> = 實際 ÷ 理論 × 100%。</div>
-  <div class="eq">百分產率 = (實際產率 / 理論產率) × 100%</div>
-  <ul>
-    <li>實際產率<b>只能由實驗測得</b>,無法計算</li>
-    <li>正常情況下百分產率 ≤ 100%</li>
-  </ul>
+<h2>算產率前，先認清兩個量 <span class="en">Reaction yield</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w06-02-limiting/player.html?clip=5-5">✎ 手寫動畫 · 分母放什麼</button><button type="button" class="try" data-task="29">獨立練習 · 選分母</button></div>
+<table><tr><th>要知道什麼？</th><th>從哪裡取得？</th><th>單位</th></tr><tr><td>理論產量</td><td>依限量試劑和反應係數計算的最大量</td><td>g 或 mol</td></tr><tr><td>實際產量</td><td>由實驗測得或換算的目標產物量</td><td>g 或 mol</td></tr></table>
+<div class="eq">百分產率 ＝ 實際產量 ÷ 理論產量 × 100%</div>
+<div class="box exbox">若理論上能製得 10 g 純產物，卻秤到 11 g 濕沉澱，能直接報告 110% 嗎？</div><div class="sol" style="font-size:21px;line-height:1.46">先確認分子、分母是同一種產物、同一單位。水和雜質的質量不能算入純產物。若含 2 g 水且其餘全是目標產物，產率為 (11 − 2) ÷ 10 × 100% ＝ 90%。</div>
 </section>
 
 <!-- 23 -->
@@ -603,19 +618,21 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 24 -->
 <section class="slide">
   <h2>為什麼產率小於 100%? <span class="en">Why Less than 100%?</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w06-02-limiting/player.html?clip=6-7">✎ 手寫動畫 · 濕重的陷阱</button><button type="button" class="try" data-task="31">獨立練習 · 扣掉水分</button></div>
   <ul>
-    <li>反應不完全(可逆反應達平衡即停)</li>
+    <li>反應不完全(達動態平衡時仍有反應物，正逆反應速率相等)</li>
     <li>發生<b>副反應 (side reactions)</b>,消耗反應物生成別的產物</li>
     <li>分離、純化、轉移過程的損失(過濾、再結晶……)</li>
     <li>產物仍溶於溶液中未完全析出</li>
   </ul>
-  <div class="box warn"><span class="tag">注意</span>若算出百分產率 &gt; 100%,通常代表產物<b>不純或未乾燥</b>(含水分、雜質),或計算用錯了限量試劑。</div>
+  <div class="box warn"><span class="tag">注意</span>若算出百分產率 &gt; 100%,通常代表產物<b>不純或未乾燥</b>(含水分、雜質),或低估了理論產量。</div>
 </section>
 
 <!-- 25 -->
 <!-- w06-scaffold -->
 <section class="slide">
   <h2>延伸挑戰 ③:兩步反應的總產率 <span class="en">Challenge (optional)</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="32">獨立練習 · 連續損失</button></div>
   <div class="box exbox"><span class="tag">延伸挑戰・選做</span>某食品添加物要經過兩步合成(每一步都是 1 : 1)。第一步產率 80.0%、第二步 75.0%。<br>(a) 從 10.0 mol 起始物出發,最後得到幾 mol 產物?總產率是多少?<br>(b) 為什麼總產率不是 (80.0 + 75.0) ÷ 2,也不是 80.0 + 75.0?</div>
   <div class="small">例題都做完的人做這一張;<b>不計分</b>,做完和鄰座互相核對。</div>
   <div class="sol"><b>解答:</b><br>(a) 10.0 × 0.800 = 8.00 mol → 8.00 × 0.750 = <span class="hl">6.00 mol</span>,總產率 <span class="hl">60.0%</span>。<br>(b) 第二步的「100%」是第一步的產物,不是原本的 10.0 mol,所以產率要<b>相乘</b>。步驟越多,總產率掉得越快——這是工業上想盡量減少步驟的原因。</div>
@@ -624,11 +641,10 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <section class="slide quiz">
   <h2>隨堂快問 ③:產率 <span class="en">Quick Check 3</span></h2>
   <div class="qbar"><b>個人作答 2 分鐘</b> → 與鄰座說明你的理由 → 全班表決 → 看解答</div>
-  <div class="q"><span class="qn">1</span>某次合成算出百分產率 <b>108%</b>。最可能的原因是?<br><span class="opt">A 反應進行得特別完全</span><span class="opt">B 產物未乾燥或不純</span><span class="opt">C 限量試劑判斷錯誤</span><span class="opt">D B、C 都有可能</span></div>
-  <div class="q"><span class="qn">2</span>下列哪一個<b>只能由實驗測得</b>,無法用計算求出?<br><span class="opt">A 理論產率</span><span class="opt">B 實際產率</span><span class="opt">C 百分產率</span><span class="opt">D 限量試劑</span></div>
-  <div class="q"><span class="qn">3</span>蛋白質水解理論上可得胺基酸 12.0 g,實際只回收 9.0 g。(a) 百分產率?(b) 列出<b>三個具體的</b>損失原因 — 不可以寫「反應不完全」這種空話。</div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. D</span> — 百分產率<b>不可能真的超過 100%</b>,超過就代表量錯或算錯。<span class="myth">選 A 的同學把產率當成「反應有多順利」的分數,以為順利就能超標。理論產率是質量守恆給的<b>上限</b>,突破它只有兩種可能:分子(實際量)被灌水 — 產物含水或含雜質;或分母(理論量)算小了 — 限量試劑挑錯。這也是為什麼實驗課要求「恆重」才能秤。</span></div><div class="row"><span class="ans">2. B</span> — 理論產率由限量試劑算得、百分產率由前兩者算得、限量試劑由投料量判斷,只有實際產率必須秤。<span class="myth">這題在確認一件事:<b>百分產率是一個「計算值除以量測值」的混合量</b>,它同時繼承了計算的假設與量測的誤差。</span></div><div class="row"><span class="ans">3.</span> (a) 9.0/12.0 × 100% = <b>75.0%</b>。<br>(b) 可接受的具體答案例如:<b>①</b> 過濾/離心時產物附著在濾紙與器壁;<b>②</b> 減壓濃縮或噴霧乾燥時的熱裂解;<b>③</b> 部分胺基酸仍溶在母液中未析出;<b>④</b> 水解條件下發生梅納反應,胺基酸與還原糖結合被消耗掉。<span class="myth">評分重點是「說得出<b>在哪一個步驟</b>、<b>用什麼機制</b>損失」。寫「反應不完全」等於沒有回答 — 那是把問題重述一次。</span></div></div>
-</section>
+  <div class="q"><span class="qn">1</span>理論產量 10.0 g，濕重 10.8 g。哪一項資料最能幫助判斷真實產率？<br><span class="opt">A 容器顏色</span><span class="opt">B 乾燥後的質量與純度</span><span class="opt">C 加熱次數</span></div>
+<div class="q"><span class="qn">2</span>若誤用過量試劑推算理論產量，其他資料不變，算出的百分產率會怎樣？<br><span class="opt">A 偏高</span><span class="opt">B 不變</span><span class="opt">C 偏低</span></div>
+<div class="q"><span class="qn">3</span>理論上可得 12.0 g 胺基酸，實際回收 9.00 g 純產物。算百分產率，並指出一個具體的損失步驟。</div>
+<div class="sol"><div class="row"><span class="ans">1. B</span>　濕重含水。若未確認純度，不能把所有乾燥後的質量都算成目標產物。</div><div class="row"><span class="ans">2. C</span>　過量試劑單獨推算的上限較大。實際產量相同，分母變大，所得百分產率偏低。</div><div class="row"><span class="ans">3. 75.0%</span>　9.00 ÷ 12.0 × 100%。例如結晶後，部分胺基酸仍溶於母液，沒有被收集。</div></div></section>
 
 <!-- 26 -->
 <section class="slide divider">
@@ -647,36 +663,31 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 27 -->
 <section class="slide">
-  <h2>小蘇打為什麼能讓蛋糕膨 <span class="en">Why Baking Soda Works</span></h2>
-  <div class="eq">2 NaHCO<sub>3</sub> &nbsp;<span class="arrow">→(Δ)</span>&nbsp; Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O + CO<sub>2</sub>↑ <span class="small">(↑ 表示氣體跑出來)</span></div>
-  <ul>
-    <li>1.0 g NaHCO<sub>3</sub>(M = 84.01)= <b>11.90 mmol</b>(= 0.01190 mol,m 是千分之一)</li>
-    <li>莫耳比 2 : 1 → CO<sub>2</sub> = <b>5.95 mmol</b></li>
-    <li>(氣體那一章會證明,這裡先借用)室溫常壓(25 °C、1 atm)下任何氣體 1 mol 都約占 24.5 L → <span class="hl">約 146 mL CO<sub>2</sub></span></li>
-  </ul>
-<div class="box warn"><span class="tag">但留下了 Na<sub>2</sub>CO<sub>3</sub></span>碳酸鈉是<b>鹼</b>,有明顯的鹼味,而且會讓成品偏黃。所以配方裡通常還要加<b>酸</b>(塔塔粉、優格、白脫牛奶)把它中和掉——這就是泡打粉裡除了小蘇打之外那一半的東西。</div>
+<h2>同量小蘇打，兩種產氣途徑 <span class="en">比較 1.00 g NaHCO₃ 完全反應的理論值</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="36">獨立練習 · 比較碳去向</button></div>
+<div class="eq">1.00 g ÷ 84.01 g/mol ≈ 0.01190 mol</div>
+<div class="box def"><b>只靠加熱</b>　2NaHCO₃ → Na₂CO₃ + H₂O + CO₂</div>
+<div class="box exbox"><b>有足量酸</b>　HCO₃⁻ + H⁺ → H₂O + CO₂</div>
+<p>哪一條途徑放出的 CO₂ 較多？請先找出碳原子的去向。</p><div class="sol" style="font-size:21px;line-height:1.46">只加熱產生 5.95 mmol CO₂，另一半碳留在 Na₂CO₃。酸足量時約產生 11.9 mmol CO₂。若以 25 °C、1 atm 的理想氣體估算，每 mol 約 24.5 L，分別約為 146 mL 與 292 mL。</div>
 </section>
 
 <!-- 28 -->
 <section class="slide">
-  <h2>泡打粉:一個限量試劑問題 <span class="en">Baking Powder as a Limiting-Reactant Problem</span></h2>
-  <ul>
-    <li>泡打粉 = <b>小蘇打</b> + <b>固體酸</b> + 澱粉(隔離劑)</li>
-    <li>兩者按<b>莫耳比</b>配好,遇水與加熱反應產生 CO<sub>2</sub></li>
-    <li><b>酸不足</b> → 小蘇打過量 → 剩下 Na<sub>2</sub>CO<sub>3</sub> → <b>鹼味、偏黃</b></li>
-    <li><b>酸過量</b> → 成品偏酸、氣體提早跑光</li>
-  </ul>
-<div class="box key"><span class="tag">所以「配方放大」的關鍵在哪</span>化學計量本身<b>是線性的</b>:每一項乘以 20,莫耳比不變。真正出問題的是<b>沒有一起放大的東西</b>——自製配方常用「一茶匙小蘇打 + 一杯優格」,優格的酸度會隨品牌與批次變動,乘以 20 之後誤差也放大 20 倍,很容易讓酸變成<b>限量試劑</b>。</div>
+<h2>要中和小蘇打，塔塔粉需要多少？ <span class="en">本例用純酒石酸氫鉀作為酸源</span></h2>
+<div class="box def">泡打粉通常含小蘇打、酸性成分和澱粉。這裡只比較小蘇打與純塔塔粉，忽略其他酸鹼來源。</div>
+<div class="eq">NaHCO₃ + KHC₄H₄O₆ → KNaC₄H₄O₆ + CO₂ + H₂O</div>
+<p>每 1 mol 純塔塔粉能提供 1 mol 可中和的 H⁺。若兩種原料各取 10.0 g，哪一種先用完？</p><div class="sol" style="font-size:21px;line-height:1.46">10.0 ÷ 84.01 ≈ 0.119 mol 小蘇打，10.0 ÷ 188.2 ≈ 0.0531 mol 塔塔粉。兩者按 1：1 反應，塔塔粉先用完。換用另一種酸時，須重新確認可供中和的質子數。</div>
 </section>
 
 <!-- LAB w6lab2 -->
 <section class="slide">
   <h2>動手試:泡打粉的酸夠不夠? <span class="en">Baking Powder Lab — grams are not moles</span></h2>
-  <div class="lab" id="w6lab2">
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="38">獨立練習 · 只加倍酸</button></div>
+  <div class="lab" id="w6lab2" data-pending="yes">
     <div class="labfig">
       <svg class="fig" viewBox="0 0 440 370" width="440" height="370" role="img" aria-labelledby="w6lab2-t w6lab2-d">
         <title id="w6lab2-t">小蘇打與塔塔粉的莫耳數、反應掉的量與剩下的量</title>
-        <desc id="w6lab2-d">兩條直條分別是小蘇打與塔塔粉的莫耳數,刻度相同。因為兩者以 1 比 1 反應,一條橫的虛線標出兩者都反應掉的高度,實心部分是反應掉的,虛線框是剩下的。最下方說明剩下的是哪一個以及會造成什麼結果:小蘇打剩下會受熱變成碳酸鈉而有鹼味、偏黃,塔塔粉剩下則成品偏酸、氣體提早跑光。</desc>
+        <desc id="w6lab2-d">兩根柱子表示小蘇打與純塔塔粉的莫耳數。實心部分表示已中和，虛線框表示剩餘。</desc>
         <g font-size="16" fill="#2c3e50"><text x="20" y="22">小蘇打 NaHCO₃:84.01 g/mol</text><text x="20" y="44">塔塔粉 KHC₄H₄O₆:188.2 g/mol</text><text x="20" y="66" font-weight="700" fill="#1a5276">兩者反應的莫耳比 = 1 : 1</text></g>
         <line x1="96" y1="262" x2="420" y2="262" stroke="#2c3e50" stroke-width="2"/>
         <g class="bars" font-size="16" text-anchor="middle"></g>
@@ -684,40 +695,39 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
       </svg>
     </div>
     <div class="labside">
-      <div class="box exbox"><span class="tag">先預測,再動手</span>① 小蘇打與塔塔粉<b>各秤 10.0 g</b>,誰會剩下?<br>② 5.0 g 小蘇打配 11.2 g 塔塔粉剛好用完。<b>只把小蘇打加倍</b>,和酸反應掉的小蘇打也會加倍嗎?</div>
+      <div class="box exbox" style="font-size:20px"><span class="tag">預測剩餘物</span>純原料以 1：1 中和。只加倍一種或兩種都加倍，誰會剩下？差距小於 0.0001 mol 視為近似相等。</div>
       <div class="labrow noprint"><button type="button" class="lbtn" data-x="s">小蘇打 ×2</button><button type="button" class="lbtn" data-x="t">塔塔粉 ×2</button><button type="button" class="lbtn" data-x="st">兩者都 ×2</button><button type="button" class="lbtn" data-x="0">回到 5.0 g + 11.2 g</button></div>
       <div class="labrow noprint"><label for="w6lab2-gs" style="min-width:64px">小蘇打</label><input type="range" id="w6lab2-gs" min="0.5" max="15" step="0.1" value="5"><b id="w6lab2-sv" style="min-width:80px;text-align:right;color:var(--primary)">5.0 g</b></div>
       <div class="labrow noprint"><label for="w6lab2-gt" style="min-width:64px">塔塔粉</label><input type="range" id="w6lab2-gt" min="0.5" max="30" step="0.1" value="11.2"><b id="w6lab2-tv" style="min-width:80px;text-align:right;color:var(--primary)">11.2 g</b></div>
-      <div class="labread"><span id="w6lab2-l1">小蘇打 5.0 g ÷ 84.01 = 0.0595 mol</span><br><span id="w6lab2-l2">塔塔粉 11.2 g ÷ 188.2 = 0.0595 mol</span><br><span id="w6lab2-l3">→ 兩者同時用完</span></div>
-      <div class="sol" style="font-size:20px;line-height:1.42"><b>你剛剛看到的:</b>① 塔塔粉先用完。同樣 10.0 g,小蘇打是 0.1190 mol,塔塔粉只有 0.0531 mol;小蘇打剩 0.0659 mol,受熱變成 Na<sub>2</sub>CO<sub>3</sub> → 鹼味。② 不會。酸沒變,反應掉的仍是 0.0595 mol;多加的那一份<span class="hl">全部剩下</span>。<b>配方要每一項一起放大;只放大一種,多出來的就是過量試劑。</b></div>
+      <div class="vote noprint"><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><b role="status"></b></div><div class="labread"><span id="w6lab2-l1">小蘇打 5.0 g ÷ 84.01 = 0.0595 mol</span><br><span id="w6lab2-l2">塔塔粉 11.2 g ÷ 188.2 = 0.0595 mol</span><br><span id="w6lab2-l3">→ 兩者同時用完</span></div>
+      <div class="sol" style="font-size:20px;line-height:1.4">回到起始值，再試兩種加倍方式。只增加小蘇打時，酸可中和的量不變。若兩者都加倍，中和量也加倍，比例維持不變。</div>
     </div>
   </div>
 </section>
 
 <!-- 29 -->
 <section class="slide">
-  <h2>例題 7:放大後誰是限量試劑 <span class="en">Example 7: Scaling Up</span></h2>
-  <p>某配方用 <b>4.2 g NaHCO<sub>3</sub></b>(M = 84.01)與 <b>9.4 g 塔塔粉</b>(酒石酸氫鉀 KHC<sub>4</sub>H<sub>4</sub>O<sub>6</sub>,M = 188.2),反應莫耳比 1 : 1。誰是限量試劑?剩下多少?</p>
-  <div class="small"><b>基礎</b> 兩者各換成 mol 再比　<b>進階</b> 說明為什麼剩下 0.044 mol NaHCO<sub>3</sub> 只生成 0.022 mol Na<sub>2</sub>CO<sub>3</sub></div>
-  <div class="sol"><b>解答:</b><br>NaHCO<sub>3</sub>:4.2 ÷ 84.01 = <b>0.050 mol</b><br>塔塔粉:9.4 ÷ 188.2 = <b>0.050 mol</b> → 恰好 1 : 1,兩者同時用完。<br><b>若放大 20 倍時塔塔粉只加了 180 g</b>(而不是 188 g):<br>　NaHCO<sub>3</sub> 1.00 mol、塔塔粉 0.956 mol → <b>酸是限量試劑</b><br>　剩餘 NaHCO<sub>3</sub> = 0.044 mol → 受熱生成 <b>0.022 mol Na<sub>2</sub>CO<sub>3</sub></b>(約 2.3 g)→ 嘗得出鹼味。<br><b>重點:</b>只差 4%,就足以讓成品出現可察覺的缺陷。<b>放大配方時,誤差也一起放大。</b></div>
+<h2>例題 7　哪一批會剩下小蘇打？ <span class="en">回看第 3 頁的配方紀錄</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="39">獨立練習 · 純度修正</button></div>
+<div class="box exbox">甲、乙各用小蘇打 84.0 g。純塔塔粉用量分別為 188.2 g、180.0 g。兩者以 1：1 中和，莫耳質量依序為 84.01 和 188.2 g/mol。</div>
+<p>先判斷每批中和後的剩餘物。若剩下的小蘇打全部受熱分解，最多會生成多少 Na₂CO₃？</p><div class="sol" style="font-size:21px;line-height:1.46">兩批小蘇打均約 1.00 mol。甲有 1.000 mol 塔塔粉，近乎恰好中和。<br>乙有 180.0 ÷ 188.2 ≈ 0.9564 mol 塔塔粉，酸先耗盡。保留中間位數，剩餘小蘇打約 0.0435 mol。<br>2 mol NaHCO₃ 生成 1 mol Na₂CO₃，故上限約 0.0435 ÷ 2 × 105.99 ≈ 2.3 g。這是計量估算，不能據此斷定一定嚐得出鹼味。</div>
 </section>
 
 <!-- 30 -->
 <!-- w06-scaffold -->
 <section class="slide">
-  <h2>延伸挑戰 ④:塔塔粉不純怎麼辦 <span class="en">Challenge (optional)</span></h2>
-  <div class="box exbox"><span class="tag">延伸挑戰・選做</span>例題 7 的配方:4.2 g NaHCO<sub>3</sub>(84.01)與塔塔粉(188.2)以 1 : 1 反應。但手上的塔塔粉純度只有 <b>95.0%</b>(其餘是澱粉)。<br>(a) 要秤幾克這種塔塔粉才剛好?<br>(b) 若照原配方秤 9.4 g 不修正,誰過量?最後生成幾克 Na<sub>2</sub>CO<sub>3</sub>(105.99)?</div>
-  <div class="small">例題都做完的人做這一張;<b>不計分</b>,做完和鄰座互相核對。</div>
-  <div class="sol"><b>解答:</b><br>(a) NaHCO<sub>3</sub> 0.0500 mol → 需純塔塔粉 0.0500 × 188.2 = 9.41 g → 9.41 ÷ 0.950 = <span class="hl">9.90 g</span>。<br>(b) 9.4 × 0.950 = 8.93 g 純塔塔粉 = 0.0475 mol → 酸不足,<b>NaHCO<sub>3</sub> 過量</b> 0.0025 mol → 受熱生成 0.0013 mol Na<sub>2</sub>CO<sub>3</sub> ≈ <span class="hl">0.13 g</span>。<br><b>重點:</b>純度和第 4 週的結晶水是同一件事——秤到的克數裡,只有一部分是你要的物質。</div>
+<h2>延伸挑戰　原料純度只有 95.0% <span class="en">有效成分的質量 ＝ 秤取量 × 純度</span></h2>
+<div class="box exbox">原配方用 4.20 g NaHCO₃，搭配塔塔粉。現有的塔塔粉含 95.0% 酒石酸氫鉀，其餘是澱粉。莫耳質量分別為 84.01 與 188.2 g/mol。</div>
+<p>① 應秤多少克這批塔塔粉？② 若仍秤 9.41 g，哪一種過量？</p><div class="sol" style="font-size:21px;line-height:1.46">① (4.20 ÷ 84.01) × 188.2 ÷ 0.950 ≈ 9.90 g。純度低於 100%，秤取量應比所需純物質多。<br>② 純塔塔粉只有 9.41 × 0.950 ≈ 8.94 g，酸不足。約剩 0.0025 mol 小蘇打，若完全熱分解，最多得約 0.13 g Na₂CO₃。</div>
 </section>
 
 <section class="slide quiz">
   <h2>隨堂快問 ④:配方放大與限量試劑 <span class="en">Quick Check 4</span></h2>
   <div class="qbar"><b>個人作答 2 分鐘</b> → 與鄰座說明你的理由 → 全班表決 → 看解答</div>
-  <div class="q"><span class="qn">1</span>烘焙成品有鹼味、顏色偏黃,最可能的原因是?<br><span class="opt">A 小蘇打太少</span><span class="opt">B 泡打粉裡的酸相對不足,小蘇打過量</span><span class="opt">C 烤箱溫度太低</span><span class="opt">D 麵粉筋度不夠</span></div>
-  <div class="q"><span class="qn">2</span>把配方每一項都乘以 20,下列何者<b>不會</b>改變?<br><span class="opt">A 各成分的<b>莫耳比</b></span><span class="opt">B 麵糊的表面積 / 體積比</span><span class="opt">C 烤透所需要的時間</span><span class="opt">D 攪拌所需的能量</span></div>
-  <div class="q"><span class="qn">3</span>1.0 g 小蘇打完全分解可產生約 146 mL 的 CO<sub>2</sub>。為什麼實際膨脹體積通常小於這個值?請說出<b>兩個</b>理由。</div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 過量的 NaHCO<sub>3</sub> 受熱生成 Na<sub>2</sub>CO<sub>3</sub>,它是鹼。<span class="myth">選 A 方向弄反了:小蘇打太少會膨不起來,不會有鹼味。<b>「有鹼味」是一個限量試劑的診斷訊號</b>——它告訴你哪一邊過量了。</span></div><div class="row"><span class="ans">2. A</span> — 化學計量是線性的,等比例放大不改變莫耳比。<span class="myth">選 B/C/D 都<b>不是線性</b>的:體積長大時表面積跟不上,熱要傳到中心更久,攪拌能量也不是線性。<b>會失敗的往往不是化學,而是那些沒有一起等比放大的物理量。</b></span></div><div class="row"><span class="ans">3. 氣體逸散與反應不完全</span> — ① 部分 CO<sub>2</sub> 在麵糊還沒定形前就<b>逸散</b>到空氣中;② 小蘇打<b>不一定完全分解</b>(受溫度、時間、酸的量影響);③ 部分 CO<sub>2</sub> <b>溶在水相</b>裡沒有形成氣泡。<span class="myth">這一題其實就是「為什麼百分產率小於 100%」換一個場景。<b>理論產量是上限,不是預測值</b>——這一句話在食品加工的得率計算上每天都要用。</span></div></div>
+  <div class="q"><span class="qn">1</span>烘焙成品有鹼味。若從酸鹼配比檢查，應優先確認哪一項？<br><span class="opt">A 小蘇打太少</span><span class="opt">B 泡打粉裡的酸相對不足,小蘇打過量</span><span class="opt">C 烤箱溫度太低</span><span class="opt">D 麵粉筋度不夠</span></div>
+  <div class="q"><span class="qn">2</span>把配方每一項都乘以 20,假設原料組成不變，哪一項必定保持不變?<br><span class="opt">A 各成分的<b>莫耳比</b></span><span class="opt">B 麵糊的表面積 / 體積比</span><span class="opt">C 烤透所需要的時間</span><span class="opt">D 攪拌所需的能量</span></div>
+  <div class="q"><span class="qn">3</span>1.00 g 小蘇打完全熱分解約產生 146 mL CO₂（25 °C、1 atm）。為什麼不能據此推算蛋糕增加的體積？</div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span>　這是值得檢查的假設。要核對秤量和酸的有效含量，單憑顏色與味道無法確定原因。</div><div class="row"><span class="ans">2. A</span>　原料組成相同，等比例放大會保留莫耳比。容器形狀、加熱和攪拌條件要另外確認。</div><div class="row"><span class="ans">3. 氣體產量和留氣量不同。</span>部分氣體會逸散或溶入水相。溫度、壓力和麵糊定型時間也會影響氣泡體積。</div></div>
 </section>
 
 <!-- 31 -->
@@ -728,8 +738,8 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <div class="sol"><b>解:</b><br>
   ① n<sub>N<sub>2</sub></sub> = 100.0/28.02 = 3.569 mol;n<sub>H<sub>2</sub></sub> = 25.0/2.016 = 12.40 mol<br>
   ② 3.569 mol N<sub>2</sub> 需 H<sub>2</sub> = 10.71 mol &lt; 12.40 → <span class="hl">N<sub>2</sub> 為限量試劑</span><br>
-  ③ 理論產率:n<sub>NH<sub>3</sub></sub> = 3.569 × 2 = 7.138 mol → 7.138 × 17.03 = 121.6 g<br>
-  ④ 百分產率 = 95.0 ÷ 121.6 × 100% = <span class="hl">78.1%</span></div></div>
+  ③ 理論產量:n<sub>NH<sub>3</sub></sub> = 3.569 × 2 = 7.138 mol → 7.138 × 17.03 = 121.6 g<br>
+  ④ 百分產率 = 95.0 ÷ (100.0 ÷ 28.02 × 2 × 17.03) × 100% = <span class="hl">78.2%</span>（未提前捨入）<br>若誤用 H₂，分母約 141 g，結果只有 67.5%。這需要更多 N₂，現有氮氣不足。</div></div>
 </section>
 
 <!-- 32 -->
@@ -741,7 +751,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   ① n<sub>CaCO<sub>3</sub></sub> = 10.0/100.09 = 0.0999 mol<br>
   ② 0.0999 mol CaCO<sub>3</sub> 需 HCl = 0.200 mol &gt; 0.150 mol → <span class="hl">HCl 為限量試劑</span><br>
   ③ n<sub>CO<sub>2</sub></sub> = 0.150 × (1/2) = 0.0750 mol<br>
-  ④ m = 0.0750 × 44.01 = <span class="hl">3.30 g CO<sub>2</sub></span></div></div>
+  ④ m = 0.0750 × 44.01 = <span class="hl">3.30 g CO<sub>2</sub></span><br>剩餘 CaCO₃ ＝ 10.0 − 0.0750 × 100.09 ≈ 2.5 g。</div></div>
 </section>
 
 <!-- 33 -->
@@ -750,7 +760,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <ul>
     <li>直接用<b>質量比</b>當係數比 — 一定要先換成莫耳</li>
     <li>用「量較多」的反應物當過量試劑 — 應比較「莫耳數 ÷ 係數」</li>
-    <li>忘了以<b>限量試劑</b>計算理論產率</li>
+    <li>忘了以<b>限量試劑</b>計算理論產量</li>
     <li>百分產率把實際與理論寫顛倒(&gt; 100% 要警覺)</li>
     <li>反應式係數比忘了用:NaHCO<sub>3</sub> 與酒石酸氫鉀是 1 : 1,不是看質量比</li>
     <li>算莫耳數時體積忘記換成 L(mL 直接乘 M 會差 1000 倍)(下週滴定會一直用到)</li>
@@ -759,19 +769,8 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 34 -->
 <section class="slide hookback">
-  <h2>回到本週的錨點 <span class="en">Anchor Answered</span></h2>
-  <div class="recall"><b>第 6 週開場問的是:</b>配方放大 20 倍為什麼失敗?</div>
-  <div class="ansbox">
-    <h3>用這一週的化學回答</h3>
-    <ul>
-    <li>化學計量<b>是線性的</b>:每一項乘以 20,莫耳比完全不變,這一部分不會出錯。</li>
-    <li>問題出在<b>限量試劑</b>:自製配方的酸(優格、塔塔粉)含量本來就有變異,放大 20 倍時誤差也放大 20 倍,很容易讓酸不足。</li>
-    <li>酸一旦不足,過量的小蘇打受熱生成 <b>Na<sub>2</sub>CO<sub>3</sub></b> —— 它是鹼,所以「先猜猜看」的答案是<b>鹼味</b>,同時讓成品偏黃。</li>
-    <li>另外,<b>沒有跟著等比放大的物理量</b>(表面積/體積比、熱傳、攪拌)也會一起出問題——但那不是化學計量的錯,是因為只有莫耳比是線性的。</li>
-    </ul>
-  </div>
-  <div class="lens"><span class="lt">這個情境幫你理解的化學是</span>化學計量把「配方」翻譯成<b>莫耳</b>,於是「多少」變成可以驗算的量。而限量試劑告訴你:<b>決定產量的永遠是先用完的那一個</b>——這在配方設計、加工得率、營養強化劑的添加上是同一個判斷。</div>
-  <div class="nextup"><b>接下來在哪裡會再用到:</b><span class="course">食品加工</span>配方設計與加工得率　<span class="course">食品化學</span>膨脹劑與酸鹼配比　<span class="course">分析化學</span>定量分析的化學計量基礎</div>
+  <h2>放大配方，還要核對哪些紀錄？ <span class="en">從原料到製程</span></h2><div class="recall" id="first-vote">回想你的預測。兩批各用了 84.0 g 小蘇打，甲加 188.2 g、乙加 180.0 g 純塔塔粉。</div>
+<div class="box def">哪一批可能因酸不足而殘留鹼？如果甲的蛋糕也不夠膨，下一步該查什麼？</div><div class="sol" style="font-size:21px;line-height:1.46">乙的純塔塔粉比目標少約 4.36%，可中和的小蘇打較少。若剩餘小蘇打受熱分解，可能留下鹼性的 Na₂CO₃。<br>甲等比例放大，莫耳比不變。先核對原料純度、實際秤量，再比較混合均勻度、麵糊厚度、受熱和留氣情況。</div><div class="nextup"><b>接下來在哪裡會再用到:</b><span class="course">食品加工</span>配方設計與加工得率　<span class="course">食品化學</span>膨脹劑與酸鹼配比　<span class="course">分析化學</span>定量分析的化學計量基礎</div>
 </section>
 
 <!-- 35 -->
@@ -782,9 +781,9 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
     <li>mass–mass 四步驟:g → mol → (莫耳比) → mol → g</li>
     <li>限量試劑:把每個反應物的莫耳數<b>除以係數</b>,最小的那個就是</li>
     <li>過量試劑的剩餘量 = 起始莫耳 − 實際反應掉的莫耳</li>
-    <li>百分產率 = 實際 ÷ 理論 × 100%,<b>永遠 ≤ 100%</b></li>
+    <li>百分產率 = 實際 ÷ 理論 × 100%,<b>表觀值超過 100% 時，先查純度與分母</b></li>
     <li>產率小於 100% 的原因:副反應、逸散、轉移損失、反應未完全</li>
-    <li><b>只有莫耳比是線性的</b>;放大配方時誤差也一起放大</li>
+    <li>原料組成不變時，<b>等比例放大保留莫耳比</b>。製程條件要另外檢查</li>
   </ul>
 <div class="box key"><span class="tag">帶走一句話</span>決定產量的是<b>先用完的那一個</b>——不是量最多的那一個。</div>
 </section>
@@ -797,8 +796,8 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
     <tr><td>化學計量</td><td>stoichiometry</td><td>滴定</td><td>titration</td></tr>
     <tr><td>限量試劑</td><td>limiting reactant</td><td>當量點</td><td>equivalence point</td></tr>
     <tr><td>過量試劑</td><td>excess reactant</td><td>終點</td><td>endpoint</td></tr>
-    <tr><td>理論產率</td><td>theoretical yield</td><td>指示劑</td><td>indicator</td></tr>
-    <tr><td>實際產率</td><td>actual yield</td><td>滴定管</td><td>burette</td></tr>
+    <tr><td>理論產量</td><td>theoretical yield</td><td>指示劑</td><td>indicator</td></tr>
+    <tr><td>實際產量</td><td>actual yield</td><td>滴定管</td><td>burette</td></tr>
     <tr><td>百分產率</td><td>percent yield</td><td>重量分析</td><td>gravimetric analysis</td></tr>
   </table>
 </section>
@@ -806,14 +805,59 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 37 -->
 <section class="slide">
   <h2>課後練習與下週預告 <span class="en">Homework and Next Week</span></h2>
-<div class="box exbox"><span class="tag">課後練習</span>① mass–mass 與限量試劑習題各三題。<br>② 找一份家庭烘焙配方,查出小蘇打與酸性成分的量,估算莫耳比是否接近 1 : 1。<br>③ 查一項食品加工的實際得率(如榨油、製糖),與理論產量比較並解釋差距。</div>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="48">獨立練習 · 離堂題</button></div>
+<div class="box exbox"><span class="tag">課後練習</span>① mass–mass 與限量試劑習題各三題。<br>② 找一份家庭烘焙配方,查出小蘇打與酸性成分的量,查明有效含量與可中和的質子數，資料不足時列出還缺什麼。<br>③ 查一項食品加工的實際得率(如榨油、製糖),與理論產量比較並解釋差距。</div>
 <div class="box def"><span class="tag">下週:滴定與定量分析</span>一瓶開過三個月的油,「壞了」沒有?<br>本週把配方變成莫耳,下週要用同一套計算去<b>量一個未知的東西</b>:酸價、過氧化價,以及為什麼標準溶液的濃度總是 0.1020 M 這種數字。</div>
 </section>
-<!-- HANDWRITE:BEGIN --><section class="slide handwrite-slide" id="handwrite"><h2>手寫動畫：先想，再核對</h2><p>題目會自動停下；準備好再按「繼續」。</p><div class="handwrite-cards"><a class="handwrite-chapter" href="handwrite/w06-01-stoich/player.html">1．反應係數是莫耳比</a><a class="handwrite-chapter" href="handwrite/w06-02-limiting/player.html">2．限量試劑、剩餘量與產率</a></div><p><a href="handwrite/w06.html">本主題動畫目錄 →</a>　<a href="handwrite/index.html">全部動畫</a></p></section><!-- HANDWRITE:END --></div></div>
+<!-- HANDWRITE:BEGIN --><section class="slide handwrite-slide" id="handwrite"><h2>手寫動畫：先想，再核對</h2><p>先作答，再按「看板書」跟寫。題目結束會暫停，想好理由後按「核對答案」。</p><div class="handwrite-cards"><a class="handwrite-chapter" href="handwrite/w06-01-stoich/player.html">1．反應係數是莫耳比</a><a class="handwrite-chapter" href="handwrite/w06-02-limiting/player.html">2．限量試劑、剩餘量與產率</a></div><p><a href="handwrite/w06.html">本主題動畫目錄 →</a>　<a href="handwrite/index.html">全部動畫</a></p></section><!-- HANDWRITE:END --></div></div>
+<dialog id="study" aria-labelledby="study-title"><header><h2 id="study-title"></h2><button type="button" id="close-study">回投影片 ×</button></header><div id="activity"></div></dialog>
 <script>
 const slides=[...document.querySelectorAll('.slide')];
 const DECK_INFO='普通化學|第 6 週:化學計量與產率';
 let cur=0;
+const study=document.getElementById('study'),activity=document.getElementById('activity');
+const tasks={"8": ["讀係數", "2H₂ + O₂ → 2H₂O。若消耗 4.00 mol H₂，需幾 mol O₂？質量也按 2：1 嗎？", "氧氣需 4.00 × 1/2 ＝ 2.00 mol。兩物質的莫耳質量不同，質量比要分別乘各自的莫耳質量再比較。"], "10": ["反向換算", "N₂ + 3H₂ → 2NH₃。生成 0.800 mol NH₃，消耗多少 mol 氫氣？", "0.800 mol NH₃ × (3 mol H₂ / 2 mol NH₃) ＝ 1.20 mol H₂。已知 NH₃ 放分母。"], "11": ["發酵產氣", "C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂。0.250 mol 葡萄糖完全按此式發酵，生成幾克 CO₂？莫耳質量為 44.01 g/mol。", "0.250 × 2 ＝ 0.500 mol CO₂，再乘 44.01 g/mol，得 22.0 g。"], "12": ["找錯步驟", "有人把 6.00 g H₂ 乘 2/3 當作可生成的氨質量。請補完整串換算。氮氣足量，H₂ 與 NH₃ 莫耳質量分別為 2.016、17.03 g/mol。", "6.00 ÷ 2.016 × (2/3) × 17.03 ≈ 33.8 g NH₃。多出的質量來自氮氣。"], "13": ["換成二氧化碳", "18.0 g 葡萄糖完全燃燒，每 mol 葡萄糖產生 6 mol CO₂。莫耳質量分別為 180.16、44.01 g/mol。求 CO₂ 質量。", "18.0 ÷ 180.16 × 6 × 44.01 ≈ 26.4 g。氧氣也提供了產物的一部分質量。"], "19": ["調整投料", "2Mg + O₂ → 2MgO。6.0 mol Mg 和 2.0 mol O₂ 完全反應後，還剩什麼？", "6.0 ÷ 2 ＝ 3.0，2.0 ÷ 1 ＝ 2.0。O₂ 先耗盡，Mg 消耗 4.0 mol，剩下 2.0 mol。"], "20": ["恰好用完", "合成氨時，0.800 mol N₂ 配 2.40 mol H₂。哪一種會剩下？", "0.800 ÷ 1 ＝ 2.40 ÷ 3。恰好按係數比反應，兩者都不剩。"], "23": ["換一組數字", "N₂ + 3H₂ → 2NH₃。投入 2.00 mol N₂ 和 4.50 mol H₂，最多有多少 NH₃？剩下什麼？", "H₂ 可供反應量為 4.50/3 ＝ 1.50 mol。生成 3.00 mol NH₃，N₂ 剩 2.00 − 1.50 ＝ 0.50 mol。"], "24": ["用質量檢查", "只生成 MgO。投入 6.00 g Mg 與 10.00 g O₂，鎂完全反應，得到 9.95 g MgO。還剩多少氧氣？", "氧氣消耗 9.95 − 6.00 ＝ 3.95 g。剩餘 10.00 − 3.95 ＝ 6.05 g，前後均為 16.00 g。"], "29": ["選分母", "純產物實收 8.40 g，理論值 12.0 g。算百分產率並說明分母。", "8.40 ÷ 12.0 × 100% ＝ 70.0%。分母是依限量試劑算出的目標產物上限。"], "31": ["扣掉水分", "理論值 8.00 g，濕重 8.60 g，完全乾燥後得到 7.20 g 純產物。哪個質量應放分子？產率是多少？", "用乾燥後的 7.20 g。7.20 ÷ 8.00 × 100% ＝ 90.0%。濕重還包含水。"], "32": ["連續損失", "兩步都是 1：1，兩次產率各為 90.0%。投入 20.0 mol，最後得到多少？", "20.0 × 0.900 × 0.900 ＝ 16.2 mol，總產率 81.0%。第二步只能從第一步實收的 18.0 mol 開始。"], "36": ["比較碳去向", "2.00 mol NaHCO₃ 全部受熱分解，與全部遇足量酸反應，各生成多少 mol CO₂？", "加熱得到 1.00 mol，另 1.00 mol 碳留在碳酸鈉。足量酸中和得到 2.00 mol CO₂。"], "38": ["只加倍酸", "小蘇打與純塔塔粉原有各 0.100 mol。只把塔塔粉加倍，中和產生多少 CO₂？", "原料以 1：1 中和。小蘇打限量，仍只生成 0.100 mol CO₂，剩餘 0.100 mol 塔塔粉。"], "39": ["純度修正", "配方需要 18.8 g 純塔塔粉。現有產品純度 94.0%，應秤多少？", "18.8 ÷ 0.940 ＝ 20.0 g。反算 20.0 × 0.940 ＝ 18.8 g。"], "48": ["離堂題", "2H₂ + O₂ → 2H₂O。投料 3.00 mol H₂ 與 2.00 mol O₂，收集到 2.40 mol 水。找出限量試劑、剩餘量及百分產率。假設反應完全，僅收集時有損失。", "① 3.00/2 小於 2.00/1，H₂ 限量。② O₂ 剩 2.00 − 1.50 ＝ 0.50 mol，理論上生成 3.00 mol 水。③ 2.40 ÷ 3.00 × 100% ＝ 80.0%。"]};
+const notes=new Map();
+function openTask(id){
+  const [title,question,answer]=tasks[id];
+  document.getElementById('study-title').textContent='獨立練習 · '+title;
+  activity.innerHTML='<form><p></p><label for="attempt">寫下答案與理由（僅留在本頁，重新整理即清除）</label><textarea id="attempt" rows="3"></textarea><div class="actions"><button class="primary" type="submit">核對答案</button><button type="button" class="retry">重新作答</button></div><aside hidden></aside></form>';
+  const form=activity.querySelector('form'),field=form.querySelector('textarea'),key=form.querySelector('aside'),toggle=form.querySelector('.primary');
+  form.querySelector('p').textContent=question;
+  field.value=notes.get(id)||'';
+  field.oninput=()=>notes.set(id,field.value);
+  form.onsubmit=e=>{
+    e.preventDefault();key.hidden=!key.hidden;
+    key.textContent=key.hidden?'':answer;
+    toggle.textContent=key.hidden?'核對答案':'收起解答';
+    if(!key.hidden)key.scrollIntoView({block:'nearest'});
+  };
+  form.querySelector('.retry').onclick=()=>{notes.delete(id);openTask(id);activity.querySelector('textarea').focus();};
+}
+document.querySelectorAll('.learn-tools button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('video').forEach(v=>v.pause());
+  study.classList.toggle('movie',!!b.dataset.film);
+  if(b.dataset.film){
+    const frame=document.createElement('iframe');
+    frame.title=b.textContent;frame.src=b.dataset.film;
+    document.getElementById('study-title').textContent=frame.title;
+    activity.replaceChildren(frame);
+  }else openTask(b.dataset.task);
+  study.showModal();study.scrollTop=0;
+});
+document.getElementById('close-study').onclick=()=>study.close();
+study.onclose=()=>{
+  activity.replaceChildren();
+  if(!document.body.classList.contains('scroll') && document.activeElement.matches('.learn-tools button')) document.activeElement.blur();
+};
+addEventListener('message',e=>{if(e.data==='close-w06-clip'&&e.source===activity.querySelector('iframe')?.contentWindow)study.close();});
+const opening=document.getElementById('opening'),recall=document.getElementById('first-vote');
+const intro=recall.textContent.split('。').slice(1).join('。');
+opening.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  opening.querySelectorAll('button').forEach(v=>{v.classList.toggle('sel',v===b);v.setAttribute('aria-pressed',v===b);});
+  opening.querySelector('b').textContent='已選「'+b.textContent+'」。請寫下理由，稍後再對照。';
+  recall.textContent='你預測「'+b.textContent+'」。'+intro;
+});
 slides.forEach((s,i)=>{
   const f=document.createElement('div');f.className='foot';
   f.innerHTML='<span>'+DECK_INFO+'</span><span>'+(i+1)+' / '+slides.length+'</span>';
@@ -823,14 +867,28 @@ slides.forEach(s=>{
   const sol=s.querySelector('.sol');
   if(!sol)return;
   const hint=document.createElement('div');hint.className='sol-hint';
+  hint.tabIndex=0;hint.setAttribute('role','button');
+  hint.setAttribute('aria-label','切換解答');
+  hint.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();s.classList.toggle('reveal');}});
+  hint.addEventListener('click',e=>{if(!document.body.classList.contains('scroll')){e.stopPropagation();s.classList.toggle('reveal');}});
   hint.innerHTML='<span class="kbd">空白鍵</span><span>先自己想／算，準備好再顯示解答</span>';
   sol.insertAdjacentElement('beforebegin',hint);
 });
+function slideHash(index){return slides[index].id||String(index+1);}
+function slideIndexFromHash(){
+  const hash=location.hash.slice(1);
+  const index=slides.findIndex(slide=>slide.id&&slide.id===hash);
+  return index>=0?index:Math.max(0,Math.min(slides.length-1,(parseInt(hash,10)||1)-1));
+}
 function show(n){
-  cur=Math.max(0,Math.min(slides.length-1,n));
-  slides.forEach((s,i)=>{if(i!==cur)s.querySelectorAll('video').forEach(v=>v.pause());s.classList.toggle('active',i===cur);s.classList.remove('reveal');});
+  const nextIndex=Math.max(0,Math.min(slides.length-1,n));
+  if(!document.body.classList.contains('scroll')&&nextIndex!==cur){
+    slides[cur].querySelectorAll('video').forEach(video=>video.pause());
+  }
+  cur=nextIndex;
+  slides.forEach((s,i)=>{s.classList.toggle('active',i===cur);s.classList.remove('reveal');});
   document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
-  location.hash=cur+1;
+  location.hash=slideHash(cur);
   if(document.body.classList.contains('scroll'))slides[cur].scrollIntoView({block:'start'});
 }
 function next(){
@@ -850,27 +908,30 @@ function fit(){
 }
 addEventListener('resize',fit);
 addEventListener('keydown',e=>{
-  if(e.target.closest('video,a,button,input,select,textarea'))return;
-  if(document.body.classList.contains('scroll'))return;
+  if(document.body.classList.contains('scroll')||study.open||document.querySelector("#lesson-video-dialog[open]")||e.target.closest?.('video,textarea,input,select'))return;
+  if(e.target.closest?.('button,a')&&[' ','Enter'].includes(e.key))return;
   if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();next();}
   else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();prev();}
   else if(e.key==='Home')show(0);
   else if(e.key==='End')show(slides.length-1);
 });
 addEventListener('click',e=>{
-  if(document.body.classList.contains('scroll')||e.target.closest('a,#mtb,video,button,input,select,textarea'))return;
+  if(document.body.classList.contains('scroll')||e.target.closest('a,#mtb,video,button,dialog,textarea,input,select')||study.open)return;
   (e.clientX>innerWidth/3)?next():prev();
 });
 let tx=null;
-addEventListener('touchstart',e=>{tx=e.target.closest('video,a,button,input,select,textarea')?null:e.touches[0].clientX;});
+addEventListener('touchstart',e=>tx=e.target.closest('video,dialog,button,input,textarea')?null:e.touches[0].clientX);
 addEventListener('touchend',e=>{
-  if(e.target.closest('video,a,button,input,select,textarea')){tx=null;return;}
   if(document.body.classList.contains('scroll')){tx=null;return;}
   if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;
   if(dx<-40)next();else if(dx>40)prev();tx=null;
 });
 fit();
-show(parseInt(location.hash.slice(1))-1||0);
+show(slideIndexFromHash());
+addEventListener('hashchange',()=>{
+  const index=slideIndexFromHash();
+  if(index!==cur || document.body.classList.contains('scroll'))show(index);
+});
 </script>
 <script id="lab-js">
 (function(){
@@ -895,6 +956,21 @@ show(parseInt(location.hash.slice(1))-1||0);
     l.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>b.blur()));
     l.querySelectorAll('input[type=range]').forEach(r=>r.addEventListener('pointerup',()=>r.blur()));
   });
+function predict(root,answer,labels,why){
+ const row=root.querySelector('.vote'),msg=row.querySelector('b'),btns=[...row.querySelectorAll('button')];
+ function refresh(pick){
+   const pending=pick===undefined;
+   root.dataset.pending=pending?'yes':'no';
+   if(pending)root.closest('.slide').classList.remove('reveal');
+   btns.forEach((b,i)=>{b.textContent=labels()[i];b.setAttribute('aria-pressed',i===pick);b.classList.toggle('sel',i===pick);});
+   const ok=pick===answer();
+   msg.className=pending?'':ok?'hit':'miss';
+   msg.textContent=pending?'選擇後核對。':(ok?'答對了。':'再比一次。')+why();
+ }
+ btns.forEach((b,i)=>b.onclick=()=>refresh(i));
+ refresh();
+ return ()=>refresh();
+}
 /* w6lab1 */
 (function(){
   const root=$('w6lab1');if(!root)return;
@@ -904,7 +980,7 @@ show(parseInt(location.hash.slice(1))-1||0);
     s:{eq:'2 吐司 + 1 起司 → 1 份三明治',A:'吐司',B:'起司',sa:2,sb:1,
        f:x=>String(x),u:' 片',k:' 份',ca:'#8a6d00',cb:'#a04c08',tick:true},
     r:{eq:'2Mg + O₂ → 2MgO(單位:mol)',A:'Mg',B:'O₂',sa:1,sb:0.5,
-       f:x=>x.toFixed(1),u:' mol',k:'',ca:'#1a5276',cb:'#a04c08',tick:false}
+       f:x=>x.toFixed(1),u:' mol',k:' mol',ca:'#1a5276',cb:'#a04c08',tick:false}
   };
   let m='s';
   const BASE=280,SC=10,W=64;
@@ -930,7 +1006,7 @@ show(parseInt(location.hash.slice(1))-1||0);
       if(v>0)el('path',{d:bar(cx,BASE,v*SC),fill:c},g);
       el('text',{x:cx,y:BASE-v*SC-7,fill:c,'font-weight':700},g).textContent=m==='s'?M.f(v)+' 份':M.f(v);
       el('text',{x:cx,y:BASE+22,fill:'#2c3e50'},g).textContent=nm+(key==='A'?' ÷ 2':' ÷ 1');
-      if(first&&(a>0||b>0))el('text',{x:cx,y:BASE+44,fill:'#117a65','font-weight':700},g).textContent='先用完';
+      if(first&&(a>0||b>0))el('text',{x:cx,y:BASE+44,fill:'#117a65','font-weight':700},g).textContent=lim==='='?'同時用完':'先用完';
     });
     /* 讀數 */
     $('w6lab1-l1').textContent=M.A+' '+M.f(a)+M.u+' ÷ 2 = '+M.f(ka)+M.k+'　'+M.B+' '+M.f(b)+M.u+' ÷ 1 = '+M.f(kb)+M.k;
@@ -944,14 +1020,17 @@ show(parseInt(location.hash.slice(1))-1||0);
     }
     $('w6lab1-l2').innerHTML=h;
   }
-  sa.addEventListener('input',render);sb.addEventListener('input',render);
+  const reset=predict(root,()=>+sa.value/2===+sb.value?2:+sa.value/2<+sb.value?0:1,
+    ()=>[MODE[m].A,MODE[m].B,'同時用完'],()=> '比較右側兩柱。');
+  function change(){render();reset();}
+  sa.addEventListener('input',change);sb.addEventListener('input',change);
   root.querySelectorAll('[data-m]').forEach(btn=>btn.addEventListener('click',()=>{
     const nm=btn.dataset.m;if(nm===m)return;
     const a=+sa.value,b=+sb.value;m=nm;
     root.querySelectorAll('[data-m]').forEach(o=>o.classList.toggle('sel',o===btn));
-    sa.step=MODE[m].sa;sb.step=MODE[m].sb;
+    sa.min=MODE[m].sa;sb.min=MODE[m].sb;sa.step=MODE[m].sa;sb.step=MODE[m].sb;
     if(m==='s'){sa.value=2*Math.floor(a/2);sb.value=Math.floor(b);}else{sa.value=a;sb.value=b;}
-    render();
+    change();
   }));
   render();
 })();
@@ -963,9 +1042,9 @@ show(parseInt(location.hash.slice(1))-1||0);
   const f4=u=>(u/1e4).toFixed(4);
   const bar=(cx,y0,h)=>'M'+(cx-W/2)+','+y0+'h'+W+'v'+(-h)+'h'+(-W)+'Z';
   let shown=null;
-  /* 莫耳數先捨入到顯示的 4 位小數(單位 1e-4 mol),判定與剩餘量都由顯示值算,讀數才會自洽 */
+  /* 以 10⁻⁴ mol 為單位保留未捨入值，僅在顯示時捨入。 */
   function state(){
-    const s=+ss.value,t=+st.value,S=Math.round(s/MS*1e4),T=Math.round(t/MT*1e4);
+    const s=+ss.value,t=+st.value,S=s/MS*1e4,T=t/MT*1e4;
     return {s,t,S,T,R:Math.min(S,T),L:Math.abs(S-T)};
   }
   function draw(S,T,R,Z){
@@ -987,17 +1066,17 @@ show(parseInt(location.hash.slice(1))-1||0);
     $('w6lab2-l1').textContent='小蘇打 '+o.s.toFixed(1)+' g ÷ '+MS+' = '+f4(o.S)+' mol';
     $('w6lab2-l2').textContent='塔塔粉 '+o.t.toFixed(1)+' g ÷ '+MT+' = '+f4(o.T)+' mol';
     let who,c;
-    if(o.S===o.T){
-      who='兩者同時用完';c='#117a65';
-      r1.textContent='兩者同時用完';r2.textContent='按莫耳比配好:沒有剩下的';
+    if(o.L<1){
+      who='接近等量';c='#117a65';
+      r1.textContent='兩者近乎同時用完';r2.textContent='差距小於 0.0001 mol';
     }else if(o.S>o.T){
       who='塔塔粉先用完';c='#c0392b';
       r1.textContent='小蘇打剩 '+f4(o.L)+' mol('+(o.L/1e4*MS).toFixed(2)+' g)';
-      r2.textContent='受熱變成 Na₂CO₃ '+f4(Math.round(o.L/2))+' mol → 鹼味、偏黃';
+      r2.textContent='全熱分解最多得 '+f4(o.L/2)+' mol Na₂CO₃';
     }else{
       who='小蘇打先用完';c='#a04c08';
       r1.textContent='塔塔粉剩 '+f4(o.L)+' mol('+(o.L/1e4*MT).toFixed(2)+' g)';
-      r2.textContent='→ 成品偏酸、氣體提早跑光';
+      r2.textContent='酸有剩餘，可能影響酸味';
     }
     r1.setAttribute('fill',c);r2.setAttribute('fill',c);
     $('w6lab2-l3').innerHTML='→ <span class="hl M">'+who+'</span>,反應掉 '+f4(o.R)+' mol';
@@ -1008,13 +1087,15 @@ show(parseInt(location.hash.slice(1))-1||0);
     if(anim&&from)tw(450,k=>{const L=(a,b)=>a+(b-a)*k;draw(L(from.S,o.S),L(from.T,o.T),L(from.R,o.R),Z);});
     else draw(o.S,o.T,o.R,Z);
   }
-  ss.addEventListener('input',()=>render(false));st.addEventListener('input',()=>render(false));
+  const reset=predict(root,()=>{const o=state();return o.L<1?2:o.S>o.T?0:1;},()=>['剩小蘇打','剩塔塔粉','近等量'],()=> '比較莫耳數。');
+  function update(){render(false);reset();}
+  ss.addEventListener('input',update);st.addEventListener('input',update);
   root.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>{
     const x=b.dataset.x;
     if(x==='0'){ss.value=5;st.value=11.2;}
     if(x.includes('s'))ss.value=(+ss.value*2).toFixed(1);
     if(x.includes('t'))st.value=(+st.value*2).toFixed(1);
-    render(true);
+    update();
   }));
   render(false);
 })();

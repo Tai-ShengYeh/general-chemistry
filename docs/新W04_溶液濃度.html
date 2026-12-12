@@ -228,6 +228,35 @@ body.scroll .labfig{position:sticky;top:50px;z-index:2;background:var(--card);bo
 body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
 @media print{.steps li{color:var(--ink)!important;font-weight:400!important}.noprint{display:none!important}}
 </style>
+<style id="w04-learning">
+.learn-tools{display:flex;gap:9px;flex-wrap:wrap;position:absolute;top:13px;left:72px}
+.learn-tools button,#study button{line-height:1.35;font-family:inherit;font-size:17px;font-weight:600;cursor:pointer;border-radius:7px;padding:6px 13px;border:1px solid #286684;background:#edf6fb;color:#164866}
+.learn-tools .watch,#study .primary{background:#105a50;color:white;border-color:#105a50}
+.learn-tools button:hover,#study button:hover{box-shadow:0 0 0 2px #dc942c}
+body.scroll .learn-tools{position:static;margin:0 0 12px}
+body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
+.vote{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:18px;color:#164866}
+.vote .lbtn{margin:2px 0}.vote b{font-weight:400}
+#study{margin:auto;width:min(770px,96vw);max-width:98vw;max-height:96dvh;border:0;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 18px 70px #0c2b4355}
+#study::backdrop{background:#071d33c9}
+#study.movie{width:min(1240px,98vw);background:#f0eee8}
+#study header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--primary-dark);color:white}
+#study h2{font-size:clamp(17px,2vw,23px)}#study header button{flex:none;font-size:15px;padding:6px 11px}
+#study iframe{display:block;width:100%;height:min(calc(96dvh - 60px),calc(55vw + 225px));border:none}
+#study form{padding:clamp(16px,3vw,30px);line-height:1.6;font-size:clamp(18px,2vw,23px)}
+#study label{display:block;margin:14px 0 6px;color:#165846;font-size:17px;font-weight:bold}
+#study textarea{padding:10px;font:inherit;font-size:18px;width:100%;border:1px solid #7693a3;border-radius:6px}
+#study aside{background:#e8f8f5;border-left:5px solid #0e6655;margin-top:14px;padding:12px;font-size:19px}
+#study .actions{margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}
+@media screen{
+ .slide:not(.reveal) .check{font-size:0}.slide:not(.reveal) .check:before{content:"？";font-size:22px;color:#165846}
+ .slide:not(.reveal) .prediction-result,.slide:not(.reveal) #w4lab6 .rd,.slide:not(.reveal) #w4lab6 .rb,.slide:not(.reveal) #w4lab6 .sl,
+ .slide:not(.reveal) #w4lab2:not(.voted) .steps,.slide:not(.reveal) #w4lab2:not(.voted) .steps+div,.slide:not(.reveal) #w4lab2:not(.voted) .labmsg{display:none}
+ .slide.reveal .lab .vote{display:none}
+}
+#study :focus-visible,.learn-tools button:focus-visible{outline:3px solid #db9029;outline-offset:2px}
+@media print{#study{display:none!important}}
+</style>
 </head>
 <body>
 <div id="bar"></div>
@@ -245,33 +274,29 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
 
 <!-- 2 -->
 <section class="slide">
-  <h2>本週學習目標 <span class="en">Learning Objectives</span></h2>
-  <ul>
-    <li>熟練<b>體積莫耳濃度 M</b> 的計算、配製與稀釋 M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub></li>
-    <li>區分 <b>%w/w、%w/v、%v/v</b> 三種百分濃度,知道各用在哪裡</li>
-    <li>會用 <b>ppm / ppb</b> 表示微量成分,並與 mg/L、μg/L 互換</li>
-    <li>理解<b>當量</b>與當量濃度 N,並知道它為什麼在電解質與酸鹼上好用</li>
-    <li>能在 <b>M ↔ m</b> 之間雙向換算(需要密度)</li>
-    <li>能說明生理食鹽水 0.9% 與點滴 5% 葡萄糖這兩個數字的由來</li>
-    <li>配標準液時能正確處理<b>結晶水</b>,並說明算錯如何讓整條檢量線偏掉</li>
-  </ul>
-<div class="box key"><span class="tag">本週重點</span>濃度單位沒有「最好」的一種,只有<b>「這個情境該用哪一種」</b>。選對單位,計算就少一半。</div>
+  <h2>本週要解決的三個問題 <span class="en">Learning objectives</span></h2>
+  <div class="box def"><span class="tag">讀標示</span><b>分母是什麼？</b><br>分辨 %w/w、%w/v、%v/v，能用密度換算質量 ppm 和 mg/L，並說明 ppb 的意義。</div>
+  <div class="box exbox"><span class="tag">配溶液</span><b>哪個量不變？</b><br>用 M 算出秤量或移取體積，解釋分取、稀釋與定容的差異。</div>
+  <div class="box key"><span class="tag">做判斷</span><b>換一個情境，還能用同一種算法嗎？</b><br>比較滲透濃度與張力、用 mEq 表示電荷量、用密度在 M 和 m 之間換算，並判斷結晶水如何影響檢量線。</div>
+  <p class="small">每段先自己寫，再和同學比較理由。最後關掉提示，獨立做一道新題。</p>
 </section>
 
 <!-- 3 -->
 <section class="slide">
-  <h2>第 4 週·食品營養錨點:生理食鹽水為什麼是 0.9%? <span class="en">This Week's Anchor</span></h2>
-<div class="box def"><span class="tag">大哉問</span>醫院的生理食鹽水永遠是 <b>0.9%</b>,點滴的葡萄糖永遠是 <b>5%</b>。這兩個數字看起來很隨意,卻幾十年沒有變過。<br>為什麼是 0.9 而不是 1.0?為什麼葡萄糖要 5% 而不是也用 0.9%?<br>而且——這裡的「%」到底是<b>哪一種</b>百分比?</div>
-<div class="box exbox"><span class="tag">先猜猜看</span>0.9% NaCl 與 5% 葡萄糖,兩者的<b>質量濃度</b>差了 5 倍以上,為什麼都能直接打進血管?(答案在本週最後一張)</div>
+  <h2>兩瓶溶液，哪一瓶的溶質粒子比較多？ <span class="en">先選答案，再說明理由</span></h2>
+  <div class="two-col"><div class="box def"><b>A　生理食鹽水</b><br><strong class="big">0.9% NaCl</strong>（w/v）<br>每 100 mL 溶液含 0.9 g 食鹽</div>
+  <div class="box exbox"><b>B　葡萄糖液</b><br><strong class="big">5% 葡萄糖</strong>（w/v）<br>每 100 mL 溶液含 5 g 無水葡萄糖</div></div>
+  <div class="box key"><span class="tag">先猜</span>各取 1 L，葡萄糖的質量多了 41 g。估算滲透濃度時，溶質粒子數也會多五倍以上嗎？</div>
+  <div class="vote noprint"><button class="lbtn" data-vote="食鹽水明顯較多">食鹽水明顯較多</button><button class="lbtn" data-vote="兩者接近">兩者接近</button><button class="lbtn" data-vote="葡萄糖液多五倍以上">葡萄糖液多五倍以上</button><b role="status">先選，再說理由。</b></div>
+  <p>記下你判斷時用到的資料。第 35 頁一起驗算。</p>
 </section>
 
 <section class="slide hook">
-  <h2>教學動畫：生理食鹽水為什麼是 0.9%？ <span class="en">Short Explainer Video</span></h2>
+  <h2>教學動畫：兩種溶液，每公升各有多少粒子？ <span class="en">Short Explainer Video</span></h2>
   <div class="animbox">
     <div>
-      <video controls preload="metadata" poster="animations/w04_saline/poster.jpg">
+      <video controls playsinline preload="metadata" poster="animations/w04_saline/poster.jpg">
         <source src="animations/w04_saline/w04_saline_animation.mp4" type="video/mp4">
-        <track kind="subtitles" srclang="zh-Hant" label="繁體中文" src="animations/w04_saline/w04_saline_animation.srt" default>
         您的瀏覽器不支援影片播放。
       </video>
       <div class="animlinks">影片檔：<a href="animations/w04_saline/w04_saline_animation.mp4">下載 MP4</a>　字幕：<a href="animations/w04_saline/w04_saline_animation.srt">下載 SRT</a></div>
@@ -279,11 +304,11 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
     <div class="animnote">
       <b>看影片時請抓住三個問題：</b>
       <ul>
-        <li>0.9% NaCl 是 %w/v：每 100 mL 含 0.9 g。</li>
-        <li>%w/v、M、滲透濃度問的是不同分母。</li>
-        <li>等張看粒子數，不是只看溶質質量。</li>
+        <li>標示中的 100 mL 指的是什麼？</li>
+        <li>換成每公升後，如何把 g 換成 mol？</li>
+        <li>哪一種溶質會解離？</li>
       </ul>
-      <div class="box key" style="font-size:20px;margin:10px 0 0"><span class="tag">先看情境，再看公式</span>請注意每一步的單位與分母；這會決定答案代表什麼。</div>
+      <div class="box key" style="font-size:20px;margin:10px 0 0"><span class="tag">看完再答</span>兩瓶的滲透濃度接近。還需要知道什麼，才能比較它們對細胞體積的影響？</div>
     </div>
   </div>
 </section>
@@ -292,7 +317,7 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
 <section class="slide">
   <h2>本週知識地圖 <span class="en">Roadmap</span></h2>
   <table><tr><th>段落</th><th>在問什麼</th><th>關鍵詞</th></tr><tr><td>PART 1</td><td>化學實驗最常用的濃度是什麼?</td><td>M・配製・稀釋</td></tr><tr><td>PART 2</td><td>標示與法規用的又是什麼?</td><td>%w/w・ppm・ppb</td></tr><tr><td>PART 3</td><td>醫療與食品為什麼常用 %w/v?</td><td>%w/v・當量・m ↔ M</td></tr><tr><td>PART 4</td><td>試劑裡的結晶水算不算?</td><td>·nH₂O・檢量線・吸濕</td></tr></table>
-<div class="box warn"><span class="tag">本週最常見的錯誤</span><b>把不同的「%」混用。</b>%w/w、%w/v、%v/v 的分母完全不同,換算時一定要先問「這個百分比的分母是什麼」。</div>
+<div class="box warn"><span class="tag">本週最常見的錯誤</span><b>把不同的「%」混用。</b>先看分母是溶液質量或體積，再看分子用的是 g 還是 mL。</div>
 </section>
 
 <!-- 6 -->
@@ -325,6 +350,7 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
 <!-- 9 -->
 <section class="slide">
   <h2>體積莫耳濃度 M <span class="en">Molarity</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w04-01-concentration/player.html?clip=1-2">✎ 手寫動畫 · 分母與定容</button><button type="button" class="try" data-task="9">獨立練習 · 定容</button></div>
   <div class="box def"><span class="tag">定義</span><b>體積莫耳濃度 (molarity, M)</b> = 溶質莫耳數 ÷ <b>溶液</b>體積(L)</div>
   <div class="eq">M = n<sub>溶質</sub> (mol) / V<sub>溶液</sub> (L)&nbsp;&nbsp;;&nbsp;&nbsp;1 M = 1 mol/L</div>
   <ul>
@@ -336,7 +362,7 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
 
 <!-- 7b 互動:濃度實驗台 -->
 <section class="slide">
-  <h2>動手試:什麼會改變濃度? <span class="en">Concentration Lab — predict first, then drag</span></h2>
+  <h2>動手試:倒出一半，濃度也減半嗎？ <span class="en">Concentration Lab — predict first, then drag</span></h2>
   <div class="lab" id="w4lab1">
     <div class="labfig">
       <svg class="fig" viewBox="0 0 360 350" width="360" height="350" role="img" aria-labelledby="w4lab1-t w4lab1-d">
@@ -352,8 +378,8 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
     <div class="labside">
       <div class="box exbox"><span class="tag">先預測,再動手</span>① 溶質不變、溶液體積變 2 倍,M 變成幾倍?<br>② 把溶液<b>倒掉一半</b>,留在燒杯裡的那一半,M 會變嗎?</div>
       <div class="labctl noprint">
-        <label for="w4lab1-m">NaCl 質量</label><input type="range" id="w4lab1-m" min="2" max="30" step="0.1" value="11.7"><output id="w4lab1-mo">11.7 g</output>
-        <label for="w4lab1-v">溶液體積</label><input type="range" id="w4lab1-v" min="100" max="1000" step="50" value="500"><output id="w4lab1-vo">500 mL</output>
+        <label for="w4lab1-m">NaCl 質量</label><input type="range" id="w4lab1-m" min="2" max="30" step="0.05" value="11.7"><output id="w4lab1-mo">11.7 g</output>
+        <label for="w4lab1-v">溶液體積</label><input type="range" id="w4lab1-v" min="100" max="1000" step="12.5" value="500"><output id="w4lab1-vo">500 mL</output>
       </div>
       <div class="labread">n = <span id="w4lab1-n1">11.7 g ÷ 58.44 g/mol</span> = <b id="w4lab1-n">0.200 mol</b>　　V = <b id="w4lab1-V">0.500 L</b><br>M = n ÷ V = <span class="hl M" id="w4lab1-M">0.400 M</span></div>
       <div class="noprint"><button type="button" class="lbtn" id="w4lab1-half">倒出一半</button><button type="button" class="lbtn" id="w4lab1-reset">重設</button><span class="small" id="w4lab1-msg"></span></div>
@@ -387,14 +413,15 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
     </div>
     <div class="labside">
       <div class="box exbox" style="font-size:20px"><span class="tag">任務</span>配 <b>500.0 mL</b> 的 <b>0.200 M NaCl</b>。先預測:A「先把水加到刻度,再放 NaCl」與 B「先溶解,再加水到刻度」,哪一個才是 0.200 M?</div>
+      <div class="vote noprint"><button class="lbtn" data-vote="A">我選 A</button><button class="lbtn" data-vote="B">我選 B</button><b role="status">先選一種做法，再操作驗證。</b></div>
       <ol class="steps">
         <li>計算並<b>精確稱量</b>:0.200 mol/L × 0.5000 L = 0.100 mol → 5.84 g</li>
         <li>置入<b>容量瓶 (volumetric flask)</b>,加少量蒸餾水搖盪溶解</li>
         <li>加水至<b>刻度線</b>(凹液面底部對齊刻度)</li>
         <li>塞緊瓶塞,倒轉混合均勻</li>
       </ol>
-      <div class="noprint"><button type="button" class="lbtn" id="w4lab2-prev">◀ 上一步</button><button type="button" class="lbtn" id="w4lab2-next">下一步 ▶</button><button type="button" class="lbtn bad" id="w4lab2-bad">✗ 試試做法 A</button></div>
-      <div class="labmsg noprint" id="w4lab2-msg">按「下一步」一步一步配;也按一次「做法 A」,看液面停在哪裡。</div>
+      <div class="noprint"><button type="button" class="lbtn" id="w4lab2-prev">◀ 上一步</button><button type="button" class="lbtn" id="w4lab2-next">B 下一步 ▶</button><button type="button" class="lbtn" id="w4lab2-bad">試做 A</button></div>
+      <div class="labmsg noprint" id="w4lab2-msg">比較 A、B 兩種做法，觀察液面停在哪裡。</div>
       <div class="sol" style="margin-top:6px;padding-top:6px"><div class="box warn" style="font-size:20px;margin:0"><span class="tag">注意</span>順序是「先溶解、再加水到刻度」;不可先加滿水再放溶質 — 溶質溶解會改變總體積。</div></div>
     </div>
   </div>
@@ -403,30 +430,32 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
 <!-- 12 -->
 <section class="slide">
   <h2>例題 1:濃度計算 <span class="en">Example 1</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w04-01-concentration/player.html?clip=3-4">✎ 手寫動畫 · 從 g 換成 M</button><button type="button" class="try" data-task="12">獨立練習 · 算濃度</button></div>
   <div class="box exbox"><span class="tag">例題</span>將 25.0 g NaCl 溶於水配成 500.0 mL 溶液,求其體積莫耳濃度。(NaCl 58.44 g/mol)
-  <div class="small" style="margin-top:8px">先估再算:25 g 大約是幾 mol?裝在半公升裡,M 會比 1 M 大還是小?</div>
-  <div class="small"><b>基礎</b> 照三步:g → mol、mL → L、相除　<b>進階</b> 把答案改寫成 mmol/mL,說明為什麼數字不變</div>
+  <p>用 30 秒寫出「已知 → 目標」，先估濃度比 1 M 大或小。</p>
+  <div class="small">自己列式後，開啟手寫板書，核對換算順序。</div>
   <div class="sol"><b>解:</b><br>
-  步驟 1(g → mol):n = 25.0 g ÷ 58.44 g/mol = 0.428 mol<br>
+  步驟 1(g → mol):n = 25.0 g ÷ 58.44 g/mol ≈ 0.4278 mol<br>
   步驟 2(mL → L):V = 500.0 mL = 0.5000 L<br>
-  步驟 3:M = 0.428 mol ÷ 0.5000 L = <span class="hl">0.856 M</span>(3 位有效數字)</div></div>
+  步驟 3:M = (25.0 ÷ 58.44) mol ÷ 0.5000 L ≈ <span class="hl">0.856 M</span>（取 3 位有效數字）<br>進階：改用 mmol/mL，說明為何數值相同。</div></div>
 </section>
 
 <!-- 13 -->
 <section class="slide">
   <h2>例題 2:配製溶液所需質量 <span class="en">Example 2</span></h2>
   <div class="box exbox"><span class="tag">例題</span>欲配製 250.0 mL 的 0.100 M NaOH 溶液,需稱取多少克 NaOH?(NaOH 40.00 g/mol)
-  <div class="small"><b>基礎</b> M × V 求 mol,再乘莫耳質量　<b>進階</b> NaOH 會吸收空氣中的水;秤到的 1.00 g 若含水,配出來偏高還是偏低?</div>
+  <div class="small"><b>先獨立列式</b>，再核對單位。　<b>進階</b>  NaOH 會吸收空氣中的水;秤到的 1.00 g 若含水,配出來偏高還是偏低?</div>
   <div class="sol"><b>解:</b><br>
   步驟 1(求 mol):n = M × V = 0.100 mol/L × 0.2500 L = 0.0250 mol<br>
   步驟 2(mol → g):m = 0.0250 mol × 40.00 g/mol = <span class="hl">1.00 g</span><br>
-  操作:稱 1.00 g NaOH → 溶解 → 容量瓶定容至 250.0 mL。</div></div>
+  以上假設試藥純淨。溶解放熱，待回到室溫再定容。精確濃度須另行標定。</div></div>
   <div class="box key"><span class="tag">技巧</span>「配製類」題目固定套路:M×V 求 mol → 乘莫耳質量得克數。</div>
 </section>
 
 <!-- 14 -->
 <section class="slide">
   <h2>稀釋 <span class="en">Dilution</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w04-02-dilution/player.html?clip=1-4">✎ 手寫動畫 · 原液取多少</button><button type="button" class="try" data-task="14">獨立練習 · 試算原液</button></div>
   <div class="lab" id="w4lab3">
     <div class="labfig">
       <svg class="fig" viewBox="0 0 360 350" width="360" height="350" role="img" aria-labelledby="w4lab3-t w4lab3-d">
@@ -440,12 +469,12 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
       </svg>
     </div>
     <div class="labside">
-      <div class="box def"><span class="tag">定義</span><b>稀釋 (dilution)</b>:加入溶劑使濃度降低。過程中<b>溶質的莫耳數不變</b>,只有體積變大。</div>
+      <div class="box def"><span class="tag">先看圖</span>取出 100 mL 原液。在這一份中只加水，沒有反應或損失，橘點數目會變嗎？</div>
       <div class="box exbox"><span class="tag">先預測,再拖</span>100 mL 的 1.00 M 溶液加水到 <b>500 mL</b>:濃度變幾 M?若要稀釋成 0.250 M,該加水到幾 mL?</div>
       <div class="labctl noprint"><label for="w4lab3-v">加水到</label><input type="range" id="w4lab3-v" min="100" max="1000" step="10" value="100"><output id="w4lab3-vo">100 mL</output></div>
-      <div class="labread">n = <b>0.100 mol</b>(不變)　V = <b id="w4lab3-V">0.100 L</b>　C = <span class="hl M" id="w4lab3-C">1.00 M</span><br>C × V = <span id="w4lab3-cv">1.00 M × 0.100 L</span> = <b>0.100 mol</b> ✓</div>
-      <div class="eq">n<sub>前</sub> = n<sub>後</sub>&nbsp;&nbsp;⇒&nbsp;&nbsp;<span class="hl">C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub></span></div>
-      <div class="small">C<sub>1</sub>, V<sub>1</sub>:稀釋前(濃)的濃度與取用體積;C<sub>2</sub>, V<sub>2</sub>:稀釋後。V 單位一致即可(mL 對 mL)。實驗室常由市售濃溶液 (stock solution) 稀釋成工作溶液。</div>
+      <div class="labread">n = <b>0.100 mol</b>　V = <b id="w4lab3-V">0.100 L</b>　C = <span class="hl M" id="w4lab3-C">1.00 M</span><br>C × V = <span id="w4lab3-cv">1.00 M × 0.100 L</span> = <b>0.100 mol</b> ✓</div>
+      <div class="sol"><div class="eq">n<sub>前</sub> = n<sub>後</sub>&nbsp;&nbsp;⇒&nbsp;&nbsp;<span class="hl">C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub></span></div>
+      <div class="small">C<sub>1</sub>, V<sub>1</sub>:稀釋前(濃)的濃度與取用體積;C<sub>2</sub>, V<sub>2</sub>:稀釋後。V 單位一致即可(mL 對 mL)。加水前後，這一份溶質的莫耳數相同。</div></div>
     </div>
   </div>
 </section>
@@ -454,12 +483,12 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
 <section class="slide">
   <h2>例題 3:稀釋計算 <span class="en">Example 3</span></h2>
   <div class="box exbox"><span class="tag">例題</span>欲以 12.0 M 濃鹽酸配製 500.0 mL 的 1.00 M HCl,應量取濃鹽酸多少 mL?
-  <div class="small"><b>基礎</b> 代入 C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub>　<b>進階</b> 說明為什麼兩邊體積都用 mL 也可以,不必換成 L</div>
+  <div class="small"><b>先獨立列式</b>，再核對單位。　<b>進階</b>  說明為什麼兩邊體積都用 mL 也可以,不必換成 L</div>
   <div class="sol"><b>解:</b>C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub><br>
   (12.0 M)(V<sub>1</sub>) = (1.00 M)(500.0 mL)<br>
   V<sub>1</sub> = 500.0 ÷ 12.0 = <span class="hl">41.7 mL</span><br>
-  操作:量取 41.7 mL 濃 HCl,加水稀釋至總體積 500.0 mL。</div></div>
-  <div class="box warn"><span class="tag">安全提醒</span>稀釋濃酸時務必<b>「將酸加入水中」</b>,且緩慢攪拌散熱;切勿把水倒入濃酸!</div>
+  41.7 mL 是原液體積，500.0 mL 是最終溶液體積。</div></div>
+  <div class="box warn"><span class="tag">安全提醒</span>稀釋濃酸時務必<b>「將酸加入水中」</b>,邊攪拌邊散熱，待回到室溫後再定容。</div>
 </section>
 
 <!-- 16 -->
@@ -474,11 +503,12 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
 <!-- 17 -->
 <section class="slide quiz">
   <h2>隨堂快問 ①:體積莫耳濃度 <span class="en">Quick Check 1</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="17">獨立練習 · 下課前檢核</button></div>
   <div class="qbar"><b>個人作答 2 分鐘</b> → 與鄰座說明你的理由 → 全班表決 → 看解答</div>
   <div class="q"><span class="qn">1</span>從 100 mL 的 0.10 M NaCl 溶液中取出 <b>10 mL</b>。這 10 mL 的濃度是?<br><span class="opt">A 0.010 M</span><span class="opt">B 0.10 M</span><span class="opt">C 1.0 M</span><span class="opt">D 無法判斷</span></div>
   <div class="q"><span class="qn">2</span>要配製 1.00 L 的 0.500 M NaOH(莫耳質量 40.00),正確做法是?<br><span class="opt">A 20.0 g NaOH 溶於 1.00 L 水</span><span class="opt">B 20.0 g NaOH 加水至<b>總體積</b> 1.00 L</span><span class="opt">C 20.0 g NaOH 溶於 1.00 kg 水</span><span class="opt">D A、B 皆可</span></div>
   <div class="q"><span class="qn">3</span>生理食鹽水是 0.9% (w/v),即每 100 mL 含 0.9 g NaCl。<b>算出它的體積莫耳濃度</b>,並想一想:為什麼偏偏是 0.9 而不是 0.5 或 2?</div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 濃度是<b>強度性質</b>,取多少出來都不會變;變的是莫耳數(0.010 mol → 0.0010 mol)。<span class="myth">選 A 的同學把濃度當成外延性質 — 這和 W1「鋁塊切一半,密度會不會變一半」是<b>同一個迷思</b>。強度性質 = 兩個外延量相除的結果。</span></div><div class="row"><span class="ans">2. B</span> — M 的定義是「每公升<b>溶液</b>」,不是每公升溶劑。<span class="myth">選 A/D 的同學混淆了<b>溶劑體積</b>與<b>溶液體積</b>。NaOH 溶解會放熱且體積不可加成,20.0 g 溶於 1.00 L 水後總體積並非 1.00 L。實驗上必須用容量瓶定容,這正是分析化學配標準溶液的基本動作。</span></div><div class="row"><span class="ans">3. 0.15 M</span> — 0.9 g/100 mL = 9.0 g/L ÷ 58.44 g/mol = <b>0.154 M</b>。<span class="myth">為什麼是 0.9%:NaCl 解離成 Na<sup>+</sup> 與 Cl<sup>−</sup>,每單位實際約貢獻 1.85 個粒子 → 0.154 × 1.85 ≈ 285 mOsm/L,落在血漿(約 285–295 mOsm/kg)的範圍,細胞才不會脹破或皺縮(PART 4.3 再細看)。<b>「粒子數決定,不是分子種類決定」— 這就是第 12 週依數性質的預告。</b><!-- w04-quiz-fix --></span></div></div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 濃度是<b>強度性質</b>,取多少出來都不會變;變的是莫耳數(0.010 mol → 0.0010 mol)。<span class="myth">選 A 的同學把濃度當成外延性質 — 這和 W1「鋁塊切一半,密度會不會變一半」是<b>同一個迷思</b>。強度性質 = 兩個外延量相除的結果。</span></div><div class="row"><span class="ans">2. B</span> — M 的定義是「每公升<b>溶液</b>」,不是每公升溶劑。<span class="myth">選 A/D 的同學混淆了<b>溶劑體積</b>與<b>溶液體積</b>。NaOH 溶解會放熱且體積不可加成,20.0 g 溶於 1.00 L 水後總體積並非 1.00 L。實驗上必須用容量瓶定容,這正是分析化學配標準溶液的基本動作。</span></div><div class="row"><span class="ans">3. 約 0.154 M</span>　標示濃度換成 9 g/L，再除以 58.44 g/mol。<span class="myth">相同體積下，0.5% 與 2% NaCl 含的離子數分別更少與更多。第 36 頁用模型看看這對紅血球有什麼影響。</span></div></div>
 </section>
 
 <!-- 18 -->
@@ -540,20 +570,21 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
 <!-- 23 -->
 <section class="slide">
   <h2>例題 4:由濃酸配製稀酸 <span class="en">Example 4 — Diluting a Concentrated Acid</span></h2>
-  <div class="box exbox" style="margin:8px 0"><span class="tag">例題</span>食品分析常需 <b>1.0 M H<sub>2</sub>SO<sub>4</sub></b>。要配 <b>500 mL</b>,需量取濃硫酸(18.4 M)幾 mL?
-  <div class="small"><b>基礎</b> 代入 M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub> 求 V<sub>1</sub>　<b>進階</b> 若改配 0.50 M,不重算,直接說要取幾 mL</div>
+  <div class="box exbox" style="margin:8px 0"><span class="tag">例題</span>食品分析常需 <b>1.00 M H<sub>2</sub>SO<sub>4</sub></b>。要配 <b>500.0 mL</b>,需量取濃硫酸(18.4 M)幾 mL?
+  <div class="small"><b>先獨立列式</b>，再核對單位。　<b>進階</b>  若改配 0.50 M,不重算,直接說要取幾 mL</div>
   <div class="sol"><b>解:</b>稀釋前後<b>溶質莫耳數不變</b> → M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub><br>
-  18.4 × V<sub>1</sub> = 1.0 × 500　→　V<sub>1</sub> = <span class="hl">27.2 mL</span><br>
-  <span class="small">檢查:稀釋倍數 18.4 ÷ 1.0 = 18.4 倍;500 ÷ 18.4 = 27.2 ✓ 數量級合理。</span></div></div>
-  <div class="box warn" style="margin:6px 0"><span class="tag">安全:酸加水,不是水加酸</span>操作時<b>先在容量瓶內放約 300 mL 水,再緩緩加入 27.2 mL 濃硫酸</b>,最後加水定容至 500 mL。<br>濃硫酸稀釋放出大量熱;若把水倒進濃酸,局部瞬間沸騰會把強酸濺出。口訣:<b>「酸入水,如順水」</b>。</div>
+  18.4 × V<sub>1</sub> = 1.00 × 500　→　V<sub>1</sub> = <span class="hl">27.2 mL</span><br>
+  <span class="small">檢查:稀釋倍數 18.4 ÷ 1.00 = 18.4 倍;500 ÷ 18.4 = 27.2 ✓ 數量級合理。</span></div></div>
+  <div class="box warn"><span class="tag">定容前先冷卻</span>濃硫酸稀釋會大量放熱。依實驗室安全程序，在適當容器中將酸慢慢加入水中並攪拌散熱。待溶液回到室溫，再定量轉移並定容。切勿把水倒入濃酸。</div>
 </section>
 
 <!-- 24 -->
 <section class="slide">
   <h2 style="margin-bottom:14px">ppm 與 ppb <span class="en">Parts per Million / Billion — one ruler, three scales</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w04-01-concentration/player.html?clip=6-7">✎ 手寫動畫 · ppm 與密度</button><button type="button" class="try" data-task="24">獨立練習 · 糖漿標示</button></div>
   <div class="box def" style="margin:0 0 6px;padding:7px 20px;font-size:20px;line-height:1.42"><span class="tag">定義</span>用於<b>極稀薄</b>溶液:ppm = (溶質質量 ÷ 溶液質量) × 10<sup>6</sup>;ppb = × 10<sup>9</sup>。1 ppm = 1 mg 溶質 / 1 kg 溶液;<br>稀水溶液密度 ≈ 1.00 g/mL → <span class="hlb">1 ppm ≈ 1 mg/L;1 ppb ≈ 1 μg/L</span></div>
   <div class="lab labcol" id="w4lab4">
-    <div class="box exbox" style="margin:0 0 4px;padding:7px 20px;font-size:20px"><span class="tag">先預測,再拖</span>生理食鹽水的 0.9% 換成 ppm 是多少?反過來,1 ppm 等於幾 %?</div>
+    <div class="box exbox" style="margin:0 0 4px;padding:7px 20px;font-size:20px"><span class="tag">先預測,再拖</span>0.9% w/w 與 0.9% w/v，哪個能直接換成質量 ppm？另一個還缺什麼？</div>
     <svg class="fig" viewBox="0 0 1080 152" width="1080" height="152" role="img" aria-labelledby="w4lab4-t w4lab4-d">
       <title id="w4lab4-t">同一把濃度尺上的三種刻度:%、ppm、ppb</title>
       <desc id="w4lab4-d">一條對數刻度的橫軸,由左到右是每公斤溶液含 1 微克到 100 公克溶質。上方三條色帶分別標出 %、ppm、ppb 各自常用的範圍與對應的數字,一條直線標記目前的濃度。</desc>
@@ -572,9 +603,9 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
       <text x="570" y="149" font-size="16" fill="#5a6a6b" text-anchor="middle">每 1 kg 溶液裡的溶質質量(每一格差 10 倍)</text>
       <g class="mk"><line x1="0" y1="8" x2="0" y2="116" stroke="#a04c08" stroke-width="3"/><path d="M-8,0 L8,0 L0,11 Z" fill="#a04c08"/></g>
     </svg>
-    <div class="labrow noprint"><label for="w4lab4-s">濃度</label><input type="range" id="w4lab4-s" min="0" max="800" step="0.1" value="695.4"><button type="button" class="lbtn" data-lg="-1.523">雙氧水 3%</button><button type="button" class="lbtn" data-lg="-3.222">苯甲酸上限 600 mg/kg</button><button type="button" class="lbtn" data-lg="-6.155">飲水氟 0.7 mg/L</button><button type="button" class="lbtn" data-lg="-8">萊克多巴胺 10 μg/kg</button></div>
-    <div class="labread" style="margin:4px 0">每 1 kg 溶液含溶質 <b id="w4lab4-m">9 g</b>　=　<span id="w4lab4-pct">0.9 %</span>　=　<span id="w4lab4-ppm">9000 ppm</span>　=　<span id="w4lab4-ppb">9 × 10⁶ ppb</span></div>
-    <div class="sol" style="font-size:20px;line-height:1.42;margin-top:6px;padding-top:6px">0.9% = <span class="hl">9000 ppm</span>;1 ppm = <span class="hl">0.0001%</span>。% → ppm 乘 10<sup>4</sup>,ppm → ppb 再乘 10<sup>3</sup>。三個單位是<b>同一把尺</b>上的不同刻度 —— 挑數字好讀的那一個:食品添加物用 ppm,藥物殘留用 ppb。</div>
+    <div class="labrow noprint"><label for="w4lab4-s">濃度</label><input type="range" id="w4lab4-s" min="0" max="800" step="0.1" value="600"><button type="button" class="lbtn" data-lg="-1.523">質量分率 3%</button><button type="button" class="lbtn" data-lg="-3.222">苯甲酸 600 mg/kg</button><button type="button" class="lbtn" data-lg="-6.155">氟 0.7 mg/kg</button><button type="button" class="lbtn" data-lg="-8">萊克多巴胺 10 μg/kg</button></div>
+    <div class="labread" style="margin:4px 0">每 1 kg 溶液含溶質 <b id="w4lab4-m">1 g</b>　=　<span id="w4lab4-pct">0.1 %</span>　=　<span id="w4lab4-ppm">1000 ppm</span>　=　<span id="w4lab4-ppb">10⁶ ppb</span></div>
+    <div class="sol" style="font-size:20px;line-height:1.4">0.9% w/w = <b>9000 mg/kg = 9000 質量 ppm</b>。0.9% w/v = <b>9000 mg/L</b>，再除以密度（kg/L）才得到 mg/kg。密度約 1 kg/L 時，兩者數值才近似相同。</div>
   </div>
 </section>
 
@@ -606,7 +637,7 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
 <section class="slide">
   <h2>例題 6:綜合練習 <span class="en">Example 6</span></h2>
   <div class="box exbox"><span class="tag">例題</span>取 10.0 mL 的 0.856 M NaCl 溶液,加水稀釋至 100.0 mL。求稀釋後溶液中 (a) NaCl 的濃度;(b) 所含 NaCl 的質量。(NaCl 58.44 g/mol)
-  <div class="small"><b>基礎</b> (a) 用 C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub>　<b>進階</b> (b) 說明為什麼不用 (a) 的答案也算得出來</div>
+  <div class="small"><b>先獨立列式</b>，再核對單位。　<b>進階</b>  (b) 說明為什麼不用 (a) 的答案也算得出來</div>
   <div class="sol"><b>解:</b><br>
   (a) C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub>:(0.856 M)(10.0 mL) = C<sub>2</sub>(100.0 mL)<br>
   &nbsp;&nbsp;&nbsp;&nbsp;C<sub>2</sub> = 0.856 × 10.0 ÷ 100.0 = <span class="hl">0.0856 M</span><br>
@@ -638,15 +669,14 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
 
 <!-- 29 -->
 <section class="slide">
-  <h2>常見錯誤提醒 <span class="en">Common Pitfalls</span></h2>
-  <ul>
-    <li>質量與粒子數之間<b>硬換算</b> — 一定要經過 mol</li>
-    <li>忘記把 mL 換成 L 就代入 M = n/V</li>
-    <li>實驗式計算把 1.50 直接捨入成 2(應 × 2 化為 2 : 3)</li>
-    <li>燃燒分析忘記 n<sub>H</sub> = <b>2 ×</b> n<sub>H<sub>2</sub>O</sub></li>
-    <li>把「溶劑體積」當成「溶液體積」;把「溶劑質量」當成「溶液質量」</li>
-    <li>有效數字:亞佛加厥數與莫耳質量位數要多於數據,結果依數據取位</li>
-  </ul>
+  <h2>同一杯鹽水，三種操作 <span class="en">每一列都從 100 mL、0.200 M 的均勻鹽水開始。</span></h2>
+  <div class="box exbox"><span class="tag">獨立預測</span>在紙上畫三欄，分別記下剩餘的溶質莫耳數、溶液體積與濃度。每做完一列就回到起點。</div>
+  <table><tr><th>操作</th><th>n（mol）</th><th>V（mL）</th><th>M（mol/L）</th></tr>
+  <tr><td>倒掉一半</td><td class="check">0.0100</td><td class="check">50</td><td class="check">0.200</td></tr>
+  <tr><td>加水至 200 mL</td><td class="check">0.0200</td><td class="check">200</td><td class="check">0.100</td></tr>
+  <tr><td>倒掉一半，再加水到 100 mL</td><td class="check">0.0100</td><td class="check">100</td><td class="check">0.100</td></tr></table>
+  <p>哪兩杯的濃度相同？它們所含的鹽一樣多嗎？</p>
+  <div class="sol">後兩杯濃度相同，但第二杯的體積是第三杯的兩倍，所以鹽的量也是兩倍。</div>
 </section>
 
 <!-- 30 -->
@@ -661,6 +691,7 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
 <!-- 31 -->
 <section class="slide quiz">
   <h2>隨堂快問 ②:ppm 與濃度單位的選用 <span class="en">Quick Check 2</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="31">獨立練習 · 讀標示</button></div>
   <div class="qbar"><b>個人作答 2 分鐘</b> → 與鄰座說明你的理由 → 全班表決 → 看解答</div>
   <div class="q"><span class="qn">1</span>飲用水氟化物濃度 0.80 ppm。某人一天喝 2.0 L,攝入多少 mg 氟?<br><span class="opt">A 0.80 mg</span><span class="opt">B 1.6 mg</span><span class="opt">C 16 mg</span><span class="opt">D 1600 mg</span></div>
   <div class="q"><span class="qn">2</span>下列哪些濃度單位<b>不會</b>隨溫度改變?<br><span class="opt">① 體積莫耳濃度 M</span><span class="opt">② 質量百分率</span><span class="opt">③ ppm (w/w)</span><br><span class="opt">A 只有 ①</span><span class="opt">B ② ③</span><span class="opt">C ① ② ③</span><span class="opt">D 都會變</span></div>
@@ -687,6 +718,7 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
 <!-- 34 -->
 <section class="slide">
   <h2>三種百分濃度 <span class="en">Three Kinds of Percent</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w04-01-concentration/player.html?clip=5-5">✎ 手寫動畫 · 讀懂 0.9%</button><button type="button" class="try" data-task="34">獨立練習 · 百分濃度</button></div>
   <table><tr><th>記法</th><th>定義</th><th>典型用途</th></tr><tr><td><b>%w/w</b>(質量百分率)</td><td>溶質質量 ÷ <b>溶液</b>總質量 × 100%</td><td>濃試劑瓶身、食品成分</td></tr><tr><td><b>%w/v</b>(質量/體積)</td><td>溶質<b>公克</b>數 ÷ 溶液<b>毫升</b>數 × 100%</td><td><b>醫療點滴、培養基、食品分析</b></td></tr><tr><td><b>%v/v</b>(體積百分率)</td><td>溶質體積 ÷ 溶液總體積 × 100%</td><td>酒精濃度(酒精度)</td></tr></table>
   <div class="eq">%w/v = g 溶質 ÷ 100 mL 溶液　　所以 0.9% (w/v) = <span class="hl">0.9 g NaCl / 100 mL</span> = 9 g/L</div>
 <div class="box warn"><span class="tag">為什麼 %w/v 的單位「不乾淨」</span>分子是質量、分母是體積,嚴格說它<b>不是</b>無因次的百分比。但它好用:秤幾公克、定容到幾毫升即可,不必知道密度。</div>
@@ -694,55 +726,43 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
 
 <!-- 35 -->
 <section class="slide">
-  <h2 style="margin-bottom:10px">為什麼是 0.9% <span class="en">Why 0.9%</span></h2>
-  <div class="box key" style="margin:5px 0;padding:8px 20px;font-size:20px;line-height:1.42"><span class="tag">問題</span>點滴和生理食鹽水都是 0.9% 的 NaCl。這個數字從哪裡來?為什麼不是 0.5% 或 2%?</div>
-  <div class="box def" style="margin:5px 0;padding:8px 20px;font-size:19.5px;line-height:1.42"><span class="tag">想法</span>紅血球的細胞膜只讓水通過。<b>膜外的溶質粒子比膜內多,水就往外跑,紅血球皺縮;比膜內少,水往裡灌,紅血球脹破。</b>所以點滴必須「和血液裡的粒子一樣多」——關鍵是<b>數粒子</b>,不是數分子、也不是比公克數。</div>
-  <div class="two-col" style="gap:22px;margin:2px 0">
-    <div>
-      <h3 style="font-size:20px;margin:2px 0 2px">① 0.9% NaCl 有多少粒子?</h3>
-      <ul style="font-size:18.5px;line-height:1.4;margin:0 0 0 22px">
-        <li>0.9% (w/v) = 9 g/L → 9 ÷ 58.44 = <b>0.154 mol/L</b></li>
-        <li>NaCl 在水裡拆成 Na⁺ 和 Cl⁻,一個「分子」變成<b>接近 2 個粒子</b>(實測約 1.85 個,因為離子偶爾會靠在一起;這個倍數以後叫 van’t Hoff 因子 i)</li>
-        <li>粒子濃度 ≈ 0.154 × 1.85 ≈ <span class="hl">285 mmol/L</span></li>
-      </ul>
-    </div>
-    <div>
-      <h3 style="font-size:20px;margin:2px 0 2px">② 血液裡有多少粒子?</h3>
-      <ul style="font-size:18.5px;line-height:1.4;margin:0 0 0 22px">
-        <li>人體血漿的粒子濃度約 <b>285–295 mmol/L</b>(臨床寫成 mOsm/kg,唸「毫滲透莫耳」,意思就是「每公斤水裡有幾毫莫耳粒子」)</li>
-        <li>0.9% NaCl 剛好落在這個區間 → 稱為<b>等張 (isotonic)</b>:紅血球放進去既不脹也不縮 ✔</li>
-      </ul>
-    </div>
-  </div>
-  <div class="box exbox" style="margin:5px 0;padding:8px 20px;font-size:19px;line-height:1.4"><span class="tag">5% 葡萄糖為什麼也可以</span>葡萄糖 M = 180.2,5% (w/v) = 50 g/L → 0.278 mol/L;葡萄糖<b>不會拆開</b>(i = 1),粒子濃度就是 278 mmol/L,同樣落在血漿區間。<b>兩種點滴的百分濃度差 5 倍,粒子數卻一樣多——這就是「數粒子」的意思</b>;第 12 週的依數性質會把這個想法講完整。</div>
+  <h2>差了 41 g，為什麼滲透濃度接近？ <span class="en">先算每公升的粒子量，再討論細胞體積。</span></h2>
+  <table><tr><th>用 1 L 溶液來比較</th><th>0.9% w/v NaCl</th><th>5% w/v 無水葡萄糖</th></tr>
+  <tr><td>溶質質量</td><td>9 g</td><td>50 g</td></tr>
+  <tr><td>體積莫耳濃度</td><td>9 ÷ 58.44 ≈ 0.154 M</td><td>50 ÷ 180.16 ≈ 0.278 M</td></tr>
+  <tr><td>估算因子 i</td><td>約 1.85，解離且離子間有交互作用</td><td>約 1，不解離</td></tr>
+  <tr><td>估計滲透濃度</td><td><b>約 285 mOsm/L</b></td><td><b>約 278 mOsm/L</b></td></tr></table>
+  <div class="box exbox"><span class="tag">想一想</span>滲透濃度接近，是否足以預測兩者對細胞體積的影響？</div>
+  <div class="sol"><b>還要看膜的通透性與時間。</b>張力取決於不能有效跨膜的溶質所造成的滲透作用。葡萄糖被攝取及代謝後，葡萄糖液可產生低張效應。<br>mOsm/L 以每公升溶液表示，mOsm/kg 以每公斤溶劑表示，兩種單位要分清楚。</div>
 </section>
 
 <!-- 27b 互動:紅血球與等張 -->
 <section class="slide">
-  <h2>動手試:紅血球泡在不同的點滴裡 <span class="en">Tonicity Lab — count particles, not grams</span></h2>
+  <h2>滲透濃度與紅血球體積 <span class="en">NaCl 模型假設溶質在觀察期間不跨膜。葡萄糖只比較滲透濃度。</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="36">獨立練習 · 判斷張力</button></div>
   <div class="lab" id="w4lab5">
     <div class="labfig">
       <svg class="fig" viewBox="0 0 380 356" width="380" height="356" role="img" aria-labelledby="w4lab5-t w4lab5-d">
         <title id="w4lab5-t">紅血球在不同濃度溶液中的變化(示意)</title>
-        <desc id="w4lab5-d">中央是一顆紅血球,周圍的橘色圓點是溶液中的溶質粒子。溶液粒子濃度低於血漿時,藍色箭頭指向細胞內,紅血球脹大甚至脹破;高於血漿時箭頭指向細胞外,紅血球皺縮。下方的橫條標出粒子濃度與血漿的位置。</desc>
+        <desc id="w4lab5-d">NaCl 模式顯示水流與紅血球體積趨勢。葡萄糖模式只估算粒子濃度，不推測細胞體積。</desc>
         <g class="dout" fill="#a04c08"></g>
         <path class="cell" d="" fill="#c0392b" fill-opacity=".28" stroke="#922b21" stroke-width="3" stroke-linejoin="round"/>
         <g class="din" fill="#922b21"></g>
         <g class="arr" fill="none" stroke="#1a5276" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></g>
         <text class="state" x="190" y="24" font-size="19" font-weight="700" fill="#1a5276" text-anchor="middle"></text>
-        <text x="190" y="298" font-size="16" fill="#5a6a6b" text-anchor="middle">藍箭頭 = 水的流向(示意)</text>
+        <text class="water-key" x="190" y="298" font-size="16" fill="#5a6a6b" text-anchor="middle">藍箭頭表示水的淨流向</text>
         <rect x="30" y="316" width="320" height="12" rx="6" fill="#d5dbdb"/>
         <rect x="182" y="316" width="6" height="12" fill="#117a65"/>
-        <g font-size="16" fill="#2c3e50" text-anchor="middle"><text x="30" y="350">0</text><text x="185" y="350">血漿</text><text x="318" y="350">600 mOsm/L</text></g>
+        <g font-size="16" fill="#2c3e50" text-anchor="middle"><text x="30" y="350">0</text><text x="185" y="350">參考值</text><text x="318" y="350">≥600 mOsm/L</text></g>
         <path class="gm" d="M-8,302 L8,302 L0,314 Z" fill="#a04c08"/>
       </svg>
     </div>
     <div class="labside">
-      <div class="box exbox"><span class="tag">先預測,再動手</span>① <b>0.9% 的葡萄糖</b>也等張嗎?<br>② 把紅血球放進 <b>2% 食鹽水</b>,它會脹還是縮?</div>
+      <div class="box exbox"><span class="tag">先預測,再動手</span>① 2% 食鹽水使紅血球膨脹或縮小？<br>② 切換到 5% 葡萄糖，可以直接判定等張嗎？</div>
       <div class="labrow noprint"><span>溶質</span><button type="button" class="lbtn sel" data-k="nacl">NaCl</button><button type="button" class="lbtn" data-k="glu">葡萄糖</button><label for="w4lab5-s">濃度</label><input type="range" id="w4lab5-s" min="0.1" max="6" step="0.05" value="0.9"><b id="w4lab5-po" style="min-width:70px;text-align:right;color:var(--primary)">0.90%</b></div>
-      <div class="labread"><span id="w4lab5-l1">0.90% (w/v) = 9.0 g/L ÷ 58.44 = 0.154 mol/L</span><br><span id="w4lab5-l2">× 1.85(一個 NaCl 拆成約 1.85 個粒子)</span> = <span class="hl M" id="w4lab5-o">285 mOsm/L</span></div>
-      <div class="small">1 mOsm/L = 每公升 1 mmol 粒子。血漿約 285–295。</div>
-      <div class="sol" style="font-size:20px;line-height:1.42"><b>你剛剛看到的:</b>① 不是。0.9% 葡萄糖只有 <span class="hl">50 mOsm/L</span>,水大量灌入,紅血球脹破;葡萄糖要到 5% 才等張。② 2% NaCl 約 <span class="hl">633 mOsm/L</span>,水往外跑,皺縮。<b>等不等張看粒子濃度,不看百分比。</b></div>
+      <div class="labread"><span id="w4lab5-l1">0.90% (w/v) = 9.0 g/L，除以 58.44 g/mol 得 0.154 mol/L</span><br><span id="w4lab5-l2">× 1.85（估算因子）</span> = <span class="hl M" id="w4lab5-o">285 mOsm/L</span></div>
+      <div class="small">模型參考值約 290 mOsm/L。固定 i 作近似，圖形只示意變化方向。超出量尺時請看數值。</div>
+      <div class="sol" style="font-size:20px;line-height:1.42">① 2% NaCl 約 633 mOsm/L，水淨流出，細胞縮小。<br>② 5% 葡萄糖約 278 mOsm/L。葡萄糖可進入細胞並被代謝，僅憑總粒子濃度無法判定張力。</div>
     </div>
   </div>
 </section>
@@ -751,13 +771,14 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
 <section class="slide">
   <h2>例題 7:%w/v 與 M 的互換 <span class="en">Example 7</span></h2>
   <p>某市售電解質飲料標示 NaCl 0.12% (w/v)。它的體積莫耳濃度是多少?</p>
-  <div class="small"><b>基礎</b> 照固定路線:× 10 → ÷ 莫耳質量　<b>進階</b> 反過來:0.154 M NaCl 是幾 % (w/v)?</div>
-  <div class="sol"><b>解答:</b><br>0.12% (w/v) = 0.12 g / 100 mL = <b>1.2 g/L</b><br>1.2 ÷ 58.44 = <span class="hl">0.021 M</span><br><b>固定路線:</b>%w/v → g/L(×10)→ ÷ 莫耳質量 → M。<br><b>合理性檢查:</b>它比生理食鹽水(0.154 M)稀得多,約 1/7——運動飲料本來就不該是等張的鹽水。<br><b>易錯:</b>忘了 %w/v 的分母是 <b>100 mL</b> 不是 1 L,少乘 10 會得到 0.0021 M。</div>
+  <div class="small"><b>先獨立列式</b>，再核對單位。　<b>進階</b>  反過來:0.154 M NaCl 是幾 % (w/v)?</div>
+  <div class="sol"><b>解答:</b><br>0.12% (w/v) = 0.12 g / 100 mL = <b>1.2 g/L</b><br>1.2 ÷ 58.44 = <span class="hl">0.021 M</span><br><b>固定路線:</b>%w/v → g/L(×10)→ ÷ 莫耳質量 → M。<br><b>合理性檢查:</b>它比生理食鹽水(0.154 M)稀得多,約 1/7。飲料也含其他溶質，不能只由食鹽含量判斷整瓶的滲透濃度。<br><b>易錯:</b>忘了 %w/v 的分母是 <b>100 mL</b> 不是 1 L,少乘 10 會得到 0.0021 M。</div>
 </section>
 
 <!-- 38 -->
 <section class="slide">
   <h2 style="margin-bottom:10px">當量與當量濃度 <span class="en">Equivalents and Normality</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="38">獨立練習 · 電荷量</button></div>
   <div class="box key" style="margin:5px 0;padding:8px 20px;font-size:20px;line-height:1.42"><span class="tag">問題</span>血液檢驗報告寫「鈉 140 mEq/L、鈣 4.5 mEq/L」。為什麼不像營養標示一樣直接寫 mg 或 mmol?</div>
   <div class="box def" style="margin:5px 0;padding:8px 20px;font-size:19.5px;line-height:1.42"><span class="tag">想法</span>身體在意的常常不是「有幾顆離子」,而是「<b>帶了多少電荷</b>」(酸鹼反應則是「能給出幾個 H⁺」)。1 mol Ca²⁺ 帶 2 mol 正電荷,1 mol Na⁺ 只帶 1 mol——要比電荷,Ca²⁺ 一顆得算兩份。<br><b>當量 (equivalent, Eq)</b>就是「照份數算」的計數單位:<b>能提供 1 mol 電荷(或 1 mol H⁺)的量,叫 1 當量</b>;mEq = 毫當量 = 千分之一當量。</div>
   <div class="two-col" style="gap:24px;align-items:center;margin:2px 0">
@@ -794,16 +815,17 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
 <!-- 40 -->
 <section class="slide">
   <h2>例題 8:M → m <span class="en">Example 8</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="40">獨立練習 · 由 M 求 m</button></div>
   <p>某糖水為 1.00 M 蔗糖(M = 342.3),密度 1.12 g/mL。其重量莫耳濃度 m 為多少?</p>
-  <div class="small"><b>基礎</b> 照 ①–④ 四步,固定取 1 L 溶液　<b>進階</b> 若不知道密度,還算得出 m 嗎?缺的是哪一個量?</div>
-  <div class="sol"><b>解答(固定取 1 L 溶液):</b><br>① 溶質:1.00 mol × 342.3 = 342.3 g<br>② 溶液總質量:1000 mL × 1.12 g/mL = 1120 g<br>③ 溶劑質量:1120 − 342.3 = 777.7 g = <b>0.7777 kg</b><br>④ m = 1.00 mol ÷ 0.7777 kg = <span class="hl">1.29 m</span><br><b>合理性檢查:</b>溶劑比溶液<b>輕</b>,所以密度 &gt; 1 時 <b>m 一定大於 M</b>。<br><b>最常見的錯:</b>第 ③ 步忘了扣掉溶質,直接把 1120 g 當溶劑。</div>
+  <div class="small"><b>先獨立列式</b>，再核對單位。　<b>進階</b>  若不知道密度,還算得出 m 嗎?缺的是哪一個量?</div>
+  <div class="sol"><b>解答(固定取 1 L 溶液):</b><br>① 溶質:1.00 mol × 342.3 = 342.3 g<br>② 溶液總質量:1000 mL × 1.12 g/mL = 1120 g<br>③ 溶劑質量:1120 − 342.3 = 777.7 g = <b>0.7777 kg</b><br>④ m = 1.00 mol ÷ 0.7777 kg = <span class="hl">1.29 m</span><br><b>合理性檢查:</b>本例 1 L 溶液中只有 0.7777 kg 溶劑，所以 m 的數值較大。<br><b>最常見的錯:</b>第 ③ 步忘了扣掉溶質,直接把 1120 g 當溶劑。</div>
 </section>
 
 <!-- 41 -->
 <section class="slide">
   <h2>例題 9:由瓶身標示推濃鹽酸的 M <span class="en">Example 9: Reading a Reagent Label</span></h2>
   <p>濃鹽酸瓶身標示 <b>36.0% (w/w)</b>、<b>比重 1.18</b>。它的體積莫耳濃度是多少?(HCl M = 36.46)</p>
-  <div class="small"><b>基礎</b> 照 ①–④ 四步　<b>進階</b> 同一套推導:98.0%、比重 1.84 的濃硫酸(98.08)是幾 M?</div>
+  <div class="small"><b>先獨立列式</b>，再核對單位。　<b>進階</b>  同一套推導:98.0%、比重 1.84 的濃硫酸(98.08)是幾 M?</div>
   <div class="sol"><b>解答(固定取 1 L 溶液):</b><br>① 溶液質量 = 1000 mL × 1.18 g/mL = 1180 g<br>② HCl 質量 = 1180 × 0.360 = 424.8 g　<span class="small">(%w/w 的分母是<b>溶液</b>)</span><br>③ mol = 424.8 ÷ 36.46 = 11.65 mol<br>④ M = 11.65 mol ÷ 1 L = <span class="hl">11.7 M</span><br><b>整理成公式:</b>M = (10 × %w/w × d) ÷ 莫耳質量 = (10 × 36.0 × 1.18) ÷ 36.46 = 11.7 M<br><b>但請會推導、不要只背公式。</b>「10」來自 1000 mL ÷ 100(百分率),忘記時把上面四步重寫一次就出來了。<br><b>合理性檢查:</b>濃鹽酸約 12 M、濃硫酸約 18 M、濃硝酸約 16 M——<b>記住數量級就是最好的檢查</b>,算出 1.2 M 或 117 M 都該立刻警覺。</div>
 </section>
 
@@ -811,17 +833,18 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
 <section class="slide">
   <h2>例題 10:用濃酸配稀酸 <span class="en">Example 10: Diluting a Concentrated Acid</span></h2>
   <p>要配 500.0 mL 的 1.00 M HCl,需取 11.7 M 的濃鹽酸多少 mL?</p>
-  <div class="small"><b>基礎</b> 代入 M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub>　<b>進階</b> 例題 3 用 12.0 M 得 41.7 mL,這裡得 42.7 mL,差的 1 mL 從哪來?哪一個較可信?</div>
-  <div class="sol"><b>解答:</b><br>M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub> → 11.7 × V = 1.00 × 500.0<br>V = <span class="hl">42.7 mL</span><br><b>合理性檢查:</b>濃度變成 1/11.7,取用體積就該是最終體積的 1/11.7(500 ÷ 11.7 = 42.7)。<br><b>操作安全(這一條比計算更重要):</b><span class="hl">先在容量瓶裡放約半瓶水,再把酸緩緩加入</span>,最後定容。<br><b>酸加水,不是水加酸。</b>稀釋濃酸會放出大量熱;若把水倒進濃酸,表層的水會瞬間沸騰把酸濺出來。</div>
+  <div class="small"><b>先獨立列式</b>，再核對單位。　<b>進階</b>  例題 3 用 12.0 M 得 41.7 mL,這裡得 42.7 mL,差的 1 mL 從哪來?哪一個較可信?</div>
+  <div class="sol"><b>解答:</b><br>M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub> → 11.7 × V = 1.00 × 500.0<br>V = <span class="hl">42.7 mL</span><br><b>合理性檢查:</b>濃度變成 1/11.7,取用體積就該是最終體積的 1/11.7(500 ÷ 11.7 = 42.7)。<br><b>安全提醒：</b>依實驗室規範將酸緩慢加入水中並攪拌散熱，待回到室溫後再定容。</div>
 </section>
 
 <!-- 43 -->
 <!-- w04-scaffold -->
 <section class="slide">
-  <h2>延伸挑戰 ③:反方向:由 m 求 M <span class="en">Challenge (optional)</span></h2>
-  <div class="box exbox"><span class="tag">延伸挑戰・選做</span>0.500 m 的葡萄糖水溶液(葡萄糖 180.16 g/mol),密度 1.03 g/mL。它的體積莫耳濃度 M 是多少?<br>提示:例題 8 固定取 1 L <b>溶液</b>;這一題該固定取什麼?</div>
-  <div class="small">例題都做完的人做這一張;<b>不計分</b>,做完和鄰座互相核對。</div>
-  <div class="sol"><b>解答:</b><br>固定取 <b>1 kg 溶劑(水)</b>,因為 m 的分母是溶劑:<br>① 溶質 0.500 mol × 180.16 = 90.08 g　② 溶液質量 1000 + 90.08 = 1090.08 g<br>③ 溶液體積 1090.08 ÷ 1.03 = 1058.3 mL = 1.0583 L　④ M = 0.500 ÷ 1.0583 = <span class="hl">0.472 M</span><br><b>合理性檢查:</b>和例題 8 一樣,密度 > 1 時 M < m。<b>選基準的規則:</b>哪個濃度的分母已知,就固定取它的「1 單位」。</div>
+  <h2>由 m 求 M，先選哪個基準？ <span class="en">Choose a basis</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="43">獨立練習 · 由 m 求 M</button></div>
+  <div class="box exbox"><span class="tag">全班先答</span>0.500 m 的葡萄糖水溶液(葡萄糖 180.16 g/mol),密度 1.03 g/mL。它的體積莫耳濃度 M 是多少?<br>先寫下你打算固定的量，說明原因。</div>
+  <div class="small">每個人先選基準。進階挑戰：算到最後，再與同學比對。</div>
+  <div class="sol"><b>解答:</b><br>固定取 <b>1 kg 溶劑(水)</b>,因為 m 的分母是溶劑:<br>① 溶質 0.500 mol × 180.16 = 90.08 g　② 溶液質量 1000 + 90.08 = 1090.08 g<br>③ 溶液體積 1090.08 ÷ 1.03 = 1058.3 mL = 1.0583 L　④ M = 0.500 ÷ 1.0583 = <span class="hl">0.472 M</span><br><b>合理性檢查:</b>本例 1 kg 溶劑配成超過 1 L 的溶液，所以 M 的數值較小。<b>選基準的規則:</b>哪個濃度的分母已知,就固定取它的「1 單位」。</div>
 </section>
 
 <!-- 44 -->
@@ -829,9 +852,9 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
   <h2>隨堂快問 ③:醫療與食品的濃度單位 <span class="en">Quick Check 3</span></h2>
   <div class="qbar"><b>個人作答 2 分鐘</b> → 與鄰座說明你的理由 → 全班表決 → 看解答</div>
   <div class="q"><span class="qn">1</span>0.9% (w/v) 的 NaCl 溶液,每公升含 NaCl 多少公克?<br><span class="opt">A 0.9 g</span><span class="opt">B 9 g</span><span class="opt">C 90 g</span><span class="opt">D 0.09 g</span></div>
-  <div class="q"><span class="qn">2</span>下列哪一個濃度單位<b>不會</b>隨溫度改變?<br><span class="opt">A 體積莫耳濃度 M</span><span class="opt">B %w/v</span><span class="opt">C 重量莫耳濃度 m</span><span class="opt">D ppm(以 mg/L 表示)</span></div>
-  <div class="q"><span class="qn">3</span>生理食鹽水 0.9% 與點滴 5% 葡萄糖的<b>質量濃度</b>差了五倍以上,為什麼兩者都是等張的?</div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 0.9 g / 100 mL × 10 = 9 g / 1000 mL。<span class="myth">選 A 是把 %w/v 的分母當成 1 L(<b>少乘 10</b>),這是本週最常見的錯。固定動作:<b>看到 %w/v 先寫成「幾公克 / 100 mL」,再換到公升。</b></span></div><div class="row"><span class="ans">2. C</span> — m 的分母是溶劑<b>質量</b>,質量不隨溫度變。<span class="myth">選 A/B/D 的分母都是<b>體積</b>,會熱脹冷縮。這正是為什麼依數性質的公式用 m 而不是 M——第 12 週會再用到。</span></div><div class="row"><span class="ans">3. 因為等張看的是「粒子的數目」,不是質量</span> — NaCl 0.9% = 0.154 M,i ≈ 1.85 → 約 <b>285 mOsm/L</b>;葡萄糖 5% = 0.278 M,i = 1 → 約 <b>277 mOsm/L</b>。兩者都落在血漿的 285–295 mOsm/kg 區間內。<span class="myth">順帶注意 <b>i ≈ 1.85 而不是 2.00</b>:離子在溶液中並非完全獨立,會短暫成對。<b>把 i 當成剛好等於離子數,算出來會偏高約 8%。</b>這一題也預告了第 12 週:<b>依數性質只看粒子數,不看粒子是什麼</b>。</span></div></div>
+  <div class="q"><span class="qn">2</span>下列哪一個濃度單位<b>不會</b>隨溫度改變?<br><span class="opt">A 體積莫耳濃度 M</span><span class="opt">B %w/v</span><span class="opt">C 重量莫耳濃度 m</span><span class="opt">D 質量濃度（mg/L）</span></div>
+  <div class="q"><span class="qn">3</span>生理食鹽水 0.9% 與點滴 5% 葡萄糖的<b>質量濃度</b>差了五倍以上,為什麼兩者的滲透濃度接近？這就能判定張力相同嗎？</div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 0.9 g / 100 mL × 10 = 9 g / 1000 mL。<span class="myth">選 A 是把 %w/v 的分母當成 1 L(<b>少乘 10</b>),這是本週最常見的錯。固定動作:<b>看到 %w/v 先寫成「幾公克 / 100 mL」,再換到公升。</b></span></div><div class="row"><span class="ans">2. C</span> — m 的分母是溶劑<b>質量</b>,質量不隨溫度變。<span class="myth">選 A/B/D 的分母都是<b>體積</b>,會熱脹冷縮。這正是為什麼依數性質的公式用 m 而不是 M——第 12 週會再用到。</span></div><div class="row"><span class="ans">3. NaCl 會解離，葡萄糖的莫耳質量較大且不解離。</span>　兩者分別約 285 與 278 mOsm/L。<span class="myth">張力還要考慮溶質能否穿過細胞膜，以及觀察的時間。葡萄糖被攝取並代謝後，溶液可產生低張效應。</span></div></div>
 </section>
 
 <!-- 45 -->
@@ -865,31 +888,32 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
 <!-- 48 -->
 <section class="slide">
   <h2>配標準液:兩個問題要分開問 <span class="en">Two Separate Questions</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w04-02-dilution/player.html?clip=5-7">✎ 手寫動畫 · 秤哪種晶體</button><button type="button" class="try" data-task="48">獨立練習 · 秤水合物</button></div>
   <table><tr><th>問題</th><th>要用哪一個式量</th><th>為什麼</th></tr><tr><td><b>要秤幾公克?</b></td><td><b>含水的</b>式量(整顆晶體)</td><td>天平秤到的是整顆晶體,水也有重量</td></tr><tr><td><b>濃度怎麼標示?</b></td><td><b>目標物種</b>的量</td><td>檢量線量的是目標離子/成分,水不是分析物</td></tr></table>
-<div class="box warn"><span class="tag">最常見的錯誤</span>用<b>無水</b>式量算出「要秤多少」,然後去秤<b>水合鹽</b>。秤到的晶體裡有 37% 是水 → 標準液只有目標濃度的 <b>62.8%</b>(37.2% 是水,剩 62.8% 才是有效成分)→ <b>整條檢量線系統性偏掉</b>,所有樣品一起錯,而且方向一致。</div>
-<div class="box key"><span class="tag">一句話</span><b>秤的時候算水,報濃度的時候不算水。</b></div>
+<div class="box exbox"><span class="tag">先選，再核對</span>要配含 0.0100 mol CuSO₄ 的溶液，手上是 CuSO₄·5H₂O。你會選 159.61 還是 249.68 g/mol？為什麼？</div>
+<div class="sol">要秤整個五水合物，用 249.68 g/mol，秤約 <b>2.50 g</b>。每莫耳五水合物含一莫耳 CuSO₄。改用十水合亞鐵氰化鈉時，請重新讀化學式。</div>
 </section>
 
 <!-- 49 -->
 <section class="slide">
   <h2>例題 11:亞鐵氰化鈉的檢量線 <span class="en">Example 11: A Ferrocyanide Standard</span></h2>
   <p>亞鐵氰化鈉是食鹽的<b>抗結塊劑</b>,檢驗時要先配標準液做檢量線。要配 <b>100.0 mL</b>、含 Fe(CN)<sub>6</sub><sup>4−</sup> <b>1000 mg/L</b> 的儲備液(先配一瓶濃的,之後再稀釋成各點標準液),試藥是 <b>Na<sub>4</sub>Fe(CN)<sub>6</sub>·10H<sub>2</sub>O</b>。應秤多少?<br><span class="small">(Fe(CN)<sub>6</sub><sup>4−</sup> = 211.95、無水鹽 = 303.91、十水合 = 484.06)</span></p>
-  <div class="small"><b>基礎</b> 照 ①–③ 三步秤十水合鹽　<b>進階</b> 說明為什麼秤少了,樣品測值反而會偏高</div>
-  <div class="sol"><b>解答:</b><br>① 需要的目標離子:1000 mg/L × 0.1000 L = <b>100.0 mg</b><br>② 換成莫耳:100.0 ÷ 211.95 = <b>0.4718 mmol</b><br>③ 這些離子來自同莫耳數的鹽 → 秤<b>十水合鹽</b>:0.4718 × 484.06 = <span class="hl">228.4 mg</span><br><b>若誤用無水式量:</b>0.4718 × 303.91 = 143.4 mg,少秤 85.0 mg,配出來只有 <b>628 mg/L</b>。<br><b>後果比算錯一題嚴重:</b>儀器把真實只有 628 mg/L 的標準液當成 1000 mg/L,於是同樣的訊號會被翻譯成比實際更高的濃度 → 檢量線的斜率(每單位濃度對應多少訊號)偏了,之後每個樣品的測值都<b>偏高約 59%</b>。<b>而且從數據上完全看不出來</b> —— 每一點都乖乖排成直線,只是整條線站錯位置。<br><b>實際檢驗請以主管機關公告的方法為準。</b></div>
+  <div class="small"><b>先寫預測</b>　若按無水鹽式量去秤十水合鹽，標準液會偏濃或偏稀？同一個樣品的測值會偏高或偏低？</div>
+  <div class="sol"><b>解答:</b><br>① 需要的目標離子:1000 mg/L × 0.1000 L = <b>100.0 mg</b><br>② 換成莫耳:100.0 ÷ 211.95 = <b>0.4718 mmol</b><br>③ 這些離子來自同莫耳數的鹽 → 秤<b>十水合鹽</b>:0.4718 × 484.06 = <span class="hl">228.4 mg</span><br><b>若誤用無水式量:</b>0.4718 × 303.91 = 143.4 mg,少秤 85.0 mg,配出來只有 <b>628 mg/L</b>。<br>保留你的預測。接著固定樣品訊號，在圖上找出濃度讀值。<br><b>實際檢驗請以主管機關公告的方法為準。</b></div>
 </section>
 
 <section class="slide hook" id="w04-hydrate">
-  <h2>教學動畫：標準液配得太稀，樣品為何反而測得偏高？ <span class="en">Short Explainer Video · 1:47</span></h2>
+  <h2>教學動畫：標準液配得太稀，樣品測值會怎麼變？ <span class="en">Short Explainer Video · 1:47</span></h2>
   <div class="animbox">
     <div>
-      <video controls playsinline preload="none" poster="animations/w04_hydrate/poster.jpg" aria-label="標準液配得太稀，樣品為何反而測得偏高？">
+      <video controls playsinline preload="none" poster="animations/w04_hydrate/poster.jpg" aria-label="標準液配得太稀，樣品測值會怎麼變？">
         <source src="animations/w04_hydrate/W04_hydrate.mp4" type="video/mp4">
         您的瀏覽器不支援影片播放。
       </video>
       <div class="animlinks"><a href="animations/w04_hydrate/W04_hydrate.mp4" download>下載 MP4</a>　<a href="animations/w04_hydrate/W04_hydrate.srt" download>下載繁中字幕 SRT</a></div>
     </div>
     <div class="animnote">
-      <b>看影片時請想一想</b>
+      <b>播放前先投票：偏高、偏低或不變？</b>
       <ul>
         <li>秤取十水合鹽時，結晶水如何影響應秤的質量？</li>
         <li>固定同一個樣品訊號，用兩條檢量線會讀出什麼差異？</li>
@@ -902,6 +926,7 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
 <!-- 38b 互動:結晶水與檢量線 -->
 <section class="slide">
   <h2>動手試:秤錯式量,檢量線怎麼歪? <span class="en">Calibration Lab — a perfect line can still be wrong</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="51">獨立練習 · 檢量線</button></div>
   <div class="lab" id="w4lab6">
     <div class="labfig">
       <svg class="fig" viewBox="0 0 430 356" width="430" height="356" role="img" aria-labelledby="w4lab6-t w4lab6-d">
@@ -924,11 +949,12 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
       </svg>
     </div>
     <div class="labside">
-      <div class="box exbox"><span class="tag">先預測,再動手</span>用無水式量去秤十水合鹽,標準液只有標示值的 62.8%。拿這條線去讀<b>同一個樣品</b>:偏高還是偏低?差 37%、59%、還是 63%?</div>
+      <div class="box exbox"><span class="tag">先預測,再動手</span>誤用無水式量秤水合物。固定樣品訊號，沿水平線找兩個交點。用紅線回推的濃度，比綠線高還是低？</div>
       <div class="labrow noprint"><span>試劑</span><button type="button" class="lbtn sel" data-r="fe">亞鐵氰化鈉·10H<sub>2</sub>O</button><button type="button" class="lbtn" data-r="cu">硫酸銅·5H<sub>2</sub>O</button><button type="button" class="lbtn" data-r="glu">葡萄糖·H<sub>2</sub>O</button></div>
       <div class="labrow noprint"><label for="w4lab6-s">樣品真值</label><input type="range" id="w4lab6-s" min="1" max="6" step="0.1" value="4"><b id="w4lab6-co" style="min-width:96px;text-align:right;color:var(--primary)">4.00 mg/L</b></div>
-      <div class="labread">標準液實際濃度 = 標示值 × <b id="w4lab6-f">62.8%</b>(<span id="w4lab6-fw">303.91 ÷ 484.06</span>)<br>樣品真值 <b id="w4lab6-c">4.00</b> mg/L → 紅線讀出 <span class="hl M" id="w4lab6-w">6.37 mg/L</span>(<span id="w4lab6-e">高估 59.3%</span>)<br>兩條線的 R² 都是 <b>1.000</b></div>
-      <div class="sol" style="font-size:20px;line-height:1.42"><b>你剛剛看到的:</b>偏<span class="hl">高 59.3%</span>。讀值 = 真值 ÷ 0.628 = 真值 × 1.593;少秤 37% 並不等於高估 37%。兩條線都是完美直線、R² 相同 —— <b>從數據本身看不出來</b>,只能回頭查秤量紀錄。</div>
+      <div class="vote noprint"><button class="lbtn" data-vote="偏高">偏高</button><button class="lbtn" data-vote="偏低">偏低</button><button class="lbtn" data-vote="不變">不變</button><b role="status">選好再核對。</b></div>
+      <div class="labread">標準液實際濃度 = 標示值 × <b id="w4lab6-f">62.8%</b>(<span id="w4lab6-fw">303.91 ÷ 484.06</span>)<div class="prediction-result">樣品真值 <b id="w4lab6-c">4.00</b> mg/L → 紅線讀出 <span class="hl M" id="w4lab6-w">6.37 mg/L</span>(<span id="w4lab6-e">高估 59.3%</span>)<br>兩條線的 R² 都是 <b>1.000</b></div></div>
+      <div class="sol" style="font-size:20px;line-height:1.42"><b>為什麼偏高？</b>標準點的橫軸仍用標示濃度，訊號卻變小，斜率下降。同一訊號除以較小斜率，讀值就變大。高 R² 仍可能出錯，請用獨立來源的標準品查核。</div>
     </div>
   </div>
 </section>
@@ -936,15 +962,15 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
 <!-- 52 -->
 <section class="slide">
   <h2>食品分析常遇到的含結晶水試劑 <span class="en">Hydrated Reagents You Will Meet</span></h2>
-  <table style="margin:4px 0"><tr><th>試劑</th><th>用在哪</th><th>水占比</th><th>要多秤</th></tr><tr><td>Na<sub>4</sub>Fe(CN)<sub>6</sub>·10H<sub>2</sub>O</td><td>抗結塊劑檢驗</td><td>37.2%</td><td>+59.3%</td></tr><tr><td>K<sub>4</sub>Fe(CN)<sub>6</sub>·3H<sub>2</sub>O</td><td>Carrez 澄清劑</td><td>12.8%</td><td>+14.7%</td></tr><tr><td>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>·5H<sub>2</sub>O</td><td><b>測過氧化價</b>(第 7 週)</td><td>36.3%</td><td>+57.0%</td></tr><tr><td>CuSO<sub>4</sub>·5H<sub>2</sub>O</td><td>費林試液 B</td><td>36.1%</td><td>+56.4%</td></tr><tr><td>H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>·2H<sub>2</sub>O</td><td>標定 KMnO<sub>4</sub></td><td>28.6%</td><td>+40.0%</td></tr><tr><td>EDTA·2Na·2H<sub>2</sub>O<br><span class="small" style="font-size:15px">乙二胺四乙酸二鈉,EDTA = ethylenediaminetetraacetic acid</span></td><td>測鈣、硬度</td><td>9.7%</td><td>+10.7%</td></tr><tr><td>葡萄糖 C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>·H<sub>2</sub>O</td><td><b>還原糖檢量線</b></td><td>9.1%</td><td>+10.0%</td></tr></table>
+  <table style="margin:4px 0"><tr><th>試劑</th><th>用在哪</th><th>水占比</th><th>要多秤</th></tr><tr><td>Na<sub>4</sub>Fe(CN)<sub>6</sub>·10H<sub>2</sub>O</td><td>抗結塊劑檢驗</td><td>37.2%</td><td>+59.3%</td></tr><tr><td>K<sub>4</sub>Fe(CN)<sub>6</sub>·3H<sub>2</sub>O</td><td>Carrez 澄清劑</td><td>12.8%</td><td>+14.7%</td></tr><tr><td>Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>·5H<sub>2</sub>O</td><td><b>測過氧化價</b>(第 7 週)</td><td>36.3%</td><td>+57.0%</td></tr><tr><td>CuSO<sub>4</sub>·5H<sub>2</sub>O</td><td>費林試液 A</td><td>36.1%</td><td>+56.4%</td></tr><tr><td>H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>·2H<sub>2</sub>O</td><td>標定 KMnO<sub>4</sub></td><td>28.6%</td><td>+40.0%</td></tr><tr><td>EDTA·2Na·2H<sub>2</sub>O<br><span class="small" style="font-size:15px">乙二胺四乙酸二鈉,EDTA = ethylenediaminetetraacetic acid</span></td><td>測鈣、硬度</td><td>9.7%</td><td>+10.7%</td></tr><tr><td>葡萄糖 C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>·H<sub>2</sub>O</td><td><b>還原糖檢量線</b></td><td>9.1%</td><td>+10.0%</td></tr></table>
 <div class="box def" style="margin-top:8px"><span class="tag">最容易中招的兩個</span><b>葡萄糖</b>一水合與無水都買得到,包裝只差幾個字;<b>硫代硫酸鈉</b>差 57%。</div>
 </section>
 
 <!-- 53 -->
 <section class="slide">
   <h2>反過來的坑:吸濕與風化 <span class="en">The Opposite Trap</span></h2>
-  <table><tr><th>狀況</th><th>發生什麼</th><th>結果</th><th>對策</th></tr><tr><td><b>吸濕</b>(潮解)</td><td>無水鹽從空氣吸水<br>(CaCl<sub>2</sub>、NaOH)</td><td>秤到的含水<br>→ 濃度<b>偏低</b></td><td>乾燥器保存;<br>用前乾燥至恆重</td></tr><tr><td><b>風化</b></td><td>水合鹽在乾燥空氣中<br>失去部分結晶水</td><td>比標示更「濃」<br>→ 濃度<b>偏高</b></td><td>密封保存;<br>開封後盡快用完</td></tr></table>
-<div class="box warn"><span class="tag">水合鹽不能用烘乾解決</span>無水鹽吸濕了可以烘乾;但<b>水合鹽一烘就失去結晶水</b>,式量整個改變,反而製造出一個成分不明的東西。這正是第 7 週<b>一級標準品</b>要求「穩定、不吸濕、組成明確」的原因——<b>會變的東西不能當基準。</b></div>
+  <table><tr><th>狀況</th><th>發生什麼</th><th>結果</th><th>對策</th></tr><tr><td><b>吸濕</b>(潮解)</td><td>無水鹽從空氣吸水<br>(CaCl<sub>2</sub>、NaOH)</td><td>秤到的含水<br>→ 濃度<b>偏低</b></td><td>依試藥規範密封保存<br>NaOH 溶液須標定</td></tr><tr><td><b>風化</b></td><td>水合鹽在乾燥空氣中<br>失去部分結晶水</td><td>比標示更「濃」<br>→ 濃度<b>偏高</b></td><td>密封保存;<br>開封後盡快用完</td></tr></table>
+<div class="box warn"><span class="tag">水合鹽不能用烘乾解決</span>是否能乾燥須依試藥規範。<b>加熱水合鹽可能使結晶水流失</b>,式量整個改變,反而製造出一個成分不明的東西。這正是第 7 週<b>一級標準品</b>要求「穩定、不吸濕、組成明確」的原因——<b>會變的東西不能當基準。</b></div>
 </section>
 
 <!-- 54 -->
@@ -963,23 +989,24 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
   <div class="q"><span class="qn">1</span>要配 CuSO<sub>4</sub> 標準液,手邊只有 CuSO<sub>4</sub>·5H<sub>2</sub>O。計算要秤多少時應用哪一個式量?<br><span class="opt">A 無水的 159.60</span><span class="opt">B 五水合的 249.68</span><span class="opt">C 只算水的 90.08</span><span class="opt">D 兩者的平均</span></div>
   <div class="q"><span class="qn">2</span>某人用無水式量算出要秤 1.00 g,實際秤的卻是十水合鹽(結晶水占 37%)。配出來的濃度會?<br><span class="opt">A 偏高約 37%</span><span class="opt">B 偏低,只有目標值的約 63%</span><span class="opt">C 剛好正確</span><span class="opt">D 偏低,只有目標值的 37%</span></div>
   <div class="q"><span class="qn">3</span>用這條偏低的檢量線去測樣品,樣品測值會偏高還是偏低?而且——<b>你有辦法從數據本身看出這個錯嗎?</b></div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 天平秤到的是整顆晶體,水也有重量,所以要用<b>含水</b>的式量。<span class="myth">選 A 正是本節要防的錯:用無水式量算,秤到的鹽裡有 36% 是水,標準液會偏稀。固定動作:<b>看到 ·nH<sub>2</sub>O 就先問「我要秤的是哪一個」。</b></span></div><div class="row"><span class="ans">2. B</span> — 秤到的 1.00 g 裡有 37% 是水,目標物質只有 63%。<span class="myth">選 D 把「水占 37%」誤讀成「只剩 37%」——<b>剩下的是 100% − 37% = 63%</b>。選 A 方向反了:多秤了水,目標成分反而變少,濃度只會偏低。</span></div><div class="row"><span class="ans">3. 樣品偏高;而且從數據本身看不出來</span> — 標準液的<b>真實</b>濃度只有標示的 63%,但在檢量線上被當成 100% → 斜率被低估 → 樣品測值<b>偏高</b>(約 1 ÷ 0.628 = 1.59 倍)。<br><b>看不出來的原因:</b>所有標準點都由同一瓶儲備液稀釋而來,所以線性依然很好、R² 依然漂亮 —— <b>整條線只是平行地站錯位置</b>。<span class="myth">這一題要建立本課程最重要的一個警覺:<b>R² 很高只代表「這幾個點很成一直線」,不代表「這條線是對的」。</b> 能抓到這種錯的只有三件事:<b>用獨立來源的標準品交叉驗證</b>、<b>做加標回收</b>、以及<b>把秤量的式量重算一次</b>。第三件最便宜,也最常被跳過。</span></div></div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 天平秤到的是整顆晶體,水也有重量,所以要用<b>含水</b>的式量。<span class="myth">選 A 正是本節要防的錯:用無水式量算,秤到的鹽裡有 36% 是水,標準液會偏稀。固定動作:<b>看到 ·nH<sub>2</sub>O 就先問「我要秤的是哪一個」。</b></span></div><div class="row"><span class="ans">2. B</span> — 秤到的 1.00 g 裡有 37% 是水,目標物質只有 63%。<span class="myth">選 D 把「水占 37%」誤讀成「只剩 37%」——<b>剩下的是 100% − 37% = 63%</b>。選 A 方向反了:多秤了水,目標成分反而變少,濃度只會偏低。</span></div><div class="row"><span class="ans">3. 樣品偏高;而且從數據本身看不出來</span> — 標準液的<b>真實</b>濃度只有標示的 63%,但在檢量線上被當成 100% → 斜率被低估 → 樣品測值<b>偏高</b>(約 1 ÷ 0.628 = 1.59 倍)。<br><b>看不出來的原因:</b>所有標準點都由同一瓶儲備液稀釋而來,所以線性依然很好、R² 依然漂亮 —— <b>直線的斜率變小</b>。<span class="myth">這一題要建立本課程最重要的一個警覺:<b>R² 很高只代表「這幾個點很成一直線」,不代表「這條線是對的」。</b> 可採取的查核方式包括:<b>用獨立來源的標準品交叉驗證</b>、<b>用獨立標準液做加標回收</b>、以及<b>把秤量的式量重算一次</b>。第三件最便宜,也最常被跳過。</span></div></div>
 </section>
 
 <!-- 56 -->
 <section class="slide hookback">
   <h2>回到本週的錨點 <span class="en">Anchor Answered</span></h2>
-  <div class="recall"><b>第 4 週開場問的是:</b>生理食鹽水為什麼是 0.9%?點滴為什麼是 5% 葡萄糖?</div>
+  <div class="recall"><b>第 4 週開場問的是:</b>每公升的溶質質量差了 41 g，滲透濃度也會相差五倍以上嗎？</div>
   <div class="ansbox">
     <h3>用這一週的化學回答</h3>
     <ul>
     <li>這裡的「%」是 <b>%w/v</b>:每 100 mL 溶液含幾公克溶質。0.9% NaCl = 9 g/L、5% 葡萄糖 = 50 g/L。</li>
     <li>換成莫耳:NaCl 0.154 M、葡萄糖 0.278 M。但 NaCl <b>會解離</b>(van’t Hoff 因子 i ≈ 1.85,不是剛好 2)。</li>
-    <li>所以滲透濃度分別是約 <b>285</b> 與 <b>277 mOsm/L</b>,都落在人體血漿的 <b>285–295 mOsm/kg</b> 區間內 → <b>等張</b>,紅血球既不脹破也不皺縮。</li>
-    <li>所以「先猜猜看」的答案是:<b>質量差五倍不重要,粒子數才重要</b>。葡萄糖分子量大又不解離,要用較高的質量濃度才湊得到同樣的粒子數。</li>
+    <li>每公升的滲透粒子量接近。0.9% NaCl 約 <b>285 mOsm/L</b>，5% 無水葡萄糖約 <b>278 mOsm/L</b>。</li>
+    <li>葡萄糖的莫耳質量大，又不解離，所以需要更多公克才能達到接近的滲透濃度。</li>
+    <li><b>張力還取決於膜的通透性與時間。</b>葡萄糖被細胞攝取及代謝後，葡萄糖液可產生低張效應。</li>
     </ul>
   </div>
-  <div class="lens"><span class="lt">這個情境幫你理解的化學是</span>濃度單位是一組<b>不同的提問方式</b>:M 問「幾莫耳」、%w/v 問「幾公克」、mEq/L 問「幾個電荷」、m 問「不受溫度影響的幾莫耳」。看懂一個數字之前,先看懂它的<b>分母是什麼</b>——這是本週唯一要帶走的習慣。</div>
+  <div class="lens"><span class="lt" id="first-vote">回頭看你的第一次預測</span>用一句話說明預測是否改變。試著用到「每公升」、「莫耳質量」與「解離」。</div>
   <div class="nextup"><b>接下來在哪裡會再用到:</b><span class="course">分析化學</span>標準溶液的配製與標定　<span class="course">營養學</span>點滴、電解質與 mEq/L 判讀　<span class="course">食品化學</span>添加物濃度與 ppm 限量　<span class="course">生物化學</span>緩衝液配製</div>
 </section>
 
@@ -990,13 +1017,13 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
     <li><b>M</b> = mol / L 溶液;配製要<b>定容</b>,不是「加固定量的水」</li>
     <li>稀釋 M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub>:溶質莫耳數不變</li>
     <li><b>%w/w</b> 分母是溶液總質量、<b>%w/v</b> 分母是 100 mL、<b>%v/v</b> 分母是總體積</li>
-    <li><b>ppm = mg/L、ppb = μg/L</b>(稀水溶液近似)</li>
+    <li><b>質量 ppm = mg/kg，ppb = μg/kg</b>。密度約 1 kg/L 時可近似換成 mg/L、μg/L</li>
     <li>N = M × n;臨床用 mEq/L 是為了直接比較<b>電荷</b></li>
     <li>M ↔ m <b>一定需要密度</b>;M 隨溫度變、m 不變</li>
-    <li><b>等張看粒子數,不看質量</b>——0.9% 與 5% 因此可以並列</li>
-    <li>含結晶水的試劑:<b>秤的時候算水,報濃度的時候不算水</b></li>
+    <li><b>判斷張力</b>還要考慮哪些溶質能跨膜，以及觀察時間</li>
+    <li>含結晶水的試劑:<b>依實際試劑秤量，依目標物種報濃度</b></li>
   </ul>
-<div class="box key"><span class="tag">帶走一句話</span>看到一個濃度,先問<b>「分母是什麼」</b>——這一個問題可以擋掉本週九成的錯誤。</div>
+<div class="box key"><span class="tag">帶走一句話</span>看到一個濃度,先問<b>「分母是什麼」</b>，再檢查你算出的單位。</div>
 </section>
 
 <!-- 58 -->
@@ -1011,14 +1038,129 @@ body.scroll .labfig svg.fig{max-height:36vh;width:auto;min-width:0!important}
 <!-- 59 -->
 <section class="slide">
   <h2>課後練習與下週預告 <span class="en">Homework and Next Week</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="59">獨立練習 · 下次課前再試</button></div>
 <div class="box exbox"><span class="tag">課後練習</span>① 由 %w/v 換算成 M、由 M 換算成 m 的習題各三題(給定密度)。<br>② 查一瓶運動飲料的鈉含量,換算成 %w/v 與 mEq/L,與生理食鹽水比較。<br>③ 由市售濃鹽酸的瓶身標示(%w/w 與比重)推出它的 M。</div>
 <div class="box def"><span class="tag">下週:化學反應與四大反應類型</span>小蘇打為什麼能讓蛋糕膨?<br>前四週都在數「有多少」,下週開始問<b>「會發生什麼」</b>:沉澱、酸鹼、氧化還原、氣體生成,以及怎麼把它們寫成平衡的反應式。</div>
 </section>
-<!-- HANDWRITE:BEGIN --><section class="slide handwrite-slide" id="handwrite"><h2>手寫動畫：先想，再核對</h2><p>題目會自動停下；準備好再按「繼續」。</p><div class="handwrite-cards"><a class="handwrite-chapter" href="handwrite/w04-01-concentration/player.html">1．濃度的分母：定容與百分比</a><a class="handwrite-chapter" href="handwrite/w04-02-dilution/player.html">2．稀釋守恆與水合物配液</a></div><p><a href="handwrite/w04.html">本主題動畫目錄 →</a>　<a href="handwrite/index.html">全部動畫</a></p></section><!-- HANDWRITE:END --></div></div>
+<!-- HANDWRITE:BEGIN --><section class="slide handwrite-slide" id="handwrite"><h2>手寫動畫：先想，再核對</h2><p>先自己列式，再按「看板書」。算完按「核對答案」。</p><div class="handwrite-cards"><a class="handwrite-chapter" href="handwrite/w04-01-concentration/player.html">1．濃度的分母：定容與百分比</a><a class="handwrite-chapter" href="handwrite/w04-02-dilution/player.html">2．稀釋守恆與水合物配液</a></div><p><a href="handwrite/w04.html">本主題動畫目錄 →</a>　<a href="handwrite/index.html">全部動畫</a></p><div class="box exbox"><b>想再練一次？</b>　<a href="#17">分取與稀釋</a>　<a href="#24">糖漿換算</a>　<a href="#43">由 m 求 M</a>　<a href="#51">檢量線</a>　<a href="#59">下次課前再試</a></div></section><!-- HANDWRITE:END --></div></div>
+<dialog id="study" aria-labelledby="study-title"><header><h2 id="study-title"></h2><button type="button" id="close-study">回投影片 ×</button></header><div id="activity"></div></dialog>
 <script>
 const slides=[...document.querySelectorAll('.slide')];
 const DECK_INFO='普通化學|第 4 週:溶液濃度與稀釋';
 let cur=0;
+const study=document.getElementById('study'),activity=document.getElementById('activity');
+const tasks={
+  "9": [
+    "定容",
+    "把 2.0 g 食鹽加入 100 mL 水，能直接標成 2.0% w/v 嗎？請寫出理由。",
+    "不能確定。2.0% w/v 的分母是 100 mL 最終溶液。需先溶解，再將溶液定容到 100 mL。"
+  ],
+  "12": [
+    "算濃度",
+    "將 5.85 g NaCl 配成 250.0 mL 溶液。NaCl 莫耳質量 58.44 g/mol，濃度是多少 M？",
+    "(5.85 g ÷ 58.44 g/mol) ÷ 0.2500 L ≈ 0.400 M。若差了千倍，請檢查體積單位。"
+  ],
+  "14": [
+    "試算原液",
+    "要用 2.00 M 的原液配成 150.0 mL、0.400 M 的溶液，需取多少原液？哪個量保持不變？",
+    "取 30.0 mL，定容至 150.0 mL。只加水時，這一份溶質的莫耳數不變，兩邊都是 0.0600 mol。"
+  ],
+  "17": [
+    "下課前檢核",
+    "用 0.800 M 食鹽水配成 100.0 mL、0.160 M 的食鹽水。取幾 mL？剛取出的那份濃度是多少？接著怎麼配？",
+    "取 20.0 mL。剛分取時仍是 0.800 M。加水到溶液總體積 100.0 mL，混勻。"
+  ],
+  "24": [
+    "糖漿標示",
+    "糖漿中某成分含量為 80.0 mg/kg，糖漿密度為 1.25 kg/L。每公升含幾 mg？沒有密度時能確定嗎？",
+    "80.0 mg/kg × 1.25 kg/L = 1.00 × 10² mg/L。若缺少密度或等效資料，就無法由質量比確定每公升含量。"
+  ],
+  "31": [
+    "讀標示",
+    "一包 40.0 g 的餅乾含某成分 2.00 mg。換成質量 ppm 是多少？",
+    "2.00 mg ÷ 0.0400 kg = 50.0 mg/kg，即 50.0 質量 ppm。"
+  ],
+  "34": [
+    "百分濃度",
+    "某飲料含 3.00% w/v 的糖。每瓶 350.0 mL 含幾公克糖？若改標 3.00% w/w，還缺什麼資料？",
+    "每 100 mL 含 3.00 g，350.0 mL 含 10.5 g。若採 w/w，須知道整瓶飲料的淨質量，或由密度換算。"
+  ],
+  "36": [
+    "判斷張力",
+    "甲、乙兩液的總滲透濃度相同。甲的溶質無法通過細胞膜，乙的能自由通過。兩者對細胞體積的長期影響必定相同嗎？",
+    "未必。可自由跨膜的溶質會逐漸平衡，無法維持相同的滲透梯度。還要知道膜的通透性和觀察時間。"
+  ],
+  "38": [
+    "電荷量",
+    "某飲料每公升含 2.50 mmol 的 Ca²⁺ 和 6.00 mmol 的 Na⁺。兩者各提供多少 mEq/L 正電荷？",
+    "Ca²⁺ 每 mmol 帶 2 mEq，得到 5.00 mEq/L。Na⁺ 每 mmol 帶 1 mEq，得到 6.00 mEq/L。"
+  ],
+  "40": [
+    "由 M 求 m",
+    "某尿素水溶液為 1.00 M，密度 1.02 g/mL，尿素莫耳質量 60.06 g/mol。其重量莫耳濃度是多少？",
+    "取 1 L 溶液，扣掉尿素後，水約為 (1020 − 60.06) g = 0.960 kg。1.00 mol ÷ 0.960 kg ≈ 1.04 m。"
+  ],
+  "43": [
+    "由 m 求 M",
+    "某蔗糖水溶液為 0.250 m，密度 1.03 g/mL，蔗糖莫耳質量 342.3 g/mol。求 M。",
+    "以 1 kg 水為基準，蔗糖為 0.250 mol。溶液體積約為 (1000 + 0.250 × 342.3) ÷ 1.03 ÷ 1000 = 1.054 L，濃度約 0.237 M。"
+  ],
+  "48": [
+    "秤水合物",
+    "欲配 200.0 mL、0.0500 M 的 MgSO₄，手上是 MgSO₄·7H₂O（246.47 g/mol）。應秤幾 g？",
+    "每莫耳七水合物含一莫耳 MgSO₄，需 0.0100 mol。0.0100 × 246.47 ≈ 2.46 g。"
+  ],
+  "51": [
+    "檢量線",
+    "一組標準液均只有標示濃度的 80.0%。以標示值為橫軸，訊號與濃度成正比。真值 4.00 mg/L 的樣品會讀到多少？可用 R² 驗出這個錯嗎？",
+    "斜率只有正確值的 0.800 倍，4.00 ÷ 0.800 = 5.00 mg/L，高估 25%。只看 R² 無法發現這個比例錯誤。"
+  ],
+  "59": [
+    "下次課前再試",
+    "用 0.600 M 蔗糖液配成 200.0 mL、0.150 M 的溶液。需要多少原液？有人說取好原液後再加 200.0 mL 水。你同意嗎？哪個量不變？",
+    "取 50.0 mL。應加水定容到總體積 200.0 mL；若另加 200.0 mL 水會過稀。所取蔗糖的莫耳數保持 0.0300 mol。"
+  ]
+};
+const notes=new Map();
+function openTask(id){
+  const [title,question,answer]=tasks[id];
+  document.getElementById('study-title').textContent='獨立練習 · '+title;
+  activity.innerHTML='<form><p></p><label for="attempt">寫下答案與理由（僅留在本頁，重新整理即清除）</label><textarea id="attempt" rows="3"></textarea><div class="actions"><button class="primary" type="submit">核對答案</button><button type="button" class="retry">重新作答</button></div><aside hidden></aside></form>';
+  const form=activity.querySelector('form'),field=form.querySelector('textarea'),key=form.querySelector('aside'),toggle=form.querySelector('.primary');
+  form.querySelector('p').textContent=question;
+  field.value=notes.get(id)||'';
+  field.oninput=()=>notes.set(id,field.value);
+  form.onsubmit=e=>{
+    e.preventDefault();key.hidden=!key.hidden;
+    key.textContent=key.hidden?'':answer;
+    toggle.textContent=key.hidden?'核對答案':'收起解答';
+    if(!key.hidden)key.scrollIntoView({block:'nearest'});
+  };
+  form.querySelector('.retry').onclick=()=>{notes.delete(id);openTask(id);activity.querySelector('textarea').focus();};
+}
+document.querySelectorAll('.learn-tools button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('video').forEach(v=>v.pause());
+  study.classList.toggle('movie',!!b.dataset.film);
+  if(b.dataset.film){
+    const frame=document.createElement('iframe');
+    frame.title=b.textContent;frame.src=b.dataset.film;
+    document.getElementById('study-title').textContent=frame.title;
+    activity.replaceChildren(frame);
+  }else openTask(b.dataset.task);
+  study.showModal();study.scrollTop=0;
+});
+document.getElementById('close-study').onclick=()=>study.close();
+study.onclose=()=>{
+  activity.replaceChildren();
+  if(!document.body.classList.contains('scroll') && document.activeElement.matches('.learn-tools button')) document.activeElement.blur();
+};
+addEventListener('message',e=>{if(e.data==='close-w04-clip'&&e.source===activity.querySelector('iframe')?.contentWindow)study.close();});
+document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>{
+  const row=b.closest('.vote');row.closest('.lab')?.classList.add('voted');
+  row.querySelectorAll('button').forEach(v=>{v.classList.toggle('sel',v===b);v.setAttribute('aria-pressed',v===b);});
+  if(!row.closest('.lab')) document.getElementById('first-vote').textContent='你一開始選了「'+b.dataset.vote+'」';
+  row.querySelector('b').textContent='你的預測：'+b.dataset.vote+'。'+(row.closest('#w4lab2')?'請試做 A、B。':row.closest('#w4lab6')?'現在可核對。':'');
+});
 slides.forEach((s,i)=>{
   const f=document.createElement('div');f.className='foot';
   f.innerHTML='<span>'+DECK_INFO+'</span><span>'+(i+1)+' / '+slides.length+'</span>';
@@ -1028,6 +1170,10 @@ slides.forEach(s=>{
   const sol=s.querySelector('.sol');
   if(!sol)return;
   const hint=document.createElement('div');hint.className='sol-hint';
+  hint.tabIndex=0;hint.setAttribute('role','button');
+  hint.setAttribute('aria-label','切換解答');
+  hint.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();s.classList.toggle('reveal');}});
+  hint.addEventListener('click',e=>{if(!document.body.classList.contains('scroll')){e.stopPropagation();s.classList.toggle('reveal');}});
   hint.innerHTML='<span class="kbd">空白鍵</span><span>先自己想／算，準備好再顯示解答</span>';
   sol.insertAdjacentElement('beforebegin',hint);
 });
@@ -1065,18 +1211,19 @@ function fit(){
 }
 addEventListener('resize',fit);
 addEventListener('keydown',e=>{
-  if(document.body.classList.contains('scroll')||e.target.closest?.('video'))return;
+  if(document.body.classList.contains('scroll')||study.open||e.target.closest?.('video,textarea,input,select'))return;
+  if(e.target.closest?.('button,a')&&[' ','Enter'].includes(e.key))return;
   if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();next();}
   else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();prev();}
   else if(e.key==='Home')show(0);
   else if(e.key==='End')show(slides.length-1);
 });
 addEventListener('click',e=>{
-  if(document.body.classList.contains('scroll')||e.target.closest('a,#mtb,video'))return;
+  if(document.body.classList.contains('scroll')||e.target.closest('a,#mtb,video,button,dialog,textarea,input,select')||study.open)return;
   (e.clientX>innerWidth/3)?next():prev();
 });
 let tx=null;
-addEventListener('touchstart',e=>tx=e.target.closest('video')?null:e.touches[0].clientX);
+addEventListener('touchstart',e=>tx=e.target.closest('video,dialog,button,input,textarea')?null:e.touches[0].clientX);
 addEventListener('touchend',e=>{
   if(document.body.classList.contains('scroll')){tx=null;return;}
   if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;
@@ -1086,7 +1233,7 @@ fit();
 show(slideIndexFromHash());
 addEventListener('hashchange',()=>{
   const index=slideIndexFromHash();
-  if(index!==cur)show(index);
+  if(index!==cur || document.body.classList.contains('scroll'))show(index);
 });
 </script>
 <script id="lab-js">
@@ -1135,7 +1282,7 @@ addEventListener('hashchange',()=>{
       const n=m/58.44,M=n/(V/1000);
       draw(V,Math.round(n/.01),.10+Math.min(.5,M*.11));
       const ms=(Math.abs(m*10-Math.round(m*10))<1e-6?m.toFixed(1):m.toFixed(2))+' g';
-      $('w4lab1-mo').textContent=ms;$('w4lab1-vo').textContent=Math.round(V)+' mL';
+      $('w4lab1-mo').textContent=ms;$('w4lab1-vo').textContent=Number(V.toFixed(2))+' mL';
       $('w4lab1-n1').textContent=ms+' ÷ 58.44 g/mol';
       $('w4lab1-n').textContent=n.toFixed(3)+' mol';$('w4lab1-V').textContent=(V/1000).toFixed(3)+' L';
       $('w4lab1-M').textContent=M.toPrecision(3)+' M';
@@ -1144,9 +1291,9 @@ addEventListener('hashchange',()=>{
     sm.addEventListener('input',()=>{m=+sm.value;$('w4lab1-msg').textContent='';render();});
     sv.addEventListener('input',()=>{V=+sv.value;$('w4lab1-msg').textContent='';render();});
     half.addEventListener('click',()=>{
-      const m0=m,V0=V;busy=true;
+      const m0=m,V0=V;busy=true;sm.disabled=sv.disabled=$('w4lab1-reset').disabled=true;
       tw(900,k=>{m=m0*(1-k/2);V=V0*(1-k/2);render();},()=>{
-        busy=false;sm.value=m;sv.value=V;render();
+        busy=false;sm.disabled=sv.disabled=$('w4lab1-reset').disabled=false;sm.value=m;sv.value=V;render();
         $('w4lab1-msg').textContent='n、V 都剩一半,M 呢?';
       });
     });
@@ -1167,7 +1314,7 @@ addEventListener('hashchange',()=>{
       const top=Math.max(L,212)+8,y=362-d.v*(362-top),hc=Math.sqrt(Math.max(0,85*85-(y-285)*(y-285)));
       return [250+d.u*Math.max(0,hc-10),y];
     };
-    const MSG=['按「下一步」一步一步配;也按一次「做法 A」,看液面停在哪裡。',
+    const MSG=['按「試做 A」或「B 下一步」，比較液面。',
       '先算再秤:n = M × V = 0.100 mol,乘上莫耳質量 58.44 → <b>5.84 g</b>。',
       '只加<b>少量</b>水把固體完全溶解。這時體積還沒定,不必看刻度。',
       '最後才補水到刻度線:此刻<b>溶液總體積</b>才正好是 500.0 mL。',
@@ -1260,7 +1407,7 @@ addEventListener('hashchange',()=>{
   /* ── 5 紅血球與等張 ── */
   (function(){
     const root=$('w4lab5');if(!root)return;
-    const SOL={nacl:{mw:58.44,i:1.85,t:'× 1.85(一個 NaCl 拆成約 1.85 個粒子)'},glu:{mw:180.2,i:1,t:'× 1(葡萄糖不會拆開)'}};
+    const SOL={nacl:{mw:58.44,i:1.85,t:'× 1.85（估算因子）'},glu:{mw:180.16,i:1,t:'× 1(葡萄糖不會拆開)'}};
     const s=$('w4lab5-s'),cell=root.querySelector('.cell'),arr=root.querySelector('.arr'),st=root.querySelector('.state'),gm=root.querySelector('.gm');
     const CX=190,CY=158,R0=60;let k='nacl';
     const din=[],dout=[];
@@ -1291,10 +1438,13 @@ addEventListener('hashchange',()=>{
         [-.5,.5].forEach(q=>{const back=t+(dir>0?Math.PI:0)+q;a+='M'+hx.toFixed(1)+','+hy.toFixed(1)+'L'+(hx+11*Math.cos(back)).toFixed(1)+','+(hy+11*Math.sin(back)).toFixed(1);});
       }
       arr.setAttribute('d','');arr.innerHTML='';if(a)el('path',{d:a},arr);
-      st.textContent=burst?'低張:脹破(溶血)':hypo?'低張:水往裡灌,脹大':hyper?'高張:水往外跑,皺縮':'等張:不脹不縮';
+      const salt=k==='nacl';
+      for(const name of ['.din','.cell','.arr'])root.querySelector(name).style.display=salt?'':'none';
+      root.querySelector('.water-key').textContent=salt?'藍箭頭表示水的淨流向':'葡萄糖可跨膜，張力另行判斷';
+      st.textContent=!salt?'只比較滲透濃度':burst?'低張：可能溶血':hypo?'低張:水往裡灌,脹大':hyper?'高張:水往外跑,皺縮':'接近參考值（模型）';
       gm.setAttribute('transform','translate('+(30+Math.min(600,osm)*320/600)+',0)');
       $('w4lab5-po').textContent=p.toFixed(2)+'%';
-      $('w4lab5-l1').textContent=p.toFixed(2)+'% (w/v) = '+gl.toFixed(1)+' g/L ÷ '+S.mw+' = '+M.toFixed(3)+' mol/L';
+      $('w4lab5-l1').textContent=p.toFixed(2)+'% (w/v) = '+gl.toFixed(1)+' g/L，除以 '+S.mw+' g/mol 得 '+M.toFixed(3)+' mol/L';
       $('w4lab5-l2').textContent=S.t;
       $('w4lab5-o').textContent=Math.round(osm)+' mOsm/L';
     }
@@ -1324,7 +1474,11 @@ addEventListener('hashchange',()=>{
     }
     s.addEventListener('input',render);
     root.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{
-      key=b.dataset.r;root.querySelectorAll('[data-r]').forEach(o=>o.classList.toggle('sel',o===b));render();
+      key=b.dataset.r;
+      root.closest('.slide').classList.remove('reveal');
+      root.querySelectorAll('[data-vote]').forEach(v=>{v.classList.remove('sel');v.setAttribute('aria-pressed','false');});
+      root.querySelector('.vote b').textContent='換試劑，再預測一次。';
+      root.querySelectorAll('[data-r]').forEach(o=>o.classList.toggle('sel',o===b));render();
     }));
     render();
   })();

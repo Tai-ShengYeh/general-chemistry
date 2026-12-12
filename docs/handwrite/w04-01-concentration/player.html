@@ -12,6 +12,12 @@ button,select{padding:10px 14px;border:1px solid #aab4c1;border-radius:8px;backg
 button:focus-visible,input:focus-visible{outline:3px solid #2173bb}#play{background:#233145;color:white}
 input{width:100%;accent-color:#2173bb}#status{font-size:16px;min-height:26px}small{display:block;color:#526174;margin-top:10px}
 @media(max-width:600px){main{padding:10px}button,select{padding:10px;font-size:14px}}
+#think{position:absolute;inset:0;display:grid;align-content:center;padding:6%;background:#fffaf0;border-left:6px solid #a04c08;color:#183f57;font-size:clamp(16px,2.5vw,32px);line-height:1.55}
+#think[hidden]{display:none}#think b{font-size:.8em;color:#975014}#think p{margin:6px 0}
+.clip #course-nav,.clip h1,.clip #hint{display:none!important}.clip main{padding:6px;max-width:min(100%,calc((100dvh - 152px)*16/9));min-width:min(100%,365px)}
+.clip nav{margin:6px 0}.clip #status{font-size:14px}.clip button,.clip select{padding:7px 10px}
+#problem{font-size:clamp(15px,1.7vw,19px);line-height:1.4;margin:4px 0;color:#164f48}
+@media(max-width:520px){#think{padding:4%;font-size:clamp(13px,4vw,17px);overflow:auto}.clip nav{gap:4px}.clip button,.clip select{padding:7px 6px}}
 </style>
 <main><nav id="course-nav" style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px;font:16px system-ui"><a href="../w04.html">← W04動畫目錄</a><a href="https://tai-shengyeh.github.io/general-chemistry/%E6%96%B0W04_%E6%BA%B6%E6%B6%B2%E6%BF%83%E5%BA%A6.html">回原投影片</a><a href="../w03-02-composition/player.html">上一章</a><a href="../w04-02-dilution/player.html">下一章 →</a><a href="https://tai-shengyeh.github.io/general-chemistry/%E7%B7%B4%E7%BF%92_%E5%9B%A0%E6%AC%A1%E5%88%86%E6%9E%90.html">因次分析練習 ↗</a></nav>
 <h1>濃度的分母：定容與百分比</h1>
@@ -184,14 +190,15 @@ input{width:100%;accent-color:#2173bb}#status{font-size:16px;min-height:26px}sma
     &lt;/script&gt;
   &lt;/body&gt;
 &lt;/html&gt;
-" title="手寫教學動畫"></iframe></div>
+" title="手寫教學動畫"></iframe><div id="think" hidden><b>先獨立作答，再看板書</b><p></p></div></div>
+<div id="problem" hidden></div>
 <nav aria-label="播放控制">
 <button id="play" disabled>播放</button><button id="prev">上一幕</button><button id="next">下一幕</button><button id="reset">重新開始</button>
 <label>速度 <select id="speed"><option value="0.75">0.75 倍</option><option value="1" selected>1 倍</option><option value="1.25">1.25 倍</option></select></label>
 </nav>
 <input id="seek" type="range" min="0" step="0.01" value="0" aria-label="動畫時間軸">
 <div id="status" role="status" aria-live="polite">正在載入動畫…</div>
-<small id="hint">題目停下來時，先想答案，再按「繼續」。可隨時暫停、重播或切換幕次。</small>
+<small id="hint">遇到題目先列式，按「看板書」跟寫，算完再按「核對答案」。可隨時暫停、重播或切換幕次。</small>
 </main>
 <script>
 const META={"width": 1920, "height": 1080, "duration": 110.072, "scenes": [{"index": 0, "start": 0.0, "end": 15.517, "title": "濃度，先問分母是什麼", "pause": false}, {"index": 1, "start": 15.517, "end": 29.581, "title": "定容，是最後的總體積", "pause": false}, {"index": 2, "start": 29.581, "end": 45.407, "title": "25.0 g鹽配成500.0 mL", "pause": true}, {"index": 3, "start": 45.407, "end": 59.12, "title": "答案：0.856 M", "pause": false}, {"index": 4, "start": 59.12, "end": 78.253, "title": "0.9%要加上濃度種類", "pause": false}, {"index": 5, "start": 78.253, "end": 92.202, "title": "ppm一定等於mg/L嗎", "pause": true}, {"index": 6, "start": 92.202, "end": 110.072, "title": "只有密度合適，數字才近似相同", "pause": false}]};
@@ -202,17 +209,73 @@ const speed=()=>Number(document.querySelector('#speed').value);
 const sceneAt=t=>Math.max(0,META.scenes.findLastIndex(s=>t>=s.start));
 const media=()=>doc ? [...doc.querySelectorAll('audio')] : [];
 function resize(){const scale=screen.clientWidth/META.width;screen.style.height=(META.height*scale)+'px';frame.style.width=META.width+'px';frame.style.height=META.height+'px';frame.style.transform=`scale(${scale})`}
-function stop(){playing=false;play.textContent='播放';media().forEach(a=>a.pause());last=null}
+let raf;function stop(){cancelAnimationFrame(raf);playing=false;play.textContent='播放';media().forEach(a=>a.pause());last=null}
 function syncAudio(force=false){for(const a of media()){const start=Number(a.dataset.start),end=start+Number(a.dataset.duration),local=time-start;if(playing&&time>=start&&time<end){if(force||Math.abs(a.currentTime-local)>0.25)a.currentTime=Math.max(0,local);a.playbackRate=speed();a.play().catch(()=>{document.querySelector('#hint').textContent='瀏覽器未允許音訊播放；可按暫停後重新播放。'});}else a.pause();}}
-function draw(){if(!tl)return;tl.totalTime(time,false);seek.value=time;const i=sceneAt(time);status.textContent=`${i+1} / ${META.scenes.length}　${META.scenes[i].title}　${time.toFixed(1)} / ${META.duration.toFixed(1)} 秒`;}
-function jump(t){stop();time=Math.max(0,Math.min(t,META.duration));answered=new Set(META.scenes.filter(s=>s.end<=time).map(s=>s.index));draw();syncAudio(true)}
-function tick(now){if(!playing)return;if(last!==null){const next=Math.min(META.duration,time+(now-last)/1000*speed());const gate=META.scenes.find(s=>s.pause&&!answered.has(s.index)&&next>=s.end-0.36&&time<s.end);if(gate){time=gate.end-0.36;answered.add(gate.index);stop();draw();play.textContent='繼續';status.textContent+='　先想一想，再繼續';return;}time=next;}last=now;draw();syncAudio();if(time>=META.duration){stop();return;}requestAnimationFrame(tick)}
-play.onclick=()=>{if(!ready)return;if(playing){stop();return;}if(time>=META.duration){time=0;answered.clear();}playing=true;play.textContent='暫停';last=null;syncAudio(true);requestAnimationFrame(tick)};
-document.querySelector('#prev').onclick=()=>jump(META.scenes[Math.max(0,sceneAt(time)-1)].start);
-document.querySelector('#next').onclick=()=>jump(META.scenes[Math.min(META.scenes.length-1,sceneAt(time)+1)].start);
-document.querySelector('#reset').onclick=()=>jump(0);
-seek.max=META.duration;seek.oninput=()=>jump(Number(seek.value));
-frame.onload=()=>{try{doc=frame.contentDocument;tl=frame.contentWindow.__timelines?.main;if(!tl)throw Error('缺少動畫時間軸');ready=true;play.disabled=false;draw();if(!media().length)document.querySelector('#hint').textContent='目前為無聲排版預覽，字幕時間依字數估算。題目會自動停下來，想好後按繼續。';}catch(e){status.textContent='動畫暫時無法載入。請重新整理，或返回動畫目錄重開本章。';}resize()};
+function draw(){if(!tl)return;tl.totalTime(time,false);seek.value=time;const i=sceneAt(time);status.textContent=`${i+1} / ${META.scenes.length}　${META.scenes[i].title}　${(time-begin).toFixed(1)} / ${(end-begin).toFixed(1)} 秒`;}
+const questions = {2: "25.0 g NaCl 配成 500.0 mL 溶液。已知莫耳質量為 58.44 g/mol，求體積莫耳濃度。先寫出已知量、目標單位與算式。", 5: "1 質量 ppm = 1 mg/kg。換成 mg/L 時還需要知道什麼？請寫出單位如何相消。"};
+const range = new URLSearchParams(location.search).get('clip');
+const bounds = /^(1-2|3-4|5-5|6-7|1-4|5-7)$/.test(range) ? range.split('-').map(n=>Number(n)-1) : [0,6];
+const [first,final] = bounds;
+const begin = META.scenes[first].start, end = META.scenes[final].end - 0.37;
+const think=document.getElementById('think'), problem=document.getElementById('problem');
+if(range && window.parent!==window) document.body.classList.add('clip');
+function updateTask(){
+  const i=sceneAt(time);
+  const q=questions[i];
+  problem.hidden=!q || !think.hidden;
+  problem.textContent=q || '';
+  document.getElementById('prev').disabled=i<=first;
+  document.getElementById('next').disabled=i>=final;
+}
+function ask(i){
+  stop(); time=META.scenes[i].start; draw();
+  think.querySelector('b').textContent='先獨立作答，再看板書';think.querySelector('p').textContent=questions[i];
+  think.hidden=false;play.textContent='看板書';updateTask();
+}
+function jump(t){
+  stop();think.hidden=true;
+  time=Math.max(begin,Math.min(t,end));
+  answered=new Set(META.scenes.filter(s=>s.end<=time).map(s=>s.index));
+  const i=sceneAt(time);
+  if(questions[i] && time===META.scenes[i].start){ask(i);return;}
+  draw();updateTask();syncAudio(true);
+  if(time===begin){
+    think.querySelector('b').textContent='播放前，先想一想';
+    think.querySelector('p').textContent=first===4?'一瓶 0.9% w/v 的食鹽水，每公升含幾公克 NaCl？':'配成 500 mL 溶液，和把溶質加進 500 mL 水裡，有什麼差別？';
+    think.hidden=false;play.textContent='開始播放';
+  }
+}
+function tick(now){
+  if(!playing)return;
+  if(last!==null){
+    const next=Math.min(end,time+(now-last)/1000*speed());
+    const pre=META.scenes.find(s=>s.pause && time<s.start && next>=s.start);
+    if(pre){ask(pre.index);return;}
+    const gate=META.scenes.find(s=>s.pause&&!answered.has(s.index)&&next>=s.end-0.36&&time<s.end);
+    if(gate){
+      time=gate.end-0.36;answered.add(gate.index);stop();draw();updateTask();
+      play.textContent='核對答案';status.textContent+='　先算完，再核對';return;
+    }
+    const changed=sceneAt(time)!==sceneAt(next);
+    time=next;if(changed)updateTask();
+  }
+  last=now;draw();syncAudio();
+  if(time>=end){stop();play.textContent='重播';return;}
+  raf=requestAnimationFrame(tick);
+}
+play.onclick=()=>{
+  if(!ready)return;
+  if(playing){stop();return;}
+  if(time>=end){jump(begin);if(questions[first])return;}
+  think.hidden=true;updateTask();playing=true;play.textContent='暫停';last=null;
+  syncAudio(true);raf=requestAnimationFrame(tick);
+};
+document.querySelector('#prev').onclick=()=>jump(META.scenes[Math.max(first,sceneAt(time)-1)].start);
+document.querySelector('#next').onclick=()=>jump(META.scenes[Math.min(final,sceneAt(time)+1)].start);
+document.querySelector('#reset').onclick=()=>jump(begin);
+seek.min=begin;seek.max=end;seek.oninput=()=>jump(Number(seek.value));
+addEventListener('keydown',e=>{if(e.key==='Escape' && parent!==window)parent.postMessage('close-w04-clip','*');});
+frame.onload=()=>{try{doc=frame.contentDocument;tl=frame.contentWindow.__timelines?.main;if(!tl)throw Error('缺少動畫時間軸');ready=true;play.disabled=false;jump(begin);if(!media().length)document.querySelector('#hint').textContent='目前為無聲排版預覽，字幕時間依字數估算。題目會自動停下來，想好後按繼續。';}catch(e){status.textContent='動畫暫時無法載入。請重新整理，或返回動畫目錄重開本章。';}resize()};
 addEventListener('resize',resize);resize();
 // Preview controls own wall-clock playback here; index.html stays deterministic for rendering.
 window.lessonPlayer={jump,get time(){return time},get playing(){return playing},get ready(){return ready},meta:META};

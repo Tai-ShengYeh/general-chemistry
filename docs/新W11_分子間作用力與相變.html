@@ -231,7 +231,73 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 @media (max-width:600px){body.scroll #deck{zoom:.8;padding:6px}body.scroll .slide{padding:18px 16px 44px}}
 @media print{#mtb{display:none!important}body{padding-top:0!important}}
 </style>
-</head>
+<style id="w11-learning">
+.learn-tools{display:flex;gap:9px;flex-wrap:wrap;position:absolute;top:13px;left:72px}
+.learn-tools button,#study button{line-height:1.35;font-family:inherit;font-size:17px;font-weight:600;cursor:pointer;border-radius:7px;padding:6px 13px;border:1px solid #286684;background:#edf6fb;color:#164866}
+.learn-tools .watch,#study .primary{background:#105a50;color:white;border-color:#105a50}
+.learn-tools button:hover,#study button:hover{box-shadow:0 0 0 2px #dc942c}
+body.scroll .learn-tools{position:static;margin:0 0 12px}
+body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
+.vote{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:18px;color:#164866}
+.vote .lbtn{margin:2px 0}.vote b{font-weight:400}
+#study{margin:auto;width:min(770px,96vw);max-width:98vw;max-height:96dvh;border:0;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 18px 70px #0c2b4355}
+#study::backdrop{background:#071d33c9}
+#study.movie{width:min(1240px,98vw);background:#f0eee8}
+#study header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--primary-dark);color:white}
+#study h2{font-size:clamp(17px,2vw,23px)}#study header button{flex:none;font-size:15px;padding:6px 11px}
+#study iframe{display:block;width:100%;height:min(calc(96dvh - 60px),calc(55vw + 225px));border:none}
+#study form{padding:clamp(16px,3vw,30px);line-height:1.6;font-size:clamp(18px,2vw,23px)}
+#study label{display:block;margin:14px 0 6px;color:#165846;font-size:17px;font-weight:bold}
+#study textarea{padding:10px;font:inherit;font-size:18px;width:100%;border:1px solid #7693a3;border-radius:6px}
+#study aside{background:#e8f8f5;border-left:5px solid #0e6655;margin-top:14px;padding:12px;font-size:19px}
+#study .actions{margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}
+
+@media screen{
+ #w10lab1[data-pending="yes"] :is(.t2,#w10lab1-l2){visibility:hidden}
+ .lab[data-pending="yes"] .bulb{fill:white;stroke:#5a6a6b}
+ .lab .vote{margin:6px 0;font-size:17px}.vote .lbtn{padding:5px 10px}.lab .vote b{font-size:17px}.vote button:focus-visible{outline:3px solid #b35410}.slide .qbar{line-height:1.32}
+ .vote b.miss{color:#944011}
+ .vote b.hit{color:#075c48}
+}
+@media print{#study{display:none!important}}
+</style>
+<style>
+#response{font-size:20px;line-height:1.4;margin:8px 0;color:#20506d}
+.animation-notes p{line-height:1.5}
+.animation-notes .vote{margin:6px 0}
+.labfig{position:relative}
+@media screen{
+
+
+.lab .labread{line-height:1.35;font-size:19px;padding:7px 12px;margin:6px 0}
+.lab .vote b{font-size:16px}
+.lab .labrow{margin:6px 0}
+.lab .sol{font-size:18px!important;margin-top:6px;line-height:1.34!important}
+#decision button{font-size:19px}
+body.scroll .lab .labread{font-size:16px}
+}
+</style><style>
+.paper-exit{display:none}
+.reason-row{display:flex;gap:12px;align-items:center;margin-top:9px;font-size:18px;color:#105a50}
+.reason-row label{flex-shrink:0;font-weight:bold}
+.reason-row input{font:inherit;flex:1;min-width:0;padding:8px 12px;border:1px solid #5d8698;border-radius:6px}
+#why-back{font-size:19px;line-height:1.38;overflow-wrap:anywhere;margin:4px 0;color:#165846}
+#study .checkwork{font-size:19px;line-height:1.48}
+#study .checkwork label{margin:7px 0 4px}
+#study .checkwork textarea{display:block;padding:8px 10px;min-height:43px;resize:vertical}
+#study .checkwork textarea:read-only{background:#f2f6f8;color:#223b50}
+#study .checkwork [hidden]{display:none!important}
+#study .checkwork .tip,#study .checkwork output{display:block;color:#8a400e;font-size:17px;margin:10px 0}
+#study .checkwork .criteria>div{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid #d1e1e4}
+#study .checkwork select{font:inherit;font-size:17px;background:white;color:#174567;padding:6px;border:1px solid #7898a6;border-radius:5px}
+#study .checkwork small{font-size:15px;display:block;margin-top:12px;color:#476179}
+#study .review aside{margin:6px 0 16px}
+#study .checkwork .review{margin-bottom:10px}
+#study .checkwork .actions button{min-height:40px}
+body.scroll .reason-row{flex-flow:column;align-items:stretch}
+@media(max-width:560px){#study .checkwork{font-size:17px}#study .checkwork label{font-size:16px}#study .checkwork textarea{font-size:16px}#study .checkwork select{max-width:43%}#study .checkwork .actions{gap:5px}}
+@media print{.paper-exit{display:block;font-size:17px;line-height:1.35;margin-top:13px;border-top:2px solid #157368;padding-top:8px}}
+</style></head>
 <body>
 <div id="bar"></div>
 <div id="stage"><div id="deck">
@@ -241,36 +307,21 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <h1>普通化學</h1>
   <div class="en-title">General Chemistry</div>
   <div class="rule"></div>
-  <div class="sub">第 11 週:液體與固體</div>
-  <div class="sub">分子間作用力、相變化與晶體結構</div>
+  <div class="sub">第 11 週　分子間作用力與相變</div>
+  <div class="sub">沸點、加熱曲線、相圖與巧克力起霜</div>
   <div class="en-title" style="margin-top:8px">Liquids and Solids: Intermolecular Forces, Phase Changes &amp; Crystals</div>
   <div class="meta">對應教材:OpenStax Chemistry 2e — Chapter 10</div>
 <!-- HANDWRITE:BEGIN --><p class="handwrite-shortcut"><a href="handwrite/w11.html">✍ 手寫動畫 · 2章</a></p><!-- HANDWRITE:END --></section>
 
 <!-- 2 -->
 <section class="slide">
-  <h2>本週學習目標 <span class="en">Learning Objectives</span></h2>
-  <ul>
-    <li>辨識三種主要分子間作用力:分散力、偶極-偶極力、氫鍵,並比較強弱</li>
-    <li>能由分子結構預測主要分子間作用力 IMF(intermolecular forces),並比較沸點高低</li>
-    <li>了解黏度、表面張力、毛細作用等液體性質與 IMF 的關係</li>
-    <li>掌握六種相變化與加熱曲線 (heating curve) 的分段熱量計算</li>
-    <li>理解蒸氣壓、沸點與 Clausius-Clapeyron 方程式;會判讀相圖</li>
-    <li>區分四大類晶體;能計算單位晶胞 (unit cell) 中的原子數</li>
-  </ul>
-  <div class="box key"><span class="tag">本週重點</span>「分子間作用力」是貫穿本章的主軸:IMF 越強 → 沸點、黏度、表面張力越高,蒸氣壓越低。</div>
+<h2>本週要能解釋的三個問題 <span class="en">Learning objectives</span></h2><div class="box def"><b>分子間作用力</b>　用結構解釋乙醇和二甲醚的沸點差別，指出比較的條件。</div><div class="box exbox"><b>熱量與相態</b>　在加熱曲線上選對熱量公式，在相圖上沿路徑找出相變。</div><div class="box key"><b>食品判讀</b>　比較蛋白凝固與巧克力起霜，分清楚觀察、推論與還需要的證據。</div>
 </section>
 
 <!-- 3 -->
 <section class="slide hook">
-  <h2>第 11 週·食品營養錨點：蛋白為什麼一加熱就凝固，而且冷掉回不去？ <span class="en">Anchor Question</span></h2>
-  <div class="bigq"><span class="qmark">?</span>再想一個：巧克力放久了表面為什麼會出現白霜？<b>兩件事都沒有發生化學反應</b>，卻都回不去了。</div>
-  <div class="hookcols">
-    <div class="hk-now"><h3>這一週要用到的化學</h3><ul><li>分子間作用力（分散力、偶極、氫鍵）</li><li>相變與相圖</li><li>蒸氣壓與沸點</li><li>固體的類型與結晶</li></ul></div>
-    <div class="hk-next"><h3>之後在哪裡會再遇到</h3><ul><li><span class="course">食品化學</span>蛋白質變性、油脂結晶與多晶型</li><li><span class="course">食品加工</span>冷凍乾燥、熱處理、回火</li><li><span class="course">生物化學</span>蛋白質的二/三級結構</li></ul></div>
-  </div>
-  <div class="canyou"><b>本週結束時，你應該能回答：</b>加熱破壞的是哪些作用力？為什麼共價鍵大多沒斷，結構卻回不來？</div><div class="canyou" style="background:#f4f6f7;border-left-color:#95a5a6"><b>先猜猜看：</b>蛋白質變性時，哪一種鍵最不容易被熱破壞？</div>
-</section>
+<h2>兩種白，背後是同一件事嗎？ <span class="en">觀察與推論</span></h2><div class="box def">把兩份食品實驗的觀察紀錄放在一起。請先判斷，這些線索能支持哪個說法？</div><div class="two-col"><div class="box def"><b>蛋白</b>　原本透明，加熱後變白、凝成一塊。冷卻後仍不透明。</div><div class="box exbox"><b>巧克力</b>　原本有光澤。經過冷藏、回溫，表面出現一層白霧。</div></div><p>你會怎麼解釋這兩個現象？</p><div class="vote noprint" id="opening"><button class="lbtn">都因蛋白質聚集</button><button class="lbtn">都因脂肪結晶</button><button class="lbtn">可能有不同機制</button><b role="status">請選一項，保留理由。</b></div>
+<div class="reason-row noprint"><label for="reason">我的理由</label><input id="reason" type="text" maxlength="48" autocomplete="off" placeholder="請各指出一種可能改變的結構。"></div></section>
 
 <!-- 錨點後的教學動畫；完整逐句旁白字幕 -->
 <section class="slide animation-slide">
@@ -278,11 +329,12 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <div class="animation-layout">
     <video controls preload="metadata" playsinline poster="animations/w11_imf_phase/poster.jpg" aria-label="蛋白加熱凝固，巧克力起霜，為什麼冷卻回不去？">
       <source src="animations/w11_imf_phase/w11_imf_phase_animation.mp4" type="video/mp4">
-      <track kind="subtitles" src="animations/w11_imf_phase/w11_imf_phase_animation.vtt" srclang="zh-Hant" label="繁體中文完整旁白">
+      <track kind="subtitles" data-caption="animations/w11_imf_phase/w11_imf_phase_animation.vtt" srclang="zh-Hant" label="繁體中文完整旁白">
       您的瀏覽器無法播放此影片，請下載 MP4。
     </video>
-    <div class="animation-notes"><h3>觀看時留意</h3><ul><li>辨認分子間作用力</li><li>看加熱與排列改變</li><li>區分蛋白聚集與晶型</li></ul>
-      <p class="small">概念短片搭配本週例題；畫面與字幕包含完整旁白。</p>
+    <div class="animation-notes"><h3>播放前先想</h3><p style="font-size:21px">畫出兩個水分子，把分子內和分子間的連結分別標出來。</p><div class="box exbox" style="font-size:19px;padding:12px;margin:12px 0">加熱後的蛋白冷卻了，為何仍不透明？巧克力表面發白也能用同一原因解釋嗎？</div>
+<div class="vote noprint"><button class="lbtn" id="review">重看氫鍵</button><button class="lbtn" id="hold">跳到思考題</button></div>
+<p id="cue" class="small" role="status">影片會自動暫停一次，按播放鍵繼續。</p>
       <p class="small"><a href="animations/w11_imf_phase/w11_imf_phase_animation.mp4" download>下載 MP4</a> · <a href="animations/w11_imf_phase/w11_imf_phase_animation.srt" download>下載 SRT 字幕</a></p>
     </div>
   </div>
@@ -298,49 +350,41 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 5 -->
 <section class="slide">
-  <h2>三態與分子間作用力總覽 <span class="en">States of Matter &amp; IMF</span></h2>
-  <ul>
-    <li>物質的狀態由兩股力量的競爭決定:</li>
-  </ul>
-  <div class="flow">
-    <div class="frow">
-      <div class="fbox"><b>分子動能</b><br><span class="small">使分子分散(∝ 溫度)</span></div>
-      <div class="fbox"><b>分子間吸引力 IMF</b><br><span class="small">使分子聚集</span></div>
-    </div>
-    <div class="arrow">↓ 競爭結果</div>
-    <div class="fbox">動能 ≫ IMF:<b>氣體</b>|動能 ≈ IMF:<b>液體</b>|動能 ≪ IMF:<b>固體</b></div>
-  </div>
-  <div class="box key" style="margin-top:16px"><span class="tag">重點</span>降溫或加壓 → IMF 佔上風 → 凝結、凝固;升溫 → 動能佔上風 → 熔化、汽化。</div>
+<h2>同一種水，為什麼有三種相態？ <span class="en">溫度與壓力</span></h2>
+
+<div class="box def">水蒸氣、液態水與冰的粒子都是 H₂O。請各畫六個分子，標出彼此距離、排列和可移動的程度。</div>
+<div class="box exbox">溫度相同也可能有不同相態嗎？先舉一個在廚房見過的例子。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">冰的分子在有序位置附近振動，液態水的分子可互換鄰居，水蒸氣的分子相距較遠。<br>在 1 atm、約 0 °C，冰和水可以共存。判斷相態要同時看物質、溫度和壓力。</div>
 </section>
 
 <!-- 6 -->
 <section class="slide">
-  <h2>分子間力 vs 分子內鍵結 <span class="en">Intermolecular vs. Intramolecular</span></h2>
-  <table>
-    <tr><th></th><th>分子內 intramolecular</th><th>分子間 intermolecular</th></tr>
-    <tr><td>本質</td><td>化學鍵(共價、離子、金屬鍵)</td><td>分子與分子之間的吸引力</td></tr>
-    <tr><td>典型強度</td><td>約 150–1000 kJ/mol</td><td>約 0.1–40 kJ/mol(弱 10–100 倍)</td></tr>
-    <tr><td>決定的性質</td><td>化學性質(反應性)</td><td>物理性質(沸點、熔點、溶解度)</td></tr>
-  </table>
-  <div class="box warn"><span class="tag">常見誤區</span>水沸騰時斷裂的是<b>分子間的氫鍵</b>,不是 O–H 共價鍵!沸騰後仍是 H<sub>2</sub>O 分子,並沒有分解成 H<sub>2</sub> 和 O<sub>2</sub>。</div>
+<h2>水沸騰時，哪一條線改變？ <span class="en">分子內與分子間</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w11-01-imf/player.html?clip=6-7">✎ 手寫動畫 · 水沸騰</button><button type="button" class="try" data-task="7">獨立練習 · 看懂氣泡</button></div>
+
+<div class="box def">先在紙上畫 <b>O–H ⋯ O–H</b>，把兩個 O 各缺的一個 H 補上。用實線表示共價鍵，點線表示氫鍵。</div>
+<div class="box exbox">氣泡中主要是什麼分子？請在圖上圈出仍然連在一起的三個原子。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">沸騰時水分子脫離液體，需要克服分子間吸引。每個水分子內部的兩條 O–H 共價鍵仍在。<br>若把實線也拆掉，畫出的就不再是水蒸氣中的 H₂O。</div>
 </section>
 
 <!-- 7 -->
 <section class="slide">
   <h2>倫敦分散力 <span class="en">London Dispersion Forces</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w11-01-imf/player.html?clip=1-1">✎ 手寫動畫 · 分散力</button><button type="button" class="try" data-task="8">獨立練習 · 瞬時偶極</button></div>
   <div class="box def"><span class="tag">定義</span><b>分散力 (dispersion force)</b>:① 電子一直在動,某一瞬間可能偏到分子一邊,讓分子短暫有正、負兩端(<b>瞬時偶極 instantaneous dipole</b>);② 這個短暫的正負端會把鄰居的電子也推偏(誘導偶極),兩個分子就在那一瞬間互相吸住。</div>
   <ul>
     <li><span class="hlb">所有原子與分子都有分散力</span>(包括非極性分子與鈍氣)</li>
     <li>電子雲越大、越鬆散,越容易被推偏(<b>極化率 polarizability</b> 越大),所以大分子的分散力比較強</li>
-    <li>莫耳質量越大 → 電子越多 → 分散力越強:F<sub>2</sub> &lt; Cl<sub>2</sub> &lt; Br<sub>2</sub> &lt; I<sub>2</sub>(常溫下依序為氣、氣、液、固)</li>
+    <li>比較同族鹵素分子時，電子雲越大，通常越容易極化:F<sub>2</sub> &lt; Cl<sub>2</sub> &lt; Br<sub>2</sub> &lt; I<sub>2</sub>(常溫下依序為氣、氣、液、固)</li>
   </ul>
 </section>
 
 <!-- 8 -->
 <section class="slide">
   <h2>分散力與分子形狀 <span class="en">Shape Effect on Dispersion</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="9">獨立練習 · 換個形狀</button></div>
   <ul>
-    <li>同分子式(同莫耳質量)時,<b>形狀</b>決定分散力大小</li>
+    <li>同分子式(同莫耳質量)時,分子的形狀也會影響分散力</li>
     <li><b>直鏈分子</b>:接觸面積大 → 分散力強 → 沸點高</li>
     <li><b>球狀(多分支)分子</b>:接觸面積小 → 分散力弱 → 沸點低</li>
   </ul>
@@ -365,76 +409,62 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 10 -->
 <section class="slide">
-  <h2>氫鍵 <span class="en">Hydrogen Bonding</span></h2>
-  <div class="box def"><span class="tag">定義</span><b>氫鍵 (hydrogen bond)</b>:H 直接鍵結在 <span class="hl">N、O、F</span> 上時,此 H 與另一分子上 N、O、F 的孤對電子之間特別強的吸引力(偶極-偶極力的極端型)。</div>
-  <ul>
-    <li>成立條件:分子中要有 <b>N–H、O–H 或 F–H 鍵</b></li>
-    <li>強度約 15–40 kJ/mol:遠強於一般偶極-偶極力,但仍遠弱於共價鍵</li>
-    <li>有氫鍵:H<sub>2</sub>O、NH<sub>3</sub>、HF、CH<sub>3</sub>OH、CH<sub>3</sub>COOH、DNA 鹼基對</li>
-    <li>沒有氫鍵:CH<sub>4</sub>、H<sub>2</sub>S、HCl、CH<sub>3</sub>OCH<sub>3</sub>(H 不在 O 上)</li>
-  </ul>
+<h2>有氧原子，就能彼此形成氫鍵嗎？ <span class="en">供氫與受氫</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w11-01-imf/player.html?clip=2-2">✎ 手寫動畫 · 供氫與受氫</button><button type="button" class="try" data-task="11">獨立練習 · 辨認受氫端</button></div>
+
+<div class="box def">把 CH₃CH₂OH 和 CH₃OCH₃ 各畫兩次。這裡先看常見的 O–H、N–H、F–H 供氫基團，以及具有可用孤對的受氫部位。</div>
+<div class="box exbox">先判斷兩種純物質，再加入水。哪一種分子自己缺少供氫端，卻能接受水提供的氫鍵？</div>
+<div class="sol" style="font-size:21px;line-height:1.48"><b>乙醇</b>　O–H 可供氫，氧的孤對可受氫，乙醇分子間能形成氫鍵。<br><b>二甲醚</b>　氧兩邊都接碳，缺少 O–H。純二甲醚分子間沒有這類氫鍵，但能接受水的 O–H 所提供的氫鍵。</div>
 </section>
 
 <!-- 11 -->
 <section class="slide">
   <h2>水的特殊性質 <span class="en">Unusual Properties of Water</span></h2>
   <ul>
-    <li><b>沸點異常高</b>:同族氫化物中,H<sub>2</sub>O (100 °C) ≫ H<sub>2</sub>S (−60 °C) — 若無氫鍵,外推沸點約 −80 °C</li>
+    <li><b>沸點異常高</b>:同族氫化物中,H<sub>2</sub>O (100 °C) ≫ H<sub>2</sub>S (−60 °C)</li>
     <li><b>冰的密度小於水</b>:氫鍵使冰形成空隙大的六方晶格 → 冰浮於水面,湖泊由上而下結冰,水中生物得以過冬</li>
     <li><b>比熱與汽化熱特別大</b>:調節氣候、人體排汗散熱</li>
     <li><b>表面張力大</b>:水黽可在水面行走</li>
   </ul>
-  <div class="box key"><span class="tag">重點</span>這些異常全部源自<span class="hl">每個 H<sub>2</sub>O 分子最多可形成 4 個氫鍵</span>(2 個 O–H 供體 + 2 對孤對電子受體)。</div>
-</section>
+  <div class="box key">畫一個水分子，標示兩個供氫位置與兩對可受氫的孤對。比較冰的開放晶格與液態水的動態氫鍵網絡。</div></section>
 
 <!-- 12 -->
 <section class="slide">
-  <h2>離子-偶極力 <span class="en">Ion-Dipole Forces</span></h2>
-  <div class="box def"><span class="tag">定義</span><b>離子-偶極力 (ion-dipole force)</b>:離子與極性分子之間的吸引力。發生於<b>離子化合物溶於極性溶劑</b>時。</div>
-  <ul>
-    <li>NaCl 溶於水:Na<sup>+</sup> 被水分子的 O(δ−)端包圍;Cl<sup>−</sup> 被 H(δ+)端包圍</li>
-    <li>此即<b>水合 (hydration)</b> 的作用力來源</li>
-    <li>強度通常大於氫鍵(離子電荷完整,偶極只有部分電荷)</li>
-  </ul>
-  <p class="small">下週「溶液」章節將以離子-偶極力解釋溶解過程,先在此打好基礎。</p>
+<h2>水分子哪一端朝向離子？ <span class="en">離子與偶極</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="13">獨立練習 · 畫水合圖</button></div>
+
+<div class="box def">畫出 Na⁺ 和 Cl⁻，在兩者周圍各放三個水分子，標示水中氧和氫的部分電荷。</div>
+<div class="box exbox">如果圖上每一個氧都朝向最近的離子，哪一邊需要修改？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">氧帶部分負電，朝向 Na⁺。氫帶部分正電，朝向 Cl⁻。這是離子與水分子永久偶極的吸引，稱為<b>離子－偶極力</b>。<br>水合有利於離子分散，溶解度還牽涉晶格等因素。</div>
 </section>
 
 <!-- 13 -->
 <section class="slide">
-  <h2>IMF 判斷流程與強度順序 <span class="en">Identifying IMF</span></h2>
-  <div class="flow">
-    <div class="fbox">分子中有 N–H / O–H / F–H?</div>
-    <div class="arrow">是 → <b>氫鍵</b>(+分散力)|否 ↓</div>
-    <div class="fbox">分子是極性分子?(VSEPR 判斷)</div>
-    <div class="arrow">是 → <b>偶極-偶極力</b>(+分散力)|否 ↓</div>
-    <div class="fbox"><b>只有分散力</b></div>
-  </div>
-  <div class="box key" style="margin-top:14px"><span class="tag">強度通則</span>離子-偶極 &gt; 氫鍵 &gt; 偶極-偶極 &gt; 分散力(分子大小相近時;<b>大分子的分散力可勝過小分子的氫鍵</b>,如 I<sub>2</sub> 為固體)。</div>
+<h2>比較沸點前，先挑一組公平的對照 <span class="en">比較條件</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w11-01-imf/player.html?clip=5-5">✎ 手寫動畫 · 電子雲大小</button><button type="button" class="try" data-task="14">獨立練習 · 反例</button></div>
+
+<div class="box def">一位同學說「只要有氫鍵，沸點就比沒有氫鍵的物質高」。常壓下乙醇約 78 °C，正辛烷約 126 °C。</div>
+<div class="box exbox">這個例子漏看了哪個因素？如果想單獨看氫鍵的影響，你會換成哪兩個分子？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">正辛烷分子較大，電子雲容易極化，分散力的總效果可觀。不同分子之間沒有只靠作用力名稱就能通用的沸點排名。<br>固定外壓，優先找分子大小、形狀相近的對照，再比較永久偶極與氫鍵。</div>
 </section>
 
 <!-- 14 -->
 <section class="slide">
-  <h2>例題 1:判斷主要 IMF <span class="en">Example 1</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>指出下列各物質分子間存在哪些作用力,並標出最主要者:<br>
-  (a) CO<sub>2</sub>&nbsp;&nbsp;(b) CH<sub>3</sub>OH&nbsp;&nbsp;(c) HCl&nbsp;&nbsp;(d) CH<sub>3</sub>OCH<sub>3</sub>(二甲醚)
-  <div class="sol"><b>解:</b><br>
-  (a) CO<sub>2</sub> 直線形、對稱,鍵偶極相消 → 非極性 → 只有<span class="hl">分散力</span><br>
-  (b) CH<sub>3</sub>OH 有 O–H 鍵 → <span class="hl">氫鍵</span>(主)+偶極-偶極+分散力<br>
-  (c) HCl 極性分子但 H 接在 Cl 上(非 N、O、F)→ <span class="hl">偶極-偶極力</span>(主)+分散力<br>
-  (d) 二甲醚有 O 但無 O–H(兩個 H 都接在 C 上)→ 極性分子 → <span class="hl">偶極-偶極力</span>(主)+分散力,<b>不能形成氫鍵</b>(分子間)</div></div>
+<h2>一種分子可以有幾種吸引力？ <span class="en">純物質中的分子</span></h2>
+
+<div class="box def">把 CO₂、CH₃OH、HCl、CH₃OCH₃ 排成四列，畫出結構。每列依序檢查分散力、永久偶極間吸引和常見氫鍵。</div>
+<div class="box exbox">如果每一列只能勾一格，你會漏掉哪些作用力？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">四者都有<b>分散力</b>。直線形 CO₂ 沒有永久偶極，其餘三者都有永久偶極。<br>只有 CH₃OH 具備這裡討論的分子間氫鍵所需的供氫、受氫部位。氫鍵是一類有方向性的特殊相互作用。</div>
 </section>
 
 <!-- 15 -->
 <section class="slide">
-  <h2>例題 2:比較沸點 <span class="en">Example 2</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>將下列各組物質依沸點由低到高排列並說明理由:<br>
-  (a) CH<sub>4</sub>、C<sub>3</sub>H<sub>8</sub>、C<sub>8</sub>H<sub>18</sub>&nbsp;&nbsp;&nbsp;(b) CH<sub>3</sub>CH<sub>2</sub>OH(乙醇)、CH<sub>3</sub>OCH<sub>3</sub>(二甲醚)、C<sub>2</sub>H<sub>6</sub>
-  <div class="sol"><b>解:</b><br>
-  (a) 皆為非極性烷類,只比分散力(隨莫耳質量增大):<br>
-  &nbsp;&nbsp;&nbsp;<span class="hl">CH<sub>4</sub> &lt; C<sub>3</sub>H<sub>8</sub> &lt; C<sub>8</sub>H<sub>18</sub></span>(−162 °C、−42 °C、126 °C)<br>
-  (b) 三者莫耳質量相近(30、46、46 g/mol),比 IMF 種類:<br>
-  &nbsp;&nbsp;&nbsp;C<sub>2</sub>H<sub>6</sub> 僅分散力 &lt; 二甲醚偶極-偶極 &lt; 乙醇有氫鍵<br>
-  &nbsp;&nbsp;&nbsp;<span class="hl">C<sub>2</sub>H<sub>6</sub>(−89 °C)&lt; CH<sub>3</sub>OCH<sub>3</sub>(−25 °C)&lt; CH<sub>3</sub>CH<sub>2</sub>OH(78 °C)</span></div></div>
+<h2>分子式相同，沸點差一百多度 <span class="en">同分異構物</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w11-01-imf/player.html?clip=3-4">✎ 手寫動畫 · 誰的沸點高</button><button type="button" class="try" data-task="16">獨立練習 · 圈出差異</button></div>
+
+<div class="box def">乙醇 CH₃CH₂OH 和二甲醚 CH₃OCH₃ 的分子式都是 C₂H₆O。常壓沸點分別約為 78 °C 與 −25 °C。</div>
+<div class="box exbox">用兩個結構解釋差距。接著比較甲烷、丙烷和正辛烷，原本的解釋還適用嗎？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">乙醇分子間可形成 O–H ⋯ O 氫鍵，二甲醚分子間缺少供氫端。<br>三種烷類都缺少上述供氫端。沿著甲烷、丙烷、正辛烷，電子雲增大，分散力增強，常壓沸點依序上升。</div>
 </section>
 
 <!-- 16 -->
@@ -442,10 +472,9 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <h2>隨堂快問 ①:分子間作用力 <span class="en">Quick Check 1</span></h2>
   <div class="qbar"><b>個人作答 2 分鐘</b> → 與鄰座說明你的理由 → 全班表決 → 看解答</div>
   <div class="q"><span class="qn">1</span>水加熱到沸騰時,<b>被破壞的是</b>?<br><span class="opt">A O–H 共價鍵</span><span class="opt">B 分子間的氫鍵</span><span class="opt">C 氧原子的核</span><span class="opt">D 兩者都斷</span></div>
-  <div class="q"><span class="qn">2</span>下列何者<b>不能</b>形成氫鍵?<br><span class="opt">A H<sub>2</sub>O</span><span class="opt">B NH<sub>3</sub></span><span class="opt">C HF</span><span class="opt">D CH<sub>4</sub></span></div>
+  <div class="q"><span class="qn">2</span>哪一種純物質的分子間無法形成本課討論的氫鍵？<br><span class="opt">A H<sub>2</sub>O</span><span class="opt">B NH<sub>3</sub></span><span class="opt">C HF</span><span class="opt">D CH<sub>4</sub></span></div>
   <div class="q"><span class="qn">3</span>HF 的分子量比 HCl 小,<b>沸點卻高得多</b>。為什麼?</div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B(分子間的氫鍵)</span> — 沸騰是<b>物理變化</b>,分子本身完好,只是分子彼此分開。<span class="myth">選 A/D 就是把物理變化當成化學變化 —— 與 W1 的「沸騰泡泡是氫和氧」是同一個迷思。<b>共價鍵約 460 kJ/mol,氫鍵只有約 20</b>,差一個數量級。<b>[M01][M05]</b></span></div><div class="row"><span class="ans">2. D(CH<sub>4</sub>)</span> — 氫鍵需要 H 直接接在 <b>N、O、F</b> 上。C–H 不符合。<span class="myth">判準是<b>兩個條件同時成立</b>:有 H 接在 N/O/F 上(給體),且有 N/O/F 的孤對(受體)。少看一個就會誤判。</span></div><div class="row"><span class="ans">3. 因為 HF 有氫鍵,HCl 只有偶極–偶極力</span> — 一般而言分子量越大分散力越強、沸點越高,但<b>氫鍵的強度足以逆轉這個趨勢</b>。<span class="myth">這是 IMF 這一節最有力的證據:<b>當某一種作用力特別強時,它會壓過分子量的影響</b>。同樣的邏輯讓 H<sub>2</sub>O 的沸點遠高於 H<sub>2</sub>S。</span></div></div>
-</section>
+  <div class="sol"><div class="row"><span class="ans">1. B</span>　水分子離開液相，主要克服分子間吸引。H₂O 的 O–H 共價鍵仍在。</div><div class="row"><span class="ans">2. D</span>　CH₄ 只有 C–H 鍵，缺少本課討論的供氫與受氫部位。</div><div class="row"><span class="ans">3. HF 分子間有氫鍵</span>　兩者都有分散力和永久偶極。HF 分子還能彼此形成強氫鍵，有助於解釋較高的沸點。</div></div></section>
 
 <!-- 17 -->
 <section class="slide divider">
@@ -457,26 +486,21 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 18 -->
 <section class="slide">
-  <h2>黏度 <span class="en">Viscosity</span></h2>
-  <div class="box def"><span class="tag">定義</span><b>黏度 (viscosity)</b>:液體對流動的阻力。</div>
-  <ul>
-    <li><b>IMF 越強 → 黏度越大</b>:甘油(3 個 O–H,氫鍵多)≫ 水 ≫ 己烷</li>
-    <li><b>分子越長、越易糾纏 → 黏度越大</b>:機油、蜂蜜</li>
-    <li><b>溫度升高 → 黏度下降</b>:動能增加,較易掙脫 IMF(熱蜂蜜較易倒)</li>
-  </ul>
-  <div class="box key"><span class="tag">生活連結</span>機油標號(如 10W-40)描述不同溫度下的黏度等級;引擎需要黏度隨溫度變化小的機油。</div>
+<h2>糖漿流得慢，怎麼找原因？ <span class="en">黏度</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="19">獨立練習 · 控制變因</button></div>
+
+<div class="box def">黏度描述流體抵抗流動的程度。把同一批糖漿分成等量兩份，分別維持在 15 °C 和 35 °C。</div>
+<div class="box exbox">使用相同漏斗，比較流出相同體積的時間。你預期哪份先流完？要控制哪些變因？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">一般糖漿在較高溫時黏度較低，預期 35 °C 那份較快。保持濃度、液面起始高度和出口大小相同。<br>若同時加水又升溫，就無法單獨判斷溫度的影響。</div>
 </section>
 
 <!-- 19 -->
 <section class="slide">
-  <h2>表面張力 <span class="en">Surface Tension</span></h2>
-  <div class="box def"><span class="tag">定義</span><b>表面張力 (surface tension)</b>:使液體表面積縮至最小所需能量的度量;源自表面分子受到的<b>向內淨吸引力</b>。</div>
-  <ul>
-    <li>內部分子:四面八方都被吸引,受力平衡;表面分子:只被側面與下方吸引 → 淨力向內</li>
-    <li>液滴呈<b>球形</b>:同體積下球形表面積最小</li>
-    <li>IMF 越強 → 表面張力越大:水(氫鍵)&gt; 乙醇 &gt; 己烷</li>
-    <li>實例:水黽行走、迴紋針浮在水面、荷葉上的水珠</li>
-  </ul>
+<h2>小水滴為什麼接近球形？ <span class="en">表面張力</span></h2>
+
+<div class="box def">在固定溫度下，可用增加單位表面積所需的可逆功描述液體的表面張力，常用單位為 N/m 或 J/m²。</div>
+<div class="box exbox">同樣體積的水若分成很多小滴，總表面積會增加還是減少？需要做功嗎？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">分成小滴會增加總表面積，因此需要做功。在重力與接觸面影響很小的情形下，球形使固定體積的表面積最小。<br>在玻璃上還要考慮水與玻璃之間的作用，水滴可能攤開。</div>
 </section>
 
 <!-- 20 -->
@@ -534,19 +558,18 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 24 -->
 <section class="slide">
-  <h2>熔化熱與汽化熱 <span class="en">ΔH<sub>fus</sub> &amp; ΔH<sub>vap</sub></span></h2>
-  <div class="box def"><span class="tag">定義</span><b>莫耳熔化熱 ΔH<sub>fus</sub></b>:1 mol 固體熔化所需的熱;<b>莫耳汽化熱 ΔH<sub>vap</sub></b>:1 mol 液體汽化所需的熱。</div>
-  <ul>
-    <li>水:ΔH<sub>fus</sub> = 6.01 kJ/mol;ΔH<sub>vap</sub> = 40.7 kJ/mol(100 °C)</li>
-    <li><span class="hlb">ΔH<sub>vap</sub> ≫ ΔH<sub>fus</sub></span>:汽化需完全掙脫 IMF,熔化只需鬆動排列</li>
-    <li>IMF 越強 → 兩者越大;汗水蒸發帶走大量熱 → 有效散熱</li>
-  </ul>
-  <div class="box warn"><span class="tag">注意</span>相變期間<b>溫度不變</b>:吸收的熱全部用於克服 IMF(位能),不增加動能。</div>
+<h2>加熱時溫度不變，熱到哪裡去？ <span class="en">純物質的相變</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w11-02-phase/player.html?clip=3-4">✎ 手寫動畫 · 熔化焓</button><button type="button" class="try" data-task="25">獨立練習 · 相變的符號</button></div>
+
+<div class="box def">1 atm 下，杯中是 0 °C 的冰水混合物。持續供熱並充分混合，仍有冰存在。</div>
+<div class="box exbox">同一支溫度計連續兩次都讀到 0 °C。請提出能顯示系統吸熱的另一項觀察。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">冰的質量減少，液態水增加。相變時吸收的熱改變分子排列與相的比例。<br>固定壓力的平衡相變用 <b>q ＝ nΔH</b>，n 是實際轉變的莫耳數。單一相升溫時用 <b>q ≈ mcΔT</b>。混合食品可能在一段溫度範圍內熔化。</div>
 </section>
 
 <!-- 25 -->
 <section class="slide">
   <h2>加熱曲線 <span class="en">Heating Curve</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w11-02-phase/player.html?clip=1-1">✎ 手寫動畫 · 平台</button><button type="button" class="try" data-task="26">獨立練習 · 選公式</button></div>
   <div class="flow">
     <div class="frow">
       <div class="fbox">① 固體升溫<br><span class="small">q = m·c<sub>s</sub>·ΔT(斜線)</span></div>
@@ -567,8 +590,8 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- LAB w11lab1 -->
 <section class="slide">
-  <h2>動手試:熱一直給,溫度為什麼不動? <span class="en">Heating Curve Lab — where does the heat go?</span></h2>
-  <div class="lab" id="w11lab1">
+  <h2>熱加到一半，水在哪一段？ <span class="en">加熱曲線</span></h2>
+  <div class="lab" id="w11lab1" data-pending="yes">
     <div class="labfig">
       <svg class="fig" viewBox="0 0 480 392" width="480" height="392" role="img" aria-labelledby="w11lab1-t w11lab1-d">
         <title id="w11lab1-t">30.0 g 冰加熱成水蒸氣的加熱曲線</title>
@@ -588,36 +611,33 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
       </svg>
     </div>
     <div class="labside">
-      <div class="box exbox"><span class="tag">先預測,再動手</span>① 30.0 g 水:0 → 100 °C 升溫,和在 100 °C 全部汽化(溫度不動),哪一段要的熱多?<br>② 從 −40.0 °C 的冰開始,熱加到總量的<b>一半</b>時,溫度大約幾度?</div>
+      <div class="box exbox" style="font-size:20px;line-height:1.4;padding:9px 15px"><b>先預測　</b>1 atm 下，30.0 g 冰從 −40 °C 加熱至 140 °C 水蒸氣。加入總熱量一半時，處在哪一段？</div>
       <div class="labrow noprint"><label for="w11lab1-q" style="min-width:84px">加入熱量</label><input type="range" id="w11lab1-q" min="0" max="95.2" step="0.1" value="0"><b id="w11lab1-qv" style="min-width:92px;text-align:right;color:var(--primary)">0.0 kJ</b></div>
-      <div class="labrow noprint"><button type="button" class="lbtn" data-j="n">下一個轉折點 ▶</button><button type="button" class="lbtn" data-j="0">回到起點</button></div>
-      <div class="labread"><span id="w11lab1-l1">加入 0.0 / 95.2 kJ → <span class="hl M">−40.0 °C</span></span><br><span id="w11lab1-l2">冰(固態)升溫:分子振動加快</span><br><span id="w11lab1-l3" class="small">這一段 q = m·c<sub>冰</sub>·ΔT = 30.0 × 2.09 × 40.0 = 2.51 kJ</span></div>
-      <div class="sol" style="font-size:20px;line-height:1.42"><b>你剛剛看到的:</b>① 汽化:67.8 kJ,是 0 → 100 °C 升溫(12.5 kJ)的約 5.4 倍。② 還是 100 °C:前三段只用掉 25.1 kJ,加到 47.6 kJ 時才汽化了 10.0 g。平台上拉開的是<span class="hl">分子間的氫鍵</span>;拆 O–H 鍵約要 460 kJ/mol,40.7 kJ/mol 遠遠不夠。<b>溫度計量不到的熱,才是最大的一筆。</b></div>
+      <div class="labrow noprint"><button type="button" class="lbtn" data-j="half">加到一半</button><button type="button" class="lbtn" data-j="n">下一個轉折點 ▶</button><button type="button" class="lbtn" data-j="0">回到起點</button></div>
+      <div class="vote noprint"><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><b role="status"></b></div><div class="labread"><span id="w11lab1-l1">加入 0.0 / 95.2 kJ → <span class="hl M">−40.0 °C</span></span><br><span id="w11lab1-l2">冰(固態)升溫:分子振動加快</span><br><span id="w11lab1-l3" class="small">這一段 q = m·c<sub>冰</sub>·ΔT = 30.0 × 2.09 × 40.0 = 2.51 kJ</span></div>
+      <div class="sol" style="font-size:20px;line-height:1.4">47.6 kJ 時已到 100 °C，仍有液態水。拖動滑桿，比較平台上的溫度和已汽化質量。</div>
     </div>
   </div>
 </section>
 
 <!-- 26 -->
 <section class="slide">
-  <h2>例題 3:加熱曲線計算 <span class="en">Example 3</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>將 18.0 g 冰(−10.0 °C)加熱成 100.0 °C 的水蒸氣,共需多少熱量?(c<sub>冰</sub> = 2.09 J/g·°C、c<sub>水</sub> = 4.18 J/g·°C;ΔH<sub>fus</sub> = 6.01、ΔH<sub>vap</sub> = 40.7 kJ/mol;n = 18.0/18.02 = 1.00 mol)
-  <div class="sol"><b>解:</b>分四段計算:<br>
-  ① 冰 −10.0 → 0.0 °C:q<sub>1</sub> = 18.0 × 2.09 × 10.0 = 376 J = 0.376 kJ<br>
-  ② 熔化:q<sub>2</sub> = 1.00 mol × 6.01 kJ/mol = 6.01 kJ<br>
-  ③ 水 0.0 → 100.0 °C:q<sub>3</sub> = 18.0 × 4.18 × 100.0 = 7524 J = 7.52 kJ<br>
-  ④ 汽化:q<sub>4</sub> = 1.00 mol × 40.7 kJ/mol = 40.7 kJ<br>
-  總計 q = 0.376 + 6.01 + 7.52 + 40.7 = <span class="hl">54.6 kJ</span>(汽化佔約 75%!)</div></div>
+<h2>從冰到水蒸氣，先畫出四段 <span class="en">分段計算</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w11-02-phase/player.html?clip=2-2">✎ 手寫動畫 · 分段計算</button><button type="button" class="try" data-task="28">獨立練習 · 找遺漏</button></div>
+
+<div class="box def">1 atm 下，把 18.0 g、−10.0 °C 的冰變成 100 °C 的飽和水蒸氣。M ＝ 18.02 g/mol。冰和水的比熱分別為 2.09、4.18 J/(g·°C)，熔化焓與汽化焓為 6.01、40.7 kJ/mol。</div>
+<div class="box exbox">先標出兩個平台，把每段換成 kJ 再加總。為什麼這題沒有第五段？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">① 冰升溫　18.0 × 2.09 × 10.0 / 1000 ＝ 0.376 kJ。<br>② 熔化　(18.0 / 18.02) × 6.01 ≈ 6.00 kJ。<br>③ 水升溫　18.0 × 4.18 × 100 / 1000 ＝ 7.524 kJ。<br>④ 汽化　(18.0 / 18.02) × 40.7 ≈ 40.655 kJ。<br>保留中間位數再加總，約 <b>54.6 kJ</b>。終點剛好全部汽化，蒸氣不再升溫。</div>
 </section>
 
 <!-- 27 -->
 <section class="slide">
-  <h2>蒸氣壓:動態平衡 <span class="en">Vapor Pressure &amp; Dynamic Equilibrium</span></h2>
-  <div class="box def"><span class="tag">定義</span><b>蒸氣壓 (vapor pressure)</b>:密閉容器中,液體與其蒸氣達<b>動態平衡</b>(蒸發速率 = 凝結速率)時,蒸氣的分壓。</div>
-  <ul>
-    <li>「動態」:巨觀上壓力不變,微觀上蒸發與凝結仍持續進行</li>
-    <li>蒸氣壓是液體的<b>強度性質</b>:與液體量、容器體積無關</li>
-    <li>蒸氣壓高的液體「揮發性 (volatile)」高:乙醚 &gt; 乙醇 &gt; 水 &gt; 甘油</li>
-  </ul>
+<h2>液面不再下降，還有水在蒸發嗎？ <span class="en">動態平衡</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="29">獨立練習 · 換容器</button></div>
+
+<div class="box def">密閉容器維持 25 °C，底部一直有液態純水。初期上方水蒸氣增加，後來壓力讀值維持穩定。</div>
+<div class="box exbox">用兩支箭頭表示蒸發與凝結。平衡時，箭頭要消失、等長，還是一長一短？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">兩支箭頭等長。每秒離開液面的分子數平均等於返回的分子數。此時水蒸氣的分壓是該溫度下水的飽和蒸氣壓。<br>若所有水都已蒸發，就不能直接假設氣相已飽和。</div>
 </section>
 
 <!-- 28 -->
@@ -630,46 +650,37 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   </table>
   <ul>
     <li>25 °C 蒸氣壓:乙醚 (537 torr) &gt; 乙醇 (59 torr) &gt; 水 (23.8 torr)</li>
-    <li>蒸氣壓<b>不受</b>液體量與表面積影響(平衡性質)</li>
+    <li>比較相近分子時，分子間吸引較強者通常蒸氣壓較低。</li>
   </ul>
-  <div class="box key"><span class="tag">重點</span>IMF 與蒸氣壓成<b>反比</b>關係:氫鍵強的水,蒸氣壓遠低於只有弱 IMF 的乙醚。</div>
-</section>
+  <div class="box key">同溫、液氣兩相共存時，純液體的平衡蒸氣壓與液量無關。改變液面面積會影響達到平衡的速度。</div></section>
 
 <!-- 29 -->
 <section class="slide">
-  <h2>沸點 <span class="en">Boiling Point</span></h2>
-  <div class="box def"><span class="tag">定義</span><b>沸點 (boiling point)</b>:液體<b>蒸氣壓 = 外界壓力</b>時的溫度;<b>正常沸點 (normal boiling point)</b>:外壓為 1 atm 時的沸點。</div>
-  <ul>
-    <li>沸騰時,液體內部也能形成氣泡(蒸氣壓足以撐開外壓)</li>
-    <li><b>外壓下降 → 沸點下降</b>:高山上水約 90 °C 就沸騰,煮飯不易熟</li>
-    <li><b>外壓上升 → 沸點上升</b>:壓力鍋內約 2 atm,水約 120 °C 沸騰</li>
-    <li>IMF 越強 → 蒸氣壓越低 → 沸點越高(呼應 Part 10.1)</li>
-  </ul>
+<h2>山上水滾了，溫度一定是 100 °C 嗎？ <span class="en">沸點與外壓</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w11-02-phase/player.html?clip=6-7">✎ 手寫動畫 · 外壓與沸點</button><button type="button" class="try" data-task="31">獨立練習 · 換外壓</button></div>
+
+<div class="box def">當液體的飽和蒸氣壓等於外壓時，液體內部的氣泡可以持續長大。外壓為 1 atm 時的沸點稱為正常沸點。</div>
+<div class="box exbox">把同一鍋純水搬到高山。要達到較低的外壓，需要較高還是較低的水溫？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">外壓降低，水在較低溫度就能沸騰。沸騰中的水溫較低，某些食物需要煮更久。<br>反過來，壓力鍋提高外壓，水的沸點上升。</div>
 </section>
 
 <!-- 30 -->
 <section class="slide">
-  <h2 style="margin-bottom:10px">Clausius-Clapeyron 方程式 <span class="en">Clausius-Clapeyron Equation</span></h2>
-  <div class="box key" style="margin:5px 0;padding:8px 20px;font-size:20px;line-height:1.42"><span class="tag">問題</span>上一頁說蒸氣壓隨溫度「加速上升」。如果只知道水在 100 °C 的蒸氣壓是 1 atm,能不能算出 80 °C 時是多少?可以——這條式子就是把那條曲線寫成算得出來的形式。</div>
-  <div class="eq" style="margin:8px 0">ln(P<sub>2</sub>/P<sub>1</sub>) = −(ΔH<sub>vap</sub>/R) × (1/T<sub>2</sub> − 1/T<sub>1</sub>)&nbsp;&nbsp;(R = 8.314 J/(mol·K))</div>
-  <div class="box def" style="margin:5px 0;padding:8px 20px;font-size:19.5px;line-height:1.42"><span class="tag">怎麼讀這條式子</span>左邊是「兩個溫度下蒸氣壓的比值」(取 ln 只是把「幾倍」變成加減,方便算);右邊只有一個和物質有關的常數:<b>汽化熱 ΔH<sub>vap</sub></b>。分子間作用力越強、越難蒸發的液體,ΔH<sub>vap</sub> 越大,<b>蒸氣壓對溫度就越敏感</b>。所以這條式子做的只有一件事:<b>用汽化熱,把某個溫度的蒸氣壓換算到另一個溫度</b>。</div>
-  <ul style="font-size:20px;line-height:1.45;margin:4px 0 4px 30px">
-    <li>已知兩組 (P, T) → 可反推 ΔH<sub>vap</sub>;已知 ΔH<sub>vap</sub> 與一組 (P, T) → 可算任意溫度的蒸氣壓</li>
-    <li><span class="small">進階:把 ln P 對 1/T 作圖會是直線,斜率 = −ΔH<sub>vap</sub>/R——實驗室就是這樣量汽化熱的</span></li>
-  </ul>
-  <div class="box warn" style="margin:5px 0;padding:8px 20px;font-size:19px;line-height:1.4"><span class="tag">注意</span>T 用 K;ΔH<sub>vap</sub> 用 J/mol(配合 R = 8.314);P<sub>1</sub>、P<sub>2</sub> 單位相同即可(比值無單位)。</div>
+<h2>由一個溫度推算另一個蒸氣壓 <span class="en">Clausius–Clapeyron</span></h2>
+
+<div class="box def"><b>ln(P₂/P₁) ＝ −(ΔHᵥₐₚ/R)(1/T₂ − 1/T₁)</b><br>取 R ＝ 8.314 J/(mol·K)。溫度換成 K，汽化焓用 J/mol，兩個壓力用相同單位。</div>
+<div class="box exbox">先做正負號檢查。若 T₂ 大於 T₁，等號兩邊各應為正還是負？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">倒數差為負，前方還有負號，右邊為正。所以 P₂ 大於 P₁。<br>這個近似式假設氣相接近理想氣體、液體莫耳體積可忽略，且溫度區間內汽化焓近似固定。此時 ln P 對 1/T 的斜率約為 −ΔHᵥₐₚ/R。</div>
 </section>
 
 <!-- 31 -->
 <section class="slide">
-  <h2>例題 4:Clausius-Clapeyron <span class="en">Example 4</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>某液體在 60.0 °C 的蒸氣壓為 462 mmHg,ΔH<sub>vap</sub> = 32.0 kJ/mol。求其正常沸點。
-  <div class="sol"><b>解:</b>正常沸點時 P<sub>2</sub> = 760 mmHg。T<sub>1</sub> = 333 K。<br>
-  ① ln(760/462) = ln(1.645) = 0.498<br>
-  ② 0.498 = −(32000/8.314) × (1/T<sub>2</sub> − 1/333) = −3849 × (1/T<sub>2</sub> − 3.00×10<sup>−3</sup>)<br>
-  ③ 1/T<sub>2</sub> − 3.00×10<sup>−3</sup> = −1.29×10<sup>−4</sup> → 1/T<sub>2</sub> = 2.87×10<sup>−3</sup> K<sup>−1</sup><br>
-  ④ T<sub>2</sub> = 348 K = <span class="hl">75 °C</span><br>
-  檢查:760 &gt; 462,沸點應高於 60 °C ✓</div></div>
+<h2>用蒸氣壓求正常沸點 <span class="en">先預測，再計算</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="33">獨立練習 · 檢查單位</button></div>
+
+<div class="box def">某液體在 60.0 °C 時蒸氣壓為 462 mmHg。汽化焓近似固定為 32.0 kJ/mol。求正常沸點。</div>
+<div class="box exbox">目標壓力填多少？先預測溫度變高或變低，再算出 T₂。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">正常沸點對應 760 mmHg，壓力較高，預期溫度高於 60.0 °C。<br>T₁ ＝ 333.15 K。汽化焓為 32 000 J/mol。<br>1/T₂ ＝ 1/333.15 − (8.314/32 000) ln(760/462)。<br>T₂ ≈ 348.15 K，約 <b>75.0 °C</b>。方向符合預測。</div>
 </section>
 
 <!-- 32 -->
@@ -679,7 +690,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <div class="q"><span class="qn">1</span>加熱曲線上的<b>水平段</b>代表?<br><span class="opt">A 溫度計壞了</span><span class="opt">B 正在相變化,吸收的熱用於破壞作用力</span><span class="opt">C 沒有吸熱</span><span class="opt">D 比熱變成零</span></div>
   <div class="q"><span class="qn">2</span>高山上水的沸點較低,原因是?<br><span class="opt">A 空氣稀薄使水變質</span><span class="opt">B 外界大氣壓較低,較低溫度即可讓蒸氣壓等於外壓</span><span class="opt">C 溫度計失準</span><span class="opt">D 水的種類不同</span></div>
   <div class="q"><span class="qn">3</span>「蒸氣壓」是動態平衡的結果。<b>什麼叫動態平衡?</b>密閉容器中的水面看起來沒變化,分子真的都不動了嗎?</div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 相變化期間<b>溫度不變但持續吸熱</b>,能量全部用於克服分子間作用力。<span class="myth">所以水平段的長度 ∝ 該相變的潛熱。<b>ΔH<sub>vap</sub> 遠大於 ΔH<sub>fus</sub></b>(水:40.7 vs 6.0 kJ/mol),因為汽化要完全拆散分子。</span></div><div class="row"><span class="ans">2. B</span> — 沸騰的定義是<b>蒸氣壓 = 外界壓力</b>。外壓低,較低溫就達成。<span class="myth">所以高山煮飯不易熟(溫度不夠),壓力鍋則相反(提高外壓 → 沸點升高 → 煮得快)。<b>沸點不是物質固有常數,它依賴外壓。</b></span></div><div class="row"><span class="ans">3. 蒸發與凝結<b>速率相等</b>,不是停止</span> — 液面下仍不斷有分子蒸發,氣相中也不斷有分子凝結,<b>兩個方向同時進行且速率相同</b>,所以巨觀看起來沒變。<span class="myth">「看起來沒變 = 什麼都沒發生」是很常見的誤解。<b>動態平衡是這門課後面所有平衡概念的原型</b> —— 化學平衡、溶解平衡都是同一個structure。</span></div></div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 相變化期間<b>溫度不變但持續吸熱</b>,熱量用於相變。<span class="myth">所以水平段的長度 ∝ 該相變的潛熱。<b>ΔH<sub>vap</sub> 遠大於 ΔH<sub>fus</sub></b>(水:40.7 vs 6.0 kJ/mol),因為汽化時水分子彼此遠離，分子內的 O–H 鍵仍在。</span></div><div class="row"><span class="ans">2. B</span> — 沸騰的定義是<b>蒸氣壓 = 外界壓力</b>。外壓低,較低溫就達成。<span class="myth">所以高山煮飯不易熟(溫度不夠),壓力鍋則相反(提高外壓 → 沸點升高 → 煮得快)。<b>沸點不是物質固有常數,它依賴外壓。</b></span></div><div class="row"><span class="ans">3. 蒸發與凝結<b>速率相等</b>,不是停止</span> — 液面下仍不斷有分子蒸發,氣相中也不斷有分子凝結,<b>兩個方向同時進行且速率相同</b>,所以巨觀看起來沒變。<span class="myth">「看起來沒變 = 什麼都沒發生」是很常見的誤解。<b>動態平衡是這門課後面所有平衡概念的原型</b> —— 化學平衡、溶解平衡都可用正、逆過程速率相等來理解。</span></div></div>
 </section>
 
 <!-- 33 -->
@@ -708,7 +719,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <h2>水與 CO<sub>2</sub> 的相圖比較 <span class="en">H<sub>2</sub>O vs. CO<sub>2</sub></span></h2>
   <table>
     <tr><th></th><th>H<sub>2</sub>O</th><th>CO<sub>2</sub></th></tr>
-    <tr><td>三相點</td><td>0.01 °C、0.006 atm</td><td>−56.7 °C、5.1 atm</td></tr>
+    <tr><td>三相點</td><td>0.01 °C、0.006 atm</td><td>−56.6 °C、5.1 atm</td></tr>
     <tr><td>固液線斜率</td><td><span class="hl">負</span>(特殊!)</td><td>正(一般情況)</td></tr>
     <tr><td>1 atm 下行為</td><td>熔化 (0 °C)、沸騰 (100 °C)</td><td>直接<b>昇華</b>(−78.5 °C)</td></tr>
     <tr><td>臨界點</td><td>374 °C、218 atm</td><td>31.1 °C、73 atm</td></tr>
@@ -719,6 +730,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 36 -->
 <section class="slide">
   <h2>相圖判讀:H<sub>2</sub>O vs CO<sub>2</sub> <span class="en">Reading Phase Diagrams</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="38">獨立練習 · 常壓乾冰</button></div>
 <svg class="fig" role="img" aria-labelledby="w15f1-t w15f1-d" width="1020" height="420" viewBox="0 0 1020 420" xmlns="http://www.w3.org/2000/svg">
         <title id="w15f1-t">水與二氧化碳的相圖比較</title>
         <desc id="w15f1-d">兩張壓力對溫度的相圖。水的固−液界線向左傾斜、斜率為負，所以加壓可使冰融化；二氧化碳的固−液界線向右傾斜、斜率為正，且三相點壓力為 5.1 大氣壓、高於一大氣壓，所以常壓下固態二氧化碳直接昇華而不熔化。</desc>
@@ -753,7 +765,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
         <circle cx="700.4" cy="225.0" r="6" fill="#a04c08"/>
         <circle cx="866.0" cy="115.0" r="6" fill="#c0392b"/>
         <text x="686.4" y="229.0" font-size="17" fill="#a04c08" text-anchor="end" font-weight="700">三相點</text>
-        <text x="686.4" y="251.0" font-size="16" fill="#a04c08" text-anchor="end">−56.7 °C, 5.1 atm</text>
+        <text x="686.4" y="251.0" font-size="16" fill="#a04c08" text-anchor="end">−56.6 °C, 5.1 atm</text>
         <text x="876.0" y="109.0" font-size="17" fill="#c0392b" text-anchor="start" font-weight="700">臨界點</text>
         <text x="876.0" y="131.0" font-size="16" fill="#c0392b" text-anchor="start">31 °C, 73 atm</text>
         <text x="621.2" y="105.0" font-size="22" fill="#2c3e50" text-anchor="middle" font-weight="700">固</text>
@@ -771,8 +783,8 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- LAB w11lab2 -->
 <section class="slide">
-  <h2>動手試:在水的相圖上走一走 <span class="en">Phase Diagram Walk — which line do you cross?</span></h2>
-  <div class="lab" id="w11lab2">
+  <h2>沿著路徑，會跨幾次相界？ <span class="en">水的相圖</span></h2>
+  <div class="lab" id="w11lab2" data-pending="yes">
     <div class="labfig">
       <svg class="fig" viewBox="0 0 480 400" width="480" height="400" role="img" aria-labelledby="w11lab2-t w11lab2-d">
         <title id="w11lab2-t">水的相圖(示意)與四條路徑</title>
@@ -803,48 +815,43 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
       </svg>
     </div>
     <div class="labside">
-      <div class="box exbox"><span class="tag">先預測,再動手</span>① 一杯 25 °C 的水,<b>不加熱</b>、只用幫浦把上方的氣體抽掉,它會沸騰嗎?壓力要降到多少?<br>② 先把壓力加到<b>高於 218 atm</b>,再一路加熱:水會在幾度沸騰?</div>
+      <div class="box exbox" style="font-size:20px;line-height:1.4;padding:9px 15px"><b>先預測　</b>先選一條路徑。從起點走到箭頭端，會跨過幾次兩相共存線？選完再拖動滑桿。</div>
       <div class="labrow noprint"><button type="button" class="lbtn sel" data-p="a">1 atm 加熱</button><button type="button" class="lbtn" data-p="b">25 °C 抽氣減壓</button></div>
       <div class="labrow noprint"><button type="button" class="lbtn" data-p="c">略低於 0 °C 加壓</button><button type="button" class="lbtn" data-p="d">218 atm 以上加熱</button></div>
       <div class="labrow noprint"><label for="w11lab2-v" style="min-width:84px">沿路徑走</label><input type="range" id="w11lab2-v" min="0" max="100" step="1" value="0"></div>
-      <div class="labread"><span id="w11lab2-l1">路徑:壓力固定 1 atm,加熱 →</span><br><span id="w11lab2-l2"><span class="hl M">固相(冰)</span></span><br><span id="w11lab2-l3">1 atm、溫度低於 0 °C</span></div>
-      <div class="sol" style="font-size:20px;line-height:1.42"><b>你剛剛看到的:</b>① 會。外壓降到 <span class="hl">23.8 torr</span>(25 °C 時水的蒸氣壓)就跨過液氣線,室溫就沸騰:沸點是「蒸氣壓 = 外壓」的溫度。② <span class="hl">不會沸騰</span>:液氣線到臨界點(374 °C、218 atm)就結束,這條路徑碰不到它;過了 374 °C 就是超臨界流體。<b>相變只發生在跨過曲線的地方。</b></div>
+      <div class="vote noprint"><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><b role="status"></b></div><div class="labread"><span id="w11lab2-l1">路徑:壓力固定 1 atm,加熱 →</span><br><span id="w11lab2-l2"><span class="hl M">固相(冰)</span></span><br><span id="w11lab2-l3">1 atm、溫度低於 0 °C</span></div>
+      <div class="sol" style="font-size:20px;line-height:1.4">25 °C 減壓至約 23.8 torr 可沸騰。壓力高於臨界壓力時，從液態區加熱不會跨過液氣線。</div>
     </div>
   </div>
 </section>
 
 <!-- 37 -->
 <section class="slide">
-  <h2>超臨界流體 <span class="en">Supercritical Fluid</span></h2>
-  <div class="box def"><span class="tag">定義</span>溫度、壓力同時超過臨界點 (T<sub>c</sub>, P<sub>c</sub>) 時,液、氣界面消失,形成<b>超臨界流體 (supercritical fluid, SCF)</b>。</div>
-  <ul>
-    <li>性質介於液氣之間:<b>密度似液體</b>(溶解力佳)、<b>黏度低似氣體</b>(滲透性佳)</li>
-    <li>超臨界 CO<sub>2</sub>(T<sub>c</sub> = 31.1 °C,條件溫和):咖啡因萃取(去咖啡因咖啡)、乾洗、萃取天然物</li>
-    <li>優點:無毒、不殘留(洩壓後 CO<sub>2</sub> 直接變氣體逸出)、可回收</li>
-  </ul>
+<h2>越過臨界溫度，會看到沸騰嗎？ <span class="en">超臨界流體</span></h2>
+
+<div class="box def">CO₂ 的臨界溫度約 31.1 °C，臨界壓力約 73 atm。當溫度和壓力都超過臨界值，就進入超臨界區。</div>
+<div class="box exbox">在固定高於臨界壓力的條件下，從液態區逐漸加熱。沿途會跨過液氣共存線嗎？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">液氣共存線終止在臨界點。這條路徑可連續進入超臨界區，沒有明顯沸騰界面。<br>超臨界 CO₂ 可用於去咖啡因。調整溫度和壓力能改變溶解能力，降壓後也容易將 CO₂ 與萃取物分離。</div>
 </section>
 
 <!-- 38 -->
 <section class="slide">
-  <h2>例題 5:相圖判讀 <span class="en">Example 5</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>根據 CO<sub>2</sub> 相圖(三相點 −56.7 °C、5.1 atm;臨界點 31.1 °C、73 atm)回答:<br>
-  (a) 1 atm、−78.5 °C 的乾冰放在室溫桌上,會發生什麼相變?<br>
-  (b) 要在室溫附近得到「液態 CO<sub>2</sub>」,壓力需要什麼條件?<br>
-  (c) 40 °C、80 atm 下的 CO<sub>2</sub> 是什麼狀態?
-  <div class="sol"><b>解:</b><br>
-  (a) 1 atm <b>低於三相點壓力 5.1 atm</b> → 定壓升溫只會跨越固氣線 → <span class="hl">直接昇華</span>,不經液態<br>
-  (b) 壓力必須<b>高於 5.1 atm</b>(實務上滅火器內約 60 atm,室溫下即為液態 CO<sub>2</sub>)<br>
-  (c) T &gt; T<sub>c</sub> 且 P &gt; P<sub>c</sub> → <span class="hl">超臨界流體</span></div></div>
+<h2>超過 5.1 atm，CO₂ 就一定液化嗎？ <span class="en">相圖判讀</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="41">獨立練習 · 臨界點</button></div>
+
+<div class="box def">在 CO₂ 相圖上，標出三相點約 −56.6 °C、5.1 atm，及臨界點約 31.1 °C、73 atm。</div>
+<div class="box exbox">依序考慮三條路徑。常壓加熱乾冰、25 °C 等溫壓縮氣體、40 °C 等溫壓縮氣體。哪一條能跨過液氣共存線？</div>
+<div class="sol" style="font-size:21px;line-height:1.48"><b>1 atm</b>　低於三相點壓力，乾冰直接昇華。<br><b>25 °C</b>　低於臨界溫度，壓至該溫度的飽和蒸氣壓才開始凝結。只知道超過 5.1 atm 還不夠。<br><b>40 °C</b>　高於臨界溫度，單靠加壓不會跨過液氣共存線。</div>
 </section>
 
 <!-- 39 -->
 <section class="slide quiz">
   <h2>隨堂快問 ④:相圖 <span class="en">Quick Check 4</span></h2>
   <div class="qbar"><b>個人作答 2 分鐘</b> → 與鄰座說明你的理由 → 全班表決 → 看解答</div>
-  <div class="q"><span class="qn">1</span>水的相圖中,固–液界線的斜率是<b>負</b>的。這代表?<br><span class="opt">A 加壓會使冰融化</span><span class="opt">B 加壓會使水結冰</span><span class="opt">C 水不會結冰</span><span class="opt">D 相圖畫錯了</span></div>
+  <div class="q"><span class="qn">1</span>水的相圖中,固–液界線的斜率是<b>負</b>的。這代表?<br><span class="opt">A 在冰點附近，加壓可使普通冰熔化</span><span class="opt">B 加壓會使水結冰</span><span class="opt">C 水不會結冰</span><span class="opt">D 相圖畫錯了</span></div>
   <div class="q"><span class="qn">2</span>乾冰(固態 CO<sub>2</sub>)在常壓下<b>直接昇華</b>,原因是?<br><span class="opt">A CO<sub>2</sub> 沒有液態</span><span class="opt">B CO<sub>2</sub> 的三相點壓力(5.1 atm)高於 1 atm</span><span class="opt">C 溫度太低</span><span class="opt">D CO<sub>2</sub> 是非極性分子</span></div>
-  <div class="q"><span class="qn">3</span>超臨界 CO<sub>2</sub> 被用來萃取咖啡因(低咖啡因咖啡)。<b>為什麼用它而不用有機溶劑?</b></div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. A(加壓會使冰融化)</span> — 負斜率表示加壓有利於<b>密度較大</b>的相 —— 對水而言那是<b>液態</b>。<span class="myth">水是少數<b>固相密度小於液相</b>的物質,這也是冰浮在水上的原因。溜冰、冰川流動都與這條負斜率有關。</span></div><div class="row"><span class="ans">2. B</span> — 1 atm 這條水平線<b>落在三相點之下</b>,所以升溫時直接由固相跨進氣相。<span class="myth">對照水:水的三相點只有 0.006 atm,1 atm 遠在其上,所以會先融化再沸騰。<b>是「1 atm 落在三相點上方或下方」決定了行為</b>,不是物質本身「有沒有液態」。</span></div><div class="row"><span class="ans">3. 因為它無毒、易移除、且性質可調</span> — 超臨界流體同時具有<b>氣體的擴散性與液體的溶解力</b>;CO<sub>2</sub> 的臨界點溫和(31 °C、73 atm),減壓後直接氣化離開,<b>不留溶劑殘留</b>。<span class="myth">對照:有機溶劑萃取後必須處理殘留問題(呼應 W1b 的清潔劑殘留)。<b>相圖不只是圖,它決定了一個製程可不可行。</b></span></div></div>
+  <div class="q"><span class="qn">3</span>超臨界 CO₂ 可用來萃取咖啡因。說出一項利於分離的性質和一項設備需求。</div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. A(在冰點附近，加壓可使普通冰熔化)</span> — 負斜率表示加壓有利於<b>密度較大</b>的相 —— 對水而言那是<b>液態</b>。<span class="myth">水是少數<b>固相密度小於液相</b>的物質,這也是冰浮在水上的原因。實際會不會熔化，還要檢查加壓路徑是否跨過固液線。</span></div><div class="row"><span class="ans">2. B</span> — 1 atm 這條水平線<b>落在三相點之下</b>,所以升溫時直接由固相跨進氣相。<span class="myth">對照水:水的三相點只有 0.006 atm,1 atm 遠在其上,所以會先融化再沸騰。<b>是「1 atm 落在三相點上方或下方」決定了行為</b>,不是物質本身「有沒有液態」。</span></div><div class="row"><span class="ans">3. 降壓後容易分離</span>　改變壓力可改變流體密度和溶解能力，降壓有利於移除 CO₂。操作需耐壓設備。</div></div>
 </section>
 
 <!-- 40 -->
@@ -857,72 +864,40 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 41 -->
 <section class="slide">
-  <h2>脂肪有很多種結晶方式 <span class="en">Polymorphism</span></h2>
-  <ul>
-    <li>同一種脂肪可以排成<b>好幾種不同的晶體結構</b>,稱為<b>多晶型</b>(polymorphism)</li>
-    <li>不同晶型的<b>熔點、硬度、光澤、口感</b>都不一樣</li>
-    <li>可可脂有六種晶型(I–VI),只有 <b>V 型</b>是我們要的:熔點 33–34 °C、有光澤、脆度好、入口即化</li>
-    <li>VI 型更穩定但熔點較高、表面粗糙——放久了 V 會慢慢轉成 VI</li>
-  </ul>
-<div class="box key"><span class="tag">為什麼熔點 33–34 °C 這麼關鍵</span><b>低於體溫、高於室溫。</b>所以巧克力在手上不化(勉強)、在嘴裡立刻化開。這個口感完全來自「挑對晶型」,不是配方多甜。</div>
+<h2>同一種可可脂，為什麼口感不同？ <span class="en">多晶型</span></h2>
+
+<div class="box def">分子相同，堆疊方式卻可能不同，形成不同晶型。巧克力中的可可脂可形成多種晶型，熔化溫度與穩定性各異。</div>
+<div class="box exbox">理想的巧克力在一般室溫下有光澤、折斷清脆，放入口中卻會融化。哪個溫度區間較合適？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">製作巧克力時常希望形成較多 <b>V 型</b>晶體，熔點約 33–34 °C，介於一般室溫和口腔溫度之間。<br>調溫會控制熔化、冷卻成核與回溫過程，讓合適晶型長大。成品也受配方與儲藏歷史影響。</div>
 </section>
 
 <!-- 42 -->
 <section class="slide">
-  <h2>回火與起霜 <span class="en">Tempering and Bloom</span></h2>
-  <div class="two-col">
-    <div><b>回火 tempering</b>  <ul style="font-size:21px;line-height:1.45;margin:4px 0 4px 30px">
-    <li>先把巧克力全部熔掉;接著降溫,讓各種晶型的<b>晶核</b>(最先排好的一小顆結晶,其他分子會照它排)都長出來</li>
-    <li>再把溫度<b>略升</b>到 30 °C 左右——因為 V 型的熔點 33–34 °C 比這時長出來的其他晶型都高,所以只有 V 型還沒熔</li>
-    <li>之後所有可可脂都照 V 型的排法長。結果:有光澤、會「啪」一聲斷開</li>
-  </ul></div>
-    <div><b>起霜 bloom</b>  <ul style="font-size:21px;line-height:1.45;margin:4px 0 4px 30px">
-    <li><b>脂霜</b>:溫度波動使脂肪熔化再結晶,在表面形成粗大的 VI 型晶體 → 發白</li>
-    <li><b>糖霜</b>:受潮使糖溶解後再析出</li>
-    <li>兩者都<b>不是發霉</b>,可以吃,只是口感變差</li>
-  </ul></div>
-  </div>
-<div class="box warn" style="margin:5px 0;padding:8px 20px;font-size:19px;line-height:1.4"><span class="tag">這一段與晶體結構的關係</span>本課程不做單位晶胞與晶格常數的計算(那對食品營養用不到),但<b>「同一種物質可以有不同的排列方式,而排列方式決定性質」</b>這個概念必須留下——它同時解釋了巧克力、奶油的質地與冰淇淋的冰晶。</div>
+<h2>同樣發白，先查溫度還是濕度？ <span class="en">脂霜與糖霜</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w11-02-phase/player.html?clip=5-5">✎ 手寫動畫 · 起霜與凝固</button><button type="button" class="try" data-task="45">獨立練習 · 比對歷史</button></div>
+
+<div class="box def"><b>甲批</b>　包裝乾燥，反覆受熱、冷卻，表面失去光澤。<br><b>乙批</b>　冷藏後立刻拆封，表面可見水珠，乾後留下白色顆粒。</div>
+<div class="box exbox">分別提出最有線索支持的解釋。若只能看到最後一張白色表面的照片，還能確定嗎？</div>
+<div class="sol" style="font-size:21px;line-height:1.48"><b>甲批先查脂霜</b>　脂肪移動或晶型改變，表面可能重新結晶。<br><b>乙批先查糖霜</b>　凝結水溶解表面糖分，水分蒸發後糖析出。<br>兩種機制可能並存。還需查製程、溫濕度及表面成分，單看白色無法判定成因或食用安全。</div>
 </section>
 
 <!-- 43 -->
 <section class="slide quiz">
-  <h2>隨堂快問 ⑤:脂肪結晶 <span class="en">Quick Check 5</span></h2>
-  <div class="qbar"><b>個人作答 2 分鐘</b> → 與鄰座說明你的理由 → 全班表決 → 看解答</div>
-  <div class="q"><span class="qn">1</span>巧克力表面發白,最可能是?<br><span class="opt">A 發霉了,不能吃</span><span class="opt">B 脂肪或糖再結晶造成的起霜,可以吃但口感變差</span><span class="opt">C 蛋白質變性</span><span class="opt">D 氧化酸敗</span></div>
-  <div class="q"><span class="qn">2</span>可可脂的 V 型晶體熔點約 33–34 °C。這個溫度為什麼「剛剛好」?<br><span class="opt">A 剛好等於室溫</span><span class="opt">B 低於體溫但高於一般室溫,所以放著不化、入口即化</span><span class="opt">C 剛好等於冰箱溫度</span><span class="opt">D 高於體溫所以不會化</span></div>
-  <div class="q"><span class="qn">3</span>把巧克力放進冰箱再拿出來,常常會失去光澤。用本週的分子間作用力與相變說明為什麼。</div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 起霜是物理性的再結晶,不是微生物生長。<span class="myth">選 A 是最常見的誤判,也造成大量食物浪費。判斷方式:霉會有絨毛與異味,起霜是均勻的白霧且無味。</span></div><div class="row"><span class="ans">2. B</span> — 33–34 °C 落在室溫(約 25 °C)與體溫(37 °C)之間。<span class="myth">選 A/C/D 都沒有掌握「兩個溫度之間」這個關鍵。<b>食品的口感常常來自把熔點設計在兩個特定溫度之間</b>——這是一個典型的「用相變設計產品」的例子。</span></div><div class="row"><span class="ans">3. 溫差造成表面凝結水與脂肪再結晶</span> — ① 冰箱取出時表面<b>低於露點</b>,空氣中的水蒸氣凝結成水膜 → 溶解表面的糖 → 水分蒸發後糖再析出 = <b>糖霜</b>;<br>② 溫度波動使部分脂肪熔化,再結晶時形成粗大的晶體 = <b>脂霜</b>。<br>兩者都讓表面變得粗糙,光線被<b>散射</b>而不是反射 → 失去光澤。<span class="myth">這一題把<b>蒸氣壓與凝結</b>(本週前半)、<b>相變與再結晶</b>(本段)與<b>光的散射</b>(第 10 週)三件事接在一起。巧克力的光澤是一個表面平整度的問題,而平整度是結晶的問題。</span></div></div>
+<h2>只剩一張白霧照片，證據夠嗎？ <span class="en">判讀練習</span></h2>
+
+<div class="box def">一批巧克力表面出現白霧。沒有製程和儲藏紀錄，也未分析表面成分。</div>
+<div class="box exbox">你負責寫觀察報告，哪一句可以直接寫進結論？</div>
+<div class="vote noprint" id="decision"><button type="button" class="lbtn" data-hint="缺少溫度歷史和脂肪結晶的證據。">確定是脂霜</button><button type="button" class="lbtn" data-hint="還沒有凝結水或糖重新析出的證據。">確定是糖霜</button><button type="button" class="lbtn" data-hint="正確。請再寫一項能區分兩種機制的觀察。">記錄發白，成因待查</button></div><p class="noprint" id="response" role="status">先選一項，說明理由，再開啟解答。</p><div class="sol" style="font-size:21px;line-height:1.48">可記錄「表面發白，原因待查」。有水珠再乾燥的紀錄會支持糖霜，溫度反覆變動則值得追查脂霜。<br>若要區分兩者，可進一步分析白色沉積物的成分。照片本身也無法排除其他污染。</div>
 </section>
 
 <!-- 44 -->
 <section class="slide hookback">
-  <h2>回到本週的錨點 <span class="en">Anchor Answered</span></h2>
-  <div class="recall"><b>第 11 週開場問的是:</b>蛋白為什麼一加熱就凝固,而且冷掉回不去?巧克力放久了表面為什麼出現白霜?</div>
-  <div class="ansbox">
-    <h3>用這一週的化學回答</h3>
-    <ul>
-    <li>加熱破壞的是<b>分子間作用力</b>:氫鍵、疏水作用、離子鍵、凡得瓦力。<b>共價鍵(包括胜肽鍵)大多沒有斷</b>。</li>
-    <li>所以胺基酸序列(一級結構)完好,散掉的是<b>摺疊</b>:疏水基被翻到外面,蛋白質分子彼此纏結聚集 → 從透明溶液變成不透明固體。</li>
-    <li>回不去的原因:聚集後的網路<b>本身也是一個穩定的低能量狀態</b>,冷卻不會自動走回原本那個特定摺疊。最耐熱的是共價的<b>雙硫鍵 −S−S−</b>(先猜猜看的答案)。</li>
-    <li>巧克力白霜同理:可可脂<b>多晶型轉變</b>與脂肪遷移到表面再結晶 —— 也沒有化學反應,只是<b>物理結構</b>換了,而且回不去。</li>
-    </ul>
-  </div>
-  <div class="lens"><span class="lt">這個情境幫你理解的化學是</span>分子間作用力比共價鍵弱一到兩個數量級,卻決定了食物<b>所有</b>的質地與口感。「沒有發生化學反應」絕不等於「沒有改變」—— 這是食品科學最常被誤解的一句話。</div>
-  <div class="nextup"><b>接下來在哪裡會再用到:</b><span class="course">食品化學</span>蛋白質變性、油脂結晶與調溫　<span class="course">食品加工</span>質地與口感控制</div>
+<h2>冷卻後，為何沒有回到原樣？ <span class="en">核對開場</span></h2><div class="recall" id="first-vote">回想你的預測。兩種白，能否用同一個原因解釋？</div><div id="why-back" class="noprint" hidden></div><div class="box def">請各畫一個微觀過程。先說明蛋白如何變得不透明，再說巧克力還缺哪一筆紀錄。</div><div class="sol" style="font-size:21px;line-height:1.46"><b>蛋白</b>　受熱後蛋白質部分展開、聚集成網絡，散射光而變白。疏水作用及二硫鍵重排等都可能參與，冷卻後不易恢復。<br><b>巧克力</b>　脂肪或糖在表面結晶都可能造成白霧。回溫時是否有水珠、是否反覆受熱，以及表面成分，才有助於區分。</div>
 </section>
 
 <!-- 45 -->
 <section class="slide">
-  <h2>本週重點總結 <span class="en">Summary</span></h2>
-  <ul>
-    <li><b>IMF 三兄弟:</b>分散力(人人都有)→ 偶極-偶極(極性分子)→ 氫鍵(N/O/F 上的 H);離子-偶極力用於溶解</li>
-    <li><b>IMF 越強:</b>沸點、熔點、黏度、表面張力、ΔH<sub>vap</sub> ↑;蒸氣壓 ↓</li>
-    <li><b>加熱曲線:</b>斜線 q = mcΔT,平台 q = nΔH;相變時溫度不變</li>
-    <li><b>蒸氣壓與沸點:</b>沸點 = 蒸氣壓等於外壓之溫度;Clausius-Clapeyron 定量計算</li>
-    <li><b>相圖:</b>三相點、臨界點;水固液線負斜率;CO<sub>2</sub> 常壓下昇華</li>
-    <li><b>晶體:</b>離子/分子/共價網狀/金屬;sc、bcc、fcc 每晶胞含 1、2、4 個原子</li>
-  </ul>
+<h2>用三種證據回答三個問題 <span class="en">回想與整理</span></h2><div class="box def"><b>結構</b>　畫兩個乙醇，再畫兩個二甲醚。指出供氫與受氫位置，解釋常壓沸點差異。</div><div class="box exbox"><b>曲線</b>　標出 q ＝ mcΔT 與 q ＝ nΔH 各用在哪一段。沿相圖的定壓線說明何時開始沸騰。</div><div class="box key"><b>紀錄</b>　分開寫下「看見什麼」「可能原因」「還要查什麼」。用巧克力白霧舉例。</div>
 </section>
 
 <!-- 46 -->
@@ -935,31 +910,124 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
     <tr><td>氫鍵</td><td>hydrogen bond</td><td>三相點</td><td>triple point</td></tr>
     <tr><td>表面張力</td><td>surface tension</td><td>臨界點</td><td>critical point</td></tr>
     <tr><td>黏度</td><td>viscosity</td><td>超臨界流體</td><td>supercritical fluid</td></tr>
-    <tr><td>加熱曲線</td><td>heating curve</td><td>單位晶胞</td><td>unit cell</td></tr>
+    <tr><td>加熱曲線</td><td>heating curve</td><td>多晶型</td><td>polymorphism</td></tr>
   </table>
 </section>
 
 <!-- 47 -->
 <section class="slide">
-  <h2>課後練習與下週預告 <span class="en">Homework &amp; Preview</span></h2>
-  <h3>課後練習(OpenStax Chemistry 2e, Ch.10)</h3>
-  <ul>
-    <li>IMF 判斷與沸點比較:10.1 節章末習題(必做)</li>
-    <li>加熱曲線與 Clausius-Clapeyron:10.3 節相關題(必做)</li>
-    <li>相圖判讀與晶體結構計算:10.4、10.6 節相關題</li>
-  </ul>
-  <h3>下週預告:溶液與膠體(Ch.11)</h3>
-  <ul>
-    <li>溶解過程與「相似者相溶」、濃度單位總整理(M、m、X、質量%)</li>
-    <li>依數性質:蒸氣壓下降、沸點上升、凝固點下降、滲透壓</li>
-  </ul>
-  <p class="small center" style="margin-top:20px">操作提示:← → 或空白鍵翻頁|Home/End 跳至首末頁|Ctrl+P 可列印成講義</p>
-</section>
-<!-- HANDWRITE:BEGIN --><section class="slide handwrite-slide" id="handwrite"><h2>手寫動畫：先想，再核對</h2><p>題目會自動停下；準備好再按「繼續」。</p><div class="handwrite-cards"><a class="handwrite-chapter" href="handwrite/w11-01-imf/player.html">1．分子間作用力與沸點</a><a class="handwrite-chapter" href="handwrite/w11-02-phase/player.html">2．相變熱量與食品結構</a></div><p><a href="handwrite/w11.html">本主題動畫目錄 →</a>　<a href="handwrite/index.html">全部動畫</a></p></section><!-- HANDWRITE:END --></div></div>
+<h2>平台上有多少水改變相態？ <span class="en">獨立作答與延後練習</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="50">離堂題 · 先寫初答</button><button type="button" class="try" data-task="later">下次上課 · 換題再測</button></div><div class="box def"><b>先寫再核對</b>　離堂題分三步。判斷相變、算出轉變量，再根據一筆儲藏紀錄提出可檢驗的推論。</div><div class="box exbox"><b>課後練習</b>　畫出 1 atm 下冰變成水蒸氣的加熱曲線。另列兩項能幫助區分脂霜和糖霜的紀錄，說明各自支持的機制。</div><p>下次上課先做「換題再測」，檢查自己能否把同一套方法用在另一個平台。</p>
+<div class="paper-exit"><b>離堂題　</b>1 atm 下，100 °C 的純水正在沸騰，吸收 20.35 kJ 後仍有液體。汽化焓 40.7 kJ/mol。說明溫度並算汽化量。另一批巧克力回溫時有水珠，乾後發白。提出一個假說和一項待查證據。<br><b>延後練習　</b>1 atm 下，0 °C 冰水混合物吸收 1.50 kJ 後仍有冰。熔化焓 6.01 kJ/mol。寫出溫度與熔化量。另一批巧克力在乾燥環境反覆受熱冷卻後發白，提出假說與待查證據。</div></section>
+<!-- HANDWRITE:BEGIN --><section class="slide handwrite-slide" id="handwrite"><h2>手寫動畫：先想，再核對</h2><p>先作答，再按「看板書」跟寫。題目結束會暫停，想好理由後按「核對答案」。</p><div class="handwrite-cards"><a class="handwrite-chapter" href="handwrite/w11-01-imf/player.html">1．分子間作用力與沸點</a><a class="handwrite-chapter" href="handwrite/w11-02-phase/player.html">2．相變熱量與食品結構</a></div><p><a href="handwrite/w11.html">本主題動畫目錄 →</a>　<a href="handwrite/index.html">全部動畫</a></p></section><!-- HANDWRITE:END --></div></div>
+<dialog id="study" aria-labelledby="study-title"><header><h2 id="study-title"></h2><button type="button" id="close-study">回投影片 ×</button></header><div id="activity"></div></dialog>
 <script>
 const slides=[...document.querySelectorAll('.slide')];
 const DECK_INFO='普通化學|第 11 週:分子間作用力與相變';
 let cur=0;
+const study=document.getElementById('study'),activity=document.getElementById('activity');
+const tasks={"7": ["看懂氣泡", "純水持續沸騰時，氣泡內主要是什麼？畫出一個分子。", "水蒸氣，仍為 H–O–H。汽化要克服分子間吸引，水分子內的共價鍵仍在。"], "8": ["瞬時偶極", "氬沒有永久偶極，降溫後為何仍可液化？", "電子分布瞬間不均可誘導鄰近原子產生偶極，原子間有分散力。"], "9": ["換個形狀", "正戊烷和新戊烷分子式相同，何者正常沸點較高？", "正戊烷分子之間可有較大的接觸面積，分散力較強，常壓沸點較高。"], "11": ["辨認受氫端", "丙酮 CH₃COCH₃ 能與水形成氫鍵嗎？純丙酮分子間呢？", "羰基氧可接受水提供的氫鍵。丙酮本身缺少 O–H 等常見供氫端。"], "13": ["畫水合圖", "畫三個水分子圍住 Mg²⁺。哪一端朝內？", "氧端帶部分負電，較靠近陽離子。作用力為離子－偶極力。"], "14": ["反例", "甲醇有氫鍵就能斷定它的沸點高於所有烷類嗎？", "不能。要固定外壓，並考慮烷類的分子大小和形狀。長鏈烷類的分散力可能很大。"], "16": ["圈出差異", "同分子式的丙醇與甲乙醚，何者純液體分子間有常見氫鍵？", "丙醇含 O–H。甲乙醚的氧兩側皆接碳，缺少供氫端。"], "19": ["控制變因", "甲杯糖漿加水再升溫，流速變快。能單獨歸因於溫度嗎？", "濃度和溫度同時改變。取同批同濃度糖漿，固定流出條件，只比較溫度。"], "25": ["相變的符號", "0.500 mol 水在 0 °C、1 atm 凝固。熔化焓為 6.01 kJ/mol。水的 q 是多少？", "凝固放熱，q ＝ −0.500 × 6.01 ≈ −3.01 kJ。"], "26": ["選公式", "冰全融後，50.0 g 水從 0 升至 20.0 °C，比熱 4.18 J/(g·°C)。需要多少熱？", "單一液相升溫，用 mcΔT，得到 4180 J，約 4.18 kJ。"], "28": ["找遺漏", "把 0 °C 的冰變成 100 °C 液態水，至少列哪兩段？", "先熔化，用 nΔH熔化。再使水升溫，用 mcΔT。終點仍是液體，沒有汽化段。"], "29": ["換容器", "同溫下兩個密閉容器中都有純水和水蒸氣達平衡。液面較大，平衡蒸氣壓也較大嗎？", "兩者相同。液面大小可影響達到平衡的速度。"], "31": ["換外壓", "同樣的水，外壓從 760 torr 降到 600 torr。沸點如何變？", "沸點下降。飽和蒸氣壓只需達到 600 torr。"], "33": ["檢查單位", "將 32.0 kJ/mol 與 R ＝ 8.314 J/(mol·K) 代入之前，要先做什麼？", "把汽化焓換成 32 000 J/mol。攝氏溫度加 273.15 換成 K。"], "38": ["常壓乾冰", "乾冰在 1 atm 加熱，為何看不到一灘液態 CO₂？", "常壓低於 CO₂ 的三相點壓力，定壓加熱只跨越固氣線。"], "41": ["臨界點", "40 °C 下壓縮 CO₂，會出現氣液共存的凝結平台嗎？", "40 °C 已高於臨界溫度，等溫加壓不會跨過氣液共存線。"], "45": ["比對歷史", "巧克力回溫時出現水珠，乾後有白粒。先查哪個假說？", "先查糖霜。水可溶解表面糖，乾燥後糖重新結晶。仍需要分析或其他證據確認。"], "50": ["離堂題", "1 atm 下，100 °C 的純水正在沸騰，吸收 20.35 kJ 後仍有液體。汽化焓 40.7 kJ/mol。說明溫度並算汽化量。另一批巧克力回溫時有水珠，乾後發白。提出一個假說和一項待查證據。", "① 液氣共存，維持約 100 °C，熱量用於汽化。② 20.35 / 40.7 ＝ 0.500 mol。③ 凝結水溶糖後乾燥，可能出現糖霜。可分析表面白粒是否為糖，單靠外觀無法確認。"], "later": ["換題再測", "1 atm 下，0 °C 冰水混合物吸收 1.50 kJ 後仍有冰。熔化焓 6.01 kJ/mol。寫出溫度與熔化量。另一批巧克力在乾燥環境反覆受熱冷卻後發白，提出假說與待查證據。", "① 冰水共存，溫度約 0 °C，熱量用於熔化。② 1.50 / 6.01 ≈ 0.250 mol。③ 先查脂霜，溫度波動可能導致脂肪遷移或重新結晶。可檢驗沉積物的脂肪成分。"]};
+const notes=new Map();
+const assessment={"exit": "50", "name": "W11", "labels": ["相變、溫度與熱量用途", "相變量的計算與單位", "起霜假說、線索與待查證據"]};
+const attempts=new Map();
+const reason=document.getElementById('reason'), reminder=document.getElementById('why-back');
+reason.oninput=()=>{
+  reminder.hidden=!reason.value.trim();
+  reminder.textContent='開場理由　'+reason.value.trim();
+};
+function openCheck(id){
+  const [title,question,solution]=tasks[id], labels=assessment.labels;
+  const record=attempts.get(id)||{fields:['','',''],saved:null,review:['','',''],edit:'',seen:false};
+  attempts.set(id,record);
+  document.getElementById('study-title').textContent=title+' · '+assessment.name;
+  activity.innerHTML='<form class="checkwork"><p class="problem"></p><div class="entry"></div><div class="actions"><button class="primary" type="submit">保留初答並核對</button><button class="paper" type="button">已寫在紙上</button></div><div class="tip" role="status"></div><section class="review" hidden><aside></aside><p>對照初答，逐項選擇。每項符合得 1 分。</p><div class="criteria"></div><output aria-live="polite"></output><label for="correction">訂正與理由</label><textarea id="correction" rows="2" placeholder="從第一個不同的步驟重寫。若都正確，寫出你的驗算方式。"></textarea><div class="actions"><button type="button" class="export">下載作答紀錄</button><button type="button" class="conceal">收起參考解答</button></div></section><small>只在這個頁面保留作答，重新整理就會清除。需要留存時，可下載文字檔。</small></form>';
+  const f=activity.querySelector('form'),q=sel=>f.querySelector(sel), key=q('aside');
+  q('.problem').textContent=question;
+  const fields=labels.map((text,k)=>{
+    const label=document.createElement('label'),field=document.createElement('textarea');
+    field.id='step-'+k;label.htmlFor=field.id;label.textContent=(k+1)+'　'+text;
+    field.value=record.fields[k];field.rows=1;field.oninput=()=>{record.fields[k]=field.value;};
+    q('.entry').append(label,field);return field;
+  });
+  function score(){
+    const first=record.review.indexOf('no'),done=record.review.filter(Boolean).length,points=record.review.filter(t=>t==='yes').length;
+    const text=done===3?'初答自評 '+points+' / 3':'已核對 '+done+' / 3';
+    q('output').textContent=text+(first>=0?'。請從「'+labels[first]+'」開始訂正。':done===3?'。請另寫一種驗算方式。':'');
+  }
+  labels.forEach((text,i)=>{
+    const row=document.createElement('div'),label=document.createElement('label'),opt=document.createElement('select');
+    label.textContent=text;label.htmlFor=opt.id='criterion-'+i;
+    opt.add(new Option('尚未核對',''));opt.add(new Option('符合','yes'));opt.add(new Option('需要訂正','no'));
+    opt.value=record.review[i];opt.onchange=()=>{record.review[i]=opt.value;score();};
+    row.append(label,opt);q('.criteria').append(row);
+  });
+  q('#correction').value=record.edit;q('#correction').oninput=e=>record.edit=e.target.value;
+  function reveal(scroll){
+    record.seen=true;key.textContent=solution;q('.review').hidden=false;
+    fields.forEach(v=>v.readOnly=true);q('.actions').hidden=true;
+    q('.tip').textContent=record.paper?'初答記在紙上。請依原稿核對。':'上方已保留初答。請在下方訂正。';
+    score();if(scroll)q('.tip').scrollIntoView({block:'start'});
+  }
+  f.onsubmit=e=>{
+    e.preventDefault();
+    const blank=fields.find(v=>!v.value.trim());
+    if(blank){q('.tip').textContent='請寫完三項初答。若已寫在紙上，請按「已寫在紙上」。';blank.focus();return;}
+    record.saved=record.fields.slice();reveal(true);
+  };
+  q('.paper').onclick=()=>{record.paper=true;record.saved=record.fields.slice();reveal(true);};
+  q('.conceal').onclick=e=>{key.hidden=!key.hidden;e.target.textContent=key.hidden?'再看參考解答':'收起參考解答';};
+  q('.export').onclick=()=>{
+    const lines=[assessment.name+'　'+title,question,'','開場選擇　'+(document.querySelector('#opening .sel')?.textContent||'未選擇'),'開場理由　'+(reason.value.trim()||'未填寫'),'',record.paper?'初答另記於紙上':'初答'];
+    labels.forEach((name,i)=>lines.push(name+'　'+record.saved[i]+'　'+({yes:'符合',no:'需要訂正'}[record.review[i]]||'尚未核對')));
+    lines.push(q('output').textContent,'訂正與理由',record.edit,'','參考解答',solution);
+    const link=document.createElement('a');
+    link.download=assessment.name+'-'+title+'.txt';
+    link.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+  };
+  if(record.seen)reveal(false);
+}
+function openTask(id){
+  if(id===assessment.exit||id==='later'){openCheck(id);return;}
+  const [title,question,answer]=tasks[id];
+  document.getElementById('study-title').textContent='獨立練習 · '+title;
+  activity.innerHTML='<form><p></p><label for="attempt">寫下答案與理由（僅留在本頁，重新整理即清除）</label><textarea id="attempt" rows="3"></textarea><div class="actions"><button class="primary" type="submit">核對答案</button><button type="button" class="retry">重新作答</button></div><aside hidden></aside></form>';
+  const form=activity.querySelector('form'),field=form.querySelector('textarea'),key=form.querySelector('aside'),toggle=form.querySelector('.primary');
+  form.querySelector('p').textContent=question;
+  field.value=notes.get(id)||'';
+  field.oninput=()=>notes.set(id,field.value);
+  form.onsubmit=e=>{
+    e.preventDefault();key.hidden=!key.hidden;
+    key.textContent=key.hidden?'':answer;
+    toggle.textContent=key.hidden?'核對答案':'收起解答';
+    if(!key.hidden)key.scrollIntoView({block:'nearest'});
+  };
+  form.querySelector('.retry').onclick=()=>{notes.delete(id);openTask(id);activity.querySelector('textarea').focus();};
+}
+document.querySelectorAll('.learn-tools button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('video').forEach(v=>v.pause());
+  study.classList.toggle('movie',!!b.dataset.film);
+  if(b.dataset.film){
+    const frame=document.createElement('iframe');
+    frame.title=b.textContent;frame.src=b.dataset.film;
+    document.getElementById('study-title').textContent=frame.title;
+    activity.replaceChildren(frame);
+  }else openTask(b.dataset.task);
+  study.showModal();study.scrollTop=0;
+});
+document.getElementById('close-study').onclick=()=>study.close();
+study.onclose=()=>{
+  activity.replaceChildren();
+  if(!document.body.classList.contains('scroll') && document.activeElement.matches('.learn-tools button')) document.activeElement.blur();
+};
+addEventListener('message',e=>{if(e.data==='close-w11-clip'&&e.source===activity.querySelector('iframe')?.contentWindow)study.close();});
+const opening=document.getElementById('opening'),recall=document.getElementById('first-vote');
+const intro=recall.textContent.split('。').slice(1).join('。');
+opening.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  opening.querySelectorAll('button').forEach(v=>{v.classList.toggle('sel',v===b);v.setAttribute('aria-pressed',v===b);});
+  opening.querySelector('b').textContent='已選「'+b.textContent+'」。請寫下理由，稍後再對照。';
+  recall.textContent='你預測「'+b.textContent+'」。'+intro;
+});
 slides.forEach((s,i)=>{
   const f=document.createElement('div');f.className='foot';
   f.innerHTML='<span>'+DECK_INFO+'</span><span>'+(i+1)+' / '+slides.length+'</span>';
@@ -969,14 +1037,28 @@ slides.forEach(s=>{
   const sol=s.querySelector('.sol');
   if(!sol)return;
   const hint=document.createElement('div');hint.className='sol-hint';
+  hint.tabIndex=0;hint.setAttribute('role','button');
+  hint.setAttribute('aria-label','切換解答');
+  hint.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();s.classList.toggle('reveal');}});
+  hint.addEventListener('click',e=>{if(!document.body.classList.contains('scroll')){e.stopPropagation();s.classList.toggle('reveal');}});
   hint.innerHTML='<span class="kbd">空白鍵</span><span>先自己想／算，準備好再顯示解答</span>';
   sol.insertAdjacentElement('beforebegin',hint);
 });
+function slideHash(index){return slides[index].id||String(index+1);}
+function slideIndexFromHash(){
+  const hash=location.hash.slice(1);
+  const index=slides.findIndex(slide=>slide.id&&slide.id===hash);
+  return index>=0?index:Math.max(0,Math.min(slides.length-1,(parseInt(hash,10)||1)-1));
+}
 function show(n){
-  cur=Math.max(0,Math.min(slides.length-1,n));
-  slides.forEach((s,i)=>{if(i!==cur)s.querySelectorAll('video').forEach(v=>v.pause());s.classList.toggle('active',i===cur);s.classList.remove('reveal');});
+  const nextIndex=Math.max(0,Math.min(slides.length-1,n));
+  if(!document.body.classList.contains('scroll')&&nextIndex!==cur){
+    slides[cur].querySelectorAll('video').forEach(video=>video.pause());
+  }
+  cur=nextIndex;
+  slides.forEach((s,i)=>{s.classList.toggle('active',i===cur);s.classList.remove('reveal');});
   document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
-  location.hash=cur+1;
+  location.hash=slideHash(cur);
   if(document.body.classList.contains('scroll'))slides[cur].scrollIntoView({block:'start'});
 }
 function next(){
@@ -996,27 +1078,30 @@ function fit(){
 }
 addEventListener('resize',fit);
 addEventListener('keydown',e=>{
-  if(e.target.closest('video,a,button,input,select,textarea'))return;
-  if(document.body.classList.contains('scroll'))return;
+  if(document.body.classList.contains('scroll')||study.open||document.querySelector("#lesson-video-dialog[open]")||e.target.closest?.('video,textarea,input,select'))return;
+  if(e.target.closest?.('button,a')&&[' ','Enter'].includes(e.key))return;
   if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();next();}
   else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();prev();}
   else if(e.key==='Home')show(0);
   else if(e.key==='End')show(slides.length-1);
 });
 addEventListener('click',e=>{
-  if(document.body.classList.contains('scroll')||e.target.closest('a,#mtb,video,button,input,select,textarea'))return;
+  if(document.body.classList.contains('scroll')||e.target.closest('a,#mtb,video,button,dialog,textarea,input,select')||study.open)return;
   (e.clientX>innerWidth/3)?next():prev();
 });
 let tx=null;
-addEventListener('touchstart',e=>{tx=e.target.closest('video,a,button,input,select,textarea')?null:e.touches[0].clientX;});
+addEventListener('touchstart',e=>tx=e.target.closest('video,dialog,button,input,textarea')?null:e.touches[0].clientX);
 addEventListener('touchend',e=>{
-  if(e.target.closest('video,a,button,input,select,textarea')){tx=null;return;}
   if(document.body.classList.contains('scroll')){tx=null;return;}
   if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;
   if(dx<-40)next();else if(dx>40)prev();tx=null;
 });
 fit();
-show(parseInt(location.hash.slice(1))-1||0);
+show(slideIndexFromHash());
+addEventListener('hashchange',()=>{
+  const index=slideIndexFromHash();
+  if(index!==cur || document.body.classList.contains('scroll'))show(index);
+});
 </script>
 <script id="lab-js">
 (function(){
@@ -1041,6 +1126,46 @@ show(parseInt(location.hash.slice(1))-1||0);
     l.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>b.blur()));
     l.querySelectorAll('input[type=range]').forEach(r=>r.addEventListener('pointerup',()=>r.blur()));
   });
+function predict(root,answer,labels,why){
+ const row=root.querySelector('.vote'),msg=row.querySelector('b'),btns=[...row.querySelectorAll('button')];
+ function refresh(pick){
+   const pending=pick===undefined;
+   root.dataset.pending=pending?'yes':'no';
+   if(pending)root.closest('.slide').classList.remove('reveal');
+   btns.forEach((b,i)=>{b.textContent=labels()[i];b.setAttribute('aria-pressed',i===pick);b.classList.toggle('sel',i===pick);});
+   const ok=pick===answer();
+   msg.className=pending?'':ok?'hit':'miss';
+   msg.textContent=pending?'選擇後核對。':(ok?'答對了。':'再比一次。')+why();
+ }
+ btns.forEach((b,i)=>b.onclick=()=>refresh(i));
+ refresh();
+ return ()=>refresh();
+}
+(function(){
+ const track=document.querySelector('[data-caption]'), video=track.parentElement, label=$('cue');
+ track.src=location.protocol==='file:'?URL.createObjectURL(new Blob(["WEBVTT\n\n1\n00:00:00.000 --> 00:00:08.400\n蛋白加熱會凝固，巧克力放久可能起霜，兩者都牽涉分子作用力與排列，但機制不同\n。\n\n2\n00:00:08.400 --> 00:00:16.400\n分散力來自電子雲的瞬間偏移，所有分子都有；極性分子還可能有偶極之間的吸引。\n\n3\n00:00:16.400 --> 00:00:25.520\n氫鍵需要適合的供氫與受氫結構，常見例子是氫直接連到氧、氮或氟，再和另一端作\n用。\n\n4\n00:00:25.520 --> 00:00:32.320\n其他條件相近時，分子間作用力較強，常有較高沸點和較低蒸氣壓。\n\n5\n00:00:32.320 --> 00:00:40.320\n蛋白質受熱後展開，暴露的部位相互作用並聚集，所以降溫不一定能恢復原本結構。\n\n6\n00:00:40.320 --> 00:00:49.680\n巧克力的脂肪霜可能涉及脂肪遷移和晶型變化，但表面白霜也可能是糖霜，不能只憑\n外觀判斷。\n\n7\n00:00:49.680 --> 00:00:57.840\n純物質在固定壓力下相變時，加熱曲線可能出現平臺，能量用於改變相態而不是升溫\n。\n\n8\n00:00:57.840 --> 00:01:06.080\n結論是：食品口感要同時看作用力和分子排列，不能把所有不可逆變化都叫化學反應\n。\n"],{type:'text/vtt'})):track.dataset.caption;
+ track.track.mode='hidden';
+ const [at,restart,question]=[40.1, 16.4, "巧克力發白還有哪些可能原因？"];
+ let held=false;
+ function hold(){held=true;video.pause();video.currentTime=at;label.textContent=question+'　按播放鍵核對。';}
+ let frame;
+ function monitor(){
+   cancelAnimationFrame(frame);
+   if(video.paused)return;
+   if(video.currentTime<at-.35)held=false;
+   if(!held&&video.currentTime>=at&&video.currentTime<at+1.5){hold();return;}
+   if(video.currentTime<at)frame=requestAnimationFrame(monitor);
+ }
+ video.addEventListener('seeked',monitor);
+ video.addEventListener('play',()=>{label.textContent='播放中，隨時可重看或跳回思考題。';monitor();});
+ $('hold').onclick=hold;
+ $('review').onclick=()=>{held=false;video.currentTime=restart;video.play().catch(()=>video.focus());};
+ const choices=[...$('decision').querySelectorAll('button')];
+ choices.forEach(b=>b.onclick=()=>{
+   choices.forEach(c=>{c.setAttribute('aria-pressed',c===b);c.classList.toggle('sel',c===b)});
+   $('response').textContent=b.dataset.hint;
+ });
+})();
 /* w11lab1 */
 (function(){
   const root=$('w11lab1');if(!root)return;
@@ -1056,7 +1181,7 @@ show(parseInt(location.hash.slice(1))-1||0);
   const Q=acc,X0=72,SX=388/Q,Y=T=>318-(T-T0)*1.5;
   const sl=$('w11lab1-q'),crv=root.querySelector('.crv'),lbl=root.querySelector('.lbl'),dot=root.querySelector('.dot');
   const fT=t=>{const v=Math.abs(t)<0.05?0:t;return v.toFixed(1).replace('-','−');};
-  let q=0;
+  let q=0,token=0;
   function at(qq){ // 回傳 [段落索引, 溫度]
     qq=Math.max(0,Math.min(Q,qq));
     let i=0;while(i<4&&qq>SEG[i].e+1e-9)i++;
@@ -1086,27 +1211,30 @@ show(parseInt(location.hash.slice(1))-1||0);
     if(k===0){t2=qs>=s.e-1e-9?'冰到 0 °C 了,再加熱就開始熔化':'冰(固態)升溫:分子振動加快';
       t3='這一段 q = m·c<sub>冰</sub>·ΔT = 30.0 × 2.09 × 40.0 = '+s.q.toFixed(2)+' kJ';}
     else if(k===1){t2='冰 + 水,熔化中:已熔化 '+part.toFixed(1)+' g / 30.0 g';
-      t3='這一段 q = n·ΔH<sub>fus</sub> = 1.665 × 6.01 = '+s.q.toFixed(1)+' kJ:拉開分子,溫度不變';}
+      t3='這一段 q = n·ΔH<sub>fus</sub> = 1.665 × 6.01 = '+s.q.toFixed(1)+' kJ，晶格重排，溫度不變';}
     else if(k===2){t2=qs>=s.e-1e-9?'水到 100 °C 了,再加熱就開始沸騰':'液態水升溫:分子動得更快';
       t3='這一段 q = m·c<sub>水</sub>·ΔT = 30.0 × 4.18 × 100.0 = '+s.q.toFixed(1)+' kJ';}
     else if(k===3){t2='水 + 水蒸氣,沸騰中:已汽化 '+part.toFixed(1)+' g / 30.0 g';
       t3='這一段 q = n·ΔH<sub>vap</sub> = 1.665 × 40.7 = '+s.q.toFixed(1)+' kJ:拉開分子,溫度不變';}
     else{t2='水蒸氣(氣態)升溫';
       t3='這一段 q = m·c<sub>汽</sub>·ΔT = 30.0 × 2.01 × 40.0 = '+s.q.toFixed(2)+' kJ';}
+    if(!s.ramp)t3='本段已吸熱 '+Math.max(0,qs-s.s).toFixed(2)+' kJ，整段需 '+s.q.toFixed(1)+' kJ（q ＝ nΔH）';
     $('w11lab1-l2').textContent=t2;$('w11lab1-l3').innerHTML=t3;
     root.querySelector('[data-j="n"]').disabled=q>=Q-1e-9;
     draw();
   }
-  sl.addEventListener('input',()=>{const v=+sl.value;q=v>=+Q.toFixed(1)-1e-9?Q:v;render();});
+  sl.addEventListener('input',()=>{token++;const v=+sl.value;q=v>=+Q.toFixed(1)-1e-9?Q:v;render();});
   root.querySelectorAll('[data-j]').forEach(b=>b.addEventListener('click',()=>{
-    const from=q;let to=0;
+    const from=q,my=++token;let to=b.dataset.j==='half'?Q/2:0;
     if(b.dataset.j==='n'){const nx=SEG.find(s=>s.e>q+1e-6);to=nx?nx.e:Q;}
     sl.value=to.toFixed(1);
-    tw(500,k=>{q=from+(to-from)*k;render();},()=>{q=to;render();});
+    tw(500,k=>{if(my===token){q=from+(to-from)*k;sl.value=q.toFixed(1);render();}},()=>{if(my===token){q=to;render();}});
   }));
   let saved=null;
-  addEventListener('beforeprint',()=>{saved=q;q=Q;render();});
+  addEventListener('beforeprint',()=>{token++;saved=q;q=Q;render();});
   addEventListener('afterprint',()=>{if(saved!==null){q=saved;saved=null;render();}});
+  const reset=predict(root,()=>2,()=>['仍有冰','只有液態水','正在汽化'],()=>'比較起沸時與一半的熱量。');
+  root.querySelector('[data-j="0"]').addEventListener('click',reset);
   render();
 })();
 /* w11lab2 */
@@ -1121,13 +1249,13 @@ show(parseInt(location.hash.slice(1))-1||0);
        E:{20:['冰 + 水共存','到 0 °C:跨過固液線 → 熔化'],70:['水 + 水蒸氣共存','到 100 °C:跨過液氣線 → 沸騰']}},
     b:{t:'路徑:溫度固定 25 °C,抽氣減壓 ↓',K:[[0,205,200],[60,205,272],[100,205,320]],
        Z:[[60,'液相(水)','25 °C,壓力從 1 atm 往下降'],[100,'氣相(水蒸氣)','25 °C,壓力已低於液氣線']],
-       E:{0:['液相(水)','25 °C、1 atm 的一杯水'],60:['水 + 水蒸氣共存','跨過液氣線 → 沸騰(沒有加熱)']},lab:60},
+       E:{0:['液相(水)','25 °C、1 atm 的一杯水'],60:['水 + 水蒸氣共存','約 23.8 torr 開始沸騰，維持 25 °C 需補熱']},lab:60},
     c:{t:'路徑:溫度固定、略低於 0 °C,加壓 ↑',K:[[0,146,348],[15,146,319.2],[55,146,200],[75,146,139.6],[100,146,40]],
        Z:[[15,'氣相(水蒸氣)','壓力很低,低於固氣線'],[75,'固相(冰)','加壓後變成冰'],[100,'液相(水)','繼續加壓,冰反而熔化']],
        E:{15:['水蒸氣 + 冰共存','跨過固氣線 → 凝華成冰'],55:['固相(冰)','1 atm、略低於 0 °C:還是冰'],75:['冰 + 水共存','跨過固液線 → 熔化']}},
     d:{t:'路徑:壓力固定、高於 218 atm,加熱 →',K:[[0,190,58],[70,380,58],[100,465,58]],
        Z:[[70,'液相(水)','壓力高於 218 atm,加熱中'],[100,'超臨界流體','溫度高於 374 °C、壓力高於 218 atm']],
-       E:{70:['到達 374 °C','液、氣的界線在這裡消失']}}
+       E:{70:['到達 374 °C','高於臨界壓力，沿途未跨過液氣線']}}
   };
   const sl=$('w11lab2-v'),pg=root.querySelector('.path'),ev=root.querySelector('.ev'),dot=root.querySelector('.dot');
   let p='a';
@@ -1161,6 +1289,8 @@ show(parseInt(location.hash.slice(1))-1||0);
   let saved=null;
   addEventListener('beforeprint',()=>{saved=[p,sl.value];p='b';sl.value=100;guide();render();});
   addEventListener('afterprint',()=>{if(saved){[p,sl.value]=saved;saved=null;guide();render();}});
+  const reset=predict(root,()=>({a:2,b:1,c:2,d:0})[p],()=>['0 次','1 次','2 次'],()=>({a:'依序穿過固液線、液氣線。',b:'只穿過液氣線。',c:'依序凝華、熔化。',d:'連續進入超臨界區。'})[p]);
+  root.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',reset));
   guide();render();
 })();
 })();

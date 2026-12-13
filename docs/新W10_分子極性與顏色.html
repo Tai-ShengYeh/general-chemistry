@@ -231,7 +231,73 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 @media (max-width:600px){body.scroll #deck{zoom:.8;padding:6px}body.scroll .slide{padding:18px 16px 44px}}
 @media print{#mtb{display:none!important}body{padding-top:0!important}}
 </style>
-</head>
+<style id="w10-learning">
+.learn-tools{display:flex;gap:9px;flex-wrap:wrap;position:absolute;top:13px;left:72px}
+.learn-tools button,#study button{line-height:1.35;font-family:inherit;font-size:17px;font-weight:600;cursor:pointer;border-radius:7px;padding:6px 13px;border:1px solid #286684;background:#edf6fb;color:#164866}
+.learn-tools .watch,#study .primary{background:#105a50;color:white;border-color:#105a50}
+.learn-tools button:hover,#study button:hover{box-shadow:0 0 0 2px #dc942c}
+body.scroll .learn-tools{position:static;margin:0 0 12px}
+body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
+.vote{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:18px;color:#164866}
+.vote .lbtn{margin:2px 0}.vote b{font-weight:400}
+#study{margin:auto;width:min(770px,96vw);max-width:98vw;max-height:96dvh;border:0;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 18px 70px #0c2b4355}
+#study::backdrop{background:#071d33c9}
+#study.movie{width:min(1240px,98vw);background:#f0eee8}
+#study header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--primary-dark);color:white}
+#study h2{font-size:clamp(17px,2vw,23px)}#study header button{flex:none;font-size:15px;padding:6px 11px}
+#study iframe{display:block;width:100%;height:min(calc(96dvh - 60px),calc(55vw + 225px));border:none}
+#study form{padding:clamp(16px,3vw,30px);line-height:1.6;font-size:clamp(18px,2vw,23px)}
+#study label{display:block;margin:14px 0 6px;color:#165846;font-size:17px;font-weight:bold}
+#study textarea{padding:10px;font:inherit;font-size:18px;width:100%;border:1px solid #7693a3;border-radius:6px}
+#study aside{background:#e8f8f5;border-left:5px solid #0e6655;margin-top:14px;padding:12px;font-size:19px}
+#study .actions{margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}
+
+@media screen{
+ #w10lab1[data-pending="yes"] :is(.t2,#w10lab1-l2){visibility:hidden}
+ .lab[data-pending="yes"] .bulb{fill:white;stroke:#5a6a6b}
+ .lab .vote{margin:6px 0;font-size:17px}.vote .lbtn{padding:5px 10px}.lab .vote b{font-size:17px}.vote button:focus-visible{outline:3px solid #b35410}.slide .qbar{line-height:1.32}
+ .vote b.miss{color:#944011}
+ .vote b.hit{color:#075c48}
+}
+@media print{#study{display:none!important}}
+</style>
+<style>
+#response{font-size:20px;line-height:1.4;margin:8px 0;color:#20506d}
+.animation-notes p{line-height:1.5}
+.animation-notes .vote{margin:6px 0}
+.labfig{position:relative}
+@media screen{
+
+
+.lab .labread{line-height:1.35;font-size:19px;padding:7px 12px;margin:6px 0}
+.lab .vote b{font-size:16px}
+.lab .labrow{margin:6px 0}
+.lab .sol{font-size:18px!important;margin-top:6px;line-height:1.34!important}
+#decision button{font-size:19px}
+body.scroll .lab .labread{font-size:16px}
+}
+</style><style>
+.paper-exit{display:none}
+.reason-row{display:flex;gap:12px;align-items:center;margin-top:9px;font-size:18px;color:#105a50}
+.reason-row label{flex-shrink:0;font-weight:bold}
+.reason-row input{font:inherit;flex:1;min-width:0;padding:8px 12px;border:1px solid #5d8698;border-radius:6px}
+#why-back{font-size:19px;line-height:1.38;overflow-wrap:anywhere;margin:4px 0;color:#165846}
+#study .checkwork{font-size:19px;line-height:1.48}
+#study .checkwork label{margin:7px 0 4px}
+#study .checkwork textarea{display:block;padding:8px 10px;min-height:43px;resize:vertical}
+#study .checkwork textarea:read-only{background:#f2f6f8;color:#223b50}
+#study .checkwork [hidden]{display:none!important}
+#study .checkwork .tip,#study .checkwork output{display:block;color:#8a400e;font-size:17px;margin:10px 0}
+#study .checkwork .criteria>div{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid #d1e1e4}
+#study .checkwork select{font:inherit;font-size:17px;background:white;color:#174567;padding:6px;border:1px solid #7898a6;border-radius:5px}
+#study .checkwork small{font-size:15px;display:block;margin-top:12px;color:#476179}
+#study .review aside{margin:6px 0 16px}
+#study .checkwork .review{margin-bottom:10px}
+#study .checkwork .actions button{min-height:40px}
+body.scroll .reason-row{flex-flow:column;align-items:stretch}
+@media(max-width:560px){#study .checkwork{font-size:17px}#study .checkwork label{font-size:16px}#study .checkwork textarea{font-size:16px}#study .checkwork select{max-width:43%}#study .checkwork .actions{gap:5px}}
+@media print{.paper-exit{display:block;font-size:17px;line-height:1.35;margin-top:13px;border-top:2px solid #157368;padding-top:8px}}
+</style></head>
 <body>
 <div id="bar"></div>
 <div id="stage"><div id="deck">
@@ -248,28 +314,13 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 2 -->
 <section class="slide">
-  <h2>本週學習目標 <span class="en">Learning Objectives</span></h2>
-  <ul>
-    <li>用 <b>VSEPR</b> 由電子群數與孤對數判斷分子的形狀與鍵角</li>
-    <li>由鍵偶極與分子的<b>對稱性</b>判斷整個分子有沒有偶極矩</li>
-    <li>畫出<b>共振</b>結構,並理解真實結構是共振混成</li>
-    <li>說明<b>共軛系統的長度</b>如何決定分子吸收的光波長與呈現的顏色</li>
-    <li>會用 <b>Beer–Lambert 定律</b> A = εbc 做比色定量</li>
-    <li>能解釋蔬果的顏色從何而來、加熱與 pH 為何會使它改變</li>
-  </ul>
-<div class="box key"><span class="tag">本週重點</span>上週看的是<b>一個鍵</b>,本週看的是<b>整個分子</b>:形狀決定極性,共軛長度決定顏色。</div>
+<h2>本週要能解釋的三個問題 <span class="en">Learning objectives</span></h2><div class="box def"><b>形狀</b>　從路易斯結構數電子群。為什麼 NH₃ 與 BF₃ 都有三個鄰原子，外形卻不同？</div><div class="box exbox"><b>極性</b>　畫出鍵偶極，解釋 CO₂ 與 H₂O 的差別。</div><div class="box key"><b>顏色與定量</b>　用吸收光譜解釋胡蘿蔔的橙色，再用檢量線算回原液濃度。</div>
 </section>
 
 <!-- 3 -->
 <section class="slide hook">
-  <h2>第 10 週·食品營養錨點：胡蘿蔔為什麼是橙色？ <span class="en">Anchor Question</span></h2>
-  <div class="bigq"><span class="qmark">?</span>胡蘿蔔是橙色、番茄是紅色、菠菜是綠色。顏色從哪來？而分析化學的<b>分光光度計</b>，為什麼能靠「顏色」測出濃度？</div>
-  <div class="hookcols">
-    <div class="hk-now"><h3>這一週要用到的化學</h3><ul><li>光的波長、頻率與能量</li><li>原子的能階與吸收/發射</li><li>電子躍遷</li><li>軌域與量子數</li></ul></div>
-    <div class="hk-next"><h3>之後在哪裡會再遇到</h3><ul><li><span class="course">分析化學</span>UV-Vis 分光光度法、Beer–Lambert 定律</li><li><span class="course">食品化學</span>天然色素、褐變程度測定</li><li><span class="course">食品分析</span>比色法定量</li></ul></div>
-  </div>
-  <div class="canyou"><b>本週結束時，你應該能回答：</b>為什麼分子「吸收」藍光，我們看到的卻是橙色？</div><div class="canyou" style="background:#f4f6f7;border-left-color:#95a5a6"><b>先猜猜看：</b>把胡蘿蔔素的溶液稀釋一半，顏色會變淡——那「淡」可以量化嗎？</div>
-</section>
+<h2>同樣的吸光度，哪杯色素較濃？ <span class="en">胡蘿蔔的橙色</span></h2><div class="box def">兩份澄清的 β-胡蘿蔔素溶液，溶劑相同。在 450 nm 測得的吸光度都是 <b>0.490</b>，都在檢量線範圍內。</div><div class="two-col"><div class="box def"><b>甲杯</b>　光徑 1.00 cm<br>光在溶液中走的路較短。</div><div class="box exbox"><b>乙杯</b>　光徑 2.00 cm<br>光在溶液中走的路較長。</div></div><p>哪杯的 β-胡蘿蔔素濃度較高？先選，再寫一句理由。</p><div class="vote noprint" id="opening"><button class="lbtn">甲較濃</button><button class="lbtn">乙較濃</button><button class="lbtn">一樣濃</button><b role="status">請選一項，保留理由。</b></div>
+<div class="reason-row noprint"><label for="reason">我的理由</label><input id="reason" type="text" maxlength="48" autocomplete="off" placeholder="光走的距離會怎樣影響讀值？"></div></section>
 
 <!-- 錨點後的教學動畫；完整逐句旁白字幕 -->
 <section class="slide animation-slide">
@@ -277,11 +328,12 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <div class="animation-layout">
     <video controls preload="metadata" playsinline poster="animations/w10_polar_color/poster.jpg" aria-label="胡蘿蔔為什麼是橙色，色素變色又代表什麼？">
       <source src="animations/w10_polar_color/w10_polar_color_animation.mp4" type="video/mp4">
-      <track kind="subtitles" src="animations/w10_polar_color/w10_polar_color_animation.vtt" srclang="zh-Hant" label="繁體中文完整旁白">
+      <track kind="subtitles" data-caption="animations/w10_polar_color/w10_polar_color_animation.vtt" srclang="zh-Hant" label="繁體中文完整旁白">
       您的瀏覽器無法播放此影片，請下載 MP4。
     </video>
-    <div class="animation-notes"><h3>觀看時留意</h3><ul><li>電子群決定形狀</li><li>偶極向量看對稱</li><li>共軛影響吸收光</li></ul>
-      <p class="small">概念短片搭配本週例題；畫面與字幕包含完整旁白。</p>
+    <div class="animation-notes"><h3>播放前先想</h3><p style="font-size:21px">先畫兩支等長的箭頭。怎樣擺，合起來才會是零？</p><div class="box exbox" style="font-size:19px;padding:12px;margin:12px 0">看到橙色時，哪些光進入眼睛？測濃度時，光走過的距離重要嗎？</div>
+<div class="vote noprint"><button class="lbtn" id="review">重看鍵偶極</button><button class="lbtn" id="hold">跳到思考題</button></div>
+<p id="cue" class="small" role="status">影片會自動暫停一次，按播放鍵繼續。</p>
       <p class="small"><a href="animations/w10_polar_color/w10_polar_color_animation.mp4" download>下載 MP4</a> · <a href="animations/w10_polar_color/w10_polar_color_animation.srt" download>下載 SRT 字幕</a></p>
     </div>
   </div>
@@ -291,7 +343,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <section class="slide">
   <h2>本週知識地圖 <span class="en">Roadmap</span></h2>
   <table><tr><th>段落</th><th>在問什麼</th><th>關鍵詞</th></tr><tr><td>PART 1</td><td>分子是什麼形狀?</td><td>VSEPR・電子群幾何</td></tr><tr><td>PART 2</td><td>孤對電子怎麼影響形狀?</td><td>角形・三角錐・鍵角壓縮</td></tr><tr><td>PART 3</td><td>整個分子有沒有極性?</td><td>偶極矩・對稱抵消</td></tr><tr><td>PART 4</td><td>一個結構不夠用怎麼辦?</td><td>共振・鍵級</td></tr><tr><td>PART 5</td><td>顏色從哪裡來?</td><td>共軛・吸收光譜・Beer–Lambert</td></tr></table>
-<div class="box def"><span class="tag">一條主線</span><b>形狀 → 極性 → 溶解性</b>(接上週),以及<b>共軛長度 → 吸收波長 → 顏色</b>(接食品品質)。兩條線都從「電子在哪裡」出發。</div>
+<div class="box def"><span class="tag">一條主線</span><b>形狀 → 極性 → 溶解性</b>（比較不同溶劑）,以及<b>共軛長度 → 吸收波長 → 顏色</b>(接食品品質)。兩條線都從「電子在哪裡」出發。</div>
 </section>
 
 <!-- 5 -->
@@ -323,14 +375,12 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 8 -->
 <section class="slide">
-  <h2>例題 1:數電子群 <span class="en">Example 1</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>數出下列各中心原子的電子群數:<br>
-  (a) CO<sub>2</sub> 的 C&nbsp;&nbsp;(b) SO<sub>2</sub> 的 S&nbsp;&nbsp;(c) NH<sub>3</sub> 的 N&nbsp;&nbsp;(d) SF<sub>6</sub> 的 S
-  <div class="sol"><b>解:</b>先畫 Lewis 結構再數:<br>
-  (a) O=C=O:2 個雙鍵 → <span class="hl">2 群</span><br>
-  (b) SO<sub>2</sub>(S 接 2 個 O、加 1 對孤對;怎麼畫它的 Lewis 結構第 42 頁再講):2 個鍵 + 1 孤對 → <span class="hl">3 群</span><br>
-  (c) NH<sub>3</sub>:3 個 N–H + 1 孤對 → <span class="hl">4 群</span><br>
-  (d) SF<sub>6</sub>:6 個 S–F、無孤對 → <span class="hl">6 群</span></div></div>
+<h2>先數方向，再決定形狀 <span class="en">電子群</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="9">獨立練習 · 數電子群</button></div>
+
+<div class="box def">畫 CO₂、SO₂、NH₃ 和 SF₆ 的路易斯結構。把中心原子圈起來，每個相連的原子標一個 X，每對孤對電子標一個 E。</div>
+<div class="box exbox">有人把 CO₂ 算成四群。請在圖上指出他多算了什麼。</div>
+<div class="sol" style="font-size:21px;line-height:1.48"><b>CO₂</b>　兩個雙鍵各朝一個方向，共 2 群。<br><b>SO₂</b>　2 個 X 加 1 個 E，共 3 群。<br><b>NH₃</b>　3 個 X 加 1 個 E，共 4 群。<br><b>SF₆</b>　6 個 X，共 6 群。電子群數決定排列，分子形狀只看原子位置。</div>
 </section>
 
 <!-- 9 -->
@@ -348,6 +398,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 10 -->
 <section class="slide">
   <h2>電子群幾何 vs 分子形狀 <span class="en">Electron-Pair Geometry vs. Molecular Structure</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="11">獨立練習 · 看誰的位置</button></div>
   <table>
     <tr><th></th><th>電子群幾何<br>electron-pair geometry</th><th>分子形狀<br>molecular structure</th></tr>
     <tr><td>描述對象</td><td><b>所有</b>電子群(含孤對)的排列</td><td>只看<b>原子</b>(X)的排列</td></tr>
@@ -572,6 +623,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 18 -->
 <section class="slide">
   <h2>五種電子群幾何總表 <span class="en">Summary of the Five Geometries</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="19">獨立練習 · 找等價位置</button></div>
   <table>
     <tr><th>電子群數</th><th>電子群幾何</th><th>English</th><th>理想鍵角</th><th>無孤對例子</th></tr>
     <tr><td>2</td><td>直線</td><td>linear</td><td>180°</td><td>CO<sub>2</sub></td></tr>
@@ -657,19 +709,19 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 24 -->
 <section class="slide">
   <h2>孤對電子壓縮鍵角 <span class="en">Bond Angle Compression</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w10-01-polarity/player.html?clip=5-5">✎ 手寫動畫 · 孤對電子</button><button type="button" class="try" data-task="25">獨立練習 · 估算的限制</button></div>
   <table>
     <tr><th>分子</th><th>記號</th><th>孤對數</th><th>實測鍵角</th></tr>
     <tr><td>CH<sub>4</sub></td><td>AX<sub>4</sub></td><td>0</td><td>109.5°</td></tr>
     <tr><td>NH<sub>3</sub></td><td>AX<sub>3</sub>E</td><td>1</td><td>107°</td></tr>
     <tr><td>H<sub>2</sub>O</td><td>AX<sub>2</sub>E<sub>2</sub></td><td>2</td><td>104.5°</td></tr>
   </table>
-  <div class="box key"><span class="tag">趨勢</span>同為 4 群:孤對每多一對,鍵角再被壓小 2–3° — 這組數字(109.5 → 107 → 104.5)是必背經典!</div>
-</section>
+  <div class="box key">把三個分子的電子群數寫在表旁。這組實測值顯示孤對會擠壓鍵角。換了中心或端原子，不能每多一對就固定減去相同角度。</div></section>
 
 <!-- LAB w10lab1 -->
 <section class="slide">
-  <h2>動手試:把一個鍵換成孤對 <span class="en">Lone-Pair Lab — invisible, but not empty</span></h2>
-  <div class="lab" id="w10lab1">
+  <h2>遮住孤對，還看見什麼形狀？ <span class="en">電子群</span></h2>
+  <div class="lab" id="w10lab1" data-pending="yes">
     <div class="labfig">
       <svg class="fig" viewBox="0 0 440 380" width="440" height="380" role="img" aria-labelledby="w10lab1-t w10lab1-d">
         <title id="w10lab1-t">電子群總數固定時,把鍵結對逐一換成孤對(示意)</title>
@@ -681,11 +733,11 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
       </svg>
     </div>
     <div class="labside">
-      <div class="box exbox"><span class="tag">先預測,再動手</span>① 四面體的一個鍵換成孤對(AX<sub>4</sub> → AX<sub>3</sub>E)。孤對<b>看不見</b>,剩下 3 個鍵會<b>攤平成平面三角(120°)</b>嗎?<br>② 再換一個(AX<sub>2</sub>E<sub>2</sub>):<b>電子群幾何</b>還是四面體嗎?</div>
+      <div class="box exbox" style="font-size:20px;line-height:1.4;padding:9px 15px"><b>先預測　</b>看目前模型，只看原子，分子是什麼形狀？作答後換一個孤對，再選一次。</div>
       <div class="labrow noprint"><button type="button" class="lbtn sel" data-g="4">4 個電子群</button><button type="button" class="lbtn" data-g="3">3 個電子群</button></div>
       <div class="labrow noprint"><button type="button" class="lbtn" data-a="add">把一個鍵換成孤對</button><button type="button" class="lbtn" data-a="reset">還原</button></div>
-      <div class="labread"><span id="w10lab1-l1"></span><br><span id="w10lab1-l2"></span><br><span id="w10lab1-l3"></span></div>
-      <div class="sol" style="font-size:20px;line-height:1.42"><b>你剛剛看到的:</b>① 不會攤平。孤對雖然看不見,仍<b>占一個位置</b>,而且比鍵結對更「胖」—— 3 個 X 被推成<span class="hl">三角錐</span>,鍵角從 109.5° 變成 107°,是變<b>小</b>,不是變成 120°。② 是。4 群仍是<span class="hl">四面體</span>;變的是分子形狀:四面體 → 三角錐 → 角形。<b>電子群幾何看全部的群,分子形狀只看原子。</b></div>
+      <div class="vote noprint"><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><b role="status"></b></div><div class="labread"><span id="w10lab1-l1"></span><br><span id="w10lab1-l2"></span><br><span id="w10lab1-l3"></span></div>
+      <div class="sol" style="font-size:20px;line-height:1.4">孤對占據空間。電子群數固定時，替換一個鍵會減少一個相連原子。</div>
     </div>
   </div>
 </section>
@@ -717,26 +769,22 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 27 -->
 <section class="slide">
-  <h2>例題 2:SF<sub>4</sub> 的形狀 <span class="en">Example 2</span></h2>
-  <div class="box def" style="margin:5px 0;padding:8px 20px;font-size:19px;line-height:1.4"><span class="tag">先補一個名詞</span>第 3 週期以後的原子(S、Cl、Xe…)可以裝超過 8 個價電子,叫<b>擴充八隅體</b>,所以它們可以有 5、6 個電子群。</div>
-  <div class="box exbox"><span class="tag">例題</span>預測 SF<sub>4</sub> 的電子群幾何與分子形狀。
-  <div class="sol"><b>解:</b><br>
-  ① Lewis:價電子 6 + 4(7) = 34;4 個 S–F 鍵 + 各 F 三對孤對,剩 1 對放 S 上(S 有 10e,擴充八隅體)<br>
-  ② S 的電子群:4 鍵 + 1 孤對 = <span class="hl">5 群</span> → 電子群幾何:<span class="hl">雙三角錐</span><br>
-  ③ 記號:AX<sub>4</sub>E<br>
-  ④ 孤對放赤道 → 分子形狀:<span class="hl">蹺蹺板形 (seesaw)</span><br>
-  鍵角:略小於 90°(軸向 F)與 120°(赤道 F)。</div></div>
+<h2>SF₄ 的孤對放哪裡？ <span class="en">五個電子群</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="29">獨立練習 · 安排孤對</button></div>
+
+<div class="box def">SF₄ 共有 34 個價電子。畫四條 S–F 鍵，補滿四個 F 的八隅體後，還剩多少電子？</div>
+<div class="box exbox">在雙三角錐上各試一次。孤對放在軸向或赤道面，分別有幾個 90° 的鄰居？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">34 − 8 − 24 ＝ 2。S 有一對孤對，記為 AX₄E。這種路易斯結構中，S 周圍有超過八個電子。<br>軸向有 3 個直角鄰居，赤道面只有 2 個。孤對較占空間，偏好赤道位置。只看四個 F，得到<b>蹺蹺板形</b>。</div>
 </section>
 
 <!-- 28 -->
 <section class="slide">
-  <h2>例題 3:ClF<sub>3</sub> 與 XeF<sub>2</sub> <span class="en">Example 3</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>預測 ClF<sub>3</sub> 與 XeF<sub>2</sub> 的分子形狀。
-  <div class="sol"><b>解:</b><br>
-  <b>ClF<sub>3</sub></b>:價電子 7 + 21 = 28;3 鍵 + 中心 Cl 上 2 孤對 = 5 群 → 雙三角錐幾何,AX<sub>3</sub>E<sub>2</sub>;<br>
-  2 孤對占赤道 → <span class="hl">T 形</span>(F–Cl–F 約 87.5°,略小於 90°)<br>
-  <b>XeF<sub>2</sub></b>:價電子 8 + 14 = 22;2 鍵 + 中心 Xe 上 3 孤對 = 5 群 → AX<sub>2</sub>E<sub>3</sub>;<br>
-  孤對占互斥最少的位置(雙三角錐的赤道位夾角 120°,比軸向 90° 寬鬆),3 孤對佔滿赤道 → 2 個 F 在軸向 → <span class="hl">直線形</span>(180°)</div></div>
+<h2>從五個位置拿掉兩個或三個 <span class="en">ClF₃ 與 XeF₂</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="30">獨立練習 · 換成陰離子</button></div>
+
+<div class="box def">ClF₃ 和 XeF₂ 的中心各有五個電子群。先畫兩條軸向鍵，再補上赤道面的三個位置。</div>
+<div class="box exbox">依序把孤對放到赤道位置。用手遮住孤對，剩下哪些原子？</div>
+<div class="sol" style="font-size:21px;line-height:1.48"><b>ClF₃</b>　AX₃E₂。兩軸加一赤道，呈 T 形。<br><b>XeF₂</b>　AX₂E₃。三對孤對都在赤道面，兩個 F 在相反的軸向，呈直線形。<br>延伸想想，三對孤對無法兩兩相對，為何兩支 Xe–F 鍵偶極仍會抵消？</div>
 </section>
 
 <!-- 29 -->
@@ -759,29 +807,27 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 31 -->
 <section class="slide">
-  <h2>鍵偶極與分子偶極矩 <span class="en">Bond Dipoles and Dipole Moment</span></h2>
-  <div class="box def"><span class="tag">定義</span><b>鍵偶極 (bond dipole)</b>:極性鍵上的電荷分離,是向量(由 δ+ 指向 δ−)。<br><b>分子偶極矩 (dipole moment, μ)</b>:整個分子所有鍵偶極的<b>向量和</b>,單位:德拜 (Debye, D)。</div>
-  <ul>
-    <li>μ ≠ 0 → <b>極性分子 (polar molecule)</b>;μ = 0 → <b>非極性分子</b></li>
-    <li>判斷分子極性需要兩個資訊:<span class="hl">鍵是否極性</span> + <span class="hl">分子形狀</span></li>
-  </ul>
+<h2>有極性鍵，分子就有極性嗎？ <span class="en">鍵偶極與分子偶極</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w10-01-polarity/player.html?clip=1-1">✎ 手寫動畫 · 鍵與分子</button><button type="button" class="try" data-task="33">獨立練習 · 畫合向量</button></div>
+
+<div class="box def">用化學課常見的極性箭頭，從帶部分正電的 δ⁺ 端指向 δ⁻ 端。每一支箭頭都有方向和大小。</div>
+<div class="box exbox">把兩支等長箭頭排成一直線、方向相反，再彎成 120°。哪個排法的向量和為零？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">反向時兩支剛好抵消。彎成 120° 時，左右分量抵消，沿角平分線的分量相加。<br>這是用鍵偶極預測分子極性的簡化模型。真正的分子偶極取決於整個分子的電荷分布。</div>
 </section>
 
 <!-- 32 -->
 <section class="slide">
-  <h2>對稱抵消原則 <span class="en">Symmetry and Cancellation</span></h2>
-  <ul>
-    <li>相同的端原子<b>對稱</b>分布於中心原子周圍 → 鍵偶極向量和為 0 → 非極性</li>
-    <li>會完全抵消的形狀(無孤對、端原子皆相同):<span class="hlb">直線 AX<sub>2</sub>、平面三角 AX<sub>3</sub>、四面體 AX<sub>4</sub>、雙三角錐 AX<sub>5</sub>、八面體 AX<sub>6</sub></span></li>
-    <li>有孤對時,除非孤對剛好兩兩對位(平面四方 AX<sub>4</sub>E<sub>2</sub>、直線 AX<sub>2</sub>E<sub>3</sub>),否則鍵偶極一定抵消不掉</li>
-    <li>破壞對稱的兩種方式:① 中心原子有孤對,而且孤對沒有另一個孤對在正對面&nbsp;&nbsp;② 端原子不全相同</li>
-  </ul>
-  <div class="box key"><span class="tag">口訣</span>「形狀對稱 + 端原子相同 → 非極性;其餘 → 極性」。</div>
+<h2>有一條對稱軸就夠了嗎？ <span class="en">找出沒有抵消的方向</span></h2>
+
+<div class="box def">把水分子畫成 V 形，沿角平分線對折，兩個 H 可以重合。再畫一個直線形的 XeF₂。</div>
+<div class="box exbox">同學說「只要對稱就沒有極性」。用這兩張圖修正他的說法。</div>
+<div class="sol" style="font-size:21px;line-height:1.48"><b>H₂O</b>　兩支 O–H 鍵偶極都指向 O，沿角平分線仍有分量，分子有極性。<br><b>XeF₂</b>　兩支等長的鍵偶極反向，合為零。雖有三對赤道孤對，分子仍為非極性。<br>要檢查<b>各方向</b>是否都抵消。</div>
 </section>
 
 <!-- 33 -->
 <section class="slide">
   <h2>經典對比:CO<sub>2</sub> vs H<sub>2</sub>O <span class="en">CO<sub>2</sub> vs. H<sub>2</sub>O</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w10-01-polarity/player.html?clip=2-2">✎ 手寫動畫 · 二氧化碳</button><button type="button" class="try" data-task="35">獨立練習 · 換成另一個氧化物</button></div>
   <div class="two-col">
     <div>
       <h3>CO<sub>2</sub>:非極性</h3>
@@ -807,8 +853,8 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- LAB w10lab2 -->
 <section class="slide">
-  <h2>動手試:兩個鍵偶極會不會抵消? <span class="en">Dipole Lab — polar bonds are not enough</span></h2>
-  <div class="lab" id="w10lab2">
+  <h2>轉動兩支等長的箭頭 <span class="en">淨偶極</span></h2>
+  <div class="lab" id="w10lab2" data-pending="yes">
     <div class="labfig">
       <svg class="fig" viewBox="0 0 440 370" width="440" height="370" role="img" aria-labelledby="w10lab2-t w10lab2-d">
         <title id="w10lab2-t">AX2 分子的鍵角與兩個鍵偶極的向量和(示意)</title>
@@ -826,64 +872,53 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
       </svg>
     </div>
     <div class="labside">
-      <div class="box exbox"><span class="tag">先預測,再動手</span>① 鍵偶極大小不變,只把 180° 的 AX<sub>2</sub> <b>彎到 150°</b>:它算極性分子了嗎?還是要彎到像 H<sub>2</sub>O 那麼多才算?<br>② 彎到 <b>90°</b> 時,淨偶極比<b>一支</b>鍵偶極大還是小?</div>
+      <div class="box exbox" style="font-size:20px;line-height:1.4;padding:9px 15px"><b>先預測　</b>鍵角為 104.5° 時，淨偶極比一支鍵偶極大或小？選完拖曳，找出兩者相等的角度。</div>
       <div class="labrow noprint"><label for="w10lab2-s" style="min-width:64px">鍵角</label><input type="range" id="w10lab2-s" min="90" max="180" step="0.5" value="180"><b id="w10lab2-sv" style="min-width:80px;text-align:right;color:var(--primary)">180°</b></div>
       <div class="labrow noprint"><button type="button" class="lbtn" data-p="180">CO<sub>2</sub> 的 180°</button><button type="button" class="lbtn" data-p="104.5">H<sub>2</sub>O 的 104.5°</button></div>
-      <div class="labread"><span id="w10lab2-l1"></span><br><span id="w10lab2-l2"></span></div>
-      <div class="small">CO<sub>2</sub> 與 H<sub>2</sub>O 的鍵極性其實不同(ΔEN 1.0 與 1.4),這裡只看角度的效果,所以用相對大小、不寫單位。</div>
-      <div class="sol" style="font-size:20px;line-height:1.42"><b>你剛剛看到的:</b>① 已經是極性。150° 時淨偶極 = 2 × cos 75° ≈ <span class="hl">0.52</span> 支鍵偶極,不是 0;只有<b>剛好 180°</b> 才完全抵消。② 比一支還大:90° 時是 2 × cos 45° ≈ <span class="hl">1.41</span>(H<sub>2</sub>O 的 104.5° 是 1.22)—— 夾角越小,兩支越「同向」。<b>有極性鍵只是必要條件;會不會抵消,由形狀決定。</b></div>
+      <div class="vote noprint"><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><b role="status"></b></div><div class="labread"><span id="w10lab2-l1"></span><br><span id="w10lab2-l2"></span></div>
+      <div class="small">模型固定每支箭頭長度，只比較角度。數值為相對大小。</div>
+      <div class="sol" style="font-size:20px;line-height:1.4">兩支箭頭長度各為 1。120° 時合為 1，180° 時才完全抵消。</div>
     </div>
   </div>
 </section>
 
 <!-- 34 -->
 <section class="slide">
-  <h2>判斷分子極性的流程 <span class="en">Procedure for Predicting Polarity</span></h2>
-  <div class="flow">
-    <div class="fbox"><b>① 各鍵是否為極性鍵?</b>(ΔEN &gt; 0.4)</div>
-    <div class="arrow">↓ 全為非極性鍵 → 分子非極性;含極性鍵 → 續判</div>
-    <div class="fbox"><b>② 用 VSEPR 定出分子形狀</b></div>
-    <div class="arrow">↓</div>
-    <div class="fbox"><b>③ 鍵偶極向量相加</b>:形狀對稱且端原子全相同 → 抵消</div>
-    <div class="arrow">↓</div>
-    <div class="frow">
-      <div class="fbox">向量和 = 0<br><span class="small">非極性分子</span></div>
-      <div class="fbox">向量和 ≠ 0<br><span class="small">極性分子</span></div>
-    </div>
-  </div>
+<h2>給陌生分子做三項檢查 <span class="en">畫圖判讀</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w10-01-polarity/player.html?clip=3-4">✎ 手寫動畫 · 水的鍵偶極</button></div>
+
+<div class="box def">① 畫路易斯結構，數 X 和 E。　② 畫出原子的空間排列。　③ 標出鍵偶極方向，檢查能否抵消。</div>
+<div class="box exbox">SO₂ 和 CO₂ 都有兩個 O。請指出哪一步開始得到不同結果。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">SO₂ 的 S 多一對孤對，三群排成平面三角，原子呈角形，鍵偶極無法完全抵消。CO₂ 只有兩群，直線排列，鍵偶極抵消。<br>電負度差可用來估計鍵的極性，沒有單一分界值能代替整體判斷。</div>
 </section>
 
 <!-- 35 -->
 <section class="slide">
-  <h2>例題 7:CCl<sub>4</sub> 與 CHCl<sub>3</sub> <span class="en">Example 7</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>判斷 CCl<sub>4</sub>(四氯化碳)與 CHCl<sub>3</sub>(氯仿)是否為極性分子。
-  <div class="sol"><b>解:</b>兩者皆為四面體(4 群、AX<sub>4</sub> 型):<br>
-  <b>CCl<sub>4</sub></b>:4 個相同的 C–Cl 鍵偶極呈完美四面體對稱 → 向量和 = 0 → <span class="hl">非極性</span><br>
-  <b>CHCl<sub>3</sub></b>:1 個 C–H 取代了 C–Cl,對稱被破壞 → 鍵偶極無法抵消 → <span class="hl">極性</span>(μ = 1.04 D),偶極指向 Cl<sub>3</sub> 端<br>
-  <span class="small">通則:AX<sub>4</sub> 型中端原子只要「不全相同」幾乎必為極性。</span></div></div>
+<h2>換掉四面體的一個角 <span class="en">CCl₄ 與 CHCl₃</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w10-01-polarity/player.html?clip=6-7">✎ 手寫動畫 · 四面體比較</button><button type="button" class="try" data-task="38">獨立練習 · 替換端原子</button></div>
+
+<div class="box def">兩個分子的中心都是碳，都有四個電子群，也都沒有中心孤對。先畫出四面體。</div>
+<div class="box exbox">把 CCl₄ 的一個 Cl 換成 H。哪一步讓原本的推論失效？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">CCl₄ 四支等大的鍵偶極朝四個等價方向，合為零。CHCl₃ 的 C–H 與 C–Cl 鍵偶極不同，原來的抵消關係消失，分子有極性。<br>把手寫動畫中的 CH₃Cl 和這裡的 CHCl₃ 並排，看哪個判準仍然適用。</div>
 </section>
 
 <!-- 36 -->
 <section class="slide">
-  <h2>例題 8:綜合判斷極性 <span class="en">Example 8</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>判斷下列分子是否為極性:(a) BF<sub>3</sub>&nbsp;&nbsp;(b) NH<sub>3</sub>&nbsp;&nbsp;(c) XeF<sub>4</sub>&nbsp;&nbsp;(d) SF<sub>4</sub>
-  <div class="sol"><b>解:</b>先定形狀,再看對稱:<br>
-  (a) BF<sub>3</sub>:平面三角 AX<sub>3</sub>,3 個相同鍵偶極互成 120° 抵消 → <span class="hl">非極性</span><br>
-  (b) NH<sub>3</sub>:三角錐 AX<sub>3</sub>E,3 個 N–H 偶極同指向下方合成 → <span class="hl">極性</span>(μ = 1.47 D)<br>
-  (c) XeF<sub>4</sub>:平面四方 AX<sub>4</sub>E<sub>2</sub>,4 個鍵偶極兩兩對消、2 孤對對位 → <span class="hl">非極性</span><br>
-  (d) SF<sub>4</sub>:蹺蹺板 AX<sub>4</sub>E,孤對造成不對稱 → <span class="hl">極性</span></div></div>
+<h2>挑出兩個非極性分子 <span class="en">綜合判斷</span></h2>
+
+<div class="box def">候選有 BF₃、NH₃、XeF₄、SF₄。先標出每個中心原子的孤對數，再畫出原子的位置。</div>
+<div class="box exbox">哪一組的兩個分子，鍵偶極都能完全抵消？</div>
+<div class="vote noprint" id="decision"><button type="button" class="lbtn" data-hint="三個端原子未必共平面排列於中心四周。檢查 N 上的孤對。">BF₃、NH₃</button><button type="button" class="lbtn" data-hint="正確。分別試畫封閉三角形和兩組反向箭頭。">BF₃、XeF₄</button><button type="button" class="lbtn" data-hint="比較中心的電子群數。SF₄ 的四個 F 沒有排成平面四方。">XeF₄、SF₄</button></div><p class="noprint" id="response" role="status">先選一項，說明理由，再開啟解答。</p><div class="sol" style="font-size:21px;line-height:1.48">BF₃ 是平面三角，三支等大箭頭相隔 120°。XeF₄ 是平面四方，對面的箭頭成對抵消。NH₃ 的三角錐和 SF₄ 的蹺蹺板形都保留淨偶極。</div>
 </section>
 
 <!-- 37 -->
 <section class="slide">
-  <h2>極性與物理性質 <span class="en">Polarity and Physical Properties</span></h2>
-  <ul>
-    <li>極性分子之間有<b>偶極–偶極吸引力</b> → 沸點通常較同大小的非極性分子高</li>
-    <li>「<span class="hlb">同類互溶 (like dissolves like)</span>」:極性溶質溶於極性溶劑(水),非極性溶質溶於非極性溶劑(己烷)</li>
-    <li>實驗現象:帶電棒可偏折極性液體(水)的細流,對非極性液體(己烷)無效</li>
-    <li>微波爐加熱:利用 H<sub>2</sub>O 分子偶極隨電場翻轉</li>
-  </ul>
-  <div class="box key"><span class="tag">預告</span>分子間作用力(倫敦分散力、偶極–偶極力、氫鍵)將於<span class="hl">第 11 週</span>「液體與固體」(Ch.10)完整討論。</div>
+<h2>選溶劑時，極性能告訴我們什麼？ <span class="en">結構與溶解性</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="40">獨立練習 · 公平比較</button></div>
+
+<div class="box def">用水和食用油分別接觸胡蘿蔔。β-胡蘿蔔素有很長的碳氫骨架，幾乎沒有能與水形成氫鍵的部位。</div>
+<div class="box exbox">預測哪一相較容易呈橙色。怎麼做才算公平比較？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">預期油相較容易溶入 β-胡蘿蔔素。固定樣品量、切碎程度、溶劑體積、溫度及接觸時間。<br>看見較深的顏色只能提出假說。不同溶劑可能改變吸收光譜，定量時要用相符的標準液。</div>
 </section>
 
 <!-- 38 -->
@@ -892,8 +927,8 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <div class="qbar"><b>個人作答 2 分鐘</b> → 與鄰座說明你的理由 → 全班表決 → 看解答</div>
   <div class="q"><span class="qn">1</span>CO<sub>2</sub> 有兩個極性鍵,整個分子卻<b>沒有極性</b>。為什麼?<br><span class="opt">A 兩個鍵都不極性</span><span class="opt">B 直線對稱,兩個偶極大小相等方向相反而抵消</span><span class="opt">C 碳沒有電負度</span><span class="opt">D 氧太多</span></div>
   <div class="q"><span class="qn">2</span>下列何者是<b>極性分子</b>?<br><span class="opt">A CCl<sub>4</sub></span><span class="opt">B CO<sub>2</sub></span><span class="opt">C CHCl<sub>3</sub></span><span class="opt">D BF<sub>3</sub></span></div>
-  <div class="q"><span class="qn">3</span>反式脂肪與順式脂肪的化學式可以完全相同,物理性質卻差很多。<b>用形狀解釋</b>。</div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 偶極是<b>向量</b>,方向相反時相加為零。<span class="myth">所以判斷分子極性一定是兩步:<b>先看鍵有沒有極性,再看形狀會不會抵消</b>。少了第二步,CO<sub>2</sub>、CCl<sub>4</sub>、BF<sub>3</sub> 全部會判錯。</span></div><div class="row"><span class="ans">2. C(CHCl<sub>3</sub>)</span> — A、B、D 都是<b>對稱</b>結構,偶極互相抵消;CHCl<sub>3</sub> 少了一個 Cl,對稱被破壞。<span class="myth">從 CCl<sub>4</sub> 到 CHCl<sub>3</sub> 只換掉一個原子,分子就從非極性變極性 —— <b>對稱性是關鍵,不是鍵的數目。</b></span></div><div class="row"><span class="ans">3. 因為順式雙鍵讓碳鏈折彎</span> — 反式接近直鏈,分子能<b>緊密堆疊</b> → 分子間接觸面積大 → 作用力強 → 熔點高(室溫固態);順式折彎,堆不緊 → 熔點低(室溫液態)。<span class="myth"><b>同樣的原子、同樣的鍵,形狀不同就是不同的物質。</b>這也是為什麼營養標示要分順式與反式 —— 形狀直接影響它在人體內的行為。</span></div></div>
+  <div class="q"><span class="qn">3</span>比較碳數與雙鍵位置相同的一對順、反式脂肪酸。哪一種通常較容易緊密堆疊？</div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 偶極是<b>向量</b>,方向相反時相加為零。<span class="myth">所以判斷分子極性一定是兩步:<b>先看鍵有沒有極性,再看形狀會不會抵消</b>。少了第二步,CO<sub>2</sub>、CCl<sub>4</sub>、BF<sub>3</sub> 全部會判錯。</span></div><div class="row"><span class="ans">2. C(CHCl<sub>3</sub>)</span> — A、B、D 都是<b>對稱</b>結構,偶極互相抵消;CHCl<sub>3</sub> 少了一個 Cl,對稱被破壞。<span class="myth">從 CCl<sub>4</sub> 到 CHCl<sub>3</sub> 只換掉一個原子,分子就從非極性變極性 —— <b>對稱性是關鍵,不是鍵的數目。</b></span></div><div class="row"><span class="ans">3. 反式通常較容易堆疊</span>　順式雙鍵使碳鏈彎折，反式較接近直線。在其他條件相近時，反式常有較高的熔點。單靠順反構形仍無法確定室溫相態。</div></div>
 </section>
 
 <!-- 39 -->
@@ -907,12 +942,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 40 -->
 <section class="slide">
   <h2>共振的概念 <span class="en">Concept of Resonance</span></h2>
-  <div class="box def"><span class="tag">定義</span>當一個分子/離子可畫出<b>兩個以上僅電子位置不同</b>(原子位置相同)的合理 Lewis 結構時,這些結構稱為<b>共振結構 (resonance structures)</b>,以雙箭頭 ↔ 連接。</div>
-  <ul>
-    <li>真實分子是所有共振結構的<b>平均</b>:<span class="hl">共振混成體 (resonance hybrid)</span></li>
-    <li>本質:電子(通常是 π 電子)<b>離域 (delocalization)</b> 分布在多個原子間</li>
-    <li>離域使能量降低 → 共振使分子<b>更穩定</b></li>
-  </ul>
+  <div class="box def">固定原子位置，只改變電子的畫法。用 ↔ 連接同一分子的不同共振式。</div><p>真實結構是<b>共振混成體</b>。電子可以離域到多個原子上。等價的共振式貢獻相同，非等價的貢獻可能不同。</p>
 <svg class="fig" role="img" aria-labelledby="w11f1-t w11f1-d" width="1000" height="200" viewBox="0 0 1000 200" xmlns="http://www.w3.org/2000/svg">
         <title id="w11f1-t">臭氧的共振與真實結構</title>
         <desc id="w11f1-d">臭氧的兩個共振結構分別把雙鍵畫在左邊或右邊，兩者以雙箭頭相連。真實的臭氧不是兩者的混合物，也不會在兩者之間跳動，而是兩個等長、鍵級各為 1.5 的鍵所構成的單一結構。</desc>
@@ -968,35 +998,35 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 42 -->
 <section class="slide">
-  <h2>例題 3:O<sub>3</sub> 的共振結構 <span class="en">Example 3</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>畫出臭氧 O<sub>3</sub>(18 電子)的共振結構,並預測兩個 O–O 鍵的鍵長關係。
-  <div class="sol"><b>解:</b>骨架 O–O–O,依五步驟得中心 O 不足八隅體 → 造一個雙鍵,雙鍵可在左或右:<br>
-  <div class="eq">:Ö–Ö=Ö: &nbsp;↔&nbsp; :Ö=Ö–Ö:</div>
-  兩結構能量相同、貢獻相等 → 真實 O<sub>3</sub> 是兩者的混成:<br>
-  兩鍵完全等價,鍵級 = (1+2)/2 = <span class="hl">1.5</span>;實測兩鍵皆為 <span class="hl">128 pm</span>,介於 O–O 單鍵(148 pm)與 O=O 雙鍵(121 pm)之間 ✓</div></div>
+<h2>臭氧有一長一短兩條鍵嗎？ <span class="en">共振</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w10-02-color/player.html?clip=1-1">✎ 手寫動畫 · 共振</button><button type="button" class="try" data-task="45">獨立練習 · 辨認共振</button></div>
+
+<div class="box def">O₃ 有 18 個價電子。排好 O–O–O 的原子位置，畫出符合八隅體的兩個共振式。</div>
+<div class="box exbox">標上形式電荷。若只看左式，你會怎樣預測兩條鍵長？</div>
+<div class="sol" style="font-size:21px;line-height:1.48"><b>⁻O–O⁺=O　↔　O=O⁺–O⁻</b><br>中心氧形式電荷 ＋1，單鍵端氧 −1，雙鍵端氧 0。兩式的原子位置相同。<br>電子離域使兩條鍵等長。用等價共振式估算，每條鍵的平均鍵級為 (1＋2) / 2 ＝ 1.5。雙向箭頭表示同一結構的不同畫法。</div>
 </section>
 
 <!-- 43 -->
 <section class="slide">
-  <h2>例題 4:NO<sub>3</sub><sup>−</sup> 與 CO<sub>3</sub><sup>2−</sup> 的共振 <span class="en">Example 4</span></h2>
-  <div class="box exbox"><span class="tag">例題</span>NO<sub>3</sub><sup>−</sup>(24 電子)與 CO<sub>3</sub><sup>2−</sup>(24 電子)各有幾個共振結構?鍵級各為何?
-  <div class="sol"><b>解:</b>兩者結構同型:中心原子接 3 個 O,其中 1 個雙鍵、2 個單鍵。<br>
-  雙鍵可放在 3 個 O 的任一個 → 各有 <span class="hl">3 個共振結構</span>。<br>
-  鍵級 = 總鍵數 ÷ 鍵的位置數 = (2+1+1)/3 = <span class="hl">4/3 ≈ 1.33</span><br>
-  預測:三個鍵完全等長,長度介於單鍵與雙鍵之間 — 與實驗相符(NO<sub>3</sub><sup>−</sup> 三鍵皆 124 pm)。</div></div>
+<h2>把雙鍵畫到第三個位置 <span class="en">NO₃⁻ 與 CO₃²⁻</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="46">獨立練習 · 核對形式電荷</button></div>
+
+<div class="box def">兩個離子各有 24 個價電子。每個共振式都能畫出一條雙鍵、兩條單鍵。</div>
+<div class="box exbox">保持原子不動，輪流改變雙鍵位置。每條中心原子與氧之間的平均鍵級是多少？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">三個等價共振式中，同一位置有一次雙鍵、兩次單鍵，平均鍵級為 <b>4/3</b>。<br>檢查電荷。NO₃⁻ 的 N 為 ＋1，CO₃²⁻ 的 C 為 0。兩個單鍵 O 各帶 −1，合計分別是 −1 和 −2。</div>
 </section>
 
 <!-- 44 -->
 <section class="slide">
   <h2>鍵級與實測鍵長 <span class="en">Bond Order and Bond Length</span></h2>
-  <div class="eq">平均鍵級 = 該位置的總鍵數 ÷ 等價位置數</div>
+  <div class="eq">平均鍵級 = 各等價共振式中同一位置的鍵級總和 ÷ 等價共振式數</div>
   <table>
     <tr><th>物種</th><th>共振結構數</th><th>平均鍵級</th><th>實測鍵長</th></tr>
     <tr><td>O<sub>3</sub></td><td>2</td><td>1.5</td><td>128 pm(兩鍵等長)</td></tr>
     <tr><td>NO<sub>3</sub><sup>−</sup></td><td>3</td><td>1.33</td><td>124 pm(三鍵等長)</td></tr>
     <tr><td>C<sub>6</sub>H<sub>6</sub> 苯</td><td>2</td><td>1.5</td><td>139 pm(六鍵等長)</td></tr>
   </table>
-  <p class="small">「所有等價鍵等長」是共振(離域)最直接的實驗證據。</p>
+  <p class="small">這些例子中，測得的鍵長相等且介於對應的單鍵和雙鍵之間，支持電子離域的解釋。</p>
 </section>
 
 <!-- 45 -->
@@ -1028,54 +1058,49 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 <!-- 48 -->
 <section class="slide">
   <h2>分子為什麼會有顏色 <span class="en">Why Molecules Are Colored</span></h2>
-  <ul>
-    <li>分子吸收特定波長的光,把電子從低能階激發到高能階</li>
-    <li>我們看到的顏色,是<b>沒有被吸收</b>的那些光 → 吸收色的<b>互補色</b></li>
-    <li>吸收的波長由<b>能階差</b>決定:能階差越<b>小</b>,吸收的波長越<b>長</b></li>
-  </ul>
-  <table><tr><th>吸收的波長</th><th>吸收的顏色</th><th>看起來是</th></tr><tr><td>400–430 nm</td><td>紫</td><td>黃綠</td></tr><tr><td>430–480 nm</td><td><b>藍</b></td><td><b>橙黃</b></td></tr><tr><td>480–560 nm</td><td>綠</td><td>紅紫</td></tr><tr><td>560–620 nm</td><td>黃</td><td>藍</td></tr></table>
-<div class="box key"><span class="tag">所以「橙色」的意思是</span>這個分子把<b>藍光</b>吸走了。下一張要問:什麼樣的結構會剛好吸收藍光?</div>
-</section>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w10-02-color/player.html?clip=3-4">✎ 手寫動畫 · 吸收藍光</button><button type="button" class="try" data-task="51">獨立練習 · 選測量波長</button></div>
+  <p>白光穿過澄清溶液，部分波長被吸收，透過的光共同形成我們看見的顏色。下表為單一主要吸收帶的近似示意。</p>
+  <table><tr><th>吸收的波長</th><th>吸收的顏色</th><th>看起來是</th></tr><tr><td>400–430 nm</td><td>紫</td><td>黃綠</td></tr><tr><td>430–480 nm</td><td><b>藍</b></td><td><b>橙黃</b></td></tr><tr><td>480–560 nm</td><td>綠</td><td>紅紫</td></tr><tr><td>570–590 nm</td><td>黃</td><td>藍</td></tr></table>
+<div class="box key">β-胡蘿蔔素在藍光區吸收較強。測量橙色溶液時，為何可以選 450 nm？</div></section>
 
 <!-- 49 -->
 <section class="slide">
-  <h2 style="margin-bottom:8px">共軛系統:顏色的來源 <span class="en">Conjugation</span></h2>
-  <div class="box key" style="margin:5px 0;padding:8px 20px;font-size:20px;line-height:1.42"><span class="tag">問題</span>上一頁說「橙色 = 把藍光吸走」。什麼樣的結構會剛好吸收藍光?為什麼胡蘿蔔素有顏色,而同樣是碳氫長鏈的食用油卻無色?</div>
-  <div class="box def" style="margin:5px 0;padding:8px 20px;font-size:19.5px;line-height:1.42"><span class="tag">答案:共軛雙鍵</span><b>共軛 (conjugation)</b>= 單鍵、雙鍵交替排列(C=C–C=C–C=C…)。這種排列讓雙鍵上的電子不再被關在各自的鍵裡,而是能<b>在整段交替骨架上自由跑動</b>(叫「離域」)。把它想成電子的跑道:<b>跑道越長,電子越自由,把它推上高一階所需的能量就越小</b>;能量越小,吸收的光波長就越長。<br><span class="small" style="font-size:16.5px">跑道短(1–3 個共軛雙鍵,例如食用油)只吸紫外光,肉眼看不到 → 無色;跑道夠長(約 7 個以上)才吸得到可見光 → 有顏色。</span></div>
-  <table style="font-size:19px;margin:6px auto"><tr><th style="padding:6px 10px">色素</th><th style="padding:6px 10px">共軛雙鍵數</th><th>吸收峰</th><th>顏色</th></tr><tr><td style="padding:5px 10px">β-胡蘿蔔素</td><td style="padding:5px 10px"><b>11</b></td><td style="padding:5px 10px">約 450 nm(藍)</td><td style="padding:5px 10px"><b>橙</b></td></tr><tr><td style="padding:5px 10px">茄紅素</td><td style="padding:5px 10px">11</td><td style="padding:5px 10px">約 470 nm</td><td style="padding:5px 10px">紅</td></tr><tr><td style="padding:5px 10px">葉綠素 a</td><td style="padding:5px 10px">大環共軛 + Mg<sup>2+</sup></td><td style="padding:5px 10px">430 / 660 nm</td><td style="padding:5px 10px">綠</td></tr><tr><td style="padding:5px 10px">花青素</td><td style="padding:5px 10px">隨 pH 改變共軛</td><td style="padding:5px 10px">隨 pH 移動</td><td style="padding:5px 10px">紅↔紫↔藍</td></tr></table>
-<div class="box exbox" style="margin:5px 0;padding:8px 20px;font-size:19px;line-height:1.4"><span class="tag">接得起來了嗎</span>這正是第 14 週紫甘藍指示劑的原理:pH 改變花青素的跑道長度 → 改變吸收波長 → 改變顏色。</div>
+<h2>從共軛雙鍵推到吸收波長 <span class="en">共軛與能階</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w10-02-color/player.html?clip=2-2">✎ 手寫動畫 · 共軛與波長</button><button type="button" class="try" data-task="52">獨立練習 · 能量排序</button></div>
+
+<div class="box def">在 CH₂=CH–CH=CH₂ 與 CH₂=CH–CH₂–CH=CH₂ 上圈出雙鍵。哪一個有連續相鄰、能互相重疊的 p 軌域？</div>
+<div class="box exbox">兩者的雙鍵數一樣。為何不能只數雙鍵，就預測吸收波長？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">第一個分子有共軛，第二個分子的中間 CH₂ 中斷了共軛。<br>在結構相近、軌域能有效重疊的系列中，共軛延長通常使能階差縮小。依 <b>ΔE ＝ hc / λ</b>，吸收移向長波長。β-胡蘿蔔素的延伸共軛讓它能吸收可見光。</div>
 </section>
 
 <!-- 50 -->
 <section class="slide">
-  <h2>煮久了為什麼變色 <span class="en">Why Cooking Changes Color</span></h2>
-  <table><tr><th>現象</th><th>分子發生什麼事</th><th>對策</th></tr><tr><td>綠色蔬菜煮久變<b>橄欖褐</b></td><td>酸使葉綠素的 <b>Mg<sup>2+</sup> 被 H<sup>+</sup> 取代</b> → 脫鎂葉綠素</td><td>快速汆燙、不加蓋(讓有機酸揮發)</td></tr><tr><td>胡蘿蔔素久煮<b>褪色</b></td><td>順反異構化與<b>氧化裂解</b>,共軛被切斷</td><td>縮短加熱、避免與空氣接觸</td></tr><tr><td>紫甘藍遇酸變<b>紅</b>、遇鹼變<b>藍綠</b></td><td>花青素的結構隨 pH 改變 → 共軛改變</td><td>(這是可逆的,而且被拿來當指示劑)</td></tr><tr><td>蝦蟹煮熟變<b>紅</b></td><td>蝦紅素原本被蛋白質包住呈藍灰,加熱使蛋白質<b>變性</b>釋出色素</td><td>(這是想要的變化)</td></tr></table>
-<div class="box key"><span class="tag">共同的邏輯</span>顏色改變 = <b>共軛系統或它的環境被改變了</b>。不論是被酸、被氧、被熱,問題都回到同一個地方。</div>
+<h2>顏色變了，色素一定變少嗎？ <span class="en">比較兩種蔬菜</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="53">獨立練習 · 排除干擾</button></div>
+
+<div class="box def">甲組在紫高麗菜汁中加酸，乙組把綠色蔬菜長時間加熱。兩組都觀察到顏色改變。</div>
+<div class="box exbox">如果沿用原來的波長和檢量線，能直接算出色素損失多少嗎？</div>
+<div class="sol" style="font-size:21px;line-height:1.48"><b>紫高麗菜</b>　酸鹼度改變花青素的存在形式，吸收光譜可能改變。<br><b>綠色蔬菜</b>　酸性條件和加熱可促進葉綠素中心的 Mg²⁺ 被兩個 H⁺ 取代，形成偏橄欖褐色的脫鎂葉綠素。<br>先確認測量的是哪一種分子，並控制 pH、溶劑和光徑，才能選用合適的檢量線。</div>
 </section>
 
 <!-- 51 -->
 <section class="slide">
-  <h2>Beer–Lambert 定律 <span class="en">The Beer–Lambert Law</span></h2>
-  <div class="box key" style="margin:4px 0;padding:6px 18px;font-size:19px;line-height:1.35"><span class="tag">先問</span>顏色越深代表濃度越高——這句話能變成公式嗎?</div>
-  <div class="box def" style="margin:4px 0;padding:6px 18px;font-size:19px;line-height:1.35"><span class="tag">定義</span><b>吸光度 A</b>:光穿過樣品後少掉多少,取對數後的數字;A 越大,顏色越深。</div>
-  <div class="eq" style="margin:6px 0;font-size:24px">A = ε b c　　(A = 吸光度、ε = 莫耳吸光係數、b = 光徑、c = 濃度)</div>
-  <ul style="font-size:21px;line-height:1.45;margin:4px 0 4px 34px">
-    <li style="margin:3px 0">吸光度 <b>A 與濃度 c 成正比</b> → 可以用來<b>定量</b></li>
-    <li style="margin:3px 0">做法:配一系列已知濃度 → 量 A → 畫<b>檢量線</b>(用幾個已知濃度畫出的直線)→ 由未知樣品的 A 反推 c</li>
-    <li style="margin:3px 0">ε 是物質的特徵,與波長有關 → 所以要選在<b>吸收峰</b>的波長量</li>
-    <li style="margin:3px 0">適用範圍有限:濃度太高時偏離直線(分子間開始互相影響)</li>
-  </ul>
-<div class="box def" style="margin:5px 0;padding:8px 20px;font-size:19px;line-height:1.4"><span class="tag">為什麼食品分析離不開它</span>總酚、蛋白質(Bradford 法)、還原糖(DNS 法)——這些例行檢驗都是比色法,用的都是這條式子。<b>這條式子是分析化學實驗課的日常。</b></div>
+<h2>把透過的光換成吸光度 <span class="en">Beer–Lambert 定律</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w10-02-color/player.html?clip=5-5">✎ 手寫動畫 · 線性條件</button><button type="button" class="try" data-task="54">獨立練習 · 透光率</button></div>
+
+<div class="box def">以空白校正後，入射光強度 I₀，透射光強度 I。<br><b>A ＝ log₁₀(I₀ / I) ＝ εbc</b>。A 無單位。b 以 cm 表示，c 用 mol/L 時，ε 為莫耳吸光係數。</div>
+<div class="box exbox">若只有十分之一的光通過，A 是多少？光徑加倍，A 和透光率各怎麼變？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">A ＝ 1。在線性範圍內，光徑加倍使 A 變成 2，透光率降到 1%。<br>固定波長、溶劑與吸光物種，避免混濁散射。若 c 用 μg/mL，改用相應的質量濃度檢量線，斜率包含光徑。</div>
 </section>
 
 <!-- LAB w10lab3 -->
 <section class="slide">
-  <h2>動手試:顏色深淺可以定量 <span class="en">Beer–Lambert Lab — depth of color is εbc</span></h2>
-  <div class="lab" id="w10lab3">
+  <h2>光徑與濃度可以互相補償嗎？ <span class="en">比色模擬</span></h2>
+  <div class="lab" id="w10lab3" data-pending="yes">
     <div class="labfig">
       <svg class="fig" viewBox="0 0 440 384" width="440" height="384" role="img" aria-labelledby="w10lab3-t w10lab3-d">
         <title id="w10lab3-t">比色管的光徑、濃度與吸光度(示意)</title>
-        <desc id="w10lab3-d">上半部是藍光穿過一支橙色比色管射向偵測器,比色管的寬度代表光徑,顏色深淺代表濃度,穿出去的光越淡代表吸收越多。下半部是吸光度對濃度的圖:實線是目前光徑下的直線,灰色細線是光徑 1.00 公分的參考線,圓點是目前的樣品;吸光度 1.5 以上的灰色區域表示偏離直線,要先稀釋再測。</desc>
+        <desc id="w10lab3-d">上半部是藍光穿過一支橙色比色管射向偵測器,比色管的寬度代表光徑,顏色深淺代表濃度,穿出去的光越淡代表吸收越多。下半部是吸光度對濃度的圖:實線是目前光徑下的直線,灰色細線是光徑 1.00 公分的參考線,圓點是目前的樣品;灰色區域超過本題的驗證範圍，應稀釋後再測。</desc>
         <text x="20" y="20" font-size="16" fill="#5a6a6b">以例題的 β-胡蘿蔔素檢量線為例(450 nm,示意)</text>
         <text x="20" y="96" font-size="16" font-weight="700" fill="#1a5276">藍光</text>
         <text x="420" y="130" font-size="16" fill="#2c3e50" text-anchor="end">偵測器</text>
@@ -1083,7 +1108,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
         <g class="cuv"></g>
         <text class="bl" x="220" y="172" font-size="16" font-weight="700" fill="#2c3e50" text-anchor="middle"></text>
         <path d="M60,195.6 H396 V267 H60 Z" fill="#f4f6f7"/>
-        <text x="70" y="214" font-size="16" fill="#5a6a6b">A &gt; 1.5:偏離直線</text>
+        <text x="70" y="214" font-size="16" fill="#5a6a6b">A &gt; 1.5 超出驗證範圍</text>
         <path d="M60,267 H396" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="6 4" fill="none"/>
         <path d="M60,190 V330 H400" stroke="#2c3e50" stroke-width="2.5" fill="none"/>
         <g font-size="16" fill="#2c3e50" text-anchor="middle"><text x="60" y="350">0</text><text x="144" y="350">2</text><text x="228" y="350">4</text><text x="312" y="350">6</text><text x="396" y="350">8</text><text x="228" y="374">濃度 c (μg/mL)</text></g>
@@ -1093,22 +1118,25 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
       </svg>
     </div>
     <div class="labside">
-      <div class="box exbox"><span class="tag">先預測,再動手</span>① 濃度不變,改用光徑 <b>2.00 cm</b> 的比色管:A 會變嗎?<br>② <b>稀釋一半</b>,同時改用 2.00 cm 的比色管:A 變大、變小,還是一樣?</div>
+      <div class="box exbox" style="font-size:20px;line-height:1.4;padding:9px 15px"><b>先預測　</b>從起點先把濃度減半，再把光徑加倍。最後的 A 和起點的 0.490 相比如何？</div>
       <div class="labrow noprint"><label for="w10lab3-c" style="min-width:64px">濃度 c</label><input type="range" id="w10lab3-c" min="0.25" max="8" step="0.25" value="2.5"><b id="w10lab3-cv" style="min-width:118px;text-align:right;color:var(--primary)">2.50 μg/mL</b></div>
       <div class="labrow noprint"><label for="w10lab3-b" style="min-width:64px">光徑 b</label><input type="range" id="w10lab3-b" min="0.5" max="2" step="0.25" value="1"><b id="w10lab3-bv" style="min-width:118px;text-align:right;color:var(--primary)">1.00 cm</b></div>
       <div class="labrow noprint"><button type="button" class="lbtn" data-x="c">濃度 ×½</button><button type="button" class="lbtn" data-x="b">光徑 ×2</button><button type="button" class="lbtn" data-x="0">還原(2.50 μg/mL、1.00 cm)</button></div>
-      <div class="labread"><span id="w10lab3-l1"></span><br><span id="w10lab3-l2"></span></div>
-      <div class="small">0.196 = 下一頁例題的檢量線斜率(光徑 1.00 cm);b 以 cm、c 以 μg/mL 代入。</div>
-      <div class="sol" style="font-size:20px;line-height:1.42"><b>你剛剛看到的:</b>① 會,<span class="hl">A 加倍</span>(0.490 → 0.980):光走過的溶液越長,碰到的分子越多,所以檢量線和樣品要用同一種比色管。② <span class="hl">一樣</span>,仍是 0.490:c 減半、b 加倍,b × c 不變。<b>A = εbc:看的是光路上有多少吸光的分子。</b></div>
+      <div class="vote noprint"><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><b role="status"></b></div><div class="labread"><span id="w10lab3-l1"></span><br><span id="w10lab3-l2"></span></div>
+      <div class="small">450 nm，b 用 cm，c 用 μg/mL。虛線為超過本題驗證範圍的推算。</div>
+      <div class="sol" style="font-size:20px;line-height:1.4">按「濃度 ×½」再按「光徑 ×2」，依序讀出 0.490、0.245、0.490。</div>
     </div>
   </div>
 </section>
 
 <!-- 52 -->
 <section class="slide">
-  <h2>例題:用檢量線定量 <span class="en">Example: A Calibration Curve</span></h2>
-  <p>以 450 nm 測 β-胡蘿蔔素,檢量線為 <b>A = 0.196 c</b>(c 的單位為 μg/mL,光徑 1.00 cm)。某胡蘿蔔萃取液稀釋 20 倍後測得 A = 0.412。原液的濃度是多少?</p>
-  <div class="sol"><b>解答:</b><br>稀釋液:c = 0.412 ÷ 0.196 = <b>2.10 μg/mL</b><br>原液:2.10 × 20 = <span class="hl">42.0 μg/mL</span><br><b>兩個最常見的錯誤:</b><br>① <b>忘記乘回稀釋倍數</b>——量到的是稀釋液,不是原液。<br>② 在吸光度太高(A &gt; 1.5)時仍直接代入——<b>超出線性範圍要先稀釋再測</b>,不能硬算。<br><b>為什麼要稀釋到 A 落在 0.2–0.8:</b>太低訊號淹在雜訊裡,太高則偏離線性。這與滴定要控制在適當體積是同一種思路。</div>
+<h2>檢量線算到的是哪一瓶？ <span class="en">β-胡蘿蔔素定量</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w10-02-color/player.html?clip=6-7">✎ 手寫動畫 · 換題求濃度</button><button type="button" class="try" data-task="56">獨立練習 · 回推原液</button></div>
+
+<div class="box def">把萃取液稀釋至原體積的 20 倍。在 450 nm、光徑 1.00 cm 測得 A ＝ 0.412。已扣空白，無其他吸收干擾。檢量線為 <b>A ＝ 0.196 c</b>，c 以 μg/mL 代入，本題驗證至 A ＝ 1.50。</div>
+<div class="box exbox">先在紙上畫「原液 → 稀釋液 → 比色管」。算出兩個濃度，並把答案代回去。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">比色管內 c ＝ 0.412 / 0.196 ≈ <b>2.10 μg/mL</b>。<br>原液濃度 ＝ (0.412 / 0.196) × 20 ≈ <b>42.0 μg/mL</b>。<br>驗算時先除以 20，再乘 0.196，得到約 0.412。若樣品讀值超出驗證範圍，應再稀釋後測量。</div>
 </section>
 
 <!-- 53 -->
@@ -1116,42 +1144,19 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
   <h2>隨堂快問 ⑥:共軛、顏色與比色定量 <span class="en">Quick Check 6</span></h2>
   <div class="qbar"><b>個人作答 2 分鐘</b> → 與鄰座說明你的理由 → 全班表決 → 看解答</div>
   <div class="q"><span class="qn">1</span>β-胡蘿蔔素看起來是橙色,代表它主要吸收哪一種光?<br><span class="opt">A 橙光</span><span class="opt">B 藍光</span><span class="opt">C 紅光</span><span class="opt">D 不吸收任何光</span></div>
-  <div class="q"><span class="qn">2</span>兩個色素分子,A 有 5 個共軛雙鍵、B 有 11 個。下列何者<b>正確</b>?<br><span class="opt">A A 吸收的波長較長</span><span class="opt">B B 吸收的波長較長,能階差較小</span><span class="opt">C 兩者吸收波長相同</span><span class="opt">D 共軛數與顏色無關</span></div>
-  <div class="q"><span class="qn">3</span>綠色蔬菜煮太久會變橄欖褐色。請說明分子層次發生了什麼,並提出<b>兩個</b>可以減輕的做法及其理由。</div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 看到的顏色是吸收色的互補色;橙的互補色是藍。<span class="myth">選 A 是最直覺但錯誤的答案——<b>我們看到的是「剩下來」的光,不是被吸收的光</b>。這個轉換是讀懂吸收光譜的第一步。</span></div><div class="row"><span class="ans">2. B</span> — 共軛越長,π 電子離域範圍越大,能階差越小,吸收波長越長。<span class="myth">選 A 方向弄反。記法:<b>共軛長 → 能階差小 → 波長長</b>(E = hc/λ,E 小則 λ 大)。這也是為什麼很短的共軛只吸紫外光、看起來無色。</span></div><div class="row"><span class="ans">3. 葉綠素的鎂被氫取代</span> — 加熱使細胞破裂釋出<b>有機酸</b>,H<sup>+</sup> 把葉綠素中心的 <b>Mg<sup>2+</sup> 取代</b>掉,生成脫鎂葉綠素(pheophytin),吸收光譜改變 → 橄欖褐色。<br><b>做法一:縮短加熱時間</b>(快速汆燙後冰鎮)→ 減少酸與葉綠素接觸的時間。<br><b>做法二:不加蓋</b>→ 讓揮發性有機酸逸出,鍋內 pH 不會一直下降。<span class="myth">這一題要你把<b>第 14 週的 pH</b>、<b>本週的共軛與顏色</b>與<b>加工操作</b>接起來。「不要蓋鍋蓋」是一句廚房口訣,但它背後是一個明確的化學機制——<b>知道機制,才知道它什麼時候有效。</b></span></div></div>
+  <div class="q"><span class="qn">2</span>同系列、構形相近的色素，A 有 5 個共軛雙鍵、B 有 11 個。下列何者<b>正確</b>?<br><span class="opt">A A 吸收的波長較長</span><span class="opt">B B 吸收的波長較長,能階差較小</span><span class="opt">C 兩者吸收波長相同</span><span class="opt">D 共軛數與顏色無關</span></div>
+  <div class="q"><span class="qn">3</span>綠色蔬菜在酸性環境久煮後偏橄欖褐色。解釋變化，並提出兩個減輕變色的做法。</div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 看到的顏色是吸收色的互補色;橙的互補色是藍。<span class="myth">選 A 是最直覺但錯誤的答案——<b>我們看到的是「剩下來」的光,不是被吸收的光</b>。這個轉換是讀懂吸收光譜的第一步。</span></div><div class="row"><span class="ans">2. B</span> — 共軛越長,π 電子離域範圍越大,能階差越小,吸收波長越長。<span class="myth">選 A 方向弄反。記法:<b>共軛長 → 能階差小 → 波長長</b>(E = hc/λ,E 小則 λ 大)。這也是為什麼很短的共軛只吸紫外光、看起來無色。</span></div><div class="row"><span class="ans">3. 減少受熱與酸的影響</span>　酸性條件下，兩個 H⁺ 可取代葉綠素中心的 Mg²⁺。縮短加熱時間可減少反應時間，酸性調味料延後加入可縮短高溫下接觸酸的時間。</div></div>
 </section>
 
 <!-- 54 -->
 <section class="slide hookback">
-  <h2>回到本週的錨點 <span class="en">Anchor Answered</span></h2>
-  <div class="recall"><b>第 10 週開場問的是:</b>胡蘿蔔為什麼是橙色?煮久了為什麼變色?</div>
-  <div class="ansbox">
-    <h3>用這一週的化學回答</h3>
-    <ul>
-    <li>顏色來自<b>共軛系統</b>。β-胡蘿蔔素有 <b>11 個共軛雙鍵</b>,π 電子離域範圍大、能階差小,吸收約 450 nm 的<b>藍光</b>。</li>
-    <li>我們看到的是<b>沒被吸收</b>的光 —— 藍的互補色就是<b>橙</b>。</li>
-    <li>煮久了變色,是因為<b>共軛系統或它的環境被破壞</b>:胡蘿蔔素被氧化裂解、葉綠素的 Mg<sup>2+</sup> 被酸取代成脫鎂葉綠素。</li>
-    <li>而同一條原理反過來就是<b>比色定量</b>:A = εbc 讓「顏色深淺」變成可以測量的濃度。</li>
-    </ul>
-  </div>
-  <div class="lens"><span class="lt">這個情境幫你理解的化學是</span>分子的形狀決定它<b>極不極性</b>,共軛的長度決定它<b>吸收什麼光</b>。兩者都是「電子分布在哪裡」的結果——所以顏色不是外加的裝飾,而是結構的直接證據,也因此可以拿來做定量。</div>
-  <div class="nextup"><b>接下來在哪裡會再用到:</b><span class="course">食品化學</span>天然色素的穩定性與護色　<span class="course">分析化學</span>比色法、檢量線與分光光度計　<span class="course">食品加工</span>汆燙、護色與包裝避光　<span class="course">營養學</span>類胡蘿蔔素與抗氧化營養素</div>
+<h2>回到兩杯橙色溶液 <span class="en">核對開場</span></h2><div class="recall" id="first-vote">回想你的預測。哪杯濃度較高？</div><div id="why-back" class="noprint" hidden></div><div class="box def">實測兩杯的 A 都是 0.490。1.00 cm 時 A ＝ 0.196 c。請算出甲、乙濃度，再說明為何測藍光。</div><div class="sol" style="font-size:21px;line-height:1.46"><b>甲杯</b>　0.490 / 0.196 ＝ 2.50 μg/mL。<br><b>乙杯</b>　光徑加倍，斜率也加倍，0.490 / 0.392 ＝ 1.25 μg/mL。甲的濃度是乙的兩倍。<br>β-胡蘿蔔素吸收較多藍光，透過的光呈橙色。吸光度相同時，還要知道光徑才能推回濃度。</div>
 </section>
 
 <!-- 55 -->
 <section class="slide">
-  <h2>本週重點總結 <span class="en">Summary</span></h2>
-  <ul>
-    <li>VSEPR:先數<b>電子群</b>,再看有幾個是孤對,才決定分子形狀</li>
-    <li><b>孤對互斥較強</b>,會壓縮鍵角(CH<sub>4</sub> 109.5° → NH<sub>3</sub> 107° → H<sub>2</sub>O 104.5°)</li>
-    <li>分子有沒有極性 = 鍵偶極的<b>向量和</b>會不會抵消 → <b>對稱就抵消</b></li>
-    <li>CO<sub>2</sub> 有極性鍵但<b>無</b>極性;H<sub>2</sub>O 兩者皆有</li>
-    <li><b>共振</b>:真實結構是混成,不是在幾個結構之間跳</li>
-    <li><b>共軛越長 → 能階差越小 → 吸收波長越長</b></li>
-    <li>看到的顏色是吸收色的<b>互補色</b></li>
-    <li>Beer–Lambert A = εbc:吸光度正比於濃度 → 比色定量的基礎</li>
-  </ul>
-<div class="box key"><span class="tag">帶走一句話</span><b>形狀決定極性,共軛決定顏色。</b>兩者都在問同一件事:電子在哪裡。</div>
+<h2>蓋住答案，用三張圖講一次 <span class="en">回想與整理</span></h2><div class="box def"><b>分子圖</b>　畫出 CO₂ 和 H₂O。數電子群、標出孤對，再用箭頭說明哪個分子有淨偶極。</div><div class="box exbox"><b>電子圖</b>　畫出臭氧的兩個共振式。再說明延伸共軛如何影響能階差與吸收波長。</div><div class="box key"><b>檢量線</b>　畫兩條通過原點的線，標出 1.00 與 2.00 cm。沿同一吸光度讀出兩個濃度。</div>
 </section>
 
 <!-- 56 -->
@@ -1170,15 +1175,118 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
 
 <!-- 57 -->
 <section class="slide">
-  <h2>課後練習與下週預告 <span class="en">Homework and Next Week</span></h2>
-<div class="box exbox"><span class="tag">課後練習</span>① VSEPR 形狀與分子極性判斷習題各三題。<br>② 查出茄紅素、葉黃素、花青素的結構,數出共軛雙鍵數,與它們的顏色對照,看規律是否成立。<br>③ 給一組檢量線數據,算出未知樣品的濃度並注意稀釋倍數。</div>
-<div class="box def"><span class="tag">下週:分子間作用力與相變</span>蛋白質為什麼一加熱就凝固?巧克力為什麼會「起霜」?<br>本週講的是<b>分子內</b>的結構,下週要問<b>分子之間</b>怎麼互相吸引——以及為什麼這決定了熔點、沸點與食品的質地。</div>
-</section>
-<!-- HANDWRITE:BEGIN --><section class="slide handwrite-slide" id="handwrite"><h2>手寫動畫：先想，再核對</h2><p>題目會自動停下；準備好再按「繼續」。</p><div class="handwrite-cards"><a class="handwrite-chapter" href="handwrite/w10-01-polarity/player.html">1．形狀、鍵偶極與分子極性</a><a class="handwrite-chapter" href="handwrite/w10-02-color/player.html">2．共軛、吸收與比色定量</a></div><p><a href="handwrite/w10.html">本主題動畫目錄 →</a>　<a href="handwrite/index.html">全部動畫</a></p></section><!-- HANDWRITE:END --></div></div>
+<h2>一份新樣品，三步驗算 <span class="en">獨立作答與延後練習</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="61">離堂題 · 先寫初答</button><button type="button" class="try" data-task="later">下次上課 · 換題再測</button></div><div class="box def"><b>先寫再核對</b>　獨立完成「離堂題」，分別寫下吸收的光、比色管濃度和原液濃度。核對後，訂正第一個不同的步驟。</div><div class="box exbox"><b>課後練習</b>　畫出 SO₂ 與 CO₂ 的鍵偶極，接著用一張圖說明「吸光度相同」為什麼不一定表示「濃度相同」。</div><p>下週會比較乙醇與二甲醚。分子式相同，為什麼沸點差這麼多？</p>
+<div class="paper-exit"><b>離堂題　</b>澄清的橙色 β-胡蘿蔔素萃取液稀釋 5 倍，在 450 nm、1.00 cm 下 A ＝ 0.392。檢量線 A ＝ 0.196 c，c 以 μg/mL 代入。為何量藍光？求稀釋液與原液濃度。<br><b>延後練習　</b>同種橙色色素稀釋 4 倍，改用 2.00 cm 光徑，在 450 nm 得 A ＝ 0.588。1.00 cm 時 A ＝ 0.196 c，c 以 μg/mL 代入。解釋選光理由並求兩個濃度。</div></section>
+<!-- HANDWRITE:BEGIN --><section class="slide handwrite-slide" id="handwrite"><h2>手寫動畫：先想，再核對</h2><p>先作答，再按「看板書」跟寫。題目結束會暫停，想好理由後按「核對答案」。</p><div class="handwrite-cards"><a class="handwrite-chapter" href="handwrite/w10-01-polarity/player.html">1．形狀、鍵偶極與分子極性</a><a class="handwrite-chapter" href="handwrite/w10-02-color/player.html">2．共軛、吸收與比色定量</a></div><p><a href="handwrite/w10.html">本主題動畫目錄 →</a>　<a href="handwrite/index.html">全部動畫</a></p></section><!-- HANDWRITE:END --></div></div>
+<dialog id="study" aria-labelledby="study-title"><header><h2 id="study-title"></h2><button type="button" id="close-study">回投影片 ×</button></header><div id="activity"></div></dialog>
 <script>
 const slides=[...document.querySelectorAll('.slide')];
 const DECK_INFO='普通化學|第 10 週:分子極性、共軛與顏色';
 let cur=0;
+const study=document.getElementById('study'),activity=document.getElementById('activity');
+const tasks={"9": ["數電子群", "HCN 中心 C 的兩側是單鍵和三鍵。共有幾群？", "兩群。三鍵也只占一個方向，H–C≡N 為直線形。"], "11": ["看誰的位置", "NH₃ 的電子群幾何和分子形狀各是什麼？", "三鍵加一對孤對，電子群為四面體排列。只看原子，分子為三角錐。"], "19": ["找等價位置", "PF₅ 的五個 F 有幾種位置？", "兩種。軸向有兩個 F，赤道面有三個 F。"], "25": ["估算的限制", "能由 NH₃ 的 107° 精確推得 PH₃ 的鍵角嗎？", "不能。兩者同屬 AX₃E，可預測三角錐形。中心原子不同，精確鍵角需其他資料。"], "29": ["安排孤對", "為何 SF₄ 的孤對偏好赤道面？", "赤道位置有兩個 90° 鄰居，軸向有三個。選赤道位置可減少近距離排斥。"], "30": ["換成陰離子", "I₃⁻ 中心有兩鍵、三對孤對，形狀為何？", "AX₂E₃，三對孤對在赤道面，兩鍵沿軸向，呈直線形。"], "33": ["畫合向量", "兩支等長的鍵偶極相隔 90°。合向量指哪裡？", "沿夾角平分線，長度為單支的 √2 倍。"], "35": ["換成另一個氧化物", "CO₂ 和 SO₂ 哪個有淨偶極？", "SO₂ 呈角形，兩支鍵偶極無法完全抵消。CO₂ 呈直線形，兩支相反且等大。"], "38": ["替換端原子", "直線形 O=C=S 是否一定沒有極性？", "兩端不同，兩支鍵偶極未必等大。OCS 有淨偶極。"], "40": ["公平比較", "水相與油相顏色不同，能直接套同一條檢量線嗎？", "先驗證溶劑是否改變光譜與斜率，分別使用相符空白與標準液。"], "45": ["辨認共振", "同學把臭氧畫成兩種分子來回轉換。如何修正？", "固定原子位置，只改變電子的畫法。真實結構有兩條等長的鍵。"], "46": ["核對形式電荷", "硝酸根中兩個單鍵 O 各帶 −1，雙鍵 O 為 0。N 的形式電荷呢？", "總電荷為 −1，所以 N 為 ＋1。"], "51": ["選測量波長", "橙色溶液在 450 nm、620 nm 的 A 分別為 0.63、0.04。無干擾且兩處都在線性區，何者較靈敏？", "選 450 nm。相同濃度和光徑下，吸光度對濃度的變化較大。"], "52": ["能量排序", "吸收 400 nm 與 500 nm 的兩種躍遷，哪個能階差大？", "400 nm。能量與波長成反比，前者是後者的 500/400 ＝ 1.25 倍。"], "53": ["排除干擾", "兩杯紫高麗菜汁的 pH 不同，A 不同就能判斷哪杯色素多嗎？", "不能。先控制 pH，使吸光物種可比較，再用相同光徑和波長測量。"], "54": ["透光率", "從 A ＝ 1 變到 A ＝ 2，透光率如何變？", "T ＝ 10⁻ᴬ。透光率由 10% 降至 1%，剩原來十分之一。"], "56": ["回推原液", "檢量線 A ＝ 0.196 c。樣品稀釋 10 倍後測得 0.588。求原液濃度。", "稀釋液濃度為 3.00 μg/mL，乘回稀釋倍數得 30.0 μg/mL。"], "61": ["離堂題", "澄清的橙色 β-胡蘿蔔素萃取液稀釋 5 倍，在 450 nm、1.00 cm 下 A ＝ 0.392。檢量線 A ＝ 0.196 c，c 以 μg/mL 代入。為何量藍光？求稀釋液與原液濃度。", "① 色素在藍光區吸收強，透射光呈橙色。② 0.392 / 0.196 ＝ 2.00 μg/mL。③ 2.00 × 5 ＝ 10.0 μg/mL。"], "later": ["換題再測", "同種橙色色素稀釋 4 倍，改用 2.00 cm 光徑，在 450 nm 得 A ＝ 0.588。1.00 cm 時 A ＝ 0.196 c，c 以 μg/mL 代入。解釋選光理由並求兩個濃度。", "① 藍光區吸收強。② 光徑加倍，斜率變為 0.392，稀釋液為 1.50 μg/mL。③ 原液為 6.00 μg/mL。"]};
+const notes=new Map();
+const assessment={"exit": "61", "name": "W10", "labels": ["選擇測量波長的理由", "稀釋液濃度、光徑與單位", "原液濃度與稀釋倍數"]};
+const attempts=new Map();
+const reason=document.getElementById('reason'), reminder=document.getElementById('why-back');
+reason.oninput=()=>{
+  reminder.hidden=!reason.value.trim();
+  reminder.textContent='開場理由　'+reason.value.trim();
+};
+function openCheck(id){
+  const [title,question,solution]=tasks[id], labels=assessment.labels;
+  const record=attempts.get(id)||{fields:['','',''],saved:null,review:['','',''],edit:'',seen:false};
+  attempts.set(id,record);
+  document.getElementById('study-title').textContent=title+' · '+assessment.name;
+  activity.innerHTML='<form class="checkwork"><p class="problem"></p><div class="entry"></div><div class="actions"><button class="primary" type="submit">保留初答並核對</button><button class="paper" type="button">已寫在紙上</button></div><div class="tip" role="status"></div><section class="review" hidden><aside></aside><p>對照初答，逐項選擇。每項符合得 1 分。</p><div class="criteria"></div><output aria-live="polite"></output><label for="correction">訂正與理由</label><textarea id="correction" rows="2" placeholder="從第一個不同的步驟重寫。若都正確，寫出你的驗算方式。"></textarea><div class="actions"><button type="button" class="export">下載作答紀錄</button><button type="button" class="conceal">收起參考解答</button></div></section><small>只在這個頁面保留作答，重新整理就會清除。需要留存時，可下載文字檔。</small></form>';
+  const f=activity.querySelector('form'),q=sel=>f.querySelector(sel), key=q('aside');
+  q('.problem').textContent=question;
+  const fields=labels.map((text,k)=>{
+    const label=document.createElement('label'),field=document.createElement('textarea');
+    field.id='step-'+k;label.htmlFor=field.id;label.textContent=(k+1)+'　'+text;
+    field.value=record.fields[k];field.rows=1;field.oninput=()=>{record.fields[k]=field.value;};
+    q('.entry').append(label,field);return field;
+  });
+  function score(){
+    const first=record.review.indexOf('no'),done=record.review.filter(Boolean).length,points=record.review.filter(t=>t==='yes').length;
+    const text=done===3?'初答自評 '+points+' / 3':'已核對 '+done+' / 3';
+    q('output').textContent=text+(first>=0?'。請從「'+labels[first]+'」開始訂正。':done===3?'。請另寫一種驗算方式。':'');
+  }
+  labels.forEach((text,i)=>{
+    const row=document.createElement('div'),label=document.createElement('label'),opt=document.createElement('select');
+    label.textContent=text;label.htmlFor=opt.id='criterion-'+i;
+    opt.add(new Option('尚未核對',''));opt.add(new Option('符合','yes'));opt.add(new Option('需要訂正','no'));
+    opt.value=record.review[i];opt.onchange=()=>{record.review[i]=opt.value;score();};
+    row.append(label,opt);q('.criteria').append(row);
+  });
+  q('#correction').value=record.edit;q('#correction').oninput=e=>record.edit=e.target.value;
+  function reveal(scroll){
+    record.seen=true;key.textContent=solution;q('.review').hidden=false;
+    fields.forEach(v=>v.readOnly=true);q('.actions').hidden=true;
+    q('.tip').textContent=record.paper?'初答記在紙上。請依原稿核對。':'上方已保留初答。請在下方訂正。';
+    score();if(scroll)q('.tip').scrollIntoView({block:'start'});
+  }
+  f.onsubmit=e=>{
+    e.preventDefault();
+    const blank=fields.find(v=>!v.value.trim());
+    if(blank){q('.tip').textContent='請寫完三項初答。若已寫在紙上，請按「已寫在紙上」。';blank.focus();return;}
+    record.saved=record.fields.slice();reveal(true);
+  };
+  q('.paper').onclick=()=>{record.paper=true;record.saved=record.fields.slice();reveal(true);};
+  q('.conceal').onclick=e=>{key.hidden=!key.hidden;e.target.textContent=key.hidden?'再看參考解答':'收起參考解答';};
+  q('.export').onclick=()=>{
+    const lines=[assessment.name+'　'+title,question,'','開場選擇　'+(document.querySelector('#opening .sel')?.textContent||'未選擇'),'開場理由　'+(reason.value.trim()||'未填寫'),'',record.paper?'初答另記於紙上':'初答'];
+    labels.forEach((name,i)=>lines.push(name+'　'+record.saved[i]+'　'+({yes:'符合',no:'需要訂正'}[record.review[i]]||'尚未核對')));
+    lines.push(q('output').textContent,'訂正與理由',record.edit,'','參考解答',solution);
+    const link=document.createElement('a');
+    link.download=assessment.name+'-'+title+'.txt';
+    link.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+  };
+  if(record.seen)reveal(false);
+}
+function openTask(id){
+  if(id===assessment.exit||id==='later'){openCheck(id);return;}
+  const [title,question,answer]=tasks[id];
+  document.getElementById('study-title').textContent='獨立練習 · '+title;
+  activity.innerHTML='<form><p></p><label for="attempt">寫下答案與理由（僅留在本頁，重新整理即清除）</label><textarea id="attempt" rows="3"></textarea><div class="actions"><button class="primary" type="submit">核對答案</button><button type="button" class="retry">重新作答</button></div><aside hidden></aside></form>';
+  const form=activity.querySelector('form'),field=form.querySelector('textarea'),key=form.querySelector('aside'),toggle=form.querySelector('.primary');
+  form.querySelector('p').textContent=question;
+  field.value=notes.get(id)||'';
+  field.oninput=()=>notes.set(id,field.value);
+  form.onsubmit=e=>{
+    e.preventDefault();key.hidden=!key.hidden;
+    key.textContent=key.hidden?'':answer;
+    toggle.textContent=key.hidden?'核對答案':'收起解答';
+    if(!key.hidden)key.scrollIntoView({block:'nearest'});
+  };
+  form.querySelector('.retry').onclick=()=>{notes.delete(id);openTask(id);activity.querySelector('textarea').focus();};
+}
+document.querySelectorAll('.learn-tools button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('video').forEach(v=>v.pause());
+  study.classList.toggle('movie',!!b.dataset.film);
+  if(b.dataset.film){
+    const frame=document.createElement('iframe');
+    frame.title=b.textContent;frame.src=b.dataset.film;
+    document.getElementById('study-title').textContent=frame.title;
+    activity.replaceChildren(frame);
+  }else openTask(b.dataset.task);
+  study.showModal();study.scrollTop=0;
+});
+document.getElementById('close-study').onclick=()=>study.close();
+study.onclose=()=>{
+  activity.replaceChildren();
+  if(!document.body.classList.contains('scroll') && document.activeElement.matches('.learn-tools button')) document.activeElement.blur();
+};
+addEventListener('message',e=>{if(e.data==='close-w10-clip'&&e.source===activity.querySelector('iframe')?.contentWindow)study.close();});
+const opening=document.getElementById('opening'),recall=document.getElementById('first-vote');
+const intro=recall.textContent.split('。').slice(1).join('。');
+opening.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  opening.querySelectorAll('button').forEach(v=>{v.classList.toggle('sel',v===b);v.setAttribute('aria-pressed',v===b);});
+  opening.querySelector('b').textContent='已選「'+b.textContent+'」。請寫下理由，稍後再對照。';
+  recall.textContent='你預測「'+b.textContent+'」。'+intro;
+});
 slides.forEach((s,i)=>{
   const f=document.createElement('div');f.className='foot';
   f.innerHTML='<span>'+DECK_INFO+'</span><span>'+(i+1)+' / '+slides.length+'</span>';
@@ -1188,14 +1296,28 @@ slides.forEach(s=>{
   const sol=s.querySelector('.sol');
   if(!sol)return;
   const hint=document.createElement('div');hint.className='sol-hint';
+  hint.tabIndex=0;hint.setAttribute('role','button');
+  hint.setAttribute('aria-label','切換解答');
+  hint.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();s.classList.toggle('reveal');}});
+  hint.addEventListener('click',e=>{if(!document.body.classList.contains('scroll')){e.stopPropagation();s.classList.toggle('reveal');}});
   hint.innerHTML='<span class="kbd">空白鍵</span><span>先自己想／算，準備好再顯示解答</span>';
   sol.insertAdjacentElement('beforebegin',hint);
 });
+function slideHash(index){return slides[index].id||String(index+1);}
+function slideIndexFromHash(){
+  const hash=location.hash.slice(1);
+  const index=slides.findIndex(slide=>slide.id&&slide.id===hash);
+  return index>=0?index:Math.max(0,Math.min(slides.length-1,(parseInt(hash,10)||1)-1));
+}
 function show(n){
-  cur=Math.max(0,Math.min(slides.length-1,n));
-  slides.forEach((s,i)=>{if(i!==cur)s.querySelectorAll('video').forEach(v=>v.pause());s.classList.toggle('active',i===cur);s.classList.remove('reveal');});
+  const nextIndex=Math.max(0,Math.min(slides.length-1,n));
+  if(!document.body.classList.contains('scroll')&&nextIndex!==cur){
+    slides[cur].querySelectorAll('video').forEach(video=>video.pause());
+  }
+  cur=nextIndex;
+  slides.forEach((s,i)=>{s.classList.toggle('active',i===cur);s.classList.remove('reveal');});
   document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
-  location.hash=cur+1;
+  location.hash=slideHash(cur);
   if(document.body.classList.contains('scroll'))slides[cur].scrollIntoView({block:'start'});
 }
 function next(){
@@ -1215,27 +1337,30 @@ function fit(){
 }
 addEventListener('resize',fit);
 addEventListener('keydown',e=>{
-  if(e.target.closest('video,a,button,input,select,textarea'))return;
-  if(document.body.classList.contains('scroll'))return;
+  if(document.body.classList.contains('scroll')||study.open||document.querySelector("#lesson-video-dialog[open]")||e.target.closest?.('video,textarea,input,select'))return;
+  if(e.target.closest?.('button,a')&&[' ','Enter'].includes(e.key))return;
   if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();next();}
   else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();prev();}
   else if(e.key==='Home')show(0);
   else if(e.key==='End')show(slides.length-1);
 });
 addEventListener('click',e=>{
-  if(document.body.classList.contains('scroll')||e.target.closest('a,#mtb,video,button,input,select,textarea'))return;
+  if(document.body.classList.contains('scroll')||e.target.closest('a,#mtb,video,button,dialog,textarea,input,select')||study.open)return;
   (e.clientX>innerWidth/3)?next():prev();
 });
 let tx=null;
-addEventListener('touchstart',e=>{tx=e.target.closest('video,a,button,input,select,textarea')?null:e.touches[0].clientX;});
+addEventListener('touchstart',e=>tx=e.target.closest('video,dialog,button,input,textarea')?null:e.touches[0].clientX);
 addEventListener('touchend',e=>{
-  if(e.target.closest('video,a,button,input,select,textarea')){tx=null;return;}
   if(document.body.classList.contains('scroll')){tx=null;return;}
   if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;
   if(dx<-40)next();else if(dx>40)prev();tx=null;
 });
 fit();
-show(parseInt(location.hash.slice(1))-1||0);
+show(slideIndexFromHash());
+addEventListener('hashchange',()=>{
+  const index=slideIndexFromHash();
+  if(index!==cur || document.body.classList.contains('scroll'))show(index);
+});
 </script>
 <script id="lab-js">
 (function(){
@@ -1260,6 +1385,46 @@ show(parseInt(location.hash.slice(1))-1||0);
     l.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>b.blur()));
     l.querySelectorAll('input[type=range]').forEach(r=>r.addEventListener('pointerup',()=>r.blur()));
   });
+function predict(root,answer,labels,why){
+ const row=root.querySelector('.vote'),msg=row.querySelector('b'),btns=[...row.querySelectorAll('button')];
+ function refresh(pick){
+   const pending=pick===undefined;
+   root.dataset.pending=pending?'yes':'no';
+   if(pending)root.closest('.slide').classList.remove('reveal');
+   btns.forEach((b,i)=>{b.textContent=labels()[i];b.setAttribute('aria-pressed',i===pick);b.classList.toggle('sel',i===pick);});
+   const ok=pick===answer();
+   msg.className=pending?'':ok?'hit':'miss';
+   msg.textContent=pending?'選擇後核對。':(ok?'答對了。':'再比一次。')+why();
+ }
+ btns.forEach((b,i)=>b.onclick=()=>refresh(i));
+ refresh();
+ return ()=>refresh();
+}
+(function(){
+ const track=document.querySelector('[data-caption]'), video=track.parentElement, label=$('cue');
+ track.src=location.protocol==='file:'?URL.createObjectURL(new Blob(["WEBVTT\n\n1\n00:00:00.000 --> 00:00:04.880\n胡蘿蔔的橙色，和色素分子吸收了哪些可見光有關。\n\n2\n00:00:04.880 --> 00:00:13.200\n先看分子形狀，VSEPR 用電子群互相排斥的概念，預測原子的空間排列。\n\n3\n00:00:13.200 --> 00:00:20.800\n每個鍵有極性，不代表整個分子一定有極性；對稱排列可能讓鍵偶極互相抵消。\n\n4\n00:00:20.800 --> 00:00:28.880\n共軛系統讓電子離域，在可比較的分子中，共軛延伸通常使吸收往較長波長移動。\n\n5\n00:00:28.880 --> 00:00:36.800\n胡蘿蔔中的類胡蘿蔔素具有延伸的共軛系統，吸收部分可見光後，留下我們看見的顏\n色。\n\n6\n00:00:36.800 --> 00:00:43.520\n加熱或酸鹼改變可能改變特定色素的結構，但不同色素的反應並不一樣。\n\n7\n00:00:43.520 --> 00:00:49.760\n分光光度計測吸光度，在符合 Beer Lambert 定律的條件下，才能連到濃度。\n\n8\n00:00:49.760 --> 00:00:57.440\n結論是：形狀影響極性，共軛影響吸收，看到的顏色不是被吸收的那個顏色。\n"],{type:'text/vtt'})):track.dataset.caption;
+ track.track.mode='hidden';
+ const [at,restart,question]=[43.3, 13.2, "光徑也改變，吸光度還能直接比嗎？"];
+ let held=false;
+ function hold(){held=true;video.pause();video.currentTime=at;label.textContent=question+'　按播放鍵核對。';}
+ let frame;
+ function monitor(){
+   cancelAnimationFrame(frame);
+   if(video.paused)return;
+   if(video.currentTime<at-.35)held=false;
+   if(!held&&video.currentTime>=at&&video.currentTime<at+1.5){hold();return;}
+   if(video.currentTime<at)frame=requestAnimationFrame(monitor);
+ }
+ video.addEventListener('seeked',monitor);
+ video.addEventListener('play',()=>{label.textContent='播放中，隨時可重看或跳回思考題。';monitor();});
+ $('hold').onclick=hold;
+ $('review').onclick=()=>{held=false;video.currentTime=restart;video.play().catch(()=>video.focus());};
+ const choices=[...$('decision').querySelectorAll('button')];
+ choices.forEach(b=>b.onclick=()=>{
+   choices.forEach(c=>{c.setAttribute('aria-pressed',c===b);c.classList.toggle('sel',c===b)});
+   $('response').textContent=b.dataset.hint;
+ });
+})();
 /* w10lab1 */
 (function(){
   const root=$('w10lab1');if(!root)return;
@@ -1344,6 +1509,8 @@ show(parseInt(location.hash.slice(1))-1||0);
   }));
   root.querySelector('[data-a="add"]').addEventListener('click',()=>{if(n<G[m].order.length)go(n+1);});
   root.querySelector('[data-a="reset"]').addEventListener('click',()=>go(0));
+  const reset=predict(root,()=>n===0?0:m===4&&n===1?1:2,()=>[m===4?'四面體':'平面三角','三角錐','角形'],()=>G[m].geo+'排列，忽略孤對後是'+G[m].nm[n]+'。');
+  root.querySelectorAll('[data-g],[data-a]').forEach(b=>b.addEventListener('click',reset));
   read();draw(0);
 })();
 /* w10lab2 */
@@ -1355,8 +1522,8 @@ show(parseInt(location.hash.slice(1))-1||0);
   /* 刻度:90° 在 x=40,180° 在 x=400 */
   const SX=t=>40+(t-90)*4;
   function arrow(x1,y1,x2,y2,c,w){
-    const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy);if(len<18)return;
-    const ux=dx/len,uy=dy/len,bx=x2-ux*16,by=y2-uy*16;
+    const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy);if(len<.01)return;
+    const ux=dx/len,uy=dy/len,head=Math.min(16,len*.7),bx=x2-ux*head,by=y2-uy*head;
     el('path',{d:'M'+fx(x1)+','+fx(y1)+'L'+fx(bx)+','+fx(by),stroke:c,'stroke-width':w,fill:'none','stroke-linecap':'round'},g);
     el('path',{d:'M'+fx(x2)+','+fx(y2)+'L'+fx(bx-uy*8)+','+fx(by+ux*8)+'L'+fx(bx+uy*8)+','+fx(by-ux*8)+'Z',fill:c},g);
   }
@@ -1368,7 +1535,7 @@ show(parseInt(location.hash.slice(1))-1||0);
     const X1=[AX+u1[0]*L,AY+u1[1]*L],X2=[AX+u2[0]*L,AY+u2[1]*L];
     const T1=[AX+u1[0]*D,AY+u1[1]*D],T2=[AX+u2[0]*D,AY+u2[1]*D],R=net(t)*D;
     el('path',{d:'M'+AX+','+AY+'L'+fx(X1[0])+','+fx(X1[1])+'M'+AX+','+AY+'L'+fx(X2[0])+','+fx(X2[1]),stroke:'#d5dbdb','stroke-width':6,fill:'none'},g);
-    if(R>=18)el('path',{d:'M'+fx(T1[0])+','+fx(T1[1])+'L'+fx(AX)+','+fx(AY+R)+'L'+fx(T2[0])+','+fx(T2[1]),stroke:'#5a6a6b','stroke-width':1.5,'stroke-dasharray':'5 4',fill:'none'},g);
+    if(R>.01)el('path',{d:'M'+fx(T1[0])+','+fx(T1[1])+'L'+fx(AX)+','+fx(AY+R)+'L'+fx(T2[0])+','+fx(T2[1]),stroke:'#5a6a6b','stroke-width':1.5,'stroke-dasharray':'5 4',fill:'none'},g);
     arrow(AX,AY,T1[0],T1[1],'#1a5276',4);arrow(AX,AY,T2[0],T2[1],'#1a5276',4);
     arrow(AX,AY,AX,AY+R,'#c0392b',5);
     [X1,X2].forEach(p=>{
@@ -1395,6 +1562,7 @@ show(parseInt(location.hash.slice(1))-1||0);
   }
   s.addEventListener('input',()=>set(+s.value,false));
   root.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{s.value=b.dataset.p;set(+b.dataset.p,true);}));
+  predict(root,()=>2,()=>['較小','相等','較大'],()=>'104.5° 時約 1.22。試試 120°。');
   set(+s.value,false);
 })();
 /* w10lab3 */
@@ -1434,7 +1602,7 @@ show(parseInt(location.hash.slice(1))-1||0);
     $('w10lab3-cv').textContent=c.toFixed(2)+' μg/mL';$('w10lab3-bv').textContent=b.toFixed(2)+' cm';
     $('w10lab3-l1').textContent='A = 0.196 × b × c = 0.196 × '+b.toFixed(2)+' × '+c.toFixed(2);
     $('w10lab3-l2').innerHTML='= <span class="hl M">'+fA(A)+'</span>'+(A>LIM+1e-9
-      ?'<b style="color:#c0392b">　超過 1.5:實際會偏離直線,要先稀釋再測</b>':'(在直線範圍內)');
+      ?'<b style="color:#c0392b">　超過本題驗證範圍，請稀釋再測</b>':'(在直線範圍內)');
     root.querySelector('[data-x="c"]').disabled=(c*4)%2!==0;
     root.querySelector('[data-x="b"]').disabled=b*2>2+1e-9;
     root.querySelector('[data-x="0"]').disabled=c===2.5&&b===1;
@@ -1449,6 +1617,8 @@ show(parseInt(location.hash.slice(1))-1||0);
     if(x==='0'){sc.value=2.5;sb.value=1;}
     render(true);
   }));
+  const reset=predict(root,()=>1,()=>['較小','相同','較大'],()=>'比較 b × c 的乘積。');
+  root.querySelector('[data-x="0"]').addEventListener('click',reset);
   render(false);
 })();
 })();

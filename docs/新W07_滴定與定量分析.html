@@ -253,7 +253,7 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
 #study .actions{margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}
 
 @media screen{
- .lab[data-pending="yes"] :is(.labread,.bars,.solid,.conc,.err,.col,.fliq,.drop){visibility:hidden}
+ .lab[data-pending="yes"] :is(.labread,.bars,.solid,.conc,.err){visibility:hidden}
  .lab[data-pending="yes"] .bulb{fill:white;stroke:#5a6a6b}
  .lab .vote{margin:6px 0;font-size:17px}.vote .lbtn{padding:5px 10px}.lab .vote b{font-size:17px}.vote button:focus-visible{outline:3px solid #b35410}.slide .qbar{line-height:1.32}
  .vote b.miss{color:#944011}
@@ -268,6 +268,8 @@ body.scroll .learn-tools button{font-size:19px;padding:10px 12px}
 .labfig{position:relative}
 @media screen{
 .lab[data-pending=yes] .labfig:after{content:"選好答案，再看圖驗算";display:block;position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);background:#eff7fc;border:1px dashed #376e8b;border-radius:6px;font-size:18px;color:#174963;padding:12px;white-space:nowrap}
+#w7lab1[data-pending=yes] .labfig:after{left:74%;top:40%;font-size:17px;padding:9px;content:"先預測，再比莫耳數"}
+@media(max-width:520px){#w7lab1[data-pending=yes] .labfig:after{font-size:14px;padding:5px;left:73%}}
 .lab[data-pending=yes] .labread{height:55px;overflow:hidden}
 .lab .labread{line-height:1.35;font-size:19px;padding:7px 12px;margin:6px 0}
 .lab .vote b{font-size:16px}
@@ -418,22 +420,26 @@ body.scroll .reason-row{flex-flow:column;align-items:stretch}
   <div class="lab" id="w7lab1" data-pending="yes">
     <div class="labfig">
       <svg class="fig" viewBox="0 0 440 400" width="440" height="400" role="img" aria-labelledby="w7lab1-t w7lab1-d">
-        <title id="w7lab1-t">NaOH 滴定 HCl:滴定管液面、錐形瓶顏色與兩者莫耳數的比較(示意)</title>
-        <desc id="w7lab1-d">左邊是裝 0.08000 M NaOH 的滴定管,刻度 0 到 40 mL,加入越多液面越低;下方的錐形瓶裝 10.00 mL HCl 加酚酞。右邊兩條直條比較原有 HCl 的莫耳數(固定 2.400 × 10⁻³ mol)與已加入 NaOH 的莫耳數,一條虛線標出兩者依 1 : 1 剛好對上的高度,也就是當量點。瓶中還有酸剩下時是無色,NaOH 一過量就變粉紅,過量越多顏色越深。顏色深淺為示意。</desc>
-        <defs><clipPath id="w7lab1-clip"><path d="M60,318 V334 L18,396 H126 L84,334 V318 Z"/></clipPath></defs>
+        <title id="w7lab1-t">NaOH 滴定 HCl:滴定管和錐形瓶的液面、指示劑顏色與兩者莫耳數的比較(示意)</title>
+        <desc id="w7lab1-d">左邊是裝 0.08000 M NaOH 的滴定管,刻度 0 到 40 mL,加入越多液面越低;下方錐形瓶原有 10.00 mL 鹽酸及微量酚酞，滴入鹼液時液面上升。假設體積可加成，瓶內總體積為 10.00 mL 加已加入的鹼液體積。右邊兩條直條比較原有 HCl 的莫耳數(固定 2.400 × 10⁻³ mol)與已加入 NaOH 的莫耳數,一條虛線標出兩者依 1 : 1 剛好對上的高度,也就是當量點。瓶中還有酸剩下時是無色,NaOH 一過量就變粉紅,過量越多顏色越深。顏色深淺為示意。</desc>
+        <defs><clipPath id="w7lab1-clip"><path d="M60,279 V297 L9,396 H135 L84,297 V279 Z"/></clipPath></defs>
         <text x="72" y="22" font-size="16" font-weight="700" fill="#1a5276" text-anchor="middle">NaOH 0.08000 M</text>
-        <path class="bliq" d="M62,40 H82 V280 H62 Z" fill="#1a5276" fill-opacity=".18"/>
-        <path d="M60,32 V282 M84,32 V282" fill="none" stroke="#2c3e50" stroke-width="3"/>
-        <path d="M60,282 L66,292 V300 L70,308 H74 L78,300 V292 L84,282" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M54,288 H90" stroke="#2c3e50" stroke-width="5"/>
-        <path d="M84,40 h8 M84,70 h5 M84,100 h8 M84,130 h5 M84,160 h8 M84,190 h5 M84,220 h8 M84,250 h5 M84,280 h8" stroke="#2c3e50" stroke-width="2"/>
-        <g font-size="16" fill="#2c3e50"><text x="96" y="46">0</text><text x="96" y="106">10</text><text x="96" y="166">20</text><text x="96" y="226">30</text><text x="96" y="286">40 mL</text></g>
+        <path class="bliq" d="M62,40 H82 V240 H62 Z" fill="#1a5276" fill-opacity=".18"/>
+        <path d="M60,32 V242 M84,32 V242" fill="none" stroke="#2c3e50" stroke-width="3"/>
+        <path d="M60,242 L66,252 V260 L70,268 H74 L78,260 V252 L84,242" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M54,248 H90" stroke="#2c3e50" stroke-width="5"/>
+        <path d="M84,40 h8 M84,65 h5 M84,90 h8 M84,115 h5 M84,140 h8 M84,165 h5 M84,190 h8 M84,215 h5 M84,240 h8" stroke="#2c3e50" stroke-width="2"/>
+        <g font-size="16" fill="#2c3e50"><text x="96" y="46">0</text><text x="96" y="96">10</text><text x="96" y="146">20</text><text x="96" y="196">30</text><text x="96" y="246">40 mL</text></g>
         <path class="bmen" d="M62,40 H82" stroke="#1a5276" stroke-width="3"/>
-        <g clip-path="url(#w7lab1-clip)"><path class="fliq" d="M0,385 H140 V400 H0 Z" fill="#1a5276" fill-opacity=".10"/></g>
-        <path d="M60,318 V334 L18,396 H126 L84,334 V318" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round"/>
-        <circle class="drop" cx="72" cy="310" r="4" fill="#1a5276" visibility="hidden"/>
-        <g font-size="16" fill="#2c3e50"><text x="138" y="352">HCl 10.00 mL</text><text x="138" y="372">+ 酚酞</text></g>
-        <text class="col" x="138" y="394" font-size="16" font-weight="700" fill="#5a6a6b">無色</text>
+        <g clip-path="url(#w7lab1-clip)">
+          <path class="fliq" d="M0,388 H144 V400 H0 Z" fill="#479cc4" fill-opacity=".35"/>
+          <path class="surface" d="M0,388 H144" stroke="#186083" stroke-width="2.5"/>
+        </g>
+        <path d="M60,279 V297 L9,396 H135 L84,297 V279" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round"/>
+        <circle class="drop" cx="72" cy="272" r="4" fill="#1a5276" visibility="hidden"/>
+        <g font-size="16" fill="#2c3e50"><text x="145" y="365" font-weight="700" fill="#154e72" font-size="19" id="flask-volume">瓶內共 10.00 mL</text>
+          <text x="145" y="389" id="flask-sum">鹽酸 10.00 ＋ 鹼液 0.00 mL</text></g>
+        <text class="col" x="145" y="340" font-size="16" font-weight="700" fill="#5a6a6b">無色</text>
         <text x="330" y="22" font-size="16" font-weight="700" fill="#1a5276" text-anchor="middle">莫耳數(× 10⁻³ mol)</text>
         <path d="M222,290 H436" stroke="#2c3e50" stroke-width="2"/>
         <g class="bars" font-size="16" text-anchor="middle"></g>
@@ -441,10 +447,10 @@ body.scroll .reason-row{flex-flow:column;align-items:stretch}
       </svg>
     </div>
     <div class="labside">
-      <div class="box exbox" style="font-size:20px;line-height:1.4;padding:9px 15px"><b>先預測　</b>10.00 mL 的 0.2400 M HCl，用 0.08000 M NaOH 滴定。比較加入的鹼和原有的酸，誰過量？</div>
+      <div class="box exbox" style="font-size:20px;line-height:1.4;padding:9px 15px"><b>先預測　</b>10.00 mL 的 0.2400 M HCl 加酚酞，用 0.08000 M NaOH 滴定。先加到 10.00 mL，觀察兩邊液面。酸、鹼誰過量？</div>
       <div class="labrow noprint"><b id="added"></b></div><div class="labrow noprint"><button type="button" class="lbtn" data-v="500">+5.00 mL</button><button type="button" class="lbtn" data-v="100">+1.00 mL</button><button type="button" class="lbtn" data-v="10">+0.10 mL</button><button type="button" class="lbtn" data-v="0">重來</button></div>
       <div class="vote noprint"><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><button type="button" class="lbtn"></button><b role="status"></b></div><div class="labread"><span id="w7lab1-l1">已加 NaOH:0.00 mL → 0 mol</span><br><span id="w7lab1-l2">瓶中 HCl 0.2400 M × 0.01000 L = 2.400 × 10⁻³ mol(設定值)</span><br><span id="w7lab1-l3">→ <span class="hl M">還沒開始</span></span></div>
-      <div class="sol" style="font-size:20px;line-height:1.4">當量點在 30.00 mL。再加 0.10 mL，顏色改變。若用 30.10 mL 回算，會高估酸的濃度。此處顏色為示意。</div>
+      <div class="sol" style="font-size:20px;line-height:1.4">當量點在 30.00 mL。再加 0.10 mL，顏色改變。若用 30.10 mL 回算，會高估酸的濃度。瓶內體積按兩液相加估算，忽略酚酞體積。液面和顏色為示意。</div>
     </div>
   </div>
 </section>
@@ -1037,25 +1043,35 @@ function predict(root,answer,labels,why){
   const ACID=2400,VMAX=4000,BASE=290,SC=0.06,W=70,XA=280,XB=390;
   const g=root.querySelector('.bars'),bliq=root.querySelector('.bliq'),bmen=root.querySelector('.bmen');
   const fliq=root.querySelector('.fliq'),drop=root.querySelector('.drop'),col=root.querySelector('.col');
+  const surface=root.querySelector('.surface'),volume=$('flask-volume'),sum=$('flask-sum');
+  // Invert the cone volume for the flask body (radius 63 at y=396, 12 at y=297).
+  // The virtual cone holds 52 mL, keeping the maximum 50 mL below the neck.
+  const sample=10, level=total=>396-99*63/51*(1-Math.cbrt(1-total/52));
   const bar=(cx,y0,h)=>'M'+(cx-W/2)+','+y0+'h'+W+'v'+(-h)+'h'+(-W)+'Z';
   const nu=vh=>Math.round(vh*8/10);
   const sf=vh=>{const s=(vh/100).toFixed(2).replace('.','').replace(/^0+/,'');return Math.min(4,s.length);};
   const ns=vh=>vh===0?'0':(nu(vh)/1000).toPrecision(sf(vh));
   const f3=u=>(u/1000).toFixed(3);
-  let V=0,run=0;
+  let V=0,run=0,shown=0;
   function shade(u){
     const e=u-ACID;
-    if(e<=0)return {c:'#1a5276',o:0.10,t:'無色',tc:'#5a6a6b'};
-    return {c:'#c0392b',o:0.16+0.44*Math.min(1,e/160),t:e<=16?'淡粉紅(終點)':e<=80?'粉紅':'深粉紅',tc:'#c0392b'};
+    if(e<=0)return {c:'#479cc4',o:0.35,t:'無色',tc:'#5a6a6b'};
+    return {c:'#dc3572',o:0.22+0.44*Math.min(1,e/160),t:e<=16?'淡粉紅(終點)':e<=80?'粉紅':'深粉紅',tc:'#c0392b'};
   }
-  function draw(vh,dropY){
-    const v=vh/100,u=vh*0.8,y=40+6*v;
-    bliq.setAttribute('d','M62,'+y+' H82 V280 H62 Z');bmen.setAttribute('d','M62,'+y+' H82');
-    fliq.setAttribute('d','M0,'+(385-v)+' H140 V400 H0 Z');
+  function draw(vh,fall){
+    shown=vh;
+    const v=vh/100,u=vh*0.8,y=40+5*v,top=level(sample+v);
+    bliq.setAttribute('d','M62,'+y+' H82 V240 H62 Z');bmen.setAttribute('d','M62,'+y+' H82');
+    fliq.setAttribute('d','M0,'+top+' H144 V400 H0 Z');
+    surface.setAttribute('d','M0,'+top+' H144');
+    surface.setAttribute('stroke',u>ACID?'#aa2454':'#186083');
+    $('added').textContent='已加 NaOH '+v.toFixed(2)+' mL';
+    volume.textContent='瓶內共 '+(sample+v).toFixed(2)+' mL';
+    sum.textContent='鹽酸 10.00 ＋ 鹼液 '+v.toFixed(2)+' mL';
     const s=shade(u);fliq.setAttribute('fill',s.c);fliq.setAttribute('fill-opacity',s.o);
-    col.textContent=s.t;col.setAttribute('fill',s.tc);
-    if(dropY===null)drop.setAttribute('visibility','hidden');
-    else{drop.setAttribute('visibility','visible');drop.setAttribute('cy',dropY);}
+    col.textContent=s.t.replace('(終點)','');col.setAttribute('fill',s.tc);
+    if(fall===null)drop.setAttribute('visibility','hidden');
+    else{drop.setAttribute('visibility','visible');drop.setAttribute('cy',272+(top-272)*fall*fall);}
     g.innerHTML='';
     el('path',{d:bar(XA,BASE,ACID*SC),fill:'#a04c08'},g);
     const ub=Math.min(u,ACID),ux=Math.max(0,u-ACID);
@@ -1089,10 +1105,12 @@ function predict(root,answer,labels,why){
     root.querySelectorAll('[data-v]').forEach(b=>{const d=+b.dataset.v;b.disabled=d===0?V===0:V+d>VMAX;});
   }
   function go(to,anim){
-    const my=++run,from=V;V=to;read();$('added').textContent='已加 NaOH '+(V/100).toFixed(2)+' mL';
+    const my=++run,from=shown;V=to;read();
     if(!anim||to<=from){draw(V,null);return;}
-    const v1=to/100;
-    tw(600,k=>{if(my!==run)return;draw(from+(to-from)*k,k<1?310+(385-v1-310)*Math.min(1,k*1.6):null);},()=>{if(my===run)draw(V,null);});
+    tw(600,k=>{
+      if(my!==run)return;
+      draw(from+(to-from)*k,k<1?k:null);
+    },()=>{if(my===run)draw(V,null);});
   }
   root.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{
     const d=+b.dataset.v;go(d===0?0:Math.min(VMAX,V+d),d!==0);
@@ -1102,7 +1120,7 @@ function predict(root,answer,labels,why){
   addEventListener('afterprint',()=>go(keep,false));
   const reset=predict(root,()=>V<3000?0:V===3000?1:2,()=>['酸過量','恰好中和','鹼過量'],()=>V===3000?'兩者各 2.400 mmol。':'比較兩者的 mmol 數。');
   root.addEventListener('click',e=>{if(e.target.closest('[data-v]'))reset();});
-  go(1000,false);
+  go(0,false);
 })();
 /* w7lab2 */
 (function(){

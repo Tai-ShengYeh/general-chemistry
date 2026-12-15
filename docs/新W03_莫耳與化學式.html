@@ -325,24 +325,6 @@ body.scroll .reason-row{flex-flow:column;align-items:stretch}
 <h2>一包泡麵含鈉 1800 mg，等於幾克鹽？ <span class="en">從每份標示到整包含量</span></h2><div class="box def">包裝上寫著每份鈉 900 mg，本包裝含 2 份。假設整包都吃完，包括湯汁。先算整包的鈉量，再看兩位同學的說法。</div><div class="two-col"><div class="box def"><b>甲　只換單位</b><br>1800 mg 鈉 ＝ 1.8 g 鈉</div><div class="box exbox"><b>乙　換算成氯化鈉</b><br>氯化鈉的質量還包括氯</div></div><p>若用純 NaCl 表示等量的鈉，結果會落在哪裡？</p><div class="vote noprint" id="opening"><button class="lbtn">小於 1.8 g</button><button class="lbtn">等於 1.8 g</button><button class="lbtn">大於 1.8 g</button><b role="status">請選一項，保留理由。</b></div>
 <div class="reason-row noprint"><label for="reason">我的理由</label><input id="reason" type="text" maxlength="48" autocomplete="off" placeholder="哪個單位或成分讓你這樣判斷？"></div></section>
 
-<!-- 4 -->
-<section class="slide hook">
-  <h2>教學動畫：鈉 1800 mg 到底是多少鹽？ <span class="en">Short Explainer Video</span></h2>
-  <div class="animbox">
-    <div>
-      <video playsinline controls preload="metadata" poster="animations/w03_mole_salt/poster.jpg">
-        <source src="animations/w03_mole_salt/w03_mole_salt_animation.mp4" type="video/mp4">
-        <track kind="subtitles" srclang="zh-Hant" label="繁體中文" data-caption="animations/w03_mole_salt/w03_mole_salt_animation.vtt">
-        您的瀏覽器不支援影片播放。
-      </video>
-      <div class="animlinks">影片檔：<a href="animations/w03_mole_salt/w03_mole_salt_animation.mp4">下載 MP4</a>　字幕：<a href="animations/w03_mole_salt/w03_mole_salt_animation.srt">下載 SRT</a></div>
-    </div>
-    <div class="animnote"><b>先寫單位，再播放</b>
-<p style="font-size:21px">把 1.8 g Na 換成 g NaCl。要讓 g Na 消去，22.99 應放在分子還是分母？</p>
-<div class="box key" style="font-size:19px;margin:12px 0">影片會停在百分比題。請用標示的鈉量做分子，算好再繼續。最後想想，還有哪些配料會帶進鈉？</div>
-<div class="vote noprint"><button class="lbtn" id="units-replay">重看換算步驟</button><button class="lbtn" id="sodium-pause">跳到計算題</button></div>
-<p style="font-size:18px" id="video-prompt" role="status"></p></div></div></section>
-
 <!-- 5 -->
 <section class="slide">
   <h2>本週知識地圖 <span class="en">Roadmap</span></h2>
@@ -355,13 +337,13 @@ body.scroll .reason-row{flex-flow:column;align-items:stretch}
   <div class="secnum">PART 3.1</div>
   <h1>式量與莫耳</h1>
   <div class="en-sub">Formula Mass and the Mole</div>
-  <div class="items">式量與分子量・亞佛加厥數・莫耳質量・三向換算</div>
+  <div class="items">式量與分子量・亞佛加厥常數・莫耳質量・三向換算</div>
 </section>
 
 <!-- 7 -->
 <section class="slide">
   <h2>你需要先知道:PART 3.1 <span class="en">Before You Start</span></h2>
-  <table><tr><th>先知道</th><th>一句話</th><th>例子</th></tr><tr><td>原子量</td><td>相對原子質量是比值，沒有單位。單個原子的質量可用 u 表示</td><td>C 12.01、O 16.00、Na 22.99</td></tr><tr><td>化學式的下標與括號</td><td>下標 = 原子個數;括號外的下標要乘進去</td><td>Ca(NO<sub>3</sub>)<sub>2</sub>:1 Ca、2 N、6 O</td></tr><tr><td>科學記號</td><td>6.022 × 10<sup>23</sup> = 6022 後面再 20 個 0</td><td>計算機按 6.022 EXP 23</td></tr><tr><td>換算因子</td><td>單位換算就是乘或除一個比值(第 1 週)</td><td>g → mol 除以莫耳質量;mol → 個 乘 N<sub>A</sub></td></tr></table>
+  <table><tr><th>先知道</th><th>一句話</th><th>例子</th></tr><tr><td>原子量</td><td>相對原子質量是比值，沒有單位。單個原子的質量可用 u 表示</td><td>C 12.01、O 16.00、Na 22.99</td></tr><tr><td>化學式的下標與括號</td><td>下標 = 原子個數;括號外的下標要乘進去</td><td>Ca(NO<sub>3</sub>)<sub>2</sub>:1 Ca、2 N、6 O</td></tr><tr><td>科學記號</td><td>6.022 × 10<sup>23</sup> = 6022 後面再 20 個 0</td><td>計算機按 6.022 EXP 23</td></tr><tr><td>換算因子</td><td>單位換算就是乘或除一個比值(第 1 週)</td><td>250 mL × (1 L / 1000 mL) = 0.250 L</td></tr></table>
 <div class="box def"><span class="tag">起點</span>這一頁<b>不考</b>。每一格都熟的人直接往下;有任何一格陌生,就是你今天要特別聽的地方。</div>
 </section>
 
@@ -369,10 +351,10 @@ body.scroll .reason-row{flex-flow:column;align-items:stretch}
 <section class="slide">
   <h2>式量與分子量 <span class="en">Formula Mass &amp; Molecular Mass</span></h2>
   <div class="box key"><span class="tag">為什麼要算式量</span>因為下一步要把它變成 g/mol(莫耳質量),才能在公克與莫耳之間換算。</div>
-  <div class="box def"><span class="tag">定義</span><b>式量 (formula mass)</b>:化學式中所有原子的原子量總和(單位 amu)。<br>對分子化合物而言,式量即<b>分子量 (molecular mass)</b>。</div>
+  <div class="box def"><span class="tag">定義</span><b>式量 (formula mass)</b>:化學式中所有原子的原子量總和(單位 u，舊稱 amu)。<br>對分子化合物而言,式量即<b>分子量 (molecular mass)</b>。</div>
   <ul>
     <li>計算方法:各元素「原子量 × 原子個數」再加總</li>
-    <li>離子化合物無獨立分子,以化學式(如 NaCl)計算式量:NaCl = 22.99 + 35.45 = 58.44 amu</li>
+    <li>離子化合物無獨立分子,以化學式(如 NaCl)計算式量:NaCl = 22.99 + 35.45 = 58.44 u</li>
     <li>注意括號:Ca(NO<sub>3</sub>)<sub>2</sub> 含 1 Ca、2 N、6 O</li>
   </ul>
 </section>
@@ -385,16 +367,6 @@ body.scroll .reason-row{flex-flow:column;align-items:stretch}
 <div class="box def">求 H₂SO₄ 與 Ca₃(PO₄)₂ 的式量。使用 H 1.008、S 32.07、O 16.00、Ca 40.08、P 30.97。</div>
 <div class="box exbox">先列出每種原子的個數。小安把磷酸鈣算成 3 Ca、2 P、4 O。哪一步要改？改完後，總質量增加多少 u？</div>
 <div class="sol" style="font-size:21px;line-height:1.48">H₂SO₄　2 × 1.008 ＋ 32.07 ＋ 4 × 16.00 ≈ <b>98.09 u</b>。<br>Ca₃(PO₄)₂　兩個磷酸根共有 8 個氧。3 × 40.08 ＋ 2 × 30.97 ＋ 8 × 16.00 ＝ <b>310.18 u</b>。漏算 4 個氧會少 64.00 u。<br>對離子晶體，這裡計算的是一個化學式單位的質量。</div>
-</section>
-
-<!-- 10 -->
-<section class="slide">
-<h2>說「1 mol」之前，先說明數的是什麼 <span class="en">莫耳與亞佛加厥常數</span></h2>
-  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w03-01-mole/player.html?clip=1-1">✎ 手寫動畫 · 指定粒子</button><button type="button" class="try" data-task="10">獨立練習 · 數的對象</button></div>
-
-<div class="box def">莫耳（mol）是物質的量的單位。依 <a href="https://www.bipm.org/en/si-base-units/mole" target="_blank" rel="noopener">國際單位制的定義 ↗</a>，1 mol 恰含 6.022 140 76 × 10²³ 個指定的基本單元。計算時取 N<sub>A</sub> ≈ 6.022 × 10²³ mol⁻¹。</div>
-<div class="box exbox">1 mol 水、1 mol 金和 1 mol 氯化鈉，分別在數哪三種單元？它們的個數和質量是否都一樣？</div>
-<div class="sol" style="font-size:21px;line-height:1.48">水數 H₂O 分子，金數 Au 原子，氯化鈉晶體數 NaCl 化學式單位。三者的指定單元數目相同。<br>每個單元的質量不同，所以這三份物質的質量分別約為 18.02、196.97 和 58.44 g。</div>
 </section>
 
 <!-- 11 -->
@@ -411,13 +383,14 @@ body.scroll .reason-row{flex-flow:column;align-items:stretch}
   <div class="box key"><span class="tag">重點</span>「打」對應雞蛋的尺度,「莫耳」對應原子的尺度 — 用大量粒子為一組來計數，仍要說明數的是什麼。</div>
 </section>
 
-<!-- 12 -->
+<!-- 10 -->
 <section class="slide">
-<h2>這麼多水分子，倒進量杯有多少？ <span class="en">用數量級檢查答案</span></h2>
+<h2>說「1 mol」之前，先說明數的是什麼 <span class="en">莫耳與亞佛加厥常數</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w03-01-mole/player.html?clip=1-1">✎ 手寫動畫 · 指定粒子</button><button type="button" class="try" data-task="10">獨立練習 · 數的對象</button></div>
 
-<div class="box def">假設有 80 億人同時數水分子，每人每秒數一個，日夜不停。1 mol 水要數多久？一小杯裝得下嗎？</div>
-<div class="box exbox">先選一個數量級。約幾年、幾千年，還是幾百萬年？用一年約 3.16 × 10⁷ 秒估算。水的密度約 1.00 g/mL。</div>
-<div class="sol" style="font-size:21px;line-height:1.48">6.022 × 10²³ ÷ (8 × 10⁹) ÷ (3.16 × 10⁷) ≈ <b>2.4 × 10⁶ 年</b>。<br>1 mol 水重約 18 g，體積約 18 mL。個別分子非常小，所以這麼多分子也只占量杯的一小部分。</div>
+<div class="box def">莫耳（mol）是物質的量的單位。依 <a href="https://www.bipm.org/en/si-base-units/mole" target="_blank" rel="noopener">國際單位制的定義 ↗</a>，1 mol 恰含 6.022 140 76 × 10²³ 個指定的基本單元。計算時取 N<sub>A</sub> ≈ 6.022 × 10²³ mol⁻¹。</div>
+<div class="box exbox">1 mol 水、1 mol 金和 1 mol 氯化鈉，分別在數哪三種單元？它們的個數和質量是否都一樣？</div>
+<div class="sol" style="font-size:21px;line-height:1.48">水數 H₂O 分子，金數 Au 原子，氯化鈉晶體數 NaCl 化學式單位。三者的指定單元數目相同。<br>每個單元的質量不同，所以這三份物質的質量分別約為 18.02、196.97 和 58.44 g。</div>
 </section>
 
 <!-- 13 -->
@@ -425,11 +398,20 @@ body.scroll .reason-row{flex-flow:column;align-items:stretch}
   <h2>莫耳質量 <span class="en">Molar Mass</span></h2>
   <div class="box def"><span class="tag">定義</span><b>莫耳質量 (molar mass)</b>:1 mol 物質的質量,單位 g/mol。<br>在本課精度下，莫耳質量用 g/mol、單一粒子的平均質量用 u 表示時，兩者數值相同。</div>
   <table>
-    <tr><th>物質</th><th>式量 (amu)</th><th>莫耳質量 (g/mol)</th><th>1 mol 所含粒子（約）</th></tr>
+    <tr><th>物質</th><th>式量 (u)</th><th>莫耳質量 (g/mol)</th><th>1 mol 所含粒子（約）</th></tr>
     <tr><td>C</td><td>12.01</td><td>12.01</td><td>6.022×10<sup>23</sup> 個 C 原子</td></tr>
     <tr><td>H<sub>2</sub>O</td><td>18.02</td><td>18.02</td><td>6.022×10<sup>23</sup> 個 H<sub>2</sub>O 分子</td></tr>
     <tr><td>NaCl</td><td>58.44</td><td>58.44</td><td>6.022×10<sup>23</sup> 個 NaCl 化學式單位</td></tr>
   </table>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+<h2>這麼多水分子，倒進量杯有多少？ <span class="en">用數量級檢查答案</span></h2>
+
+<div class="box def">假設有 80 億人同時數水分子，每人每秒數一個，日夜不停。1 mol 水要數多久？一小杯裝得下嗎？</div>
+<div class="box exbox">先選一個數量級。約幾年、幾千年，還是幾百萬年？用一年約 3.16 × 10⁷ 秒估算。水的密度約 1.00 g/mL。</div>
+<div class="sol" style="font-size:21px;line-height:1.48">6.022 × 10²³ ÷ (8 × 10⁹) ÷ (3.16 × 10⁷) ≈ <b>2.4 × 10⁶ 年</b>。<br>1 mol 水重約 18 g，體積約 18 mL。個別分子非常小，所以這麼多分子也只占量杯的一小部分。</div>
 </section>
 
 <!-- 14 -->
@@ -503,9 +485,9 @@ body.scroll .reason-row{flex-flow:column;align-items:stretch}
   <h2>隨堂快問 ①:式量、莫耳與粒子數 <span class="en">Quick Check 1</span></h2>
   <div class="qbar"><b>個人作答 2 分鐘</b> → 與鄰座說明你的理由 → 全班表決 → 看解答</div>
   <div class="q"><span class="qn">1</span>下列各取 <b>1.0 g</b>,何者所含的<b>分子數最多</b>?<br><span class="opt">A H<sub>2</sub></span><span class="opt">B O<sub>2</sub></span><span class="opt">C CO<sub>2</sub></span><span class="opt">D H<sub>2</sub>O</span></div>
-  <div class="q"><span class="qn">2</span>下列敘述何者<b>正確</b>?<br><span class="opt">A 式量的單位是 g/mol</span><span class="opt">B 莫耳質量的單位是 amu</span><span class="opt">C 1 mol H₂O 約有 6.022 × 10²³ 個水分子</span><span class="opt">D N<sub>A</sub> 個 H<sub>2</sub>O 的質量是 18.02 amu</span></div>
-  <div class="q"><span class="qn">3</span><b>回到開場標示　</b>換算為氯化鈉當量。泡麵標示<b>鈉 1800 mg</b>。(a) 先<b>只寫換算因子鏈</b>,不要算數字;(b) 再判斷答案落在 1.8 / 3.0 / 4.6 g 哪一個?</div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. A</span> — 1.0 g ÷ 2.016 g/mol = 0.50 mol,遠多於 O<sub>2</sub>(0.031)、CO<sub>2</sub>(0.023)、H<sub>2</sub>O(0.055)。<span class="myth">選 C 或 D 的同學把「分子量大」當成「粒子數多」,方向剛好相反。質量固定時,莫耳質量越小、粒子越多。</span></div><div class="row"><span class="ans">2. C</span> — 1 mol 水約含 6.022 × 10²³ 個水分子。<span class="myth">單個水分子的平均質量約 18.02 u，水的莫耳質量約為 18.02 g/mol。對應一莫耳水分子的質量約為 18.02 g。</span></div><div class="row"><span class="ans">3. (b) 4.6 g</span> — (a) 1800 mg Na × (1 g/10<sup>3</sup> mg) × (1 mol Na/22.99 g) × (1 mol NaCl/1 mol Na) × (58.44 g NaCl/1 mol) = <b>4.58 g</b>。<span class="myth">選 1.8 g 的同學把「鈉」直接當成「鹽」。鈉只佔 NaCl 質量的 22.99/58.44 = 39.3%,所以鹽的克數約是鈉的 <b>2.54 倍</b>——這個 2.54 是上面那條因子鏈算出來的,寫出「g 鈉」「g 食鹽」就不必背方向。</span></div></div>
+  <div class="q"><span class="qn">2</span>下列敘述何者<b>正確</b>?<br><span class="opt">A 式量的單位是 g/mol</span><span class="opt">B 莫耳質量的單位是 u</span><span class="opt">C 1 mol H₂O 約有 6.022 × 10²³ 個水分子</span><span class="opt">D N<sub>A</sub> 個 H<sub>2</sub>O 的質量是 18.02 u</span></div>
+  <div class="q"><span class="qn">3</span>一湯匙砂糖約 <b>12.0 g 蔗糖</b>（C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>，342.30 g/mol）。(a) 先<b>只寫換算因子鏈</b>，寫明每一步數的是什麼;(b) 再判斷其中的<b>碳原子數</b>落在 1.76 × 10²¹ / 2.11 × 10²² / 2.53 × 10²³ 哪一個?</div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. A</span> — 1.0 g ÷ 2.016 g/mol = 0.50 mol,遠多於 O<sub>2</sub>(0.031)、CO<sub>2</sub>(0.023)、H<sub>2</sub>O(0.055)。<span class="myth">選 C 或 D 的同學把「分子量大」當成「粒子數多」,方向剛好相反。質量固定時,莫耳質量越小、粒子越多。</span></div><div class="row"><span class="ans">2. C</span> — 1 mol 水約含 6.022 × 10²³ 個水分子。<span class="myth">單個水分子的平均質量約 18.02 u，水的莫耳質量約為 18.02 g/mol。對應一莫耳水分子的質量約為 18.02 g。</span></div><div class="row"><span class="ans">3. (b) 2.53 × 10²³ 個碳原子</span> — (a) 12.0 g 蔗糖 × (1 mol 蔗糖 / 342.30 g) × (6.022 × 10²³ 個蔗糖分子 / mol) × (12 個 C / 1 個蔗糖分子) ≈ <b>2.53 × 10²³ 個 C 原子</b>。<span class="myth">選 2.11 × 10²² 的同學算到蔗糖<b>分子</b>數就停了，忘了每個分子有 12 個碳。選 1.76 × 10²¹ 是把 12 放錯邊，變成除以 12。把粒子名稱寫在每個單位旁，就看得出最後一步要乘 12。</span></div></div>
 </section>
 
 <!-- 18 -->
@@ -659,10 +641,10 @@ body.scroll .reason-row{flex-flow:column;align-items:stretch}
 <section class="slide quiz">
   <h2>隨堂快問 ②:百分組成與化學式 <span class="en">Quick Check 2</span></h2>
   <div class="qbar"><b>個人作答 2 分鐘</b> → 與鄰座說明你的理由 → 全班表決 → 看解答</div>
-  <div class="q"><span class="qn">1</span>某化合物算出 C : H 的莫耳比為 <b>1 : 1.50</b>。它的實驗式是?<br><span class="opt">A CH</span><span class="opt">B CH<sub>2</sub></span><span class="opt">C C<sub>2</sub>H<sub>3</sub></span><span class="opt">D C<sub>3</sub>H<sub>4</sub></span></div>
-  <div class="q"><span class="qn">2</span>下列何者的<b>實驗式與分子式相同</b>?<br><span class="opt">A 苯 C<sub>6</sub>H<sub>6</sub></span><span class="opt">B 葡萄糖 C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></span><span class="opt">C 水 H<sub>2</sub>O</span><span class="opt">D 過氧化氫 H<sub>2</sub>O<sub>2</sub></span></div>
+  <div class="q"><span class="qn">1</span>某烴算出 C : H 的莫耳比為 <b>1 : 2.67</b>。它的實驗式是?<br><span class="opt">A CH<sub>3</sub></span><span class="opt">B C<sub>2</sub>H<sub>5</sub></span><span class="opt">C C<sub>3</sub>H<sub>8</sub></span><span class="opt">D C<sub>4</sub>H<sub>11</sub></span></div>
+  <div class="q"><span class="qn">2</span>某烴的實驗式為 C<sub>2</sub>H<sub>5</sub>，測得莫耳質量約 <b>58 g/mol</b>。它的分子式是?<br><span class="opt">A C<sub>2</sub>H<sub>5</sub></span><span class="opt">B C<sub>4</sub>H<sub>10</sub></span><span class="opt">C C<sub>6</sub>H<sub>15</sub></span><span class="opt">D C<sub>4</sub>H<sub>8</sub></span></div>
   <div class="q"><span class="qn">3</span>0.250 g 只含 C、H、O 的化合物完全燃燒,得 CO<sub>2</sub> 0.366 g、H<sub>2</sub>O 0.150 g。<b>先不要算完</b>:(a) 寫出求 n<sub>C</sub>、n<sub>H</sub> 的式子;(b) 為什麼 O 的量<b>不能</b>直接從產物推得?</div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. C</span> — 1 : 1.50 全部 × 2 → 2 : 3 → C<sub>2</sub>H<sub>3</sub>。<span class="myth">選 B 把 1.50 四捨五入成 2。<b>依數據精度判斷，再用原組成驗算</b>;x.50 ×2、x.33/x.67 ×3、x.25/x.75 ×4。1.50 離 1 和 2 一樣遠,捨入等於憑喜好選答案。</span></div><div class="row"><span class="ans">2. C</span> — 苯的實驗式是 CH、葡萄糖是 CH<sub>2</sub>O、過氧化氫是 HO。<span class="myth">實驗式只給<b>最簡整數比</b>,分子式才給真正的原子數。兩者相同的條件是:各下標的最大公因數為 1。</span></div><div class="row"><span class="ans">3.</span> (a) n<sub>C</sub> = 0.366/44.01 = 8.32×10<sup>−3</sup> mol;n<sub>H</sub> = <b>2 ×</b> (0.150/18.02) = 1.66×10<sup>−2</sup> mol。<br>(b) <span class="ans">因為燃燒用的 O<sub>2</sub> 也帶進了氧</span>,產物中的 O 是「樣品的 O + 助燃的 O」,無法分辨。<span class="myth">本題 O 可用<b>差減法</b>:m<sub>O</sub> = 0.250 − 0.0999 − 0.0168 = 0.133 g → n<sub>O</sub> = 8.33×10<sup>−3</sup>;C : H : O = 1 : 2.00 : 1.00 → <b>CH<sub>2</sub>O</b>。忘記 n<sub>H</sub> 乘 2 是本章最常見的失分點。</span></div></div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. C</span> — 1 : 2.67 全部 × 3 → 3 : 8.01 → C<sub>3</sub>H<sub>8</sub>。<span class="myth">選 A 把 2.67 四捨五入成 3。<b>依數據精度判斷，再用原組成驗算</b>;x.50 ×2、x.33/x.67 ×3、x.25/x.75 ×4。2.67 離 3 還差 0.33，捨入會改變比例。選 B、D 是用 ×2、×4 試，結果仍不是整數。</span></div><div class="row"><span class="ans">2. B</span> — C<sub>2</sub>H<sub>5</sub> 的式量 = 2 × 12.01 + 5 × 1.008 = 29.06;58 ÷ 29.06 ≈ 2,每個下標乘 2 → <b>C<sub>4</sub>H<sub>10</sub></b>(丁烷)。<span class="myth">選 A 把實驗式當成分子式。選 D 只看莫耳質量接近(56),C∶H 卻變成 1∶2,和實驗式不符。選 C 乘了 3,莫耳質量約 87。倍數要由莫耳質量算出,而且每個下標都乘同一個整數。</span></div><div class="row"><span class="ans">3.</span> (a) n<sub>C</sub> = 0.366/44.01 = 8.32×10<sup>−3</sup> mol;n<sub>H</sub> = <b>2 ×</b> (0.150/18.02) = 1.66×10<sup>−2</sup> mol。<br>(b) <span class="ans">因為燃燒用的 O<sub>2</sub> 也帶進了氧</span>,產物中的 O 是「樣品的 O + 助燃的 O」,無法分辨。<span class="myth">本題 O 可用<b>差減法</b>:m<sub>O</sub> = 0.250 − 0.0999 − 0.0168 = 0.133 g → n<sub>O</sub> = 8.33×10<sup>−3</sup>;C : H : O = 1 : 2.00 : 1.00 → <b>CH<sub>2</sub>O</b>。忘記 n<sub>H</sub> 乘 2 是本章最常見的失分點。</span></div></div>
 </section>
 
 <!-- 31 -->
@@ -693,6 +675,7 @@ body.scroll .reason-row{flex-flow:column;align-items:stretch}
 <!-- 34 -->
 <section class="slide">
   <h2>由鈉量換算氯化鈉當量 <span class="en">Example: Daily Sodium</span></h2>
+  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w03-02-composition/player.html?clip=3-4">✎ 手寫動畫 · 氯化鈉當量</button></div>
   <p>以台灣一般包裝食品的鈉每日參考值 <b>2000 mg</b> 練習。請先消去 mg，再把 g Na 換成 g NaCl。依序填入四個數值。</p>
   <table id="factor-35" class="rail factor"><tr><td class="gv">2000 mg 鈉</td><td><label><input aria-label="因子 1 的分子，g Na" autocomplete="off" maxlength="10" inputmode="decimal"><span>g Na</span></label></td><td><label><input aria-label="因子 2 的分子，g NaCl" autocomplete="off" maxlength="10" inputmode="decimal"><span>g NaCl</span></label></td><td class="res">= ? g NaCl</td></tr><tr><td class="gv">&nbsp;</td><td><label><input aria-label="因子 1 的分母，mg Na" autocomplete="off" maxlength="10" inputmode="decimal"><span>mg Na</span></label></td><td><label><input aria-label="因子 2 的分母，g Na" autocomplete="off" maxlength="10" inputmode="decimal"><span>g Na</span></label></td><td class="res">&nbsp;</td></tr></table><div class="vote noprint"><button class="lbtn" data-check="35">檢查換算因子</button><button class="lbtn" data-wipe="35">清空</button><b id="check-35" role="status">先寫數值，再核對分母。</b></div>
     <div class="sol" style="font-size:21px">2000 mg Na × (1 g Na / 1000 mg Na) × (58.44 g NaCl / 22.99 g Na) ≈ <b>5.08 g NaCl 當量</b>。<br>第一個分數只改單位，第二個分數依化學式改變計算的物質。這是用來比較標示的參考值，並非個人每天要吃的份量。</div></section>
@@ -700,7 +683,7 @@ body.scroll .reason-row{flex-flow:column;align-items:stretch}
 <!-- 35 -->
 <section class="slide">
 <h2>同一包泡麵，為什麼有 90% 和 78% 兩個答案？ <span class="en">比較前先確認分母</span></h2>
-  <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w03-02-composition/player.html?clip=3-4">✎ 手寫動畫 · 氯化鈉當量</button><button type="button" class="try" data-task="36">獨立練習 · 半包有幾份</button></div>
+  <div class="learn-tools noprint"><button type="button" class="try" data-task="36">獨立練習 · 半包有幾份</button></div>
 
 <div class="box def">整包有 2 份，每份鈉 900 mg。甲用台灣一般包裝食品的<a target="_blank" rel="noopener" href="https://www.fda.gov.tw/tc/includes/GetFile.ashx?cid=42305&amp;id=f639057139719594572&amp;type=2#page=87">鈉每日參考值 2000 mg ↗</a>。乙用第八版 DRIs <a target="_blank" rel="noopener" href="https://health99.hpa.gov.tw/storage/files/themes/%E3%80%8C%E5%9C%8B%E4%BA%BA%E8%86%B3%E9%A3%9F%E7%87%9F%E9%A4%8A%E7%B4%A0%E5%8F%83%E8%80%83%E6%94%9D%E5%8F%96%E9%87%8F%E3%80%8D%E7%AC%AC%E5%85%AB%E7%89%88_Q%26A.pdf#page=6">成人鈉的慢性疾病風險降低攝取量（CDRR）2300 mg/日 ↗</a>。</div>
 <div class="box exbox">要回答「吃完整包，占營養標示每日參考值多少？」該用哪個分母？如果只吃一份，答案會變成多少？</div>
@@ -746,8 +729,8 @@ body.scroll .reason-row{flex-flow:column;align-items:stretch}
   <div class="qbar"><b>個人作答 2 分鐘</b> → 與鄰座說明你的理由 → 全班表決 → 看解答</div>
   <div class="q"><span class="qn">1</span>某零食標示「鈉 800 mg/份」。相當於多少公克 NaCl？<br><span class="opt">A 0.80 g</span><span class="opt">B 2.0 g</span><span class="opt">C 0.31 g</span><span class="opt">D 8.0 g</span></div>
   <div class="q"><span class="qn">2</span>只看整包總鈉量，為何不能確定加了多少食鹽？<br><span class="opt">A 因為鈉比較便宜</span><span class="opt">B 配料也可能有其他鈉源</span><span class="opt">C 因為食鹽不是化合物</span><span class="opt">D 因為鈉的分子量比較小</span></div>
-  <div class="q"><span class="qn">3</span>同樣 1000 mg,碳酸鈣與無水檸檬酸鈣哪一個含鈣多?請用<b>本週學到的方法</b>說明怎麼算,不必算出數字。</div>
-  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 800 mg 鈉 × (1 g / 1000 mg) × (58.44 g 食鹽 / 22.99 g 鈉) = 約 2.0 g NaCl 當量。<span class="myth">選 A 是把鈉直接當成鹽(最普遍的誤讀)。選 C 是因子放反了(用了 22.99 g 鈉 / 58.44 g 食鹽):把單位寫出來,會剩下「mg 鈉 × g 鈉 / g 食鹽」,消不掉就知道放反了。另一個方向檢查:食鹽裡除了鈉還有氯,<b>鹽的質量一定大於鈉的質量</b>,算出比 0.80 小就知道方向錯了。</span></div><div class="row"><span class="ans">2. B</span> — 味精和小蘇打也含鈉。<span class="myth">換算能得到含相同鈉量的 NaCl 質量。若要知道加了多少鹽，還要查配方與其他原料的貢獻。</span></div><div class="row"><span class="ans">3. 碳酸鈣含鈣較多。</span> 分別用 40.078 ÷ 100.09 與 (3 × 40.078) ÷ 498.43 求鈣的質量分率，再各乘 1000 mg，得到約 400 mg 和 241 mg。若換成四水合檸檬酸鈣，分母還要加上結晶水的質量。</div></div>
+  <div class="q"><span class="qn">3</span>加碘鹽常用碘酸鉀 KIO<sub>3</sub>,也有產品用碘化鉀 KI。同樣 1.00 mg,哪一個含碘多?請用<b>本週學到的方法</b>說明怎麼算,不必算出數字。(K 39.10、I 126.90、O 16.00)</div>
+  <div class="sol"><b>解答:</b><br><div class="row"><span class="ans">1. B</span> — 800 mg 鈉 × (1 g / 1000 mg) × (58.44 g 食鹽 / 22.99 g 鈉) = 約 2.0 g NaCl 當量。<span class="myth">選 A 是把鈉直接當成鹽(最普遍的誤讀)。選 C 是因子放反了(用了 22.99 g 鈉 / 58.44 g 食鹽):把單位寫出來,會剩下「mg 鈉 × g 鈉 / g 食鹽」,消不掉就知道放反了。另一個方向檢查:食鹽裡除了鈉還有氯,<b>鹽的質量一定大於鈉的質量</b>,算出比 0.80 小就知道方向錯了。</span></div><div class="row"><span class="ans">2. B</span> — 味精和小蘇打也含鈉。<span class="myth">換算能得到含相同鈉量的 NaCl 質量。若要知道加了多少鹽，還要查配方與其他原料的貢獻。</span></div><div class="row"><span class="ans">3. 碘化鉀含碘較多。</span> 先求式量:KIO<sub>3</sub> = 39.10 + 126.90 + 3 × 16.00 = 214.00;KI = 166.00。碘的質量分率分別是 126.90 ÷ 214.00 ≈ 59.3% 與 126.90 ÷ 166.00 ≈ 76.4%,各乘 1.00 mg,得約 0.593 mg 和 0.764 mg。<span class="myth">兩者每個化學式單位都只有 1 個碘,差別在分母:碘酸根多了 3 個氧。和換算鈉、鹽一樣,先問「分子是哪個元素、分母是哪個化合物」。</span></div></div>
 </section>
 
 <!-- 38 -->
@@ -755,6 +738,24 @@ body.scroll .reason-row{flex-flow:column;align-items:stretch}
 <h2>回到泡麵標示，包裝能告訴我們多少？ <span class="en">把三個答案寫上物質名稱</span></h2>
   <div class="learn-tools noprint"><button type="button" class="try" data-task="40">獨立練習 · 辨認推論</button></div><div class="recall" id="first-vote">回想你的預測。每份鈉 900 mg，整包共 2 份。請讀一次自己開場時寫的理由。</div><div id="why-back" class="noprint" hidden></div><div class="box def">甲說「整包含鈉 1.8 g」。乙說「鈉量相當於約 4.58 g NaCl」。丙說「工廠一定加了 4.58 g 食鹽」。哪些話有足夠的資料支持？</div><div class="sol" style="font-size:21px;line-height:1.46"><b>支持甲、乙。</b> 900 × 2 ＝ 1800 mg Na，即 1.8 g Na。以氯化鈉表示，1.8 × 58.44 ÷ 22.99 ≈ <b>4.58 g NaCl 當量</b>。<br>丙還缺配方。原料本身與其他含鈉調味料都可能帶進鈉。<br>報告整包占標示參考值的比例時，用 1800 mg 鈉除以 2000 mg 鈉，得到 90%。</div>
 </section>
+
+<!-- 4 -->
+<section class="slide">
+  <h2>複習動畫：鈉 1800 mg 到底是多少鹽？ <span class="en">Review Video</span></h2>
+  <div class="animbox">
+    <div>
+      <video playsinline controls preload="metadata" poster="animations/w03_mole_salt/poster.jpg">
+        <source src="animations/w03_mole_salt/w03_mole_salt_animation.mp4" type="video/mp4">
+        <track kind="subtitles" srclang="zh-Hant" label="繁體中文" data-caption="animations/w03_mole_salt/w03_mole_salt_animation.vtt">
+        您的瀏覽器不支援影片播放。
+      </video>
+      <div class="animlinks">影片檔：<a href="animations/w03_mole_salt/w03_mole_salt_animation.mp4">下載 MP4</a>　字幕：<a href="animations/w03_mole_salt/w03_mole_salt_animation.srt">下載 SRT</a></div>
+    </div>
+    <div class="animnote"><b>對照上一頁的回扣</b>
+<p style="font-size:21px">播放前，先用一行算式把 1.8 g Na 換成 g NaCl，再和片中的因子鏈比對：22.99 放在分子還是分母？</p>
+<div class="box key" style="font-size:19px;margin:12px 0">影片會停在百分比題。請用標示的鈉量做分子，算好再繼續。最後想想，還有哪些配料會帶進鈉？</div>
+<div class="vote noprint"><button class="lbtn" id="units-replay">重看換算步驟</button><button class="lbtn" id="sodium-pause">跳到計算題</button></div>
+<p style="font-size:18px" id="video-prompt" role="status"></p></div></div></section>
 
 <!-- 39 -->
 <section class="slide">
@@ -774,10 +775,11 @@ body.scroll .reason-row{flex-flow:column;align-items:stretch}
     <tr><th>中文</th><th>English</th><th>中文</th><th>English</th></tr>
     <tr><td>式量</td><td>formula mass</td><td>化學式單位</td><td>formula unit</td></tr>
     <tr><td>莫耳</td><td>mole</td><td>實驗式</td><td>empirical formula</td></tr>
-    <tr><td>亞佛加厥數</td><td>Avogadro's number</td><td>分子式</td><td>molecular formula</td></tr>
+    <tr><td>亞佛加厥常數</td><td>Avogadro constant (N<sub>A</sub>)</td><td>分子式</td><td>molecular formula</td></tr>
     <tr><td>莫耳質量</td><td>molar mass</td><td>質量百分率</td><td>mass percentage</td></tr>
     <tr><td>質量百分組成</td><td>percent composition</td><td>質量分率</td><td>mass fraction</td></tr>
-    <tr><td>燃燒分析</td><td>combustion analysis</td><td>食鹽當量</td><td>salt equivalent</td></tr>
+    <tr><td>燃燒分析</td><td>combustion analysis</td><td>氯化鈉當量</td><td>NaCl (salt) equivalent</td></tr>
+    <tr><td>分子量</td><td>molecular mass</td><td>物質的量</td><td>amount of substance</td></tr>
   </table>
 </section>
 

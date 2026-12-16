@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>配液實驗室：分母偵探｜普通化學第 4 週</title>
+<meta name="description" content="普通化學第 4 週溶液濃度的配液遊戲：秤量、溶解、定容、稀釋，看到一個濃度先問分母。">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #12395a; overflow: hidden;
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+  #game { position: fixed; inset: 0; touch-action: none; -webkit-user-select: none; user-select: none; }
+  #game canvas { display: block; }
+  #name-input { position: absolute; display: none; z-index: 10; box-sizing: border-box; border: 2px solid #1a5276;
+    border-radius: 8px; padding: 0 12px; font-weight: bold; color: #2c3e50; background: #fff; outline: none; }
+  #name-input:focus { box-shadow: 0 0 0 4px #f1c40f; }
+  #rotate { position: fixed; inset: 0; z-index: 20; display: none; flex-direction: column; align-items: center;
+    justify-content: center; gap: 24px; background: rgba(18, 57, 90, 0.95); color: #fff; text-align: center; padding: 24px; }
+  #rotate .icon { font-size: 64px; }
+  #rotate p { font-size: 20px; margin: 0; max-width: 320px; line-height: 1.5; }
+  #rotate button { font-size: 18px; padding: 14px 28px; min-height: 48px; border-radius: 10px; border: 2px solid #fff;
+    background: transparent; color: #fff; cursor: pointer; }
+  noscript { color: #fff; display: block; padding: 24px; }
+</style>
+</head>
+<body>
+<div id="game" role="application" aria-label="配液實驗室：分母偵探"></div>
+<input id="name-input" type="text" maxlength="30" autocomplete="off">
+<div id="rotate" role="dialog" aria-live="polite">
+  <div class="icon" aria-hidden="true">📱↻</div>
+  <p id="rotate-text">把手機轉橫，畫面會比較大。</p>
+  <button id="rotate-keep" type="button">仍要直式遊玩</button>
+</div>
+<noscript>這個遊戲需要開啟 JavaScript。</noscript>
+<!-- 全部檔案都在本資料夾，下載後直接用瀏覽器開 index.html 也能玩（不需網路）。 -->
+<script src="vendor/phaser.min.js"></script>
+<script src="assets/manifest.js"></script>
+<script src="data/levels.js"></script>
+<script src="data/i18n.js"></script>
+<script src="js/check.js"></script>
+<script src="js/core.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/entry.js"></script>
+<script src="js/order.js"></script>
+<script src="js/widgets.js"></script>
+<script src="js/bench.js"></script>
+<script src="js/scenes-menu.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

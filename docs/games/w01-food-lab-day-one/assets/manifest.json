@@ -1,0 +1,23 @@
+{
+ "_說明": "OhMyGame 素材到位後，把檔名填進對應的名稱（檔案放在 assets/ 資料夾）。值是空字串就用程式畫的色塊。文字與數字不要畫進圖裡；量筒與溫度計的刻度由程式畫。",
+ "_note": "When OhMyGame art is ready, put each file name next to its key (files live in assets/). An empty value means the game draws a placeholder shape. Keep text and numbers out of the images.",
+ "assets": {
+  "bg_title": "",
+  "bg_map": "",
+  "bg_intake": "",
+  "bg_bench": "",
+  "bg_balance": "",
+  "bg_report": "",
+  "bg_label": "",
+  "bg_finale": "",
+  "char_intern": "",
+  "char_lead": "",
+  "char_qa": "",
+  "char_dietitian": "",
+  "metal": "",
+  "star_on": "",
+  "star_off": "",
+  "lamp_on": "",
+  "lamp_off": ""
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "_說明": "OhMyGame 做好的圖放進 assets/ 後，把該項的 file 改成檔名、use 改成 true。use 為 false 時遊戲用程式畫的色塊。",
+  "images": {
+    "bg_lab":       { "file": "bg_lab.png",       "use": false, "w": 1280, "h": 720, "note": "鑑識室背景" },
+    "npc_chief":    { "file": "npc_chief.png",    "use": false, "w": 320,  "h": 400, "note": "鑑識組長" },
+    "card_blank":   { "file": "card_blank.png",   "use": false, "w": 260,  "h": 110, "note": "週期表章節圖示" },
+    "bin_blank":    { "file": "bin_blank.png",    "use": false, "w": 300,  "h": 220, "note": "分類箱裝飾" },
+    "particle_p":   { "file": "particle_p.png",   "use": false, "w": 64,   "h": 64,  "note": "質子" },
+    "particle_n":   { "file": "particle_n.png",   "use": false, "w": 64,   "h": 64,  "note": "中子" },
+    "particle_e":   { "file": "particle_e.png",   "use": false, "w": 64,   "h": 64,  "note": "電子" },
+    "scale":        { "file": "scale.png",        "use": false, "w": 480,  "h": 300, "note": "加權天平" },
+    "honey_jar":    { "file": "honey_jar.png",    "use": false, "w": 160,  "h": 200, "note": "蜂蜜瓶" },
+    "block_pos":    { "file": "block_pos.png",    "use": false, "w": 80,   "h": 60,  "note": "正電荷積木" },
+    "block_neg":    { "file": "block_neg.png",    "use": false, "w": 80,   "h": 60,  "note": "負電荷積木" },
+    "label_bottle": { "file": "label_bottle.png", "use": false, "w": 180,  "h": 240, "note": "營養補充品瓶" },
+    "star_on":      { "file": "star_on.png",      "use": false, "w": 64,   "h": 64,  "note": "星星（亮）" },
+    "star_off":     { "file": "star_off.png",     "use": false, "w": 64,   "h": 64,  "note": "星星（暗）" }
+  }
+}

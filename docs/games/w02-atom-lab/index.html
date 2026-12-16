@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>原子鑑識室｜普通化學第 2 週教學遊戲</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #12395a; overflow: hidden; }
+  #game { width: 100vw; height: 100vh; touch-action: none; }
+  #rotate { display: none; position: fixed; inset: 0; z-index: 10; background: #12395a; color: #fff;
+    font: 22px/1.6 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; text-align: center;
+    align-items: center; justify-content: center; padding: 2em; box-sizing: border-box; }
+  @media (orientation: portrait) and (max-width: 760px) { #rotate { display: flex; } }
+  noscript { color: #fff; font-size: 20px; display: block; padding: 2em; }
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="rotate"><div>📱↻<br>請把手機橫過來玩，畫面會比較大。</div></div>
+<noscript>這個遊戲需要開啟 JavaScript。</noscript>
+<script src="vendor/phaser.min.js"></script>
+<script src="js/check.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/steps.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

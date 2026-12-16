@@ -1,0 +1,2265 @@
+{
+ "meta": {
+  "title": "原子鑑識室",
+  "subtitle": "標示背後的化學式",
+  "en": "Atom Forensics Lab",
+  "week": 2,
+  "version": "0.1.0",
+  "decks": {
+   "W02": "../../新W02_原子與命名.html",
+   "W02b": "../../新W02b_計算專題.html"
+  },
+  "deckNames": {
+   "W02": "第 2 週投影片",
+   "W02b": "第 2 週計算專題"
+  }
+ },
+ "tags": {
+  "charge_dir": {
+   "name": "電荷方向反了",
+   "fb": "帶正電是少了電子，帶負電是多了電子。",
+   "slide": [
+    "W02",
+    9
+   ]
+  },
+  "charge_ignored": {
+   "name": "忘了電荷要改電子數",
+   "fb": "離子的電子數＝質子數 − 電荷。",
+   "slide": [
+    "W02b",
+    5
+   ]
+  },
+  "mass_as_count": {
+   "name": "質量數當成粒子數",
+   "fb": "質量數＝質子＋中子，電子數要看電荷。",
+   "slide": [
+    "W02",
+    8
+   ]
+  },
+  "electron_as_Z": {
+   "name": "用電子數認元素",
+   "fb": "元素由質子數決定，不是電子數。",
+   "slide": [
+    "W02",
+    8
+   ]
+  },
+  "same_A": {
+   "name": "質量數相同就當同一類",
+   "fb": "質子數不同就是不同元素，質量數相同也一樣。",
+   "slide": [
+    "W02",
+    10
+   ]
+  },
+  "ion_vs_isotope": {
+   "name": "離子和同位素混在一起",
+   "fb": "同位素是中子數不同；離子是電子數不同。",
+   "slide": [
+    "W02",
+    10
+   ]
+  },
+  "arith_mean": {
+   "name": "用算術平均",
+   "fb": "平均原子量要乘上各自的豐度再相加。",
+   "slide": [
+    "W02",
+    13
+   ]
+  },
+  "wrong_isotope": {
+   "name": "反推解成另一個同位素",
+   "fb": "確認你設的 x 是哪一個同位素的豐度。",
+   "slide": [
+    "W02",
+    14
+   ]
+  },
+  "percent_fraction": {
+   "name": "百分率寫成小數",
+   "fb": "題目要的是百分率，記得乘 100。",
+   "slide": [
+    "W02b",
+    10
+   ]
+  },
+  "frac_sum": {
+   "name": "分率沒有加到 1",
+   "fb": "所有同位素的分率加起來是 1（100%）。",
+   "slide": [
+    "W02b",
+    10
+   ]
+  },
+  "delta_formula": {
+   "name": "δ 漏減 1 或漏乘 1000",
+   "fb": "δ＝(R樣品 ÷ R參考 − 1) × 1000。",
+   "slide": [
+    "W02",
+    20
+   ]
+  },
+  "delta_sign": {
+   "name": "δ 的正負號弄反",
+   "fb": "樣品比參考少 ¹³C，δ 就是負的。",
+   "slide": [
+    "W02b",
+    23
+   ]
+  },
+  "permil_percent": {
+   "name": "千分率當百分率",
+   "fb": "‰ 是千分之一，換算時除以 1000。",
+   "slide": [
+    "W02",
+    20
+   ]
+  },
+  "c4_endpoint": {
+   "name": "C4 分率的分母用錯",
+   "fb": "分母是蛋白質值和 C4 端點（−9.7‰）的差。",
+   "slide": [
+    "W02b",
+    26
+   ]
+  },
+  "neg_delta_ratio": {
+   "name": "負的 δ 當成負的比值",
+   "fb": "δ 為負只代表比參考少一點 ¹³C，比值仍是正數。",
+   "slide": [
+    "W02b",
+    23
+   ]
+  },
+  "single_indicator": {
+   "name": "單一指標就下定論",
+   "fb": "一個訊號只能排除或支持一種可能，不能單獨證明。",
+   "slide": [
+    "W02b",
+    24
+   ]
+  },
+  "metalloid": {
+   "name": "類金屬判斷錯",
+   "fb": "類金屬在階梯線上：B、Si、Ge、As、Sb、Te。",
+   "slide": [
+    "W02",
+    30
+   ]
+  },
+  "group_charge": {
+   "name": "主族電荷看錯族",
+   "fb": "主族電荷看族：1 族 +1、13 族 +3、16 族 −2。",
+   "slide": [
+    "W02",
+    46
+   ]
+  },
+  "transition_charge": {
+   "name": "過渡金屬用族數猜電荷",
+   "fb": "過渡金屬常有多種電荷，不能只看族。",
+   "slide": [
+    "W02",
+    46
+   ]
+  },
+  "radius_dir": {
+   "name": "半徑趨勢方向反了",
+   "fb": "同族往下變大，同週期往右變小。",
+   "slide": [
+    "W02",
+    37
+   ]
+  },
+  "isoelectronic": {
+   "name": "等電子離子排錯",
+   "fb": "電子一樣多時，質子越多，半徑越小。",
+   "slide": [
+    "W02",
+    41
+   ]
+  },
+  "ie_trend": {
+   "name": "游離能趨勢弄反",
+   "fb": "越容易失去電子的原子，游離能越小。",
+   "slide": [
+    "W02",
+    39
+   ]
+  },
+  "charge_balance": {
+   "name": "電荷沒有平衡",
+   "fb": "正電總和要等於負電總和。",
+   "slide": [
+    "W02",
+    51
+   ]
+  },
+  "paren": {
+   "name": "多原子離子漏了括號",
+   "fb": "多原子離子超過一個時要加括號。",
+   "slide": [
+    "W02",
+    51
+   ]
+  },
+  "simplest_ratio": {
+   "name": "沒有約成最簡比",
+   "fb": "離子化合物寫最簡整數比。",
+   "slide": [
+    "W02",
+    52
+   ]
+  },
+  "prefix_ionic": {
+   "name": "離子化合物加了字首",
+   "fb": "字首只用在兩個非金屬組成的分子化合物。",
+   "slide": [
+    "W02",
+    59
+   ]
+  },
+  "molecular_prefix": {
+   "name": "分子化合物字首寫錯",
+   "fb": "分子化合物用字首標原子數，第一個元素的 mono 才省略。",
+   "slide": [
+    "W02",
+    59
+   ]
+  },
+  "roman_numeral": {
+   "name": "羅馬數字標錯",
+   "fb": "多價金屬要用電荷平衡反推，並寫出 (II) 或 (III)；只有一種電荷的金屬不必標。",
+   "slide": [
+    "W02",
+    57
+   ]
+  },
+  "ate_ite": {
+   "name": "-ate／-ite 混淆",
+   "fb": "「亞」＝-ite，氧比較少；-ate 氧比較多。",
+   "slide": [
+    "W02",
+    47
+   ]
+  },
+  "polyatomic_name": {
+   "name": "多原子離子記錯",
+   "fb": "多原子離子要整組記：碳酸氫根 HCO₃⁻、亞硫酸根 SO₃²⁻。",
+   "slide": [
+    "W02",
+    47
+   ]
+  },
+  "hydrate_name": {
+   "name": "水合物沒標結晶水",
+   "fb": "水合物要寫出幾個水：「二水合」＝dihydrate。",
+   "slide": [
+    "W02",
+    62
+   ]
+  },
+  "compound_as_element": {
+   "name": "化合物量當元素量",
+   "fb": "化合物 25 mg 不等於元素 25 mg，要乘質量分率。",
+   "slide": [
+    "W02b",
+    16
+   ]
+  },
+  "atom_count": {
+   "name": "漏乘原子個數",
+   "fb": "化學式裡有幾個該元素，就要乘幾倍。",
+   "slide": [
+    "W02b",
+    15
+   ]
+  },
+  "hydrate_water": {
+   "name": "忘了結晶水",
+   "fb": "式量要把結晶水一起算進去。",
+   "slide": [
+    "W02b",
+    17
+   ]
+  },
+  "reverse_dir": {
+   "name": "反算方向反了",
+   "fb": "已知元素量求化合物量要除以分率；已知化合物量求元素量要乘。",
+   "slide": [
+    "W02b",
+    18
+   ]
+  },
+  "label_element": {
+   "name": "標示已是元素量還再乘",
+   "fb": "「鎂 150 mg」已經是元素量，不用再乘分率。",
+   "slide": [
+    "W02b",
+    16
+   ]
+  }
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": "原子工坊",
+   "art": "particle_p",
+   "intro": "先學會讀核種符號：誰決定元素、誰決定電荷。",
+   "tasks": [
+    {
+     "id": "1-1",
+     "title": "組裝鈉離子",
+     "slide": [
+      "W02",
+      9
+     ],
+     "story": "食鹽樣品送來，要先確認鈉離子的組成。請在組裝台上做出 ²³Na⁺（鈉的原子序是 11）。",
+     "steps": [
+      {
+       "type": "choice",
+       "prompt": "先預測：Na⁺ 比中性的 Na 原子多一個電子，還是少一個？",
+       "options": [
+        {
+         "text": "多一個"
+        },
+        {
+         "text": "少一個"
+        },
+        {
+         "text": "一樣多"
+        }
+       ],
+       "predict": true,
+       "reveal": "帶 + 號代表失去電子，所以 Na⁺ 比 Na 少一個電子。"
+      },
+      {
+       "type": "build",
+       "prompt": "用 ＋／− 調整，做出 ²³Na⁺。",
+       "symbol": "²³Na⁺",
+       "target": {
+        "p": 11,
+        "n": 12,
+        "e": 10
+       },
+       "traps": [
+        {
+         "field": "e",
+         "value": 12,
+         "tag": "charge_dir"
+        },
+        {
+         "field": "e",
+         "value": 11,
+         "tag": "charge_ignored"
+        },
+        {
+         "field": "n",
+         "value": 23,
+         "tag": "mass_as_count"
+        }
+       ],
+       "hints": [
+        "質子數看原子序，中子數看質量數，電子數看電荷。",
+        "中子＝23 − 11；電子＝11 − (+1)。",
+        "質子 11、中子 23 − 11 ＝ 12、電子 11 − 1 ＝ 10。"
+       ],
+       "explain": "質子 11 決定它是鈉；中子 12；+1 代表少一個電子，所以電子 10。"
+      }
+     ]
+    },
+    {
+     "id": "1-2",
+     "title": "認出神秘粒子",
+     "slide": [
+      "W02",
+      8
+     ],
+     "story": "一張粒子卡寫著：8 個質子、10 個中子、10 個電子，但符號被擦掉了。",
+     "steps": [
+      {
+       "type": "choice",
+       "prompt": "它是哪一個？",
+       "options": [
+        {
+         "text": "¹⁸O²⁻",
+         "correct": true
+        },
+        {
+         "text": "¹⁸O²⁺",
+         "tag": "charge_dir"
+        },
+        {
+         "text": "¹⁶O²⁻",
+         "tag": "mass_as_count",
+         "fb": "質量數＝質子＋中子＝8＋10。"
+        },
+        {
+         "text": "¹⁸Ne",
+         "tag": "electron_as_Z"
+        }
+       ],
+       "hints": [
+        "先用質子數決定元素，再算質量數和電荷。",
+        "質量數＝8＋10；電荷＝8 − 10。",
+        "8 個質子是氧；質量數 18；電荷 8 − 10 ＝ −2，所以是 ¹⁸O²⁻。"
+       ],
+       "explain": "質子 8 → 氧；8＋10＝18；多了 2 個電子 → 2−。",
+       "layout": "grid"
+      }
+     ]
+    },
+    {
+     "id": "1-3",
+     "title": "粒子配對分類",
+     "slide": [
+      "W02",
+      10
+     ],
+     "story": "實驗台上散著六組配對卡，請依關係分進三個箱子。",
+     "steps": [
+      {
+       "type": "sort",
+       "prompt": "把每一組配對拖進正確的箱子（也可以先點卡片再點箱子）。",
+       "bins": [
+        {
+         "id": "iso",
+         "label": "同位素"
+        },
+        {
+         "id": "ion",
+         "label": "同核種的原子與離子"
+        },
+        {
+         "id": "diff",
+         "label": "不同元素"
+        }
+       ],
+       "items": [
+        {
+         "text": "⁶Li 與 ⁷Li",
+         "bin": "iso",
+         "tag": "ion_vs_isotope"
+        },
+        {
+         "text": "¹⁶O 與 ¹⁸O",
+         "bin": "iso",
+         "tag": "ion_vs_isotope"
+        },
+        {
+         "text": "¹⁹F 與 ¹⁹F⁻",
+         "bin": "ion",
+         "tag": "ion_vs_isotope"
+        },
+        {
+         "text": "²⁷Al 與 ²⁷Al³⁺",
+         "bin": "ion",
+         "tag": "ion_vs_isotope"
+        },
+        {
+         "text": "⁴⁰Ar 與 ⁴⁰Ca",
+         "bin": "diff",
+         "tag": "same_A"
+        },
+        {
+         "text": "¹⁴C 與 ¹⁴N",
+         "bin": "diff",
+         "tag": "same_A"
+        }
+       ],
+       "hints": [
+        "先看元素符號一不一樣，再看上標和電荷。",
+        "同元素、質量數不同 → 同位素；同元素同質量數、只差電荷 → 原子與離子；元素符號不同 → 不同元素。",
+        "Li、O 兩組是同位素；F、Al 兩組是原子與離子；Ar/Ca、C/N 質量數雖然相同，卻是不同元素。"
+       ],
+       "explain": "質子數決定元素；質量數相同不代表同一種元素。"
+      }
+     ]
+    },
+    {
+     "id": "1-4",
+     "title": "加分題：銨根的電子",
+     "slide": [
+      "W02b",
+      7
+     ],
+     "story": "肥料樣品含有銨根 NH₄⁺。N 的原子序是 7，H 是 1。",
+     "steps": [
+      {
+       "type": "numeric",
+       "prompt": "NH₄⁺ 一共有幾個電子？",
+       "answer": 10,
+       "tol": {
+        "abs": 0
+       },
+       "unit": "個",
+       "hints": [
+        "多原子離子也一樣：先數質子總數，再看電荷。",
+        "質子＝7＋4×1；電子＝質子 − 1。",
+        "質子 7＋4 ＝ 11，帶 +1，所以電子 11 − 1 ＝ 10。"
+       ],
+       "explain": "整個離子 11 個質子，+1 代表少一個電子，所以 10 個。",
+       "traps": [
+        {
+         "value": 11,
+         "tag": "charge_ignored"
+        },
+        {
+         "value": 12,
+         "tag": "charge_dir"
+        }
+       ],
+       "exact": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "加權天平",
+   "art": "scale",
+   "intro": "平均原子量是加權平均：豐度大的那邊比較重。",
+   "tasks": [
+    {
+     "id": "2-1",
+     "title": "鋰的平均原子量",
+     "slide": [
+      "W02",
+      13
+     ],
+     "story": "電池回收廠送來鋰樣品：⁶Li 質量 6.0151 u、豐度 7.59%；⁷Li 質量 7.0160 u、豐度 92.41%。",
+     "steps": [
+      {
+       "type": "choice",
+       "prompt": "先預測：平均原子量會比較靠近 6 還是 7？",
+       "options": [
+        {
+         "text": "靠近 6"
+        },
+        {
+         "text": "剛好在中間"
+        },
+        {
+         "text": "靠近 7"
+        }
+       ],
+       "predict": true,
+       "reveal": "⁷Li 占了九成以上，所以平均值很靠近 7。"
+      },
+      {
+       "type": "numeric",
+       "prompt": "算出鋰的平均原子量。",
+       "answer": 6.94,
+       "tol": {
+        "abs": 0.01
+       },
+       "unit": "u",
+       "hints": [
+        "平均原子量＝Σ（同位素質量 × 豐度分率）。",
+        "6.0151 × 0.0759 ＋ 7.0160 × 0.9241",
+        "0.4565 ＋ 6.4835 ＝ 6.940 u。"
+       ],
+       "explain": "豐度 92.41% 的 ⁷Li 把平均拉到 6.940 u。",
+       "traps": [
+        {
+         "value": 6.5156,
+         "tag": "arith_mean"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "2-2",
+     "title": "反推銀的豐度",
+     "slide": [
+      "W02",
+      14
+     ],
+     "story": "銀飾鑑定：¹⁰⁷Ag 106.905 u、¹⁰⁹Ag 108.905 u，量到的平均原子量是 107.868 u。",
+     "steps": [
+      {
+       "type": "numeric",
+       "prompt": "¹⁰⁷Ag 的豐度是多少？",
+       "answer": 51.85,
+       "tol": {
+        "abs": 0.3
+       },
+       "unit": "%",
+       "hints": [
+        "設 ¹⁰⁷Ag 的分率為 x，¹⁰⁹Ag 就是 1 − x。",
+        "106.905x ＋ 108.905(1 − x) ＝ 107.868",
+        "x ＝ (108.905 − 107.868) ÷ (108.905 − 106.905) ＝ 1.037 ÷ 2.000 ＝ 0.5185，即 51.9%。"
+       ],
+       "explain": "平均值比中點 107.905 略輕，所以輕的 ¹⁰⁷Ag 稍多，約 51.9%。",
+       "traps": [
+        {
+         "value": 48.15,
+         "tag": "wrong_isotope"
+        },
+        {
+         "value": 0.5185,
+         "tag": "percent_fraction"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "2-3",
+     "title": "矽的三種同位素",
+     "slide": [
+      "W02b",
+      13
+     ],
+     "story": "晶片原料矽有三種同位素：²⁸Si 27.9769 u、92.23%；²⁹Si 28.9765 u、4.68%；³⁰Si 29.9738 u，豐度沒寫。",
+     "steps": [
+      {
+       "type": "numeric",
+       "prompt": "第一步：³⁰Si 的豐度是多少？",
+       "answer": 3.09,
+       "tol": {
+        "abs": 0.02
+       },
+       "unit": "%",
+       "hints": [
+        "三個豐度加起來是 100%。",
+        "100 − 92.23 − 4.68",
+        "100 − 92.23 − 4.68 ＝ 3.09%。"
+       ],
+       "explain": "三個豐度加起來要等於 100%，所以 ³⁰Si 是 3.09%。",
+       "traps": [
+        {
+         "value": 96.91,
+         "tag": "frac_sum"
+        }
+       ]
+      },
+      {
+       "type": "numeric",
+       "prompt": "第二步：算出矽的平均原子量。",
+       "answer": 28.0854,
+       "tol": {
+        "abs": 0.01
+       },
+       "unit": "u",
+       "hints": [
+        "三項都要乘豐度再相加。",
+        "27.9769 × 0.9223 ＋ 28.9765 × 0.0468 ＋ 29.9738 × 0.0309",
+        "25.803 ＋ 1.356 ＋ 0.926 ＝ 28.085 u。"
+       ],
+       "explain": "28.085 u，和週期表上的值一致。",
+       "traps": [
+        {
+         "value": 28.9757,
+         "tag": "arith_mean"
+        },
+        {
+         "value": 27.1592,
+         "tag": "frac_sum",
+         "fb": "別漏了 ³⁰Si 那一項。"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "蜂蜜鑑識台",
+   "art": "honey_jar",
+   "intro": "用 δ¹³C 抓蜂蜜摻糖：R(VPDB) ＝ 0.0111802，C4 糖端點 −9.7‰。",
+   "tasks": [
+    {
+     "id": "3-1",
+     "title": "比值換成 δ",
+     "slide": [
+      "W02",
+      20
+     ],
+     "story": "質譜儀量到一份蜂蜜的 ¹³C/¹²C ＝ 0.0108920。參考值 R ＝ 0.0111802。",
+     "steps": [
+      {
+       "type": "choice",
+       "prompt": "先預測：這份樣品的 δ¹³C 是正的還是負的？",
+       "options": [
+        {
+         "text": "正的"
+        },
+        {
+         "text": "負的"
+        },
+        {
+         "text": "剛好是 0"
+        }
+       ],
+       "predict": true,
+       "reveal": "0.0108920 比參考值 0.0111802 小，所以 δ 是負的。"
+      },
+      {
+       "type": "numeric",
+       "prompt": "算出 δ¹³C。",
+       "answer": -25.778,
+       "tol": {
+        "abs": 0.2
+       },
+       "unit": "‰",
+       "hints": [
+        "δ＝(R樣品 ÷ R參考 − 1) × 1000。",
+        "(0.0108920 ÷ 0.0111802 − 1) × 1000",
+        "0.0108920 ÷ 0.0111802 ＝ 0.97422；(0.97422 − 1) × 1000 ＝ −25.8‰。"
+       ],
+       "explain": "−25.8‰，落在 C3 植物的範圍。",
+       "traps": [
+        {
+         "value": 25.778,
+         "tag": "delta_sign"
+        },
+        {
+         "value": -0.025778,
+         "tag": "delta_formula",
+         "fb": "別忘了乘 1000。"
+        },
+        {
+         "value": 974.22,
+         "tag": "delta_formula",
+         "fb": "別忘了先減 1。"
+        },
+        {
+         "value": -2.5778,
+         "tag": "permil_percent"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "3-2",
+     "title": "δ 換回比值",
+     "slide": [
+      "W02b",
+      25
+     ],
+     "story": "甘蔗糖的 δ¹³C ＝ −12.5‰。要把它換回 ¹³C/¹²C 比值。",
+     "steps": [
+      {
+       "type": "choice",
+       "prompt": "第一步：R樣品 要用 R參考 乘上哪一個數？",
+       "options": [
+        {
+         "text": "0.9875",
+         "correct": true
+        },
+        {
+         "text": "0.875",
+         "tag": "permil_percent",
+         "fb": "−12.5‰ 是千分之 12.5，不是百分之 12.5。"
+        },
+        {
+         "text": "1.0125",
+         "tag": "delta_sign"
+        },
+        {
+         "text": "−12.5",
+         "tag": "delta_formula"
+        }
+       ],
+       "hints": [
+        "把 δ 公式倒過來：R樣品 ＝ R參考 × (1 ＋ δ/1000)。",
+        "1 ＋ (−12.5)/1000",
+        "1 − 0.0125 ＝ 0.9875。"
+       ],
+       "explain": "R樣品 ＝ R參考 × (1 ＋ δ/1000)，所以乘 0.9875。",
+       "layout": "grid"
+      },
+      {
+       "type": "numeric",
+       "prompt": "第二步：算出 R樣品。",
+       "answer": 0.01104045,
+       "tol": {
+        "rel": 0.001
+       },
+       "unit": "",
+       "hints": [
+        "用上一步的倍數。",
+        "0.0111802 × 0.9875",
+        "0.0111802 × 0.9875 ＝ 0.0110404。"
+       ],
+       "explain": "0.0110404，比參考值略小。",
+       "traps": [
+        {
+         "value": 0.00978267,
+         "tag": "permil_percent"
+        },
+        {
+         "value": 0.01131995,
+         "tag": "delta_sign"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "3-3",
+     "title": "兩瓶蜂蜜的判定",
+     "slide": [
+      "W02b",
+      27
+     ],
+     "story": "兩瓶蜂蜜都測了整體與蛋白質的 δ¹³C。甲瓶：蜂蜜 −23.9‰、蛋白質 −26.1‰。乙瓶：蜂蜜 −25.4‰、蛋白質 −25.9‰。判定門檻：C4 糖超過 7% 視為摻糖。",
+     "steps": [
+      {
+       "type": "numeric",
+       "prompt": "甲瓶的 C4 糖分率是多少？",
+       "answer": 13.415,
+       "tol": {
+        "abs": 0.3
+       },
+       "unit": "%",
+       "hints": [
+        "C4 分率 ＝ (蛋白質 − 蜂蜜) ÷ (蛋白質 − C4 端點) × 100。",
+        "(−26.1 − (−23.9)) ÷ (−26.1 − (−9.7)) × 100",
+        "(−2.2) ÷ (−16.4) × 100 ＝ 13.4%。"
+       ],
+       "explain": "13.4%，蜂蜜整體被 C4 糖往正的方向拉了 2.2‰。",
+       "traps": [
+        {
+         "value": 15.493,
+         "tag": "c4_endpoint"
+        },
+        {
+         "value": -13.415,
+         "tag": "delta_sign"
+        }
+       ]
+      },
+      {
+       "type": "choice",
+       "prompt": "甲瓶要怎麼判定？",
+       "options": [
+        {
+         "text": "超過 7%，判定摻入 C4 糖",
+         "correct": true
+        },
+        {
+         "text": "低於 7%，沒有驗出摻糖",
+         "fb": "13.4% 比 7% 大喔。"
+        },
+        {
+         "text": "δ 是負的，所以一定是純蜜",
+         "tag": "neg_delta_ratio"
+        }
+       ],
+       "hints": [
+        "把算出的分率和 7% 比。",
+        "13.4% 和 7% 哪個大？",
+        "13.4% ＞ 7%，判定摻入 C4 糖。"
+       ],
+       "explain": "13.4% 超過門檻，甲瓶判定摻糖。"
+      },
+      {
+       "type": "numeric",
+       "prompt": "乙瓶的 C4 糖分率是多少？",
+       "answer": 3.086,
+       "tol": {
+        "abs": 0.3
+       },
+       "unit": "%",
+       "hints": [
+        "同樣的公式，換乙瓶的數字。",
+        "(−25.9 − (−25.4)) ÷ (−25.9 − (−9.7)) × 100",
+        "(−0.5) ÷ (−16.2) × 100 ＝ 3.1%。"
+       ],
+       "explain": "3.1%，在門檻以下。",
+       "traps": [
+        {
+         "value": -3.086,
+         "tag": "delta_sign"
+        }
+       ]
+      },
+      {
+       "type": "choice",
+       "prompt": "乙瓶要怎麼判定？",
+       "options": [
+        {
+         "text": "低於 7%：沒有驗出 C4 糖，但不能保證是純蜜",
+         "correct": true
+        },
+        {
+         "text": "低於 7%：保證是純蜜",
+         "tag": "single_indicator"
+        },
+        {
+         "text": "有算出分率，就是摻糖",
+         "fb": "3.1% 在門檻以下，不能判定摻糖。"
+        }
+       ],
+       "hints": [
+        "門檻以下代表什麼？還有什麼糖驗不出來？",
+        "想想 C3 植物做的糖漿。",
+        "低於門檻只能說沒驗出 C4 糖；摻 C3 糖漿時 δ¹³C 幾乎不變，所以不能保證純。"
+       ],
+       "explain": "低於門檻只能說「沒驗出」，C3 來源的糖漿這個方法看不出來。"
+      }
+     ]
+    },
+    {
+     "id": "3-4",
+     "title": "鑑識報告判斷卡",
+     "slide": [
+      "W02",
+      25
+     ],
+     "story": "新同事寫了四句鑑識結論，請判斷每一句對不對。",
+     "steps": [
+      {
+       "type": "sort",
+       "prompt": "把每張卡片放進「對」或「錯」。",
+       "bins": [
+        {
+         "id": "T",
+         "label": "對"
+        },
+        {
+         "id": "F",
+         "label": "錯"
+        }
+       ],
+       "items": [
+        {
+         "text": "δ¹³C 是負的，代表 ¹³C/¹²C 比值是負數",
+         "bin": "F",
+         "tag": "neg_delta_ratio"
+        },
+        {
+         "text": "蔬菜 δ¹⁵N 接近 0‰，就能證明不是有機栽培",
+         "bin": "F",
+         "tag": "single_indicator"
+        },
+        {
+         "text": "用 C3 植物做的米糖漿摻進蜂蜜，δ¹³C 很難驗出",
+         "bin": "T",
+         "tag": "single_indicator"
+        },
+        {
+         "text": "¹⁴C 能幫忙分辨碳來自化石原料還是近代植物",
+         "bin": "T",
+         "tag": "single_indicator"
+        }
+       ],
+       "hints": [
+        "比值本身一定是正數；單一訊號能不能「證明」？",
+        "δ¹⁵N 還受土壤氮源、固氮、施肥歷史影響；C3 糖漿和 C3 蜂蜜的 δ¹³C 很接近。",
+        "錯、錯、對、對。化石碳幾乎沒有 ¹⁴C，近代植物還有可測的 ¹⁴C。"
+       ],
+       "explain": "同位素訊號是線索，要搭配對照樣本與其他證據。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "週期表地圖",
+   "art": "card_blank",
+   "intro": "用位置預測性質：金屬性、電荷、半徑、游離能。",
+   "tasks": [
+    {
+     "id": "4-1",
+     "title": "元素分類",
+     "slide": [
+      "W02",
+      30
+     ],
+     "story": "倉庫裡六罐元素樣品的標籤脫落了，只剩元素符號。",
+     "steps": [
+      {
+       "type": "sort",
+       "prompt": "把元素分成金屬、類金屬、非金屬。",
+       "bins": [
+        {
+         "id": "m",
+         "label": "金屬"
+        },
+        {
+         "id": "ml",
+         "label": "類金屬"
+        },
+        {
+         "id": "nm",
+         "label": "非金屬"
+        }
+       ],
+       "items": [
+        {
+         "text": "Te",
+         "bin": "ml",
+         "tag": "metalloid"
+        },
+        {
+         "text": "B",
+         "bin": "ml",
+         "tag": "metalloid"
+        },
+        {
+         "text": "Ba",
+         "bin": "m",
+         "tag": "metalloid"
+        },
+        {
+         "text": "Sn",
+         "bin": "m",
+         "tag": "metalloid",
+         "fb": "Sn 在階梯線左邊，是金屬。"
+        },
+        {
+         "text": "Se",
+         "bin": "nm",
+         "tag": "metalloid"
+        },
+        {
+         "text": "I",
+         "bin": "nm",
+         "tag": "metalloid"
+        }
+       ],
+       "hints": [
+        "先在週期表上找到階梯線。",
+        "類金屬只有 B、Si、Ge、As、Sb、Te。",
+        "Te、B 是類金屬；Ba、Sn 是金屬；Se、I 是非金屬。"
+       ],
+       "explain": "類金屬就在階梯線上；Sn 雖然靠近，仍是金屬。"
+      }
+     ]
+    },
+    {
+     "id": "4-2",
+     "title": "預測離子電荷",
+     "slide": [
+      "W02",
+      46
+     ],
+     "story": "要替四種元素寫出最常見的離子。",
+     "steps": [
+      {
+       "type": "sort",
+       "prompt": "把每個元素放進它最常見離子電荷的箱子。",
+       "bins": [
+        {
+         "id": "p1",
+         "label": "+1"
+        },
+        {
+         "id": "p3",
+         "label": "+3"
+        },
+        {
+         "id": "m2",
+         "label": "−2"
+        },
+        {
+         "id": "x",
+         "label": "不能只靠族預測"
+        }
+       ],
+       "items": [
+        {
+         "text": "Rb",
+         "bin": "p1",
+         "tag": "group_charge"
+        },
+        {
+         "text": "Ga",
+         "bin": "p3",
+         "tag": "group_charge"
+        },
+        {
+         "text": "Te",
+         "bin": "m2",
+         "tag": "group_charge"
+        },
+        {
+         "text": "Cu",
+         "bin": "x",
+         "tag": "transition_charge"
+        }
+       ],
+       "hints": [
+        "先判斷是主族還是過渡金屬。",
+        "Rb 在 1 族、Ga 在 13 族、Te 在 16 族；Cu 在中間的過渡區。",
+        "Rb⁺、Ga³⁺、Te²⁻；Cu 有 +1 和 +2，不能只靠族預測。"
+       ],
+       "explain": "主族電荷看族，過渡金屬要另外記。"
+      }
+     ]
+    },
+    {
+     "id": "4-3",
+     "title": "原子半徑排序",
+     "slide": [
+      "W02",
+      38
+     ],
+     "story": "做原子模型要先知道大小順序。",
+     "steps": [
+      {
+       "type": "order",
+       "prompt": "依原子半徑由大到小，依序點選。",
+       "items": [
+        "Rb",
+        "K",
+        "Ca"
+       ],
+       "tag": "radius_dir",
+       "hints": [
+        "同族往下變大，同週期往右變小。",
+        "Rb 在 K 下方；Ca 在 K 右邊。",
+        "Rb ＞ K ＞ Ca。"
+       ],
+       "explain": "Rb 多一層最大；Ca 和 K 同週期但在右邊，比較小。"
+      },
+      {
+       "type": "order",
+       "prompt": "再一組：依原子半徑由大到小。",
+       "items": [
+        "As",
+        "P",
+        "Cl"
+       ],
+       "tag": "radius_dir",
+       "hints": [
+        "先找出誰和誰同族、誰和誰同週期。",
+        "As 在 P 下方；Cl 和 P 同週期、在右邊。",
+        "As ＞ P ＞ Cl。"
+       ],
+       "explain": "As 多一層最大；Cl 在 P 右邊最小。"
+      }
+     ]
+    },
+    {
+     "id": "4-4",
+     "title": "等電子離子",
+     "slide": [
+      "W02",
+      41
+     ],
+     "story": "Se²⁻、Br⁻、Rb⁺、Sr²⁺ 都有 36 個電子（原子序依序 34、35、37、38）。",
+     "steps": [
+      {
+       "type": "order",
+       "prompt": "依離子半徑由大到小，依序點選。",
+       "items": [
+        "Se²⁻",
+        "Br⁻",
+        "Rb⁺",
+        "Sr²⁺"
+       ],
+       "tag": "isoelectronic",
+       "hints": [
+        "電子數一樣，比的是質子數。",
+        "質子越多，把 36 個電子拉得越緊。",
+        "Se²⁻（34）＞ Br⁻（35）＞ Rb⁺（37）＞ Sr²⁺（38）。"
+       ],
+       "explain": "等電子系列看核電荷：質子越多，半徑越小。"
+      }
+     ]
+    },
+    {
+     "id": "4-5",
+     "title": "游離能比一比",
+     "slide": [
+      "W02",
+      39
+     ],
+     "story": "Mg、P、Cl、K 四種元素，要比較移走一個電子的難易。",
+     "steps": [
+      {
+       "type": "choice",
+       "prompt": "哪一個的第一游離能最大？",
+       "options": [
+        {
+         "text": "Cl",
+         "correct": true
+        },
+        {
+         "text": "K",
+         "tag": "ie_trend"
+        },
+        {
+         "text": "Mg",
+         "tag": "ie_trend"
+        },
+        {
+         "text": "P",
+         "tag": "ie_trend"
+        }
+       ],
+       "hints": [
+        "同週期往右變大，同族往下變小。",
+        "Mg、P、Cl 同在第 3 週期；K 在下一週期的最左邊。",
+        "Cl 在最右上，游離能最大。"
+       ],
+       "explain": "Cl 最靠右上，電子最難移走。",
+       "layout": "grid"
+      },
+      {
+       "type": "choice",
+       "prompt": "哪一個的第一游離能最小？",
+       "options": [
+        {
+         "text": "K",
+         "correct": true
+        },
+        {
+         "text": "Cl",
+         "tag": "ie_trend"
+        },
+        {
+         "text": "Mg",
+         "tag": "ie_trend"
+        },
+        {
+         "text": "P",
+         "tag": "ie_trend"
+        }
+       ],
+       "hints": [
+        "最容易失去電子的是誰？",
+        "K 是鹼金屬，而且在第 4 週期。",
+        "K 最小。"
+       ],
+       "explain": "K 最活潑，最容易失去電子，游離能最小。",
+       "layout": "grid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": "離子配對與命名",
+   "art": "block_pos",
+   "intro": "用電荷平衡寫化學式，再把化學式唸出來。",
+   "tasks": [
+    {
+     "id": "5-1",
+     "title": "電荷積木",
+     "slide": [
+      "W02",
+      52
+     ],
+     "story": "配方表上列了三組離子，要先拼出化學式。",
+     "steps": [
+      {
+       "type": "blocks",
+       "prompt": "調整 Mg²⁺ 和 PO₄³⁻ 的個數，讓正負電荷一樣長。",
+       "cation": {
+        "label": "Mg²⁺",
+        "charge": 2
+       },
+       "anion": {
+        "label": "PO₄³⁻",
+        "charge": -3
+       },
+       "answer": {
+        "x": 3,
+        "y": 2
+       },
+       "hints": [
+        "正電總和要等於負電總和，再看能不能約分。",
+        "Mg²⁺ 帶 +2，PO₄³⁻ 帶 −3，找兩者的最小公倍數。",
+        "3 個 Mg²⁺（+6）配 2 個 PO₄³⁻（−6）。"
+       ],
+       "explain": "3 個 Mg²⁺ 和 2 個 PO₄³⁻，正負電荷都是 6。"
+      },
+      {
+       "type": "choice",
+       "prompt": "所以化學式是？",
+       "options": [
+        {
+         "text": "Mg₃(PO₄)₂",
+         "correct": true
+        },
+        {
+         "text": "Mg₃PO₄₂",
+         "tag": "paren"
+        },
+        {
+         "text": "MgPO₄",
+         "tag": "charge_balance"
+        },
+        {
+         "text": "Mg₂(PO₄)₃",
+         "tag": "charge_balance"
+        }
+       ],
+       "hints": [
+        "剛剛拼出 3:2。",
+        "多原子離子超過一個要加括號。",
+        "Mg₃(PO₄)₂。"
+       ],
+       "explain": "3 個 Mg、2 個磷酸根，磷酸根要加括號。",
+       "layout": "grid"
+      },
+      {
+       "type": "blocks",
+       "prompt": "調整 NH₄⁺ 和 CO₃²⁻ 的個數，讓正負電荷一樣長。",
+       "cation": {
+        "label": "NH₄⁺",
+        "charge": 1
+       },
+       "anion": {
+        "label": "CO₃²⁻",
+        "charge": -2
+       },
+       "answer": {
+        "x": 2,
+        "y": 1
+       },
+       "hints": [
+        "正電總和要等於負電總和，再看能不能約分。",
+        "NH₄⁺ 帶 +1，CO₃²⁻ 帶 −2，找兩者的最小公倍數。",
+        "2 個 NH₄⁺（+2）配 1 個 CO₃²⁻（−2）。"
+       ],
+       "explain": "2 個 NH₄⁺ 和 1 個 CO₃²⁻，正負電荷都是 2。"
+      },
+      {
+       "type": "choice",
+       "prompt": "所以化學式是？",
+       "options": [
+        {
+         "text": "(NH₄)₂CO₃",
+         "correct": true
+        },
+        {
+         "text": "NH₄₂CO₃",
+         "tag": "paren"
+        },
+        {
+         "text": "NH₄CO₃",
+         "tag": "charge_balance"
+        },
+        {
+         "text": "NH₄(CO₃)₂",
+         "tag": "charge_balance"
+        }
+       ],
+       "hints": [
+        "剛剛拼出 2:1。",
+        "銨根要兩個，所以銨根加括號。",
+        "(NH₄)₂CO₃。"
+       ],
+       "explain": "銨根兩個要加括號，碳酸根一個不用。",
+       "layout": "grid"
+      },
+      {
+       "type": "blocks",
+       "prompt": "調整 Al³⁺ 和 PO₄³⁻ 的個數，讓正負電荷一樣長。",
+       "cation": {
+        "label": "Al³⁺",
+        "charge": 3
+       },
+       "anion": {
+        "label": "PO₄³⁻",
+        "charge": -3
+       },
+       "answer": {
+        "x": 1,
+        "y": 1
+       },
+       "hints": [
+        "正電總和要等於負電總和，再看能不能約分。",
+        "Al³⁺ 帶 +3，PO₄³⁻ 帶 −3，找兩者的最小公倍數。",
+        "+3 和 −3 一樣長，1:1 就平衡了。"
+       ],
+       "explain": "1 個 Al³⁺ 和 1 個 PO₄³⁻，正負電荷都是 3。"
+      },
+      {
+       "type": "choice",
+       "prompt": "所以化學式是？",
+       "options": [
+        {
+         "text": "AlPO₄",
+         "correct": true
+        },
+        {
+         "text": "Al₃(PO₄)₃",
+         "tag": "simplest_ratio"
+        },
+        {
+         "text": "Al(PO₄)₃",
+         "tag": "charge_balance"
+        },
+        {
+         "text": "Al₃PO₄",
+         "tag": "charge_balance"
+        }
+       ],
+       "hints": [
+        "剛剛拼出 1:1。",
+        "離子化合物寫最簡比。",
+        "AlPO₄。"
+       ],
+       "explain": "+3 對 −3，1:1 就是最簡比。",
+       "layout": "grid"
+      }
+     ]
+    },
+    {
+     "id": "5-2",
+     "title": "化學式唸出來",
+     "slide": [
+      "W02",
+      56
+     ],
+     "story": "標示上只印了化學式，要寫出中英文名稱。",
+     "steps": [
+      {
+       "type": "choice",
+       "prompt": "Fe₂(SO₄)₃ 的名稱是？",
+       "options": [
+        {
+         "text": "硫酸鐵(III)　iron(III) sulfate",
+         "correct": true
+        },
+        {
+         "text": "硫酸鐵(II)　iron(II) sulfate",
+         "tag": "roman_numeral"
+        },
+        {
+         "text": "三硫酸二鐵　diiron trisulfate",
+         "tag": "prefix_ionic"
+        },
+        {
+         "text": "亞硫酸鐵(III)　iron(III) sulfite",
+         "tag": "ate_ite"
+        }
+       ],
+       "hints": [
+        "先用硫酸根的電荷反推鐵的電荷。",
+        "3 個 SO₄²⁻ 共 −6，2 個 Fe 要共 +6。",
+        "每個 Fe 是 +3：硫酸鐵(III)，iron(III) sulfate。"
+       ],
+       "explain": "3 × (−2) ＝ −6，鐵各 +3，所以標 (III)。"
+      },
+      {
+       "type": "choice",
+       "prompt": "P₂O₅ 的名稱是？",
+       "options": [
+        {
+         "text": "五氧化二磷　diphosphorus pentoxide",
+         "correct": true
+        },
+        {
+         "text": "氧化磷　phosphorus oxide",
+         "tag": "molecular_prefix"
+        },
+        {
+         "text": "二氧化五磷　pentaphosphorus dioxide",
+         "tag": "molecular_prefix"
+        },
+        {
+         "text": "五氧化磷　phosphorus pentoxide",
+         "tag": "molecular_prefix"
+        }
+       ],
+       "hints": [
+        "P 和 O 都是非金屬，所以用字首。",
+        "2 個 P → di-，5 個 O → penta-。",
+        "五氧化二磷，diphosphorus pentoxide。"
+       ],
+       "explain": "兩個非金屬，用字首標出 2 個 P、5 個 O。"
+      },
+      {
+       "type": "choice",
+       "prompt": "NaNO₂（常見的肉品保色劑）的名稱是？",
+       "options": [
+        {
+         "text": "亞硝酸鈉　sodium nitrite",
+         "correct": true
+        },
+        {
+         "text": "硝酸鈉　sodium nitrate",
+         "tag": "ate_ite"
+        },
+        {
+         "text": "二氧化氮鈉　sodium nitrogen dioxide",
+         "tag": "polyatomic_name"
+        },
+        {
+         "text": "亞硝酸鈉(I)　sodium(I) nitrite",
+         "tag": "roman_numeral"
+        }
+       ],
+       "hints": [
+        "NO₂⁻ 和 NO₃⁻ 差在哪裡？",
+        "NO₂⁻ 氧比較少，是 -ite。",
+        "亞硝酸鈉，sodium nitrite。"
+       ],
+       "explain": "NO₂⁻ 是亞硝酸根（nitrite）；鈉只有 +1，不用標羅馬數字。"
+      },
+      {
+       "type": "choice",
+       "prompt": "CaSO₄·2H₂O（豆花凝固劑）的名稱是？",
+       "options": [
+        {
+         "text": "二水合硫酸鈣　calcium sulfate dihydrate",
+         "correct": true
+        },
+        {
+         "text": "硫酸鈣　calcium sulfate",
+         "tag": "hydrate_name"
+        },
+        {
+         "text": "二水合亞硫酸鈣　calcium sulfite dihydrate",
+         "tag": "ate_ite"
+        },
+        {
+         "text": "二水合硫酸鈣(II)　calcium(II) sulfate dihydrate",
+         "tag": "roman_numeral"
+        }
+       ],
+       "hints": [
+        "先唸鹽，再加上結晶水。",
+        "·2H₂O 是「二水合」，dihydrate。",
+        "二水合硫酸鈣，calcium sulfate dihydrate。"
+       ],
+       "explain": "水合物要寫出結晶水的數目；鈣只有 +2，不用標羅馬數字。"
+      }
+     ]
+    },
+    {
+     "id": "5-3",
+     "title": "名稱寫成化學式",
+     "slide": [
+      "W02",
+      58
+     ],
+     "story": "配方表只寫了中文名稱，要寫成化學式。",
+     "steps": [
+      {
+       "type": "choice",
+       "prompt": "碳酸氫鈉（小蘇打）的化學式是？",
+       "options": [
+        {
+         "text": "NaHCO₃",
+         "correct": true
+        },
+        {
+         "text": "Na₂CO₃",
+         "tag": "polyatomic_name"
+        },
+        {
+         "text": "NaH₂CO₃",
+         "tag": "polyatomic_name"
+        },
+        {
+         "text": "Na(HCO₃)₂",
+         "tag": "charge_balance"
+        }
+       ],
+       "hints": [
+        "碳酸氫根是哪一個多原子離子？",
+        "碳酸氫根 HCO₃⁻ 帶 −1，Na⁺ 帶 +1。",
+        "NaHCO₃。"
+       ],
+       "explain": "Na⁺ 和 HCO₃⁻ 1:1。",
+       "layout": "grid"
+      },
+      {
+       "type": "choice",
+       "prompt": "一氧化二氮（笑氣，可當奶油噴霧推進劑）的化學式是？",
+       "options": [
+        {
+         "text": "N₂O",
+         "correct": true
+        },
+        {
+         "text": "NO₂",
+         "tag": "molecular_prefix"
+        },
+        {
+         "text": "NO",
+         "tag": "molecular_prefix"
+        },
+        {
+         "text": "N₂O₂",
+         "tag": "molecular_prefix"
+        }
+       ],
+       "hints": [
+        "照字首寫原子數。",
+        "「二氮」→ 2 個 N；「一氧化」→ 1 個 O。",
+        "N₂O。"
+       ],
+       "explain": "二氮、一氧 → N₂O。",
+       "layout": "grid"
+      },
+      {
+       "type": "choice",
+       "prompt": "磷酸鐵(III)（鐵強化劑）的化學式是？",
+       "options": [
+        {
+         "text": "FePO₄",
+         "correct": true
+        },
+        {
+         "text": "Fe₃(PO₄)₂",
+         "tag": "roman_numeral"
+        },
+        {
+         "text": "Fe(PO₄)₃",
+         "tag": "charge_balance"
+        },
+        {
+         "text": "FePO₃",
+         "tag": "ate_ite"
+        }
+       ],
+       "hints": [
+        "(III) 代表鐵帶多少電？",
+        "Fe³⁺ 配 PO₄³⁻。",
+        "+3 對 −3，1:1：FePO₄。"
+       ],
+       "explain": "Fe³⁺ 和 PO₄³⁻ 1:1。",
+       "layout": "grid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": "標示偵探",
+   "art": "label_bottle",
+   "intro": "化合物量和元素量不一樣：用質量分率換算。",
+   "tasks": [
+    {
+     "id": "6-1",
+     "title": "氧化鋅裡的鋅",
+     "slide": [
+      "W02",
+      64
+     ],
+     "story": "營養強化麥片每份加了 30.0 mg 氧化鋅 ZnO（Zn 65.38、O 15.999）。",
+     "steps": [
+      {
+       "type": "numeric",
+       "prompt": "每份含多少 mg 鋅？",
+       "answer": 24.102,
+       "tol": {
+        "rel": 0.01
+       },
+       "unit": "mg",
+       "hints": [
+        "元素量 ＝ 化合物量 × 質量分率。",
+        "Zn 分率 ＝ 65.38 ÷ 81.379",
+        "65.38 ÷ 81.379 ＝ 80.34%；30.0 × 0.8034 ＝ 24.1 mg。"
+       ],
+       "explain": "ZnO 中鋅占 80.34%，所以 24.1 mg。",
+       "traps": [
+        {
+         "value": 30.0,
+         "tag": "compound_as_element"
+        },
+        {
+         "value": 37.34,
+         "tag": "reverse_dir"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "6-2",
+     "title": "磷酸氫鈣的鈣",
+     "slide": [
+      "W02b",
+      16
+     ],
+     "story": "鈣強化豆漿每份用了 600 mg 磷酸氫鈣 CaHPO₄（Ca 40.078、H 1.008、P 30.974、O 15.999）。",
+     "steps": [
+      {
+       "type": "numeric",
+       "prompt": "每份含多少 mg 鈣？",
+       "answer": 176.74,
+       "tol": {
+        "rel": 0.01
+       },
+       "unit": "mg",
+       "hints": [
+        "先算式量，再算鈣的分率。",
+        "式量 ＝ 40.078 ＋ 1.008 ＋ 30.974 ＋ 4 × 15.999 ＝ 136.056",
+        "鈣分率 ＝ 40.078 ÷ 136.056 ＝ 29.46%；600 × 0.2946 ＝ 176.7 mg。"
+       ],
+       "explain": "鈣占 29.46%，600 mg 磷酸氫鈣含 176.7 mg 鈣。",
+       "traps": [
+        {
+         "value": 600,
+         "tag": "compound_as_element"
+        },
+        {
+         "value": 2036.9,
+         "tag": "reverse_dir"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "6-3",
+     "title": "反算檸檬酸鎂",
+     "slide": [
+      "W02b",
+      18
+     ],
+     "story": "想讓每份飲品含 135 mg 鎂，用檸檬酸鎂 Mg₃(C₆H₅O₇)₂ 添加（式量 451.113）。",
+     "steps": [
+      {
+       "type": "numeric",
+       "prompt": "需要加多少 mg 檸檬酸鎂？",
+       "answer": 835.22,
+       "tol": {
+        "rel": 0.01
+       },
+       "unit": "mg",
+       "hints": [
+        "已知元素量求化合物量：除以分率。",
+        "Mg 分率 ＝ 3 × 24.305 ÷ 451.113",
+        "3 × 24.305 ÷ 451.113 ＝ 16.16%；135 ÷ 0.1616 ＝ 835.2 mg。"
+       ],
+       "explain": "鎂占 16.16%，要 835.2 mg 檸檬酸鎂。",
+       "traps": [
+        {
+         "value": 21.82,
+         "tag": "reverse_dir"
+        },
+        {
+         "value": 2505.7,
+         "tag": "atom_count"
+        },
+        {
+         "value": 135,
+         "tag": "compound_as_element"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "6-4",
+     "title": "瀉鹽裡的鎂",
+     "slide": [
+      "W02b",
+      17
+     ],
+     "story": "一份浴鹽配方用了 650 mg 七水合硫酸鎂 MgSO₄·7H₂O（Mg 24.305、S 32.06、O 15.999、H 1.008）。",
+     "steps": [
+      {
+       "type": "numeric",
+       "prompt": "含多少 mg 鎂？",
+       "answer": 64.1,
+       "tol": {
+        "rel": 0.01
+       },
+       "unit": "mg",
+       "hints": [
+        "式量要把 7 個水算進去。",
+        "式量 ＝ 24.305 ＋ 32.06 ＋ 4 × 15.999 ＋ 7 × 18.015 ＝ 246.466",
+        "鎂分率 ＝ 24.305 ÷ 246.466 ＝ 9.86%；650 × 0.0986 ＝ 64.1 mg。"
+       ],
+       "explain": "含水式量 246.5，鎂只占 9.86%，所以是 64.1 mg。",
+       "traps": [
+        {
+         "value": 131.3,
+         "tag": "hydrate_water"
+        },
+        {
+         "value": 650,
+         "tag": "compound_as_element"
+        },
+        {
+         "value": 6591.0,
+         "tag": "reverse_dir"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "6-5",
+     "title": "魔王：哪一瓶鎂比較便宜？",
+     "slide": [
+      "W02b",
+      29
+     ],
+     "boss": true,
+     "story": "兩瓶鎂補充品（價格為虛構）。甲：每份 MgCl₂·6H₂O 1000 mg，一瓶 90 份賣 306 元。乙：標示「每份鎂 150 mg（來源：檸檬酸鎂）」，每份 3.90 元。比較每 100 mg 鎂的價格。",
+     "steps": [
+      {
+       "type": "numeric",
+       "prompt": "甲每份含多少 mg 鎂？（MgCl₂·6H₂O 式量 203.295）",
+       "answer": 119.56,
+       "tol": {
+        "rel": 0.01
+       },
+       "unit": "mg",
+       "hints": [
+        "式量已含 6 個水。",
+        "1000 × 24.305 ÷ 203.295",
+        "1000 × 24.305 ÷ 203.295 ＝ 119.6 mg。"
+       ],
+       "explain": "甲每份含 119.6 mg 鎂。",
+       "traps": [
+        {
+         "value": 255.3,
+         "tag": "hydrate_water"
+        },
+        {
+         "value": 1000,
+         "tag": "compound_as_element"
+        }
+       ]
+      },
+      {
+       "type": "numeric",
+       "prompt": "甲每份多少元？",
+       "answer": 3.4,
+       "tol": {
+        "rel": 0.01
+       },
+       "unit": "元",
+       "hints": [
+        "一瓶的價格平均分給每一份。",
+        "306 ÷ 90",
+        "306 ÷ 90 ＝ 3.40 元。"
+       ],
+       "explain": "每份 3.40 元。",
+       "traps": [
+        {
+         "value": 0.2941,
+         "tag": null,
+         "fb": "倒過來了：要用總價除以份數。"
+        }
+       ]
+      },
+      {
+       "type": "numeric",
+       "prompt": "甲每 100 mg 鎂多少元？",
+       "answer": 2.844,
+       "tol": {
+        "rel": 0.01
+       },
+       "unit": "元",
+       "hints": [
+        "每份價格 ÷ 每份鎂量 × 100。",
+        "3.40 ÷ 119.6 × 100",
+        "3.40 ÷ 119.6 × 100 ＝ 2.84 元。"
+       ],
+       "explain": "甲每 100 mg 鎂 2.84 元。",
+       "traps": [
+        {
+         "value": 1.332,
+         "tag": "hydrate_water"
+        }
+       ]
+      },
+      {
+       "type": "numeric",
+       "prompt": "乙每 100 mg 鎂多少元？",
+       "answer": 2.6,
+       "tol": {
+        "rel": 0.01
+       },
+       "unit": "元",
+       "hints": [
+        "乙的標示已經是鎂的量。",
+        "3.90 ÷ 150 × 100",
+        "3.90 ÷ 150 × 100 ＝ 2.60 元。"
+       ],
+       "explain": "乙每 100 mg 鎂 2.60 元。",
+       "traps": [
+        {
+         "value": 16.09,
+         "tag": "label_element"
+        }
+       ]
+      },
+      {
+       "type": "choice",
+       "prompt": "哪一瓶的鎂比較便宜？",
+       "options": [
+        {
+         "text": "乙",
+         "correct": true
+        },
+        {
+         "text": "甲",
+         "tag": "label_element",
+         "fb": "比較每 100 mg 鎂的價格：甲 2.84 元、乙 2.60 元。"
+        },
+        {
+         "text": "一樣",
+         "fb": "甲 2.84 元、乙 2.60 元，差了 0.24 元。"
+        }
+       ],
+       "hints": [
+        "比較兩個「每 100 mg 鎂」的價格。",
+        "甲 2.84 元，乙 2.60 元。",
+        "乙比較便宜。"
+       ],
+       "explain": "乙 2.60 元 ＜ 甲 2.84 元。關鍵是看清楚標示寫的是化合物量還是元素量。",
+       "layout": "grid"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "final": {
+  "title": "獨立工單",
+  "intro": "五張工單，不給提示，每張只能交一次。完成後會產生結算卡。",
+  "groups": [
+   {
+    "id": "A",
+    "label": "粒子數",
+    "items": [
+     {
+      "type": "numeric",
+      "prompt": "⁵²Cr³⁺ 有幾個電子？（Cr 原子序 24）",
+      "answer": 21,
+      "tol": {
+       "abs": 0
+      },
+      "unit": "個",
+      "explain": "24 − 3 ＝ 21。",
+      "traps": [
+       {
+        "value": 27,
+        "tag": "charge_dir"
+       },
+       {
+        "value": 24,
+        "tag": "charge_ignored"
+       }
+      ],
+      "exact": true
+     },
+     {
+      "type": "numeric",
+      "prompt": "²⁰⁷Pb²⁺ 有幾個中子？（Pb 原子序 82）",
+      "answer": 125,
+      "tol": {
+       "abs": 0
+      },
+      "unit": "個",
+      "explain": "207 − 82 ＝ 125，電荷不影響中子。",
+      "traps": [
+       {
+        "value": 207,
+        "tag": "mass_as_count"
+       },
+       {
+        "value": 123,
+        "tag": "charge_ignored"
+       }
+      ],
+      "exact": true
+     },
+     {
+      "type": "numeric",
+      "prompt": "⁷⁵As³⁻ 有幾個電子？（As 原子序 33）",
+      "answer": 36,
+      "tol": {
+       "abs": 0
+      },
+      "unit": "個",
+      "explain": "33 ＋ 3 ＝ 36。",
+      "traps": [
+       {
+        "value": 30,
+        "tag": "charge_dir"
+       },
+       {
+        "value": 33,
+        "tag": "charge_ignored"
+       }
+      ],
+      "exact": true
+     }
+    ]
+   },
+   {
+    "id": "B",
+    "label": "平均原子量",
+    "items": [
+     {
+      "type": "numeric",
+      "prompt": "Rb：⁸⁵Rb 84.912 u、72.17%；⁸⁷Rb 86.909 u、27.83%。平均原子量？",
+      "answer": 85.4678,
+      "tol": {
+       "abs": 0.01
+      },
+      "unit": "u",
+      "explain": "84.912 × 0.7217 ＋ 86.909 × 0.2783 ＝ 85.47 u。",
+      "traps": [
+       {
+        "value": 85.9105,
+        "tag": "arith_mean"
+       }
+      ]
+     },
+     {
+      "type": "numeric",
+      "prompt": "Sb：¹²¹Sb 120.904 u、57.21%；¹²³Sb 122.904 u、42.79%。平均原子量？",
+      "answer": 121.7598,
+      "tol": {
+       "abs": 0.01
+      },
+      "unit": "u",
+      "explain": "120.904 × 0.5721 ＋ 122.904 × 0.4279 ＝ 121.76 u。",
+      "traps": [
+       {
+        "value": 121.904,
+        "tag": "arith_mean"
+       }
+      ]
+     },
+     {
+      "type": "numeric",
+      "prompt": "Eu：¹⁵¹Eu 150.920 u、¹⁵³Eu 152.921 u，平均 151.964 u。¹⁵¹Eu 的豐度？",
+      "answer": 47.826,
+      "tol": {
+       "abs": 0.3
+      },
+      "unit": "%",
+      "explain": "(152.921 − 151.964) ÷ (152.921 − 150.920) ＝ 47.8%。",
+      "traps": [
+       {
+        "value": 52.174,
+        "tag": "wrong_isotope"
+       },
+       {
+        "value": 0.47826,
+        "tag": "percent_fraction"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "C",
+    "label": "同位素鑑識",
+    "items": [
+     {
+      "type": "numeric",
+      "prompt": "¹³C/¹²C ＝ 0.0110000，R參考 ＝ 0.0111802。δ¹³C 是多少 ‰？",
+      "answer": -16.118,
+      "tol": {
+       "abs": 0.2
+      },
+      "unit": "‰",
+      "explain": "(0.0110000 ÷ 0.0111802 − 1) × 1000 ＝ −16.1‰。",
+      "traps": [
+       {
+        "value": 16.118,
+        "tag": "delta_sign"
+       },
+       {
+        "value": 983.88,
+        "tag": "delta_formula"
+       }
+      ]
+     },
+     {
+      "type": "numeric",
+      "prompt": "δ¹³C ＝ −30.0‰，R參考 ＝ 0.0111802。¹³C/¹²C 是多少？",
+      "answer": 0.01084479,
+      "tol": {
+       "rel": 0.001
+      },
+      "unit": "",
+      "explain": "0.0111802 × 0.970 ＝ 0.0108448。",
+      "traps": [
+       {
+        "value": 0.00782614,
+        "tag": "permil_percent"
+       },
+       {
+        "value": 0.01151561,
+        "tag": "delta_sign"
+       }
+      ]
+     },
+     {
+      "type": "numeric",
+      "prompt": "蛋白質 −24.8‰、蜂蜜 −22.6‰，C4 端點 −9.7‰。C4 糖分率是多少 %？",
+      "answer": 14.57,
+      "tol": {
+       "abs": 0.3
+      },
+      "unit": "%",
+      "explain": "2.2 ÷ 15.1 × 100 ＝ 14.6%。",
+      "traps": [
+       {
+        "value": 17.054,
+        "tag": "c4_endpoint"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "D",
+    "label": "配對與命名",
+    "items": [
+     {
+      "type": "choice",
+      "prompt": "Ca²⁺ 和 HCO₃⁻ 組成的化合物？",
+      "options": [
+       {
+        "text": "Ca(HCO₃)₂",
+        "correct": true
+       },
+       {
+        "text": "CaHCO₃",
+        "tag": "charge_balance"
+       },
+       {
+        "text": "CaHCO₃₂",
+        "tag": "paren"
+       },
+       {
+        "text": "Ca₂HCO₃",
+        "tag": "charge_balance"
+       }
+      ],
+      "explain": "+2 要配兩個 −1，碳酸氫根加括號：Ca(HCO₃)₂。",
+      "layout": "grid"
+     },
+     {
+      "type": "choice",
+      "prompt": "SO₂ 的名稱？",
+      "options": [
+       {
+        "text": "二氧化硫　sulfur dioxide",
+        "correct": true
+       },
+       {
+        "text": "氧化硫　sulfur oxide",
+        "tag": "molecular_prefix"
+       },
+       {
+        "text": "亞硫酸根　sulfite",
+        "tag": "polyatomic_name"
+       },
+       {
+        "text": "二氧化一硫　monosulfur dioxide",
+        "tag": "molecular_prefix"
+       }
+      ],
+      "explain": "兩個非金屬用字首，第一個元素的 mono 省略：二氧化硫。",
+      "layout": "grid"
+     },
+     {
+      "type": "choice",
+      "prompt": "Fe₃(PO₄)₂ 的中文名稱？",
+      "options": [
+       {
+        "text": "磷酸鐵(II)",
+        "correct": true
+       },
+       {
+        "text": "磷酸鐵(III)",
+        "tag": "roman_numeral"
+       },
+       {
+        "text": "磷酸三鐵",
+        "tag": "prefix_ionic"
+       },
+       {
+        "text": "亞磷酸鐵(II)",
+        "tag": "ate_ite"
+       }
+      ],
+      "explain": "2 個 PO₄³⁻ 共 −6，3 個 Fe 各 +2：磷酸鐵(II)。",
+      "layout": "grid"
+     }
+    ]
+   },
+   {
+    "id": "E",
+    "label": "標示換算",
+    "items": [
+     {
+      "type": "numeric",
+      "prompt": "低鈉鹽每份含 750 mg 氯化鉀 KCl（K 39.098、Cl 35.45）。含多少 mg 鉀？",
+      "answer": 393.35,
+      "tol": {
+       "rel": 0.01
+      },
+      "unit": "mg",
+      "explain": "750 × 39.098 ÷ 74.548 ＝ 393 mg。",
+      "traps": [
+       {
+        "value": 750,
+        "tag": "compound_as_element"
+       },
+       {
+        "value": 1430.0,
+        "tag": "reverse_dir"
+       }
+      ]
+     },
+     {
+      "type": "numeric",
+      "prompt": "想加 50.0 mg 鈣，用氫氧化鈣 Ca(OH)₂（Ca 40.078、O 15.999、H 1.008）。要加多少 mg？",
+      "answer": 92.43,
+      "tol": {
+       "rel": 0.01
+      },
+      "unit": "mg",
+      "explain": "鈣占 54.09%；50.0 ÷ 0.5409 ＝ 92.4 mg。",
+      "traps": [
+       {
+        "value": 27.05,
+        "tag": "reverse_dir"
+       },
+       {
+        "value": 50,
+        "tag": "compound_as_element"
+       }
+      ]
+     },
+     {
+      "type": "numeric",
+      "prompt": "鋅錠每份含 220 mg 一水合硫酸鋅 ZnSO₄·H₂O（Zn 65.38、S 32.06、O 15.999、H 1.008）。含多少 mg 鋅？",
+      "answer": 80.15,
+      "tol": {
+       "rel": 0.01
+      },
+      "unit": "mg",
+      "explain": "式量 179.451；220 × 65.38 ÷ 179.451 ＝ 80.2 mg。",
+      "traps": [
+       {
+        "value": 89.1,
+        "tag": "hydrate_water"
+       },
+       {
+        "value": 220,
+        "tag": "compound_as_element"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

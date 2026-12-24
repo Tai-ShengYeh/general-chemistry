@@ -29,6 +29,28 @@ input{width:100%;accent-color:#2173bb}#status{font-size:16px;min-height:26px}sma
 #screen:has(#think:not([hidden])){height:auto!important;min-height:min(56vw,440px);display:grid}
 #think:not([hidden]){position:relative;align-self:stretch;min-height:100%;overflow:visible}
 @media(max-width:610px){#think{padding:14px 12px;font-size:17px}.ions{gap:4px}.choices button{padding:7px 6px;font-size:16px}.ions button{font-size:15px}#think p{margin:8px 0}.clip main{min-width:100%}}
+/* fit:start 紙張和播放鍵留在同一個畫面 */
+main{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px 18px}
+main>*{flex:0 0 100%;min-width:0}
+main>#course-nav{flex:0 1 auto;margin:0!important;row-gap:4px!important}
+main>h1{flex:0 1 auto;margin:0;font-size:clamp(18px,2.2vw,26px);line-height:1.3}
+#screen{flex:none;width:var(--paper,100%);margin:0 max(0px,calc((100% - var(--paper,100%))/2))}
+main>nav:not(#course-nav){order:1;flex:0 1 auto;margin:0}
+button,select{padding:8px 14px}
+#status{order:1;flex:1 1 260px;min-height:0;line-height:1.3;font-variant-numeric:tabular-nums}
+#seek{order:2;margin:0}
+#gatebox,#myans{order:3;margin:0!important}
+#gatebox:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 12px!important}
+#gateans{flex:1 1 280px;width:auto!important;margin:0!important;padding:8px!important}
+#hint{order:4;margin:0}
+@media(max-width:700px){main{padding:10px;gap:8px 12px}button,select{padding:9px 10px}#status{flex-basis:100%;min-height:2.6em}}
+@media(max-height:480px){main{padding:6px 12px;row-gap:5px}main>#course-nav{font-size:14px!important}main>h1{font-size:16px}button,select{padding:5px 10px;font-size:14px}#status{flex-basis:260px;min-height:0;font-size:14px}}
+#problem{margin:0}
+#screen:has(#think:not([hidden])){min-height:var(--paper-high,0px);max-height:var(--room,none)}
+#think:not([hidden]){min-height:0;max-height:var(--room,none);overflow:auto}
+@media(min-width:611px){#think{padding:2% 5%;font-size:clamp(15px,calc(var(--paper,1000px)*.025),28px)}}
+.clip main{max-width:100%;min-width:0;padding:6px;gap:6px 12px}
+/* fit:end */
 </style>
 <main><nav id="course-nav" style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px;font:16px system-ui"><a href="../w06.html">← W06動畫目錄</a><a href="https://tai-shengyeh.github.io/general-chemistry/%E6%96%B0W06_%E5%8C%96%E5%AD%B8%E8%A8%88%E9%87%8F.html">回原投影片</a><a href="../w05-02-ionic/player.html">上一章</a><a href="../w06-02-limiting/player.html">下一章 →</a></nav>
 <h1>反應係數是莫耳比</h1>
@@ -239,7 +261,13 @@ let doc,tl, time=0, playing=false, last=null, answered=new Set(), ready=false;
 const speed=()=>Number(document.querySelector('#speed').value);
 const sceneAt=t=>Math.max(0,META.scenes.findLastIndex(s=>t>=s.start));
 const media=()=>doc ? [...doc.querySelectorAll('audio')] : [];
-function resize(){const scale=screen.clientWidth/META.width;screen.style.height=(META.height*scale)+'px';frame.style.width=META.width+'px';frame.style.height=META.height+'px';frame.style.transform=`scale(${scale})`}
+/* fit:start 紙張大小同時看視窗的寬與高 */
+const main=document.querySelector('main'),hint=document.querySelector('#hint');
+function resize(){const box=getComputedStyle(main),wide=main.clientWidth-parseFloat(box.paddingLeft)-parseFloat(box.paddingRight);
+const rest=(innerHeight<=480&&hint.offsetHeight?hint.offsetTop:main.offsetHeight)-screen.offsetHeight,high=Math.max(150,innerHeight-rest-1);
+const scale=Math.min(wide/META.width,high/META.height);for(const [k,v] of [['--paper',META.width*scale],['--paper-high',META.height*scale],['--room',high]])main.style.setProperty(k,v+'px');screen.style.height=(META.height*scale)+'px';frame.style.width=META.width+'px';frame.style.height=META.height+'px';frame.style.transform=`scale(${scale})`}
+if(window.ResizeObserver){const watch=new ResizeObserver(()=>resize());for(const el of main.children)if(el!==screen)watch.observe(el)}
+/* fit:end */
 let raf;function stop(){cancelAnimationFrame(raf);playing=false;play.textContent='播放';media().forEach(a=>a.pause());last=null}
 function syncAudio(force=false){for(const a of media()){const start=Number(a.dataset.start),end=start+Number(a.dataset.duration),local=time-start;if(playing&&time>=start&&time<end){if(force||Math.abs(a.currentTime-local)>0.25)a.currentTime=Math.max(0,local);a.playbackRate=speed();a.play().catch(()=>{document.querySelector('#hint').textContent='瀏覽器未允許音訊播放；可按暫停後重新播放。'});}else a.pause();}}
 function draw(){if(!tl)return;tl.totalTime(time,false);seek.value=time;const i=sceneAt(time);status.textContent=`${i+1} / ${META.scenes.length}　${META.scenes[i].title}　${(time-begin).toFixed(1)} / ${(end-begin).toFixed(1)} 秒`;}

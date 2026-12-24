@@ -1,6 +1,7 @@
 """Integrate published handwritten micro-lessons into existing standalone decks."""
 import argparse,hashlib,html,json,re,shutil
 from pathlib import Path
+from fit_handwrite_player import patch as fit_player
 ROOT=Path(__file__).resolve().parents[1]
 DOCS=ROOT/'docs';PACKAGE=ROOT.parent/'general-chemistry-handwrite';DEST=DOCS/'handwrite'
 START='<!-- HANDWRITE:BEGIN -->';END='<!-- HANDWRITE:END -->'
@@ -18,6 +19,7 @@ def main():
             if (src/name).exists():shutil.copy2(src/name,dst/name)
         shutil.copytree(src/'assets',dst/'assets',dirs_exist_ok=True,ignore=shutil.ignore_patterns('*.raw.mp3','asr_scores.json'))
         shutil.copy2(PACKAGE/(r['id']+'.lesson.json'),DEST/(r['id']+'.lesson.json'))
+        player=dst/'player.html';player.write_text(fit_player(player.read_text(encoding='utf-8')),encoding='utf-8')  # keep the paper and the play button in one screen
     for name in ['index.html','course-manifest.json','teacher-notes.md','使用說明.md','source-map.md',*[r['unit']+'.html' for r in catalog]]:shutil.copy2(PACKAGE/name,DEST/name)
     shutil.copytree(PACKAGE/'notes',DEST/'notes',dirs_exist_ok=True)
     (DEST/'source').mkdir(exist_ok=True)

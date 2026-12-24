@@ -20,6 +20,12 @@ python -X utf8 tools/check_handwrite.py --base https://tai-shengyeh.github.io/ge
 
 整合器只修改標記區塊，先移除舊標記再核對原投影片SHA256；若原始教材已被其他人修改，會停止以便更新來源快照，而不是覆寫新教材。標準模式要求40章都有正式旁白；`--preview`只供發布前測試。
 
+播放頁的紙張和播放鍵要同時留在一個畫面內，由`tools/fit_handwrite_player.py`處理，整合器會自動套用。單獨執行（可重複執行）：
+
+```powershell
+python -X utf8 tools/fit_handwrite_player.py "docs/handwrite/*/player.html" docs/handwrite/honey-isotope/guide/player.html
+```
+
 驗收包含原始翻頁、解答先隱藏後揭露、手機閱讀模式、投影與橫向小螢幕、章節導覽、音訊實際播放前進、seek、速度、重設與作答門檻。版面微調只增加閱讀模式雙欄子元素的寬度上限，修正原W13寬圖超出手機視窗的問題。
 
 科學條件、例題與來源見`docs/handwrite/teacher-notes.md`及`source-map.md`。保留原課程OpenStax來源與字型／播放器授權。

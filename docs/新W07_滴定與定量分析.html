@@ -333,8 +333,7 @@ body.scroll .reason-row{flex-flow:column;align-items:stretch}
       您的瀏覽器無法播放此影片，請下載 MP4。
     </video>
     <div class="animation-notes"><h3>播放前先想</h3><p style="font-size:21px">滴定管上的體積，怎麼變成一瓶油的檢驗結果？</p><div class="box exbox" style="font-size:19px;padding:12px;margin:12px 0">先記下哪一個訊號能看見。影片停下時，再寫出「過氧化物很少」的兩種可能原因。</div>
-<div class="vote noprint"><button class="lbtn" id="review">重看終點與當量點</button><button class="lbtn" id="hold">跳到思考題</button></div>
-<p id="cue" class="small" role="status">影片會自動暫停一次，按播放鍵繼續。</p>
+<div class="vote noprint"><button class="lbtn" id="review">重看終點與當量點</button></div>
       <p class="small"><a href="animations/w07_titration/w07_titration_animation.mp4" download>下載 MP4</a> · <a href="animations/w07_titration/w07_titration_animation.srt" download>下載 SRT 字幕</a></p>
     </div>
   </div>
@@ -1012,24 +1011,10 @@ function predict(root,answer,labels,why){
  return ()=>refresh();
 }
 (function(){
- const track=document.querySelector('[data-caption]'), video=track.parentElement, label=$('cue');
+ const track=document.querySelector('[data-caption]'), video=track.parentElement;
  track.src=location.protocol==='file:'?URL.createObjectURL(new Blob(["WEBVTT\n\n1\n00:00:00.000 --> 00:00:07.200\n開封三個月的油聞起來怪，滴定能提供品質指標，但要先問量到的是什麼。\n\n2\n00:00:07.200 --> 00:00:14.560\n酸價反映游離脂肪酸的量，過氧化價反映初期氧化產物，兩者不能混為一談。\n\n3\n00:00:14.560 --> 00:00:20.480\n當量點是待測物與滴定劑依反應係數剛好完全反應的狀態。\n\n4\n00:00:20.480 --> 00:00:27.520\n指示劑變色叫終點，它應盡量接近當量點，但兩者不一定完全相同。\n\n5\n00:00:27.520 --> 00:00:34.480\n計算時，濃度乘以公升體積得到莫耳數，再用反應係數比找到待測物的量。\n\n6\n00:00:34.480 --> 00:00:44.240\n標準液要用適當的一級標準品標定，因此濃度可能是零點一零二零 M，而不是預設的\n零點一零零零 M。\n\n7\n00:00:44.240 --> 00:00:51.920\n油脂氧化後期，過氧化物可能分解，所以過氧化價低也不能單獨證明油很新鮮。\n\n8\n00:00:51.920 --> 00:00:59.280\n結論是：終點顏色是觀察工具，可靠的品質判斷還要知道分析指標和方法。\n"],{type:'text/vtt'})):track.dataset.caption;
  track.track.mode='hidden';
- const [at,restart,question]=[44.01, 14.56, "PV 低就能證明油新鮮嗎？"];
- let held=false;
- function hold(){held=true;video.pause();video.currentTime=at;label.textContent=question+'　按播放鍵核對。';}
- let frame;
- function monitor(){
-   cancelAnimationFrame(frame);
-   if(video.paused)return;
-   if(video.currentTime<at-.35)held=false;
-   if(!held&&video.currentTime>=at&&video.currentTime<at+1.5){hold();return;}
-   if(video.currentTime<at)frame=requestAnimationFrame(monitor);
- }
- video.addEventListener('seeked',monitor);
- video.addEventListener('play',()=>{label.textContent='播放中，隨時可重看或跳回思考題。';monitor();});
- $('hold').onclick=hold;
- $('review').onclick=()=>{held=false;video.currentTime=restart;video.play().catch(()=>video.focus());};
+ $('review').onclick=()=>{video.currentTime=14.56;video.play().catch(()=>video.focus());};
  const choices=[...$('decision').querySelectorAll('button')];
  choices.forEach(b=>b.onclick=()=>{
    choices.forEach(c=>{c.setAttribute('aria-pressed',c===b);c.classList.toggle('sel',c===b)});
@@ -1239,5 +1224,164 @@ body.scroll .chem-links a,body.scroll .chem-links button{font-size:16px}
 @media print{#chem-pop,.chem-links{display:none!important}}
 </style>
 <dialog id="chem-pop" aria-labelledby="chem-title"><div class="chem-card"><a class="chem-pic" href="https://tai-shengyeh.github.io/general-chemistry/games/w07/" target="_blank" rel="noopener"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAADG0lEQVR4nO1cbY6jMAy1AWl+gtQD9CjpDfZIqz3S3IAcpQdYCX5WovLKjhPo7i9mqu1H3vvBAKklcJ7sZ5MMC+1GbPbbEMHIAUc44AgHHOGAIxxwhAOOeCVHsKMjPs160HunWW8NVyayM8Xpdd5pJ2B064ggislvyjh3RHFok+zkE7U2nlUovFeBI2YPADLSlSkOypLJDzKmMNI97vF2AUbfcUT31zWHz3bhIEQSjxcWmg//1qdweUWMkDi0epiIbTCeWmXJox6vgdGjGNFrJJgtTRyIwpnTbbZLxTZSYJ7e3xHRKonBVKRLSQqTK0siuqZS41GPtw8w+n6MkO0tLTf7i8rLVgdUTNz+AC5/Z+5RqipDLilkTJXmomOtyNgvmknKmY6NT/5ODYzu4YhWiHTO9cCsrYgwabQoFSnNH+hH1KMs40BM4exzLvGHJQohDueOmPqlY+p/Q0fUkzWoXw+L3tODZhJReRn0cuxT3xJZox4dIUku2KWe2ah1tnM6ASPqMorHi+aFK8sv62JneZkIImd0sV94cr+UNUKKB/ZBKxccWlykzkSiBbJGHYwQyxWeHAoFbMBKUKtE8gdQVJ81MEI2s+8JI4nK1JQAIyqMEYsLh23v2nJFLjgsgqBDVY2OoKIU1u6l5Y/EGKNKoc+Tv1MDozvECMoUWCND6WdnbqD6rE1ZBls0ZRRIwsFYUngAZVlXh6rN7cqiJze5IjWsSv3x5O/UwOgetcaiF96zvCkz1t9BWdbAPVpTApUmpX/S2ASP0sRCjKjouwY5GW4/ba3FKBhRXYdKsZagSVaUdTLGiAToiJr2dJGtqotHnXjd3fXTvm/phh4PI494vJ2A0T2yhmz1pHcvLR7ob1KMyGeIEdXoiFB6ls4SXxWRgJ5lnUZ8UgpE3f8b+UNIV9WtjUvsBH7pyf3Sni4Dh+lKusFPL3TT36euoFlX8T/5OzUwuqOOkBQP8sL8VHUUWQEdUc9abLY/re72JF18rUSYP8SWYes2UGGaDwtixPsbMf4z2UvMUwOjBDjCAUc44AgHHOGAIxz/r0P1B6xIuyBVTJFyAAAAAElFTkSuQmCC" alt="掃碼開啟油脂酸價偵探"></a><div>普通化學　/　W07<strong id="chem-title">油脂酸價偵探</strong><div class="chem-note">從滴定讀值扣除空白，找出一克油需要多少 KOH。</div><div class="chem-note">掃碼後填學號，老師就能查看闖關紀錄。留空可自行練習。</div><a href="https://tai-shengyeh.github.io/general-chemistry/games/w07/" target="_blank" rel="noopener">開始遊戲 ↗</a><button type="button" id="chem-close">返回投影片</button></div></div></dialog>
-<script>(()=>{const q=document.getElementById('chem-pop'),open=document.getElementById('chem-show');open.addEventListener('click',e=>{e.stopPropagation();q.showModal()});function leave(){q.close();open.blur()}q.addEventListener('cancel',e=>{e.preventDefault();leave()});q.addEventListener('keydown',e=>e.stopPropagation());q.addEventListener('click',e=>{e.stopPropagation();if(e.target===q||e.target.id==='chem-close')leave()});open.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')e.stopPropagation()})})();</script><!-- CHEM-PLAY:END --></body>
+<script>(()=>{const q=document.getElementById('chem-pop'),open=document.getElementById('chem-show');open.addEventListener('click',e=>{e.stopPropagation();q.showModal()});function leave(){q.close();open.blur()}q.addEventListener('cancel',e=>{e.preventDefault();leave()});q.addEventListener('keydown',e=>e.stopPropagation());q.addEventListener('click',e=>{e.stopPropagation();if(e.target===q||e.target.id==='chem-close')leave()});open.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')e.stopPropagation()})})();</script><!-- CHEM-PLAY:END --><!-- VIDEO-CHECKS:BEGIN -->
+<style>
+.vq-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;color:var(--primary);font:bold 17px/1.4 system-ui,sans-serif}
+.vq-tools span{margin-right:3px}
+.vq-tools button,#vq button{appearance:none;background:#fff;border:1px solid #acc6d6;border-radius:9px;color:var(--primary);font:inherit;cursor:pointer;min-height:42px;padding:6px 11px}
+.vq-tools button[data-done],#vq button[data-ok]{color:#075b48;background:#e3f6ee;border-color:#319874}
+.vq-tools button:hover,#vq button:enabled:hover{border-color:var(--primary);background:#edf6fc}
+.vq-tools button:focus-visible,#vq button:focus-visible{outline:3px solid #e09a33;outline-offset:2px}
+#vq{margin:auto;padding:clamp(16px,4vw,30px);width:min(570px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;border:0;border-radius:18px;background:white;color:var(--ink);box-shadow:0 15px 60px #01203355;font:18px/1.5 system-ui,sans-serif;text-align:left}
+#vq::backdrop{background:#092435bd}
+#vq .vq-step{color:var(--teal);font-weight:bold;font-size:16px}
+#vq #vq-question{font-size:clamp(20px,3vw,25px);font-weight:bold;line-height:1.42;margin:10px 0 18px;color:var(--primary-dark,var(--primary))}
+#vq .vq-choices{display:grid;gap:9px}
+#vq .vq-choices button{display:flex;align-items:baseline;gap:12px;text-align:left;padding:10px 13px;min-height:48px}
+#vq .vq-choices button::before{content:attr(data-letter);font-size:16px;font-weight:700}
+#vq button[data-miss]{background:#fff3df;color:#854709;border-color:#c97a24}
+#vq button:disabled{cursor:default}
+#vq .vq-msg{padding:12px 14px;border-radius:9px;background:#fff3df;color:#814007;margin-top:12px;font-size:17px}
+#vq .vq-msg:empty{display:none}
+#vq .vq-msg[data-ok]{background:#e3f6ee;color:#075b48}
+#vq .vq-actions{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:18px}
+#vq .vq-actions button{font-size:16px;min-height:44px}
+#vq .vq-actions .vq-next[data-ok]{background:var(--teal);color:white;border-color:var(--teal);font-weight:bold}
+.lesson-video video{max-height:calc(100dvh - 180px)}
+@media print{.vq-tools,#vq{display:none!important}}
+</style>
+<dialog id="vq" aria-labelledby="vq-question" aria-describedby="vq-step">
+  <div id="vq-step" class="vq-step"></div>
+  <div id="vq-question" tabindex="-1"></div>
+  <div class="vq-choices"></div>
+  <div class="vq-msg" role="status" aria-live="polite"></div>
+  <div class="vq-actions"><button type="button" class="vq-back">↶ 重看這段</button><button type="button" class="vq-next">略過並續播</button></div>
+</dialog>
+<script>
+(() => {
+  const bank = /* VIDEO-DATA */{
+    "w07_titration_animation.mp4": [
+      {"at": 20.35, "from": 14.56, "prompt": "滴定時觀察到指示劑持續變色，這個觀察點稱為什麼？", "options": [["一定是當量點", "指示劑有自己的變色範圍，能保證剛好符合反應係數嗎？"], ["一定是中性點", "指示劑的變色範圍不一定在 pH 7。"], ["終點", "變色是實驗觀察到的終點。依反應係數恰好反應完全的位置才是當量點。"]], "answer": 2},
+      {"at": 44.01, "from": 7.2, "prompt": "一瓶油的過氧化價很低，可以直接判定油很新鮮嗎？", "options": [["還不能，過氧化物也可能已分解", "初期生成量少和後期分解都可能讓數值偏低，需結合其他指標判讀。"], ["可以，這表示游離脂肪酸少", "游離脂肪酸主要看酸價，先分清兩種指標。"], ["可以，數值越低一定越新鮮", "想想氧化產物形成後，是否還會進一步反應。"]], "answer": 0}
+    ]
+  };
+  const dialog = document.getElementById('vq');
+  if (!dialog.showModal) return;
+  const get = selector => dialog.querySelector(selector);
+  const choices = get('.vq-choices'), feedback = get('.vq-msg'), next = get('.vq-next');
+  // The deck listens on window for clicks, shortcuts and swipes.
+  function isolate(node) {
+    for (const type of ['keydown','click','touchstart','touchend'])
+      node.addEventListener(type, event => event.stopPropagation());
+  }
+  isolate(dialog);
+  const videos = [...document.querySelectorAll('video')];
+  const states = new Map();
+  const stamp = t => Math.floor(t/60) + ':' + String(Math.floor(t%60)).padStart(2,'0');
+  function setup(video) {
+    video.playsInline = true;
+    const bar = document.createElement('div');
+    bar.className = 'vq-tools noprint';
+    isolate(bar);
+    const notes = video.closest('.animation-layout')?.querySelector('.animation-notes');
+    if (notes) notes.lastElementChild.before(bar);
+    else video.after(bar);
+    let state, frame;
+    function select() {
+      const name = (video.getAttribute('src') || video.querySelector('source')?.src || '').split('/').pop();
+      const items = bank[name];
+      if (!items || state?.items === items) return;
+      if (!states.has(name)) states.set(name, {items, done:new Set(), seen:new Set()});
+      state = states.get(name);
+      draw();
+    }
+    function draw() {
+      const {items, done} = state;
+      const label = document.createElement('span');
+      label.textContent = done.size ? '答對 ' + done.size + ' / ' + items.length : '片中快問';
+      bar.replaceChildren(label);
+      items.forEach((q,i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = (done.has(i) ? '✓ ' : '') + '第' + (i+1) + '題 ' + stamp(q.at);
+        button.toggleAttribute('data-done', done.has(i));
+        button.onclick = () => ask(i,true);
+        bar.append(button);
+      });
+    }
+    function resume() { video.play().catch(() => video.focus()); }
+    function ask(i,jump=false) {
+      if (dialog.open) return;
+      const {items,seen,done} = state, q = items[i];
+      video.pause();
+      if (jump) video.currentTime = q.at;
+      seen.add(i);
+      if (document.fullscreenElement === video) document.exitFullscreen().catch(()=>{});
+      if (video.webkitDisplayingFullscreen) video.webkitExitFullscreen?.();
+      get('#vq-step').textContent = '片中快問　' + (i+1) + ' / ' + items.length + '　·　' + stamp(q.at);
+      get('#vq-question').textContent = q.prompt;
+      choices.replaceChildren();
+      feedback.textContent = '';
+      feedback.removeAttribute('data-ok');
+      next.textContent = '略過並續播';
+      next.removeAttribute('data-ok');
+      q.options.forEach(([text,why],index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.letter = 'ABC'[index];
+        button.textContent = text;
+        button.onclick = () => {
+          const ok = index === q.answer;
+          feedback.toggleAttribute('data-ok',ok);
+          feedback.textContent = (ok ? '答對了！' : '再試一次。') + why;
+          button.toggleAttribute(ok ? 'data-ok' : 'data-miss',true);
+          if (ok) {
+            done.add(i);
+            draw();
+            for (const option of choices.children) option.disabled = true;
+            next.textContent = '繼續播放 ▶';
+            next.setAttribute('data-ok','');
+            next.focus({preventScroll:true});
+          }
+          feedback.scrollIntoView({block:'nearest'});
+        };
+        choices.append(button);
+      });
+      next.onclick = () => { dialog.close(); resume(); };
+      get('.vq-back').onclick = () => {
+        dialog.close();
+        video.currentTime = q.from;
+        // A review may start before an earlier question that the learner skipped.
+        for (let prior = 0; prior < i; prior++) seen.add(prior);
+        seen.delete(i);
+        resume();
+      };
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      get('#vq-question').focus({preventScroll:true});
+    }
+    function monitor() {
+      cancelAnimationFrame(frame);
+      if (!state || video.paused || video.seeking || video.ended) return;
+      const t = video.currentTime;
+      const i = state.items.findIndex((q,i) => !state.seen.has(i) && t >= q.at && t < q.at + 1.5);
+      if (i >= 0) ask(i);
+      else if (t < state.items.at(-1).at) frame = requestAnimationFrame(monitor);
+    }
+    select();
+    video.addEventListener('loadstart',select);
+    video.addEventListener('play',() => {
+      for (const other of videos) if (other !== video) other.pause();
+      select();
+      monitor();
+    });
+    video.addEventListener('seeked', monitor);
+    video.addEventListener('timeupdate', monitor);
+    video.addEventListener('ended', () => state?.seen.clear());
+  }
+  videos.forEach(setup);
+})();
+</script>
+<!-- VIDEO-CHECKS:END -->
+</body>
 </html>

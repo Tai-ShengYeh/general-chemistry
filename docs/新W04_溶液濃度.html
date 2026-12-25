@@ -1549,5 +1549,172 @@ body.scroll .chem-links a,body.scroll .chem-links button{font-size:16px}
 @media print{#chem-pop,.chem-links{display:none!important}}
 </style>
 <dialog id="chem-pop" aria-labelledby="chem-title"><div class="chem-card"><a class="chem-pic" href="https://tai-shengyeh.github.io/general-chemistry/games/w04/" target="_blank" rel="noopener"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAAC+klEQVR4nO1cWW6kQAy1Aak/iTQHyFHgZtEcaW4AR5kDjASfLdHyyEuxJPkIEzR0d733UWGzVO2yXM9LhYV2oy/2yxBBKABFBKCIABQRgCICUEQAingkRXCgIupfiLgdmYk2g6M9ZXo7AaEDFNGIYtCr3xVJV09qG6XTTm6ptPeJhULlGShiTA4gfMRFuK2vzG0dduAe5Kzp7QKEvqOI6v2DRm4s/etEQuNFiMaXj0JQeU6K6Pki/Daoo/Ctg0i6+5neVwChI3xErXvDSMRU/2HbJ6RnIqF6IG5+6dUCqPyJFUFrxkilUDN8NqQPjIF2d/6bCgh92yJW6Godh1KkUwP59BOoPPDEPqKRiZIJ6KAUwp+pgWgwCovIbdco1SzWq6/cwl1G+s6sBD4iCyHp6MbUs+UnK01J6TPNUbxpwkqNwXIUJ01vJyB0ELMUx6BXC59UH2H00q/gI57d9mjhkxQUwh5M6b0yCn3hmW1YRDbMcgg+acaQVn+afYQGnjbAR2QTfU56M28Oc/S5CkLmgAPRZy4+okkRRtiGU05zD8k2YBG5CPVWvhirNNRXtq0jGiLOnt4+QOi4fMTkKamgC4lPLtwCPiJDHtFo9Omhh2WorFlGaYX304BHZJPFlvAMy+2WTCBnmdmuUW/qWzPRXHkL2zrALLPKUDW+5vPCz7ZhGSrUNbLqxW7tj5Y0WLvoeu2pbOTK8lODEBms6oG6xkMu7l4kf0Br97DyB3Pt0xsnwCwzylCJt1NuS1uRsIoXsIj8eqho7oqI4kaKOVH7zKrzluOunKRvq4lTaUtYnzGNPyY90pHab+/8NxUQOiYfIbIpgPrbKHdtUhaodGXBI8gLWmnDWLdLxJfgEVkKcWtddVbuSu1265aqk6f3JUDoSEVIlL+J7GCXOQo/3aXA2fD8znQRqVPoX69MNlB9q0iZpZ/z+t/TKyB0+pmu9/XQVBxHD1VWPkLm+80/KksGkgZ05z/W4hYQckARASgiAEUEoIgAFBH4J2b5Fxe5AMMe8JdWAAAAAElFTkSuQmCC" alt="掃碼開啟飲料調配大師"></a><div>普通化學　/　W04<strong id="chem-title">飲料調配大師</strong><div class="chem-note">把濃縮液配成指定濃度，確認最後體積與單位。</div><div class="chem-note">掃碼後填學號，老師就能查看闖關紀錄。留空可自行練習。</div><a href="https://tai-shengyeh.github.io/general-chemistry/games/w04/" target="_blank" rel="noopener">開始遊戲 ↗</a><button type="button" id="chem-close">返回投影片</button></div></div></dialog>
-<script>(()=>{const q=document.getElementById('chem-pop'),open=document.getElementById('chem-show');open.addEventListener('click',e=>{e.stopPropagation();q.showModal()});function leave(){q.close();open.blur()}q.addEventListener('cancel',e=>{e.preventDefault();leave()});q.addEventListener('keydown',e=>e.stopPropagation());q.addEventListener('click',e=>{e.stopPropagation();if(e.target===q||e.target.id==='chem-close')leave()});open.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')e.stopPropagation()})})();</script><!-- CHEM-PLAY:END --></body>
+<script>(()=>{const q=document.getElementById('chem-pop'),open=document.getElementById('chem-show');open.addEventListener('click',e=>{e.stopPropagation();q.showModal()});function leave(){q.close();open.blur()}q.addEventListener('cancel',e=>{e.preventDefault();leave()});q.addEventListener('keydown',e=>e.stopPropagation());q.addEventListener('click',e=>{e.stopPropagation();if(e.target===q||e.target.id==='chem-close')leave()});open.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')e.stopPropagation()})})();</script><!-- CHEM-PLAY:END --><!-- VIDEO-CHECKS:BEGIN -->
+<style>
+.vq-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;color:var(--primary);font:bold 17px/1.4 system-ui,sans-serif}
+.vq-tools span{margin-right:3px}
+.vq-tools button,#vq button{appearance:none;background:#fff;border:1px solid #acc6d6;border-radius:9px;color:var(--primary);font:inherit;cursor:pointer;min-height:42px;padding:6px 11px}
+.vq-tools button[data-done],#vq button[data-ok]{color:#075b48;background:#e3f6ee;border-color:#319874}
+.vq-tools button:hover,#vq button:enabled:hover{border-color:var(--primary);background:#edf6fc}
+.vq-tools button:focus-visible,#vq button:focus-visible{outline:3px solid #e09a33;outline-offset:2px}
+#vq{margin:auto;padding:clamp(16px,4vw,30px);width:min(570px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;border:0;border-radius:18px;background:white;color:var(--ink);box-shadow:0 15px 60px #01203355;font:18px/1.5 system-ui,sans-serif;text-align:left}
+#vq::backdrop{background:#092435bd}
+#vq .vq-step{color:var(--teal);font-weight:bold;font-size:16px}
+#vq #vq-question{font-size:clamp(20px,3vw,25px);font-weight:bold;line-height:1.42;margin:10px 0 18px;color:var(--primary-dark,var(--primary))}
+#vq .vq-choices{display:grid;gap:9px}
+#vq .vq-choices button{display:flex;align-items:baseline;gap:12px;text-align:left;padding:10px 13px;min-height:48px}
+#vq .vq-choices button::before{content:attr(data-letter);font-size:16px;font-weight:700}
+#vq button[data-miss]{background:#fff3df;color:#854709;border-color:#c97a24}
+#vq button:disabled{cursor:default}
+#vq .vq-msg{padding:12px 14px;border-radius:9px;background:#fff3df;color:#814007;margin-top:12px;font-size:17px}
+#vq .vq-msg:empty{display:none}
+#vq .vq-msg[data-ok]{background:#e3f6ee;color:#075b48}
+#vq .vq-actions{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:18px}
+#vq .vq-actions button{font-size:16px;min-height:44px}
+#vq .vq-actions .vq-next[data-ok]{background:var(--teal);color:white;border-color:var(--teal);font-weight:bold}
+.lesson-video video{max-height:calc(100dvh - 180px)}
+@media print{.vq-tools,#vq{display:none!important}}
+</style>
+<dialog id="vq" aria-labelledby="vq-question" aria-describedby="vq-step">
+  <div id="vq-step" class="vq-step"></div>
+  <div id="vq-question" tabindex="-1"></div>
+  <div class="vq-choices"></div>
+  <div class="vq-msg" role="status" aria-live="polite"></div>
+  <div class="vq-actions"><button type="button" class="vq-back">↶ 重看這段</button><button type="button" class="vq-next">略過並續播</button></div>
+</dialog>
+<script>
+(() => {
+  const bank = /* VIDEO-DATA */{
+    "W04_dilution.mp4": [
+      {"at": 12.9, "from": 0.0, "prompt": "取 10.0 mL 食鹽水，加純水稀釋到 100.0 mL。什麼量保持不變？", "options": [["溶質莫耳數", "只有水加入，原來那份食鹽全留在溶液中。"], ["溶液體積", "先比較量取的體積和最後定容的體積。"], ["體積莫耳濃度", "想像同樣多的鹽分散到更大的體積中。"]], "answer": 0},
+      {"at": 68.0, "from": 54.0, "prompt": "「稀釋至 100.0 mL」該怎麼做？", "options": [["再加入 100.0 mL 水", "瓶中已經有原液，刻度要把它也算進去。"], ["固定加入 90.0 mL 水就好", "混合前後體積不一定可直接相加，請用刻度確認。"], ["加水到溶液總體積為 100.0 mL", "容量瓶的刻度標示最後的溶液體積。"]], "answer": 2}
+    ],
+    "w04_saline_animation.mp4": [
+      {"at": 13.0, "from": 0.0, "prompt": "0.9%（w/v）NaCl 溶液每公升含多少 NaCl？", "options": [["0.9 g", "這是每 100 mL 的溶質質量。"], ["90 g", "從 100 mL 到 1000 mL，體積增加為幾倍？"], ["9 g", "每 100 mL 溶液含 0.9 g，1 L 的體積是十倍。"]], "answer": 2},
+      {"at": 41.8, "from": 26.6, "prompt": "在稀溶液中，同樣 1 mol 的溶質，為何 NaCl 通常比葡萄糖產生更多粒子？", "options": [["NaCl 的莫耳質量較小", "兩者已取相同莫耳數，接著要看溶解後的粒子。"], ["葡萄糖的碳原子較多", "一個葡萄糖分子溶於水後，碳原子仍連在一起。"], ["NaCl 會解離為離子", "NaCl 解離為 Na⁺ 與 Cl⁻，葡萄糖主要以完整分子存在。"]], "answer": 2}
+    ],
+    "W04_hydrate.mp4": [
+      {"at": 44.8, "from": 21.0, "prompt": "應秤 228.4 mg 十水合鹽，卻只秤 143.4 mg，定容體積相同。實際濃度如何？", "options": [["約為預期的 62.8%", "兩次都秤十水合鹽，濃度比等於 143.4 ÷ 228.4。"], ["仍是預期的 100%", "定容只能控制體積，還要比較加入的溶質量。"], ["約為預期的 159%", "實際秤得較少，請用實際質量除以應秤質量。"]], "answer": 0},
+      {"at": 72.7, "from": 52.0, "prompt": "標準液偏稀，橫軸仍用標示濃度。若截距不變，同一訊號會讓樣品測值如何偏移？", "options": [["偏低", "從相同高度畫水平線，較平的線在哪裡相交？"], ["偏高", "斜率變小，同一訊號對應的橫軸濃度變大。"], ["只要 R² 很高就不偏", "整批標準點一起偏移，仍可能排成很直的線。"]], "answer": 1}
+    ]
+  };
+  const dialog = document.getElementById('vq');
+  if (!dialog.showModal) return;
+  const get = selector => dialog.querySelector(selector);
+  const choices = get('.vq-choices'), feedback = get('.vq-msg'), next = get('.vq-next');
+  // The deck listens on window for clicks, shortcuts and swipes.
+  function isolate(node) {
+    for (const type of ['keydown','click','touchstart','touchend'])
+      node.addEventListener(type, event => event.stopPropagation());
+  }
+  isolate(dialog);
+  const videos = [...document.querySelectorAll('video')];
+  const states = new Map();
+  const stamp = t => Math.floor(t/60) + ':' + String(Math.floor(t%60)).padStart(2,'0');
+  function setup(video) {
+    video.playsInline = true;
+    const bar = document.createElement('div');
+    bar.className = 'vq-tools noprint';
+    isolate(bar);
+    const notes = video.closest('.animation-layout')?.querySelector('.animation-notes');
+    if (notes) notes.lastElementChild.before(bar);
+    else video.after(bar);
+    let state, frame;
+    function select() {
+      const name = (video.getAttribute('src') || video.querySelector('source')?.src || '').split('/').pop();
+      const items = bank[name];
+      if (!items || state?.items === items) return;
+      if (!states.has(name)) states.set(name, {items, done:new Set(), seen:new Set()});
+      state = states.get(name);
+      draw();
+    }
+    function draw() {
+      const {items, done} = state;
+      const label = document.createElement('span');
+      label.textContent = done.size ? '答對 ' + done.size + ' / ' + items.length : '片中快問';
+      bar.replaceChildren(label);
+      items.forEach((q,i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = (done.has(i) ? '✓ ' : '') + '第' + (i+1) + '題 ' + stamp(q.at);
+        button.toggleAttribute('data-done', done.has(i));
+        button.onclick = () => ask(i,true);
+        bar.append(button);
+      });
+    }
+    function resume() { video.play().catch(() => video.focus()); }
+    function ask(i,jump=false) {
+      if (dialog.open) return;
+      const {items,seen,done} = state, q = items[i];
+      video.pause();
+      if (jump) video.currentTime = q.at;
+      seen.add(i);
+      if (document.fullscreenElement === video) document.exitFullscreen().catch(()=>{});
+      if (video.webkitDisplayingFullscreen) video.webkitExitFullscreen?.();
+      get('#vq-step').textContent = '片中快問　' + (i+1) + ' / ' + items.length + '　·　' + stamp(q.at);
+      get('#vq-question').textContent = q.prompt;
+      choices.replaceChildren();
+      feedback.textContent = '';
+      feedback.removeAttribute('data-ok');
+      next.textContent = '略過並續播';
+      next.removeAttribute('data-ok');
+      q.options.forEach(([text,why],index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.letter = 'ABC'[index];
+        button.textContent = text;
+        button.onclick = () => {
+          const ok = index === q.answer;
+          feedback.toggleAttribute('data-ok',ok);
+          feedback.textContent = (ok ? '答對了！' : '再試一次。') + why;
+          button.toggleAttribute(ok ? 'data-ok' : 'data-miss',true);
+          if (ok) {
+            done.add(i);
+            draw();
+            for (const option of choices.children) option.disabled = true;
+            next.textContent = '繼續播放 ▶';
+            next.setAttribute('data-ok','');
+            next.focus({preventScroll:true});
+          }
+          feedback.scrollIntoView({block:'nearest'});
+        };
+        choices.append(button);
+      });
+      next.onclick = () => { dialog.close(); resume(); };
+      get('.vq-back').onclick = () => {
+        dialog.close();
+        video.currentTime = q.from;
+        // A review may start before an earlier question that the learner skipped.
+        for (let prior = 0; prior < i; prior++) seen.add(prior);
+        seen.delete(i);
+        resume();
+      };
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      get('#vq-question').focus({preventScroll:true});
+    }
+    function monitor() {
+      cancelAnimationFrame(frame);
+      if (!state || video.paused || video.seeking || video.ended) return;
+      const t = video.currentTime;
+      const i = state.items.findIndex((q,i) => !state.seen.has(i) && t >= q.at && t < q.at + 1.5);
+      if (i >= 0) ask(i);
+      else if (t < state.items.at(-1).at) frame = requestAnimationFrame(monitor);
+    }
+    select();
+    video.addEventListener('loadstart',select);
+    video.addEventListener('play',() => {
+      for (const other of videos) if (other !== video) other.pause();
+      select();
+      monitor();
+    });
+    video.addEventListener('seeked', monitor);
+    video.addEventListener('timeupdate', monitor);
+    video.addEventListener('ended', () => state?.seen.clear());
+  }
+  videos.forEach(setup);
+})();
+</script>
+<!-- VIDEO-CHECKS:END -->
+</body>
 </html>

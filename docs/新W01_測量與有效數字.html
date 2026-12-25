@@ -343,7 +343,7 @@ body.scroll .reason-row{flex-flow:column;align-items:stretch}
       <div class="animlinks">影片檔：<a href="animations/w01_sigfigs/w01_sigfigs_animation.mp4">下載 MP4</a>　字幕：<a href="animations/w01_sigfigs/w01_sigfigs_animation.srt">下載 SRT</a></div>
     </div>
     <div class="animnote">
-      <b>影片暫停倒數時，先寫下預測</b><ul><li>5.18 g 取到小數第一位是多少？</li><li>能從 5.2 g 還原原始數值嗎？</li><li>25.36 − 25.10 剩幾位有效數字？</li></ul>
+      <b>影片暫停時，選出你的答案</b><ul><li>5.18 g 取到小數第一位是多少？</li><li>能從 5.2 g 還原原始數值嗎？</li><li>25.36 − 25.10 剩幾位有效數字？</li></ul>
       <div class="box key" style="font-size:20px;margin:10px 0 0"><span class="tag">先看情境，再看公式</span>分開記錄「包裝上看得到的資訊」與「還要回實驗室查的資料」。</div>
     </div>
   </div>
@@ -893,7 +893,7 @@ body.scroll .reason-row{flex-flow:column;align-items:stretch}
     <li>整數結尾的 0 <b>視情況</b>而定:100 → 不明確,建議用科學記號 1.00 × 10<sup>2</sup>(3 位)</li>
   </ol>
   <div class="box key"><span class="tag">建議</span>報告數據時使用<b>科學記號 (scientific notation)</b> 可避免有效數字的模糊。</div>
-  <a class="lesson-video-link noprint" href="animations/w01_calculation/significant-figures.mp4" data-video-title="有效數字" aria-haspopup="dialog" aria-controls="lesson-video-dialog">▶ 播放有效數字影片（1 分 25 秒）</a>
+  <a class="lesson-video-link noprint" href="animations/w01_calculation/significant-figures.mp4" data-video-title="有效數字" aria-haspopup="dialog" aria-controls="lesson-video-dialog">▶ 有效數字互動影片（1 分 25 秒）</a>
 </section>
 
 <!-- 36 -->
@@ -1011,6 +1011,7 @@ body.scroll .reason-row{flex-flow:column;align-items:stretch}
 <section class="slide">
 <h2>換單位時，長度變了嗎？ <span class="en">因次分析法</span></h2>
 <div class="learn-tools noprint"><button type="button" class="watch" data-film="handwrite/w01-02-units/player.html?clip=1-1">✎ 手寫動畫 · 畫出單位路線</button><button type="button" class="try" data-task="47">獨立練習 · 倒轉因子</button></div>
+<a class="lesson-video-link noprint" href="animations/w01_calculation/dimensional-analysis.mp4" data-video-title="因次分析" aria-haspopup="dialog" aria-controls="lesson-video-dialog">▶ 因次分析互動影片（1 分 36 秒）</a>
 <div class="box def">1 in ＝ 2.54 cm。這是同一段長度的兩種寫法，所以 2.54 cm / 1 in 和 1 in / 2.54 cm 都等於 1。</div>
 <div class="box exbox">把 70 in 改寫成 cm。先寫出已知單位和目標單位，再選一個因子。若選反了，最後會剩下什麼單位？</div>
 <div class="sol" style="font-size:21px;line-height:1.48">70 in × (2.54 cm / 1 in) ＝ 177.8 cm（換算值）。分母的 in 可與原來的 in 相消。<br>倒過來乘會留下 in²/cm，沒有直接得到 cm。換算因子不改變長度，選擇方向時看要消去哪個單位。</div>
@@ -1712,5 +1713,172 @@ body.scroll .chem-links a,body.scroll .chem-links button{font-size:16px}
 @media print{#chem-pop,.chem-links{display:none!important}}
 </style>
 <dialog id="chem-pop" aria-labelledby="chem-title"><div class="chem-card"><a class="chem-pic" href="https://tai-shengyeh.github.io/general-chemistry/games/w01/" target="_blank" rel="noopener"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAAC9klEQVR4nO1cW47bMAwcxgH2Uwv0AHsU+2Z7pt7APsoeoID8WcABC0qUH2k+1q2BPDTzIeRFwKYJcjiiIordGE77bQAaOegIBx3hoCMcdISDjnDQEc/kCHGc84fSjSLAZsno7nJ5O0GjAxzRqiEabZQztA8TMLw3mXZKhyZ9X1goXV6BI8Y5AYTJcsSbShd+i3TB42DJIE9zT7tAI8f8lAvaLwGGjwmK8U2B8R1/gd6ryRGDRUAbrVbk0gFo/ziX9x3Q6IgcEaw2jIAg/DqnOqGDAIoQIe1Pe7WALn9hR2DNGNEo2nhrKT9IDLR/8Hs60ei/I2IFazNUY6PaW4Dc/Ald7njhHNHqhBICthiFyJ+FOUoYEXVVjWZ+4P70jVtYMHhNSV+watRipBovgkFEUnORlAntTaP4/DrnYEgaxZ0ubydodETViIUuWKeZeITzScsRiV7mV+QRtcRemIoqGTTLlVmZACx5ZFHiIne7vF2g0RE8IhR6mduMwixLjnDVijni9WMPTidjejMHw9x9rpqQueFg91kJj4CRhJwUcgua6KWtWaYqTQgjopaqoZYoMrNMAkTKFgmMiDr1CLRXUkQpIlmjWGQqVo0qVOwJ61oRNmGR2GaiGuw+a4mIfhEbVjxiTSaoWdbGIyZ7M+9vXQVIYhlklnV1n03pL1fqZdkN910P7mtUxyxj2fZciKbziFQ60mdkllXMUOnQpSkpm67EJS2ivi8e4eJ1iGWQ6sHv6USjI+YjdEMh5q0tF6wMmUwwR7x47OFqPgqrB5/17I2YyapR3ZkutU4zn9yYSSUwWnEZRXwq+ynuaSdodKNqaJmKKILVmk8uCzXLena6YhmtW09ckkfUbSQ+NpMaT5+TWY9U3fnyvgUaHekItRBI05XyWWYm8ukuA8+G13emK0GHD5uqswXhcgbGH1M+5/UU93Si0ZFnurCZ0196Ts5Q1aVZomDzR2Vl77MsnM5/rod7olEGHeGgIxx0hIOOcNARjn9iln8A0LrrevR3fEQAAAAASUVORK5CYII=" alt="掃碼開啟精密測量師"></a><div>普通化學　/　W01<strong id="chem-title">精密測量師</strong><div class="chem-note">品管室收到三份秤量紀錄，請決定該保留到哪一位。</div><div class="chem-note">掃碼後填學號，老師就能查看闖關紀錄。留空可自行練習。</div><a href="https://tai-shengyeh.github.io/general-chemistry/games/w01/" target="_blank" rel="noopener">開始遊戲 ↗</a><button type="button" id="chem-close">返回投影片</button></div></div></dialog>
-<script>(()=>{const q=document.getElementById('chem-pop'),open=document.getElementById('chem-show');open.addEventListener('click',e=>{e.stopPropagation();q.showModal()});function leave(){q.close();open.blur()}q.addEventListener('cancel',e=>{e.preventDefault();leave()});q.addEventListener('keydown',e=>e.stopPropagation());q.addEventListener('click',e=>{e.stopPropagation();if(e.target===q||e.target.id==='chem-close')leave()});open.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')e.stopPropagation()})})();</script><!-- CHEM-PLAY:END --></body>
+<script>(()=>{const q=document.getElementById('chem-pop'),open=document.getElementById('chem-show');open.addEventListener('click',e=>{e.stopPropagation();q.showModal()});function leave(){q.close();open.blur()}q.addEventListener('cancel',e=>{e.preventDefault();leave()});q.addEventListener('keydown',e=>e.stopPropagation());q.addEventListener('click',e=>{e.stopPropagation();if(e.target===q||e.target.id==='chem-close')leave()});open.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')e.stopPropagation()})})();</script><!-- CHEM-PLAY:END --><!-- VIDEO-CHECKS:BEGIN -->
+<style>
+.vq-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;color:var(--primary);font:bold 17px/1.4 system-ui,sans-serif}
+.vq-tools span{margin-right:3px}
+.vq-tools button,#vq button{appearance:none;background:#fff;border:1px solid #acc6d6;border-radius:9px;color:var(--primary);font:inherit;cursor:pointer;min-height:42px;padding:6px 11px}
+.vq-tools button[data-done],#vq button[data-ok]{color:#075b48;background:#e3f6ee;border-color:#319874}
+.vq-tools button:hover,#vq button:enabled:hover{border-color:var(--primary);background:#edf6fc}
+.vq-tools button:focus-visible,#vq button:focus-visible{outline:3px solid #e09a33;outline-offset:2px}
+#vq{margin:auto;padding:clamp(16px,4vw,30px);width:min(570px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;border:0;border-radius:18px;background:white;color:var(--ink);box-shadow:0 15px 60px #01203355;font:18px/1.5 system-ui,sans-serif;text-align:left}
+#vq::backdrop{background:#092435bd}
+#vq .vq-step{color:var(--teal);font-weight:bold;font-size:16px}
+#vq #vq-question{font-size:clamp(20px,3vw,25px);font-weight:bold;line-height:1.42;margin:10px 0 18px;color:var(--primary-dark,var(--primary))}
+#vq .vq-choices{display:grid;gap:9px}
+#vq .vq-choices button{display:flex;align-items:baseline;gap:12px;text-align:left;padding:10px 13px;min-height:48px}
+#vq .vq-choices button::before{content:attr(data-letter);font-size:16px;font-weight:700}
+#vq button[data-miss]{background:#fff3df;color:#854709;border-color:#c97a24}
+#vq button:disabled{cursor:default}
+#vq .vq-msg{padding:12px 14px;border-radius:9px;background:#fff3df;color:#814007;margin-top:12px;font-size:17px}
+#vq .vq-msg:empty{display:none}
+#vq .vq-msg[data-ok]{background:#e3f6ee;color:#075b48}
+#vq .vq-actions{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:18px}
+#vq .vq-actions button{font-size:16px;min-height:44px}
+#vq .vq-actions .vq-next[data-ok]{background:var(--teal);color:white;border-color:var(--teal);font-weight:bold}
+.lesson-video video{max-height:calc(100dvh - 180px)}
+@media print{.vq-tools,#vq{display:none!important}}
+</style>
+<dialog id="vq" aria-labelledby="vq-question" aria-describedby="vq-step">
+  <div id="vq-step" class="vq-step"></div>
+  <div id="vq-question" tabindex="-1"></div>
+  <div class="vq-choices"></div>
+  <div class="vq-msg" role="status" aria-live="polite"></div>
+  <div class="vq-actions"><button type="button" class="vq-back">↶ 重看這段</button><button type="button" class="vq-next">略過並續播</button></div>
+</dialog>
+<script>
+(() => {
+  const bank = /* VIDEO-DATA */{
+    "w01_sigfigs_animation.mp4": [
+      {"at": 52.0, "from": 44.0, "prompt": "5.18 g 取到小數第一位，標示會寫多少？", "options": [["5.2 g", "百分位是 8，十分位要進一。"], ["5.18 g", "題目要求只保留到十分位。"], ["5.1 g", "再看右邊的 8，捨入時不能只截掉末位。"]], "answer": 0},
+      {"at": 73.5, "from": 63.5, "prompt": "25.36 − 25.10 ＝ 0.26。結果有幾位有效數字？", "options": [["3 位", "想想改寫成 2.6 × 10⁻¹，哪些數字仍在？"], ["4 位", "減法要對齊小數位，原本的有效位數不一定保留。"], ["2 位", "前面的零只定位，2 和 6 都有效。"]], "answer": 2}
+    ],
+    "significant-figures.mp4": [
+      {"at": 15.8, "from": 0.0, "prompt": "測量值 0.05080 g 有幾位有效數字？", "options": [["2 位", "夾在非零數字之間的零也能記錄量測結果。"], ["3 位", "小數最末的零也表達這次量測的精度。"], ["4 位", "從 5 數到末尾，5、0、8、0 都有效。"]], "answer": 2},
+      {"at": 63.0, "from": 53.6, "prompt": "8.20 g − 0.6 g 應如何報告？", "options": [["7.6 g", "0.6 g 只記到十分位，所以差也報到十分位。"], ["8 g", "減法要看小數末位，別套用乘除的有效位數規則。"], ["7.60 g", "兩筆質量中，哪一筆只記到十分位？"]], "answer": 0}
+    ],
+    "dimensional-analysis.mp4": [
+      {"at": 25.2, "from": 16.2, "prompt": "把 70.0 in 換成 cm，應該乘上哪個因子？", "options": [["1 in / 2.54 cm", "這樣會留下 in²/cm，請把因子倒過來。"], ["2.54 cm / 1 in", "分母的 in 消去原單位，留下 cm。"], ["1 cm / 2.54 in", "單位可以相消，但 1 in 才等於 2.54 cm。"]], "answer": 1},
+      {"at": 71.0, "from": 47.0, "prompt": "從 m/h 換成 m/s，下一個換算因子怎麼寫？", "options": [["3600 s / 1 h", "兩個 h 都在分母，無法相消。"], ["1 h / 60 s", "60 秒是一分鐘。請再換算成一小時的秒數。"], ["1 h / 3600 s", "原來的 h 在分母，要用分子的 h 消去它。"]], "answer": 2}
+    ]
+  };
+  const dialog = document.getElementById('vq');
+  if (!dialog.showModal) return;
+  const get = selector => dialog.querySelector(selector);
+  const choices = get('.vq-choices'), feedback = get('.vq-msg'), next = get('.vq-next');
+  // The deck listens on window for clicks, shortcuts and swipes.
+  function isolate(node) {
+    for (const type of ['keydown','click','touchstart','touchend'])
+      node.addEventListener(type, event => event.stopPropagation());
+  }
+  isolate(dialog);
+  const videos = [...document.querySelectorAll('video')];
+  const states = new Map();
+  const stamp = t => Math.floor(t/60) + ':' + String(Math.floor(t%60)).padStart(2,'0');
+  function setup(video) {
+    video.playsInline = true;
+    const bar = document.createElement('div');
+    bar.className = 'vq-tools noprint';
+    isolate(bar);
+    const notes = video.closest('.animation-layout')?.querySelector('.animation-notes');
+    if (notes) notes.lastElementChild.before(bar);
+    else video.after(bar);
+    let state, frame;
+    function select() {
+      const name = (video.getAttribute('src') || video.querySelector('source')?.src || '').split('/').pop();
+      const items = bank[name];
+      if (!items || state?.items === items) return;
+      if (!states.has(name)) states.set(name, {items, done:new Set(), seen:new Set()});
+      state = states.get(name);
+      draw();
+    }
+    function draw() {
+      const {items, done} = state;
+      const label = document.createElement('span');
+      label.textContent = done.size ? '答對 ' + done.size + ' / ' + items.length : '片中快問';
+      bar.replaceChildren(label);
+      items.forEach((q,i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = (done.has(i) ? '✓ ' : '') + '第' + (i+1) + '題 ' + stamp(q.at);
+        button.toggleAttribute('data-done', done.has(i));
+        button.onclick = () => ask(i,true);
+        bar.append(button);
+      });
+    }
+    function resume() { video.play().catch(() => video.focus()); }
+    function ask(i,jump=false) {
+      if (dialog.open) return;
+      const {items,seen,done} = state, q = items[i];
+      video.pause();
+      if (jump) video.currentTime = q.at;
+      seen.add(i);
+      if (document.fullscreenElement === video) document.exitFullscreen().catch(()=>{});
+      if (video.webkitDisplayingFullscreen) video.webkitExitFullscreen?.();
+      get('#vq-step').textContent = '片中快問　' + (i+1) + ' / ' + items.length + '　·　' + stamp(q.at);
+      get('#vq-question').textContent = q.prompt;
+      choices.replaceChildren();
+      feedback.textContent = '';
+      feedback.removeAttribute('data-ok');
+      next.textContent = '略過並續播';
+      next.removeAttribute('data-ok');
+      q.options.forEach(([text,why],index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.letter = 'ABC'[index];
+        button.textContent = text;
+        button.onclick = () => {
+          const ok = index === q.answer;
+          feedback.toggleAttribute('data-ok',ok);
+          feedback.textContent = (ok ? '答對了！' : '再試一次。') + why;
+          button.toggleAttribute(ok ? 'data-ok' : 'data-miss',true);
+          if (ok) {
+            done.add(i);
+            draw();
+            for (const option of choices.children) option.disabled = true;
+            next.textContent = '繼續播放 ▶';
+            next.setAttribute('data-ok','');
+            next.focus({preventScroll:true});
+          }
+          feedback.scrollIntoView({block:'nearest'});
+        };
+        choices.append(button);
+      });
+      next.onclick = () => { dialog.close(); resume(); };
+      get('.vq-back').onclick = () => {
+        dialog.close();
+        video.currentTime = q.from;
+        // A review may start before an earlier question that the learner skipped.
+        for (let prior = 0; prior < i; prior++) seen.add(prior);
+        seen.delete(i);
+        resume();
+      };
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      get('#vq-question').focus({preventScroll:true});
+    }
+    function monitor() {
+      cancelAnimationFrame(frame);
+      if (!state || video.paused || video.seeking || video.ended) return;
+      const t = video.currentTime;
+      const i = state.items.findIndex((q,i) => !state.seen.has(i) && t >= q.at && t < q.at + 1.5);
+      if (i >= 0) ask(i);
+      else if (t < state.items.at(-1).at) frame = requestAnimationFrame(monitor);
+    }
+    select();
+    video.addEventListener('loadstart',select);
+    video.addEventListener('play',() => {
+      for (const other of videos) if (other !== video) other.pause();
+      select();
+      monitor();
+    });
+    video.addEventListener('seeked', monitor);
+    video.addEventListener('timeupdate', monitor);
+    video.addEventListener('ended', () => state?.seen.clear());
+  }
+  videos.forEach(setup);
+})();
+</script>
+<!-- VIDEO-CHECKS:END -->
+</body>
 </html>

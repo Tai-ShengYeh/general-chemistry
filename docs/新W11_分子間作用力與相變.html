@@ -333,8 +333,7 @@ body.scroll .reason-row{flex-flow:column;align-items:stretch}
       您的瀏覽器無法播放此影片，請下載 MP4。
     </video>
     <div class="animation-notes"><h3>播放前先想</h3><p style="font-size:21px">畫出兩個水分子，把分子內和分子間的連結分別標出來。</p><div class="box exbox" style="font-size:19px;padding:12px;margin:12px 0">加熱後的蛋白冷卻了，為何仍不透明？巧克力表面發白也能用同一原因解釋嗎？</div>
-<div class="vote noprint"><button class="lbtn" id="review">重看氫鍵</button><button class="lbtn" id="hold">跳到思考題</button></div>
-<p id="cue" class="small" role="status">影片會自動暫停一次，按播放鍵繼續。</p>
+<div class="vote noprint"><button class="lbtn" id="review">重看氫鍵</button></div>
       <p class="small"><a href="animations/w11_imf_phase/w11_imf_phase_animation.mp4" download>下載 MP4</a> · <a href="animations/w11_imf_phase/w11_imf_phase_animation.srt" download>下載 SRT 字幕</a></p>
     </div>
   </div>
@@ -1142,24 +1141,10 @@ function predict(root,answer,labels,why){
  return ()=>refresh();
 }
 (function(){
- const track=document.querySelector('[data-caption]'), video=track.parentElement, label=$('cue');
+ const track=document.querySelector('[data-caption]'), video=track.parentElement;
  track.src=location.protocol==='file:'?URL.createObjectURL(new Blob(["WEBVTT\n\n1\n00:00:00.000 --> 00:00:08.400\n蛋白加熱會凝固，巧克力放久可能起霜，兩者都牽涉分子作用力與排列，但機制不同\n。\n\n2\n00:00:08.400 --> 00:00:16.400\n分散力來自電子雲的瞬間偏移，所有分子都有；極性分子還可能有偶極之間的吸引。\n\n3\n00:00:16.400 --> 00:00:25.520\n氫鍵需要適合的供氫與受氫結構，常見例子是氫直接連到氧、氮或氟，再和另一端作\n用。\n\n4\n00:00:25.520 --> 00:00:32.320\n其他條件相近時，分子間作用力較強，常有較高沸點和較低蒸氣壓。\n\n5\n00:00:32.320 --> 00:00:40.320\n蛋白質受熱後展開，暴露的部位相互作用並聚集，所以降溫不一定能恢復原本結構。\n\n6\n00:00:40.320 --> 00:00:49.680\n巧克力的脂肪霜可能涉及脂肪遷移和晶型變化，但表面白霜也可能是糖霜，不能只憑\n外觀判斷。\n\n7\n00:00:49.680 --> 00:00:57.840\n純物質在固定壓力下相變時，加熱曲線可能出現平臺，能量用於改變相態而不是升溫\n。\n\n8\n00:00:57.840 --> 00:01:06.080\n結論是：食品口感要同時看作用力和分子排列，不能把所有不可逆變化都叫化學反應\n。\n"],{type:'text/vtt'})):track.dataset.caption;
  track.track.mode='hidden';
- const [at,restart,question]=[40.1, 16.4, "巧克力發白還有哪些可能原因？"];
- let held=false;
- function hold(){held=true;video.pause();video.currentTime=at;label.textContent=question+'　按播放鍵核對。';}
- let frame;
- function monitor(){
-   cancelAnimationFrame(frame);
-   if(video.paused)return;
-   if(video.currentTime<at-.35)held=false;
-   if(!held&&video.currentTime>=at&&video.currentTime<at+1.5){hold();return;}
-   if(video.currentTime<at)frame=requestAnimationFrame(monitor);
- }
- video.addEventListener('seeked',monitor);
- video.addEventListener('play',()=>{label.textContent='播放中，隨時可重看或跳回思考題。';monitor();});
- $('hold').onclick=hold;
- $('review').onclick=()=>{held=false;video.currentTime=restart;video.play().catch(()=>video.focus());};
+ $('review').onclick=()=>{video.currentTime=16.4;video.play().catch(()=>video.focus());};
  const choices=[...$('decision').querySelectorAll('button')];
  choices.forEach(b=>b.onclick=()=>{
    choices.forEach(c=>{c.setAttribute('aria-pressed',c===b);c.classList.toggle('sel',c===b)});
@@ -1359,5 +1344,164 @@ body.scroll .chem-links a,body.scroll .chem-links button{font-size:16px}
 @media print{#chem-pop,.chem-links{display:none!important}}
 </style>
 <dialog id="chem-pop" aria-labelledby="chem-title"><div class="chem-card"><a class="chem-pic" href="https://tai-shengyeh.github.io/general-chemistry/games/w11/" target="_blank" rel="noopener"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAADEklEQVR4nO1cW26rQAy1M0j9BKkLuEuBnVXdGSylO4DPSESu/JjJo7pSUCqlZM75oECwBI5rHx8PYaHNmA7bbYhgFIAjAnBEAI4IwBEBOCIAR+zJERxoiIdFN3puWPRUd2Ii21MM+3mmjYDRtSN6Ucy6264k49IQTV1y2skDJfs8s1B4rwJHLJEAZFyYaeo0SubYyOhppHne7W0CjB5xRHNzzERp5V6IZPp3ZKHl/Wd/CpdX5AjRfCCfnfEIKx1WNf7K7d0FGP1Gjmg1EyxWJjqm/ov9NPfzu+9dZgq4/PUdMVkn4fnA+GQS6udglkR08lbjWbe3DTB6PEfI9UkhOiq9TL6npOLqc7j85R3Bqj1YojAKcYHpglGcoEfUZJTEpAjbMKsU0c8qTjnbNJnqDXrETr/cTbhQnvo5iYyqRo2tK1IaFvpJDhVXssY//kwHGP1CRLT6TbcRAiKykkmYIkovez0sUYKIqCEiepcmo82wOHBloijbLm8jIuqpGklzRE4FVjoiUViOiKkHIqIqI/74KtyxnBssPfg8tMgT+3mm+wGjjPi3b2/IRM4MTjTP5QQ8ohIVu9eSMA3NqlNQ5Qw+5Fr5ybd3gNGzeERrraVWiHNxcCk7NxzoPivrNVKRIoxeBscMUqmhEm0pus96FCopXce5GfWGI2ID3Wc9ESHRc2ocuPaQo8SyhV8CZlmfii03336pFbmmQMWuJkfIfDnuCirpjef5Osw1alox01mOOLKMy5v4MjpNGfzhbYaIz0OfdHvbAKPH9Qju504XUhmp7Nj1iKmbSWylnWsUZ8DlFVSNjNyHKnIfauzBFU0DpuG1MEty7hg8wsMiXtoo4y5ERC0KlSgyn3T1MuYa8caXX40VMzWtjyAvGEWPcFHbDhXQLOuMCHK50uOgzDWyUIEcUaNRG7pULLGkJL4WWxGUc3fPdAdg9B8eIT7IKDMvk64KrUCOeP0wavzP5IJD0jeB9XXgVgNBtSpq10aVCWFdLiG7eKYDjB5wBOOXyRwIowAcEYAjAnBEAI4IwBEBOIIc36memoyIzkXwAAAAAElFTkSuQmCC" alt="掃碼開啟巧克力熔化工廠"></a><div>普通化學　/　W11<strong id="chem-title">巧克力熔化工廠</strong><div class="chem-note">把純物質的加熱曲線與巧克力的熔化範圍分開判讀。</div><div class="chem-note">掃碼後填學號，老師就能查看闖關紀錄。留空可自行練習。</div><a href="https://tai-shengyeh.github.io/general-chemistry/games/w11/" target="_blank" rel="noopener">開始遊戲 ↗</a><button type="button" id="chem-close">返回投影片</button></div></div></dialog>
-<script>(()=>{const q=document.getElementById('chem-pop'),open=document.getElementById('chem-show');open.addEventListener('click',e=>{e.stopPropagation();q.showModal()});function leave(){q.close();open.blur()}q.addEventListener('cancel',e=>{e.preventDefault();leave()});q.addEventListener('keydown',e=>e.stopPropagation());q.addEventListener('click',e=>{e.stopPropagation();if(e.target===q||e.target.id==='chem-close')leave()});open.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')e.stopPropagation()})})();</script><!-- CHEM-PLAY:END --></body>
+<script>(()=>{const q=document.getElementById('chem-pop'),open=document.getElementById('chem-show');open.addEventListener('click',e=>{e.stopPropagation();q.showModal()});function leave(){q.close();open.blur()}q.addEventListener('cancel',e=>{e.preventDefault();leave()});q.addEventListener('keydown',e=>e.stopPropagation());q.addEventListener('click',e=>{e.stopPropagation();if(e.target===q||e.target.id==='chem-close')leave()});open.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')e.stopPropagation()})})();</script><!-- CHEM-PLAY:END --><!-- VIDEO-CHECKS:BEGIN -->
+<style>
+.vq-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;color:var(--primary);font:bold 17px/1.4 system-ui,sans-serif}
+.vq-tools span{margin-right:3px}
+.vq-tools button,#vq button{appearance:none;background:#fff;border:1px solid #acc6d6;border-radius:9px;color:var(--primary);font:inherit;cursor:pointer;min-height:42px;padding:6px 11px}
+.vq-tools button[data-done],#vq button[data-ok]{color:#075b48;background:#e3f6ee;border-color:#319874}
+.vq-tools button:hover,#vq button:enabled:hover{border-color:var(--primary);background:#edf6fc}
+.vq-tools button:focus-visible,#vq button:focus-visible{outline:3px solid #e09a33;outline-offset:2px}
+#vq{margin:auto;padding:clamp(16px,4vw,30px);width:min(570px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;border:0;border-radius:18px;background:white;color:var(--ink);box-shadow:0 15px 60px #01203355;font:18px/1.5 system-ui,sans-serif;text-align:left}
+#vq::backdrop{background:#092435bd}
+#vq .vq-step{color:var(--teal);font-weight:bold;font-size:16px}
+#vq #vq-question{font-size:clamp(20px,3vw,25px);font-weight:bold;line-height:1.42;margin:10px 0 18px;color:var(--primary-dark,var(--primary))}
+#vq .vq-choices{display:grid;gap:9px}
+#vq .vq-choices button{display:flex;align-items:baseline;gap:12px;text-align:left;padding:10px 13px;min-height:48px}
+#vq .vq-choices button::before{content:attr(data-letter);font-size:16px;font-weight:700}
+#vq button[data-miss]{background:#fff3df;color:#854709;border-color:#c97a24}
+#vq button:disabled{cursor:default}
+#vq .vq-msg{padding:12px 14px;border-radius:9px;background:#fff3df;color:#814007;margin-top:12px;font-size:17px}
+#vq .vq-msg:empty{display:none}
+#vq .vq-msg[data-ok]{background:#e3f6ee;color:#075b48}
+#vq .vq-actions{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:18px}
+#vq .vq-actions button{font-size:16px;min-height:44px}
+#vq .vq-actions .vq-next[data-ok]{background:var(--teal);color:white;border-color:var(--teal);font-weight:bold}
+.lesson-video video{max-height:calc(100dvh - 180px)}
+@media print{.vq-tools,#vq{display:none!important}}
+</style>
+<dialog id="vq" aria-labelledby="vq-question" aria-describedby="vq-step">
+  <div id="vq-step" class="vq-step"></div>
+  <div id="vq-question" tabindex="-1"></div>
+  <div class="vq-choices"></div>
+  <div class="vq-msg" role="status" aria-live="polite"></div>
+  <div class="vq-actions"><button type="button" class="vq-back">↶ 重看這段</button><button type="button" class="vq-next">略過並續播</button></div>
+</dialog>
+<script>
+(() => {
+  const bank = /* VIDEO-DATA */{
+    "w11_imf_phase_animation.mp4": [
+      {"at": 25.4, "from": 16.4, "prompt": "兩個水分子之間，一個分子的 H 與另一個分子的 O 可形成什麼作用？", "options": [["水分子內的共價鍵", "先圈出兩個不同的水分子，看看這條連線跨不跨分子。"], ["只有分散力", "水具有極性，還具備適合形成氫鍵的 O–H。"], ["氫鍵", "一個水分子的 O–H 提供氫，另一個氧的孤對電子接受氫鍵。"]], "answer": 2},
+      {"at": 40.1, "from": 32.32, "prompt": "巧克力表面出現白霜，單憑外觀能判定是哪一種嗎？", "options": [["一定是蛋白質受熱凝固", "蛋白質聚集可以解釋蛋白受熱，巧克力還有哪些可結晶的成分？"], ["不能，可能是脂肪霜或糖霜", "脂肪遷移和晶型改變可形成脂肪霜，糖析出也能留下白色表層。"], ["一定是脂肪霜", "除了脂肪之外，巧克力中的糖能否在表面析晶？"]], "answer": 1}
+    ]
+  };
+  const dialog = document.getElementById('vq');
+  if (!dialog.showModal) return;
+  const get = selector => dialog.querySelector(selector);
+  const choices = get('.vq-choices'), feedback = get('.vq-msg'), next = get('.vq-next');
+  // The deck listens on window for clicks, shortcuts and swipes.
+  function isolate(node) {
+    for (const type of ['keydown','click','touchstart','touchend'])
+      node.addEventListener(type, event => event.stopPropagation());
+  }
+  isolate(dialog);
+  const videos = [...document.querySelectorAll('video')];
+  const states = new Map();
+  const stamp = t => Math.floor(t/60) + ':' + String(Math.floor(t%60)).padStart(2,'0');
+  function setup(video) {
+    video.playsInline = true;
+    const bar = document.createElement('div');
+    bar.className = 'vq-tools noprint';
+    isolate(bar);
+    const notes = video.closest('.animation-layout')?.querySelector('.animation-notes');
+    if (notes) notes.lastElementChild.before(bar);
+    else video.after(bar);
+    let state, frame;
+    function select() {
+      const name = (video.getAttribute('src') || video.querySelector('source')?.src || '').split('/').pop();
+      const items = bank[name];
+      if (!items || state?.items === items) return;
+      if (!states.has(name)) states.set(name, {items, done:new Set(), seen:new Set()});
+      state = states.get(name);
+      draw();
+    }
+    function draw() {
+      const {items, done} = state;
+      const label = document.createElement('span');
+      label.textContent = done.size ? '答對 ' + done.size + ' / ' + items.length : '片中快問';
+      bar.replaceChildren(label);
+      items.forEach((q,i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = (done.has(i) ? '✓ ' : '') + '第' + (i+1) + '題 ' + stamp(q.at);
+        button.toggleAttribute('data-done', done.has(i));
+        button.onclick = () => ask(i,true);
+        bar.append(button);
+      });
+    }
+    function resume() { video.play().catch(() => video.focus()); }
+    function ask(i,jump=false) {
+      if (dialog.open) return;
+      const {items,seen,done} = state, q = items[i];
+      video.pause();
+      if (jump) video.currentTime = q.at;
+      seen.add(i);
+      if (document.fullscreenElement === video) document.exitFullscreen().catch(()=>{});
+      if (video.webkitDisplayingFullscreen) video.webkitExitFullscreen?.();
+      get('#vq-step').textContent = '片中快問　' + (i+1) + ' / ' + items.length + '　·　' + stamp(q.at);
+      get('#vq-question').textContent = q.prompt;
+      choices.replaceChildren();
+      feedback.textContent = '';
+      feedback.removeAttribute('data-ok');
+      next.textContent = '略過並續播';
+      next.removeAttribute('data-ok');
+      q.options.forEach(([text,why],index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.letter = 'ABC'[index];
+        button.textContent = text;
+        button.onclick = () => {
+          const ok = index === q.answer;
+          feedback.toggleAttribute('data-ok',ok);
+          feedback.textContent = (ok ? '答對了！' : '再試一次。') + why;
+          button.toggleAttribute(ok ? 'data-ok' : 'data-miss',true);
+          if (ok) {
+            done.add(i);
+            draw();
+            for (const option of choices.children) option.disabled = true;
+            next.textContent = '繼續播放 ▶';
+            next.setAttribute('data-ok','');
+            next.focus({preventScroll:true});
+          }
+          feedback.scrollIntoView({block:'nearest'});
+        };
+        choices.append(button);
+      });
+      next.onclick = () => { dialog.close(); resume(); };
+      get('.vq-back').onclick = () => {
+        dialog.close();
+        video.currentTime = q.from;
+        // A review may start before an earlier question that the learner skipped.
+        for (let prior = 0; prior < i; prior++) seen.add(prior);
+        seen.delete(i);
+        resume();
+      };
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      get('#vq-question').focus({preventScroll:true});
+    }
+    function monitor() {
+      cancelAnimationFrame(frame);
+      if (!state || video.paused || video.seeking || video.ended) return;
+      const t = video.currentTime;
+      const i = state.items.findIndex((q,i) => !state.seen.has(i) && t >= q.at && t < q.at + 1.5);
+      if (i >= 0) ask(i);
+      else if (t < state.items.at(-1).at) frame = requestAnimationFrame(monitor);
+    }
+    select();
+    video.addEventListener('loadstart',select);
+    video.addEventListener('play',() => {
+      for (const other of videos) if (other !== video) other.pause();
+      select();
+      monitor();
+    });
+    video.addEventListener('seeked', monitor);
+    video.addEventListener('timeupdate', monitor);
+    video.addEventListener('ended', () => state?.seen.clear());
+  }
+  videos.forEach(setup);
+})();
+</script>
+<!-- VIDEO-CHECKS:END -->
+</body>
 </html>

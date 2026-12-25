@@ -277,7 +277,7 @@ body.scroll .slide.reveal .sol-hint::before{content:"▼ 收起解答"}
       您的瀏覽器無法播放此影片，請下載 MP4。
     </video>
     <div class="animation-notes"><h3>觀看時留意</h3><ul><li>弱酸與共軛鹼緩衝</li><li>加酸改變電荷</li><li>接近等電點聚集</li></ul>
-      <p class="small">概念短片搭配本週例題；畫面與字幕包含完整旁白。</p>
+      <p class="small">播放時會暫停兩次，也可以直接選題練習。</p>
       <p class="small"><a href="animations/w15_buffer_pi/w15_buffer_pi_animation.mp4" download>下載 MP4</a> · <a href="animations/w15_buffer_pi/w15_buffer_pi_animation.srt" download>下載 SRT 字幕</a></p>
     </div>
   </div>
@@ -1064,5 +1064,164 @@ body.scroll .chem-links a,body.scroll .chem-links button{font-size:16px}
 @media print{#chem-pop,.chem-links{display:none!important}}
 </style>
 <dialog id="chem-pop" aria-labelledby="chem-title"><div class="chem-card"><a class="chem-pic" href="https://tai-shengyeh.github.io/general-chemistry/games/w15/" target="_blank" rel="noopener"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAAC9klEQVR4nO1c243bMBAcWgLuUwekgJRCdZBarwOpFHcgfRqQscE+KEuXAIkCIz6bMx88mbwF5OViOfugk+AwxtNxGYBCASoiQEUEqIgAFRGgIgJUxDMpIgVan0z9nBKwGxz9Q17vICh0B0VkUUxKG1MLGboFGN8bp52pR2PrhYVS5RUoYi4OIMuiPuJNUt9dUuq7sIObB3ma73QIFAqsu1ww9oCM3xcI5jcB5nf8AmqvLkU0gjzpWeFHByDDV3q9P4NC9/ARnZ4NM5DQTUh5UEeRAPGPH/p0A1X++hYxJvvTAPmjXYD525LypMNZP+KaHvN6Jwr9b0VAPmHoLOpoRAY9P377L9ynwCsqAh5VZllQTEAHpRA+pwaiwSgtoi4fMZSMg4jagece3Bgi+rQFz1vQR9RwakwRUmw3Xpeznh8+N2kQQouo5dSY9Nmcgs3Z7pc5NwZ/okVUYhEwpuB2YK5AAwyDMgrlFp7ZpkXUwyxlNQudLcyy+Ag7P0r9gzyiCh7ReJgRccUafW6CkDXgoEVUwSOajaOIEFRXV3rptkGLqEVotPLFrIXw+U0dxSWZt4iGiEe/3jFQ6B7MEhFk3miF5ygiOWW5KvqIymINRJC5z1CZqVhSgsyyqpxltzWBYBQ7MsGcZYX5iMFbI4pF5L2prGcKY41a6hqIZss1Wb0ayMoymI+oiFkiahiWmsQuFVGqHqxr1NMxI2PfqCFckuTJ2qWsRcaI5oTolul85et/pxOF7pOhEm+n3Je2fCgL5BGvb3v41B+FzcZ7RBrVDNY+K73TJXJuI1O5kkpg1sNlTincyFN8p4OgUMEmSSmlKyIKoJ6K2AajjDXq6pjJHmtsS6HkEahdKNmBYXe6LFM54Jq2LVUPfr2/AoXuqQgZ9DJ4PrdBKtVR+O0uBe+G13enyzH+uCSgs+Ha2oUei0GZj6grZ4lyX+PWp3+LOdlDVVfOEgW7Hyortc8y8PcjnmtzTxRyUBEBKiJARQSoiAAVEfgnZvkTe9b0j2z+4DwAAAAASUVORK5CYII=" alt="掃碼開啟優格製造師"></a><div>普通化學　/　W15<strong id="chem-title">優格製造師</strong><div class="chem-note">用緩衝對的比例調整模型 pH，再判讀酪蛋白的等電點。</div><div class="chem-note">掃碼後填學號，老師就能查看闖關紀錄。留空可自行練習。</div><a href="https://tai-shengyeh.github.io/general-chemistry/games/w15/" target="_blank" rel="noopener">開始遊戲 ↗</a><button type="button" id="chem-close">返回投影片</button></div></div></dialog>
-<script>(()=>{const q=document.getElementById('chem-pop'),open=document.getElementById('chem-show');open.addEventListener('click',e=>{e.stopPropagation();q.showModal()});function leave(){q.close();open.blur()}q.addEventListener('cancel',e=>{e.preventDefault();leave()});q.addEventListener('keydown',e=>e.stopPropagation());q.addEventListener('click',e=>{e.stopPropagation();if(e.target===q||e.target.id==='chem-close')leave()});open.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')e.stopPropagation()})})();</script><!-- CHEM-PLAY:END --></body>
+<script>(()=>{const q=document.getElementById('chem-pop'),open=document.getElementById('chem-show');open.addEventListener('click',e=>{e.stopPropagation();q.showModal()});function leave(){q.close();open.blur()}q.addEventListener('cancel',e=>{e.preventDefault();leave()});q.addEventListener('keydown',e=>e.stopPropagation());q.addEventListener('click',e=>{e.stopPropagation();if(e.target===q||e.target.id==='chem-close')leave()});open.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')e.stopPropagation()})})();</script><!-- CHEM-PLAY:END --><!-- VIDEO-CHECKS:BEGIN -->
+<style>
+.vq-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;color:var(--primary);font:bold 17px/1.4 system-ui,sans-serif}
+.vq-tools span{margin-right:3px}
+.vq-tools button,#vq button{appearance:none;background:#fff;border:1px solid #acc6d6;border-radius:9px;color:var(--primary);font:inherit;cursor:pointer;min-height:42px;padding:6px 11px}
+.vq-tools button[data-done],#vq button[data-ok]{color:#075b48;background:#e3f6ee;border-color:#319874}
+.vq-tools button:hover,#vq button:enabled:hover{border-color:var(--primary);background:#edf6fc}
+.vq-tools button:focus-visible,#vq button:focus-visible{outline:3px solid #e09a33;outline-offset:2px}
+#vq{margin:auto;padding:clamp(16px,4vw,30px);width:min(570px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;border:0;border-radius:18px;background:white;color:var(--ink);box-shadow:0 15px 60px #01203355;font:18px/1.5 system-ui,sans-serif;text-align:left}
+#vq::backdrop{background:#092435bd}
+#vq .vq-step{color:var(--teal);font-weight:bold;font-size:16px}
+#vq #vq-question{font-size:clamp(20px,3vw,25px);font-weight:bold;line-height:1.42;margin:10px 0 18px;color:var(--primary-dark,var(--primary))}
+#vq .vq-choices{display:grid;gap:9px}
+#vq .vq-choices button{display:flex;align-items:baseline;gap:12px;text-align:left;padding:10px 13px;min-height:48px}
+#vq .vq-choices button::before{content:attr(data-letter);font-size:16px;font-weight:700}
+#vq button[data-miss]{background:#fff3df;color:#854709;border-color:#c97a24}
+#vq button:disabled{cursor:default}
+#vq .vq-msg{padding:12px 14px;border-radius:9px;background:#fff3df;color:#814007;margin-top:12px;font-size:17px}
+#vq .vq-msg:empty{display:none}
+#vq .vq-msg[data-ok]{background:#e3f6ee;color:#075b48}
+#vq .vq-actions{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:18px}
+#vq .vq-actions button{font-size:16px;min-height:44px}
+#vq .vq-actions .vq-next[data-ok]{background:var(--teal);color:white;border-color:var(--teal);font-weight:bold}
+.lesson-video video{max-height:calc(100dvh - 180px)}
+@media print{.vq-tools,#vq{display:none!important}}
+</style>
+<dialog id="vq" aria-labelledby="vq-question" aria-describedby="vq-step">
+  <div id="vq-step" class="vq-step"></div>
+  <div id="vq-question" tabindex="-1"></div>
+  <div class="vq-choices"></div>
+  <div class="vq-msg" role="status" aria-live="polite"></div>
+  <div class="vq-actions"><button type="button" class="vq-back">↶ 重看這段</button><button type="button" class="vq-next">略過並續播</button></div>
+</dialog>
+<script>
+(() => {
+  const bank = /* VIDEO-DATA */{
+    "w15_buffer_pi_animation.mp4": [
+      {"at": 15.0, "from": 8.16, "prompt": "向 HA／A⁻ 緩衝液加入少量強酸，誰會接住加入的 H⁺？", "options": [["HA", "HA 已帶有可釋出的氫，哪個成分能再接受它？"], ["A⁻", "A⁻ + H⁺ → HA。共軛鹼消耗大部分加入的氫離子，減少 pH 變化。"], ["兩者都不反應", "pH 變化小，是因為加入的氫離子被哪個成分消耗了？"]], "answer": 1},
+      {"at": 46.4, "from": 39.04, "prompt": "酪蛋白接近等電點時，為什麼較容易聚集？", "options": [["此時所有緩衝液的容量都最大", "等電點描述蛋白質淨電荷，緩衝容量還要看組成與濃度。"], ["蛋白質不再帶有任何局部電荷", "正負相抵後淨值為零，個別帶電基團仍然存在。"], ["平均淨電荷接近零，靜電排斥減弱", "正負電荷大致抵消，分子間的靜電排斥較小，較容易靠近。"]], "answer": 2}
+    ]
+  };
+  const dialog = document.getElementById('vq');
+  if (!dialog.showModal) return;
+  const get = selector => dialog.querySelector(selector);
+  const choices = get('.vq-choices'), feedback = get('.vq-msg'), next = get('.vq-next');
+  // The deck listens on window for clicks, shortcuts and swipes.
+  function isolate(node) {
+    for (const type of ['keydown','click','touchstart','touchend'])
+      node.addEventListener(type, event => event.stopPropagation());
+  }
+  isolate(dialog);
+  const videos = [...document.querySelectorAll('video')];
+  const states = new Map();
+  const stamp = t => Math.floor(t/60) + ':' + String(Math.floor(t%60)).padStart(2,'0');
+  function setup(video) {
+    video.playsInline = true;
+    const bar = document.createElement('div');
+    bar.className = 'vq-tools noprint';
+    isolate(bar);
+    const notes = video.closest('.animation-layout')?.querySelector('.animation-notes');
+    if (notes) notes.lastElementChild.before(bar);
+    else video.after(bar);
+    let state, frame;
+    function select() {
+      const name = (video.getAttribute('src') || video.querySelector('source')?.src || '').split('/').pop();
+      const items = bank[name];
+      if (!items || state?.items === items) return;
+      if (!states.has(name)) states.set(name, {items, done:new Set(), seen:new Set()});
+      state = states.get(name);
+      draw();
+    }
+    function draw() {
+      const {items, done} = state;
+      const label = document.createElement('span');
+      label.textContent = done.size ? '答對 ' + done.size + ' / ' + items.length : '片中快問';
+      bar.replaceChildren(label);
+      items.forEach((q,i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = (done.has(i) ? '✓ ' : '') + '第' + (i+1) + '題 ' + stamp(q.at);
+        button.toggleAttribute('data-done', done.has(i));
+        button.onclick = () => ask(i,true);
+        bar.append(button);
+      });
+    }
+    function resume() { video.play().catch(() => video.focus()); }
+    function ask(i,jump=false) {
+      if (dialog.open) return;
+      const {items,seen,done} = state, q = items[i];
+      video.pause();
+      if (jump) video.currentTime = q.at;
+      seen.add(i);
+      if (document.fullscreenElement === video) document.exitFullscreen().catch(()=>{});
+      if (video.webkitDisplayingFullscreen) video.webkitExitFullscreen?.();
+      get('#vq-step').textContent = '片中快問　' + (i+1) + ' / ' + items.length + '　·　' + stamp(q.at);
+      get('#vq-question').textContent = q.prompt;
+      choices.replaceChildren();
+      feedback.textContent = '';
+      feedback.removeAttribute('data-ok');
+      next.textContent = '略過並續播';
+      next.removeAttribute('data-ok');
+      q.options.forEach(([text,why],index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.letter = 'ABC'[index];
+        button.textContent = text;
+        button.onclick = () => {
+          const ok = index === q.answer;
+          feedback.toggleAttribute('data-ok',ok);
+          feedback.textContent = (ok ? '答對了！' : '再試一次。') + why;
+          button.toggleAttribute(ok ? 'data-ok' : 'data-miss',true);
+          if (ok) {
+            done.add(i);
+            draw();
+            for (const option of choices.children) option.disabled = true;
+            next.textContent = '繼續播放 ▶';
+            next.setAttribute('data-ok','');
+            next.focus({preventScroll:true});
+          }
+          feedback.scrollIntoView({block:'nearest'});
+        };
+        choices.append(button);
+      });
+      next.onclick = () => { dialog.close(); resume(); };
+      get('.vq-back').onclick = () => {
+        dialog.close();
+        video.currentTime = q.from;
+        // A review may start before an earlier question that the learner skipped.
+        for (let prior = 0; prior < i; prior++) seen.add(prior);
+        seen.delete(i);
+        resume();
+      };
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      get('#vq-question').focus({preventScroll:true});
+    }
+    function monitor() {
+      cancelAnimationFrame(frame);
+      if (!state || video.paused || video.seeking || video.ended) return;
+      const t = video.currentTime;
+      const i = state.items.findIndex((q,i) => !state.seen.has(i) && t >= q.at && t < q.at + 1.5);
+      if (i >= 0) ask(i);
+      else if (t < state.items.at(-1).at) frame = requestAnimationFrame(monitor);
+    }
+    select();
+    video.addEventListener('loadstart',select);
+    video.addEventListener('play',() => {
+      for (const other of videos) if (other !== video) other.pause();
+      select();
+      monitor();
+    });
+    video.addEventListener('seeked', monitor);
+    video.addEventListener('timeupdate', monitor);
+    video.addEventListener('ended', () => state?.seen.clear());
+  }
+  videos.forEach(setup);
+})();
+</script>
+<!-- VIDEO-CHECKS:END -->
+</body>
 </html>

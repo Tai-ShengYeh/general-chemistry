@@ -72,8 +72,8 @@ def scenes():
     head = T(s, s.title)
     rec, ts, cs, lt, lc = sandwich(s)
     ask = s.text('最多能做 ？ 份', 960, 740, 76, ORANGE, 'center')
-    s.beat('一份三明治，要兩片吐司、一片起司。', write(head, 0, .3), write(rec, .3, .65), cap='一份三明治，要 2 片吐司、1 片起司。')
-    s.beat('手上有十片吐司。', write(lt, 0, .25), *draws(ts, .2, .78), cap='手上有 10 片吐司。')
+    s.beat('一份三明治，要兩片土司、一片起司。', write(head, 0, .3), write(rec, .3, .65), cap='一份三明治，要 2 片吐司、1 片起司。')
+    s.beat('手上有十片土司。', write(lt, 0, .25), *draws(ts, .2, .78), cap='手上有 10 片吐司。')
     s.beat('起司只有三片。', write(lc, 0, .3), *draws(cs, .3, .65), cap='起司只有 3 片。')
     s.beat('最多能做幾份？用圈的，一圈一份。', write(ask, .05, .5))
 
@@ -87,10 +87,10 @@ def scenes():
     left = s.text('吐司剩 4 片', (TX[6] + TX[9]) / 2, 516, 56, ORANGE, 'center')
     made = s.text('圈了 3 圈 ＝ 3 份', 504, 700, 62, INK)
     fin, fb = boxed(s, '先用完的那一個 ＝ 限量試劑', 480, 796, 68)
-    s.beat('兩片吐司配一片起司，圈起來，一份。', write(head, 0, .3), draw(lp[0], .35, .6), cap='2 片吐司配 1 片起司，圈起來，1 份。')
+    s.beat('兩片土司配一片起司，圈起來，一份。', write(head, 0, .3), draw(lp[0], .35, .6), cap='2 片吐司配 1 片起司，圈起來，1 份。')
     s.beat('再圈一份，再圈一份。', draw(lp[1], .05, .4), draw(lp[2], .5, .4), write(made, .75, .25))
-    s.beat('起司沒了。吐司再多，也圈不下去。', write(gone, .05, .4))
-    s.beat('吐司還剩四片。', draw(br, .05, .4), write(left, .4, .5), cap='吐司還剩 4 片。')
+    s.beat('起司沒了。土司再多，也圈不下去。', write(gone, .05, .4), cap='起司沒了。吐司再多，也圈不下去。')
+    s.beat('土司還剩四片。', draw(br, .05, .4), write(left, .4, .5), cap='吐司還剩 4 片。')
     s.beat('先用完的那一個，就叫限量試劑。', write(fin, .1, .6), draw(fb, .72, .26))
 
     # 3 ── 停頓題 1：粒子圖，誰先用完

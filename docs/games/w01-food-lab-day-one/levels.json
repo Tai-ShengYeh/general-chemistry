@@ -1,0 +1,2844 @@
+{
+ "version": 1,
+ "game": {
+  "zh": "檢驗室第一天：這個數字可信嗎？",
+  "en": "Day One at the Food Lab: Can You Trust This Number?"
+ },
+ "slideBase": "../../新W01_測量與有效數字.html",
+ "questions": [
+  {
+   "zh": "物質變了嗎？",
+   "en": "Did the matter change?"
+  },
+  {
+   "zh": "怎樣比較兩次量測？",
+   "en": "How do two measurements compare?"
+  },
+  {
+   "zh": "算的是要找的量嗎？",
+   "en": "Is this the quantity we want?"
+  }
+ ],
+ "tags": {
+  "pure_vs_uniform": {
+   "name": {
+    "zh": "看起來均勻就是純物質",
+    "en": "Looks uniform, so it must be pure"
+   },
+   "feedback": {
+    "zh": "判斷關鍵是組成是否固定、能否用物理方法分開。",
+    "en": "The key is whether the composition is fixed and whether physical methods can separate it."
+   },
+   "slide": 15
+  },
+  "bubble_chem": {
+   "name": {
+    "zh": "冒泡就是化學變化",
+    "en": "Bubbles mean a chemical change"
+   },
+   "feedback": {
+    "zh": "氣泡、變色只是線索，要找出有沒有新物質。",
+    "en": "Bubbles or color are only clues; ask whether a new substance formed."
+   },
+   "slide": 18
+  },
+  "prop_vs_change": {
+   "name": {
+    "zh": "性質與變化混淆",
+    "en": "Mixing up properties and changes"
+   },
+   "feedback": {
+    "zh": "「會分解」描述反應的傾向，是性質；「正在變」才是變化。",
+    "en": "\"Can decompose\" describes a tendency, so it is a property; \"is changing\" is a change."
+   },
+   "slide": 17
+  },
+  "half_density": {
+   "name": {
+    "zh": "切一半密度也減半",
+    "en": "Halve it and the density halves"
+   },
+   "feedback": {
+    "zh": "兩個外延性質相除得到強度性質，分量不會改變它。",
+    "en": "Dividing two extensive properties gives an intensive one; the amount does not change it."
+   },
+   "slide": 20
+  },
+  "missing_estimate": {
+   "name": {
+    "zh": "少了估計位",
+    "en": "Missing the estimated digit"
+   },
+   "feedback": {
+    "zh": "讀到最小刻度的下一位，最後一位是估的。",
+    "en": "Read one digit past the smallest division; the last digit is estimated."
+   },
+   "slide": 36
+  },
+  "prefix_dir": {
+   "name": {
+    "zh": "前綴方向反了",
+    "en": "Prefix conversion reversed"
+   },
+   "feedback": {
+    "zh": "μ 比 m 小 1000 倍，換成較大的單位，數字要變小。",
+    "en": "μ is 1000 times smaller than m; a larger unit needs a smaller number."
+   },
+   "slide": 25
+  },
+  "reading_as_volume": {
+   "name": {
+    "zh": "讀值當體積",
+    "en": "Using a reading as the volume"
+   },
+   "feedback": {
+    "zh": "放入後的讀值包含原來的水，體積要相減。",
+    "en": "The reading after includes the original water; subtract to get the volume."
+   },
+   "slide": 28
+  },
+  "temp_order": {
+   "name": {
+    "zh": "溫度公式順序錯",
+    "en": "Temperature formula in the wrong order"
+   },
+   "feedback": {
+    "zh": "°F = 9/5 × °C + 32，先乘再加；K = °C + 273.15。",
+    "en": "°F = 9/5 × °C + 32, multiply first then add; K = °C + 273.15."
+   },
+   "slide": 32
+  },
+  "precise_is_accurate": {
+   "name": {
+    "zh": "精密就是準確",
+    "en": "Precise means accurate"
+   },
+   "feedback": {
+    "zh": "讀數集中只代表精密，還要看平均是否接近參考值。",
+    "en": "Clustered readings only mean precise; also check whether the average is near the reference."
+   },
+   "slide": 37
+  },
+  "average_fixes_bias": {
+   "name": {
+    "zh": "多量幾次就能修正偏差",
+    "en": "Averaging fixes a bias"
+   },
+   "feedback": {
+    "zh": "系統誤差要找原因、校正儀器；取平均只降低隨機誤差。",
+    "en": "A systematic error needs its cause found and the instrument calibrated; averaging only reduces random error."
+   },
+   "slide": 37
+  },
+  "leading_zero": {
+   "name": {
+    "zh": "開頭的零也算",
+    "en": "Counting leading zeros"
+   },
+   "feedback": {
+    "zh": "開頭的零只定位；小數點後結尾的零才有效。",
+    "en": "Leading zeros only locate the decimal point; trailing zeros after a decimal point are significant."
+   },
+   "slide": 38
+  },
+  "copy_calc": {
+   "name": {
+    "zh": "照抄計算機",
+    "en": "Copying the calculator"
+   },
+   "feedback": {
+    "zh": "報告值的位數由最弱的那筆量測決定。",
+    "en": "The digits you report are set by the weakest measurement."
+   },
+   "slide": 40
+  },
+  "addsub_as_muldiv": {
+   "name": {
+    "zh": "加減誤用乘除規則",
+    "en": "Using the ×÷ rule for + −"
+   },
+   "feedback": {
+    "zh": "加減看小數位數，乘除才看有效位數。",
+    "en": "For + and − look at decimal places; for × and ÷ look at significant figures."
+   },
+   "slide": 42
+  },
+  "trailing_zero": {
+   "name": {
+    "zh": "結尾的零省略",
+    "en": "Dropping a trailing zero"
+   },
+   "feedback": {
+    "zh": "0.80 和 0.8 不一樣，結尾的 0 也是量到的。",
+    "en": "0.80 and 0.8 are different; the final 0 was measured too."
+   },
+   "slide": 38
+  },
+  "improve_balance": {
+   "name": {
+    "zh": "只改善天平",
+    "en": "Only improving the balance"
+   },
+   "feedback": {
+    "zh": "位數最少的那一項才是限制，改善它才有用。",
+    "en": "The quantity with the fewest digits is the limit; improve that one."
+   },
+   "slide": 41
+  },
+  "flipped_factor": {
+   "name": {
+    "zh": "換算因子放反",
+    "en": "Conversion factor upside down"
+   },
+   "feedback": {
+    "zh": "要消去哪個單位，就把它放在因子的另一邊。",
+    "en": "Put the unit you want to cancel on the other side of the factor."
+   },
+   "slide": 47
+  },
+  "substance_label": {
+   "name": {
+    "zh": "物質名稱沒寫",
+    "en": "Leaving out the substance"
+   },
+   "feedback": {
+    "zh": "每格單位都寫物質，g 汽水不能和 g 糖相消。",
+    "en": "Write the substance with every unit; g soda cannot cancel g sugar."
+   },
+   "slide": 54
+  },
+  "magnitude": {
+   "name": {
+    "zh": "數量級失察",
+    "en": "Missing the order of magnitude"
+   },
+   "feedback": {
+    "zh": "算完回頭問：這個數字合理嗎？",
+    "en": "After calculating, ask: is this number reasonable?"
+   },
+   "slide": 57
+  }
+ },
+ "chapters": [
+  {
+   "id": "ch1",
+   "title": {
+    "zh": "第 1 章　收樣櫃台",
+    "en": "Chapter 1 · Sample Intake"
+   },
+   "sub": {
+    "zh": "物質與變化",
+    "en": "Matter and change"
+   },
+   "scene": "bg_intake",
+   "lamp": false,
+   "orders": [
+    {
+     "id": "1-1",
+     "title": {
+      "zh": "樣品分類",
+      "en": "Sort the samples"
+     },
+     "q": 1,
+     "slide": 15,
+     "steps": [
+      {
+       "type": "sort",
+       "prompt": {
+        "zh": "把樣品拖進正確的盒子。想想流程圖的三個問題：組成固定嗎？能用化學方法分解嗎？各處都一樣嗎？",
+        "en": "Drag each sample into the right box. Use the flowchart's questions: Is the composition fixed? Can a chemical method break it down? Is it the same everywhere?"
+       },
+       "bins": [
+        {
+         "id": "el",
+         "label": {
+          "zh": "元素",
+          "en": "Element"
+         }
+        },
+        {
+         "id": "cp",
+         "label": {
+          "zh": "化合物",
+          "en": "Compound"
+         }
+        },
+        {
+         "id": "ho",
+         "label": {
+          "zh": "均勻混合物",
+          "en": "Homogeneous mixture"
+         }
+        },
+        {
+         "id": "he",
+         "label": {
+          "zh": "非均勻混合物",
+          "en": "Heterogeneous mixture"
+         }
+        }
+       ],
+       "cards": [
+        {
+         "id": "cu",
+         "label": {
+          "zh": "銅鍋的材料 Cu",
+          "en": "Copper pot metal, Cu"
+         },
+         "bin": "el",
+         "hint": {
+          "zh": "Cu 只有一種原子，不能再用化學方法分解，是元素。",
+          "en": "Cu has only one kind of atom and cannot be broken down chemically: an element."
+         }
+        },
+        {
+         "id": "nahco3",
+         "label": {
+          "zh": "小蘇打 NaHCO₃",
+          "en": "Baking soda, NaHCO₃"
+         },
+         "bin": "cp",
+         "hint": {
+          "zh": "NaHCO₃ 由幾種元素以固定比例組成，可以用化學方法分解，是化合物。",
+          "en": "NaHCO₃ is several elements in a fixed ratio and can be broken down chemically: a compound."
+         }
+        },
+        {
+         "id": "citric",
+         "label": {
+          "zh": "無水檸檬酸 C₆H₈O₇",
+          "en": "Anhydrous citric acid, C₆H₈O₇"
+         },
+         "bin": "cp",
+         "hint": {
+          "zh": "有固定的化學式 C₆H₈O₇，組成固定，是化合物。",
+          "en": "It has a fixed formula, C₆H₈O₇, so its composition is fixed: a compound."
+         }
+        },
+        {
+         "id": "vinegar",
+         "label": {
+          "zh": "過濾後的清澈食醋",
+          "en": "Filtered clear vinegar"
+         },
+         "bin": "ho",
+         "hint": {
+          "zh": "食醋是醋酸溶在水裡，各處一樣但組成可以不同，是均勻混合物。",
+          "en": "Vinegar is acetic acid dissolved in water: the same everywhere, but its composition can vary. A homogeneous mixture."
+         },
+         "tag": "pure_vs_uniform"
+        },
+        {
+         "id": "boba",
+         "label": {
+          "zh": "珍珠奶茶",
+          "en": "Bubble milk tea"
+         },
+         "bin": "he",
+         "hint": {
+          "zh": "看得到珍珠和茶分開，各處不一樣，是非均勻混合物。",
+          "en": "You can see pearls separate from the tea, so it is not the same everywhere: heterogeneous."
+         }
+        },
+        {
+         "id": "corn",
+         "label": {
+          "zh": "看得到玉米粒的玉米濃湯",
+          "en": "Corn soup with visible kernels"
+         },
+         "bin": "he",
+         "hint": {
+          "zh": "玉米粒和湯看得出分開，各處不一樣，是非均勻混合物。",
+          "en": "The kernels are visibly separate from the soup: a heterogeneous mixture."
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "1-2",
+     "title": {
+      "zh": "冒泡偵探",
+      "en": "Bubble detective"
+     },
+     "q": 1,
+     "slide": 18,
+     "steps": [
+      {
+       "type": "sort",
+       "prompt": {
+        "zh": "這些是性質還是變化？物理還是化學？判斷依據是有沒有新物質，不是有沒有氣泡。",
+        "en": "Property or change? Physical or chemical? Decide by whether a new substance forms, not by bubbles."
+       },
+       "bins": [
+        {
+         "id": "pp",
+         "label": {
+          "zh": "物理性質",
+          "en": "Physical property"
+         }
+        },
+        {
+         "id": "cpp",
+         "label": {
+          "zh": "化學性質",
+          "en": "Chemical property"
+         }
+        },
+        {
+         "id": "pc",
+         "label": {
+          "zh": "物理變化",
+          "en": "Physical change"
+         }
+        },
+        {
+         "id": "cc",
+         "label": {
+          "zh": "化學變化",
+          "en": "Chemical change"
+         }
+        }
+       ],
+       "cards": [
+        {
+         "id": "butter",
+         "label": {
+          "zh": "奶油在室溫下融化",
+          "en": "Butter melts at room temperature"
+         },
+         "bin": "pc",
+         "hint": {
+          "zh": "融化只改變狀態，還是奶油，沒有新物質，是物理變化。",
+          "en": "Melting only changes the state; it is still butter. A physical change."
+         },
+         "tag": "prop_vs_change"
+        },
+        {
+         "id": "apple",
+         "label": {
+          "zh": "蘋果切面放久變褐",
+          "en": "A cut apple turns brown"
+         },
+         "bin": "cc",
+         "hint": {
+          "zh": "褐色物質是新生成的，是化學變化。",
+          "en": "The brown substance is newly formed: a chemical change."
+         }
+        },
+        {
+         "id": "soda",
+         "label": {
+          "zh": "碳酸水開瓶後冒出氣泡",
+          "en": "Soda water bubbles when opened"
+         },
+         "bin": "pc",
+         "hint": {
+          "zh": "溶在水裡的 CO₂ 跑出來，沒有新物質，是物理變化。",
+          "en": "Dissolved CO₂ escapes; no new substance forms. A physical change."
+         },
+         "tag": "bubble_chem"
+        },
+        {
+         "id": "yeast",
+         "label": {
+          "zh": "酵母讓麵團發酵、產生 CO₂",
+          "en": "Yeast ferments dough and makes CO₂"
+         },
+         "bin": "cc",
+         "hint": {
+          "zh": "糖被酵母轉變成 CO₂ 和其他新物質，是化學變化。",
+          "en": "Yeast turns sugar into CO₂ and other new substances: a chemical change."
+         },
+         "tag": "bubble_chem"
+        },
+        {
+         "id": "oil",
+         "label": {
+          "zh": "食用油不溶於水",
+          "en": "Cooking oil does not dissolve in water"
+         },
+         "bin": "pp",
+         "hint": {
+          "zh": "描述物質本身的特徵、不需要變成新物質，是物理性質。",
+          "en": "It describes the substance without forming anything new: a physical property."
+         },
+         "tag": "prop_vs_change"
+        },
+        {
+         "id": "bake",
+         "label": {
+          "zh": "小蘇打受熱會分解出 CO₂",
+          "en": "Baking soda can decompose to CO₂ when heated"
+         },
+         "bin": "cpp",
+         "hint": {
+          "zh": "「會分解」描述反應的傾向，是化學性質，不是正在發生的變化。",
+          "en": "\"Can decompose\" is a tendency to react: a chemical property, not a change happening now."
+         },
+         "tag": "prop_vs_change"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "1-3",
+     "title": {
+      "zh": "一鍋湯分成四碗",
+      "en": "One pot, four bowls"
+     },
+     "q": 1,
+     "slide": 20,
+     "steps": [
+      {
+       "type": "sort",
+       "prompt": {
+        "zh": "一鍋湯平均分成四碗。每一碗的這些量，會跟著變成四分之一，還是不變？",
+        "en": "A pot of soup is split evenly into four bowls. For each bowl, does the quantity become one quarter, or stay the same?"
+       },
+       "bins": [
+        {
+         "id": "ext",
+         "label": {
+          "zh": "跟著變成四分之一",
+          "en": "Becomes one quarter"
+         }
+        },
+        {
+         "id": "int",
+         "label": {
+          "zh": "不變",
+          "en": "Stays the same"
+         }
+        }
+       ],
+       "cards": [
+        {
+         "id": "mass",
+         "label": {
+          "zh": "質量",
+          "en": "Mass"
+         },
+         "bin": "ext",
+         "hint": {
+          "zh": "分量變少，質量跟著變少，是外延性質。",
+          "en": "Less soup means less mass: an extensive property."
+         }
+        },
+        {
+         "id": "vol",
+         "label": {
+          "zh": "體積",
+          "en": "Volume"
+         },
+         "bin": "ext",
+         "hint": {
+          "zh": "分量變少，體積跟著變少，是外延性質。",
+          "en": "Less soup means less volume: an extensive property."
+         }
+        },
+        {
+         "id": "na",
+         "label": {
+          "zh": "湯裡鈉的總量",
+          "en": "Total sodium in the soup"
+         },
+         "bin": "ext",
+         "hint": {
+          "zh": "鈉的總量跟著分量走，是外延性質。",
+          "en": "Total sodium follows the amount: an extensive property."
+         }
+        },
+        {
+         "id": "temp",
+         "label": {
+          "zh": "溫度",
+          "en": "Temperature"
+         },
+         "bin": "int",
+         "hint": {
+          "zh": "每碗溫度都一樣，不看分量，是強度性質。",
+          "en": "Every bowl has the same temperature: an intensive property."
+         },
+         "tag": "half_density"
+        },
+        {
+         "id": "dens",
+         "label": {
+          "zh": "密度",
+          "en": "Density"
+         },
+         "bin": "int",
+         "hint": {
+          "zh": "密度 = 質量 ÷ 體積，兩個都變成四分之一，比值不變。",
+          "en": "Density = mass ÷ volume; both become one quarter, so the ratio stays."
+         },
+         "tag": "half_density"
+        },
+        {
+         "id": "salty",
+         "label": {
+          "zh": "鹹度（每毫升含多少鈉）",
+          "en": "Saltiness (sodium per mL)"
+         },
+         "bin": "int",
+         "hint": {
+          "zh": "鈉的量 ÷ 體積，兩個外延性質相除，得到強度性質。",
+          "en": "Sodium ÷ volume: two extensive properties divided give an intensive one."
+         },
+         "tag": "half_density"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch2",
+   "title": {
+    "zh": "第 2 章　儀器台",
+    "en": "Chapter 2 · Instrument Bench"
+   },
+   "sub": {
+    "zh": "測量與單位",
+    "en": "Measurement and units"
+   },
+   "scene": "bg_bench",
+   "lamp": true,
+   "orders": [
+    {
+     "id": "2-1",
+     "title": {
+      "zh": "讀刻度",
+      "en": "Read the scale"
+     },
+     "q": 2,
+     "slide": 36,
+     "steps": [
+      {
+       "type": "read",
+       "prompt": {
+        "zh": "量筒的刻度到 1 mL。讀出凹液面底部的體積。",
+        "en": "This cylinder is marked every 1 mL. Read the volume at the bottom of the meniscus."
+       },
+       "instrument": "cylinder",
+       "min": 30,
+       "max": 40,
+       "level": 36.4,
+       "tick": 1,
+       "unit": "mL",
+       "answer": 36.4,
+       "tol": 0.1,
+       "dp": 1,
+       "hints": [
+        {
+         "zh": "最小刻度是 1 mL，要再估一位：記到小數第一位。",
+         "en": "The smallest division is 1 mL, so estimate one more digit: one decimal place."
+        },
+        {
+         "zh": "液面在 36 和 37 之間，大約占這一格的幾成？寫成 36.□ mL。",
+         "en": "The level is between 36 and 37. About how many tenths of the gap? Write 36.□ mL."
+        },
+        {
+         "zh": "液面在 36 和 37 之間約四成：36.4 mL（36.3–36.5 都算對）。",
+         "en": "About four tenths between 36 and 37: 36.4 mL (36.3–36.5 accepted)."
+        }
+       ],
+       "tag": "missing_estimate"
+      },
+      {
+       "type": "read",
+       "prompt": {
+        "zh": "溫度計的刻度到 1 °C。讀出液柱頂端的溫度。",
+        "en": "This thermometer is marked every 1 °C. Read the top of the liquid column."
+       },
+       "instrument": "thermo",
+       "min": 15,
+       "max": 25,
+       "level": 21.7,
+       "tick": 1,
+       "unit": "°C",
+       "answer": 21.7,
+       "tol": 0.1,
+       "dp": 1,
+       "hints": [
+        {
+         "zh": "同樣要讀到最小刻度的下一位。",
+         "en": "Again, read one digit past the smallest division."
+        },
+        {
+         "zh": "液柱在 21 和 22 之間，寫成 21.□ °C。",
+         "en": "The column is between 21 and 22. Write 21.□ °C."
+        },
+        {
+         "zh": "液柱在 21 和 22 之間約七成：21.7 °C（21.6–21.8 都算對）。",
+         "en": "About seven tenths between 21 and 22: 21.7 °C (21.6–21.8 accepted)."
+        }
+       ],
+       "tag": "missing_estimate"
+      }
+     ]
+    },
+    {
+     "id": "2-2",
+     "title": {
+      "zh": "前綴換算",
+      "en": "Prefix conversion"
+     },
+     "q": 3,
+     "slide": 25,
+     "steps": [
+      {
+       "type": "choice",
+       "prompt": {
+        "zh": "營養補充品標示每錠含維生素 B₁₂ 2.4 μg。等於幾 mg？",
+        "en": "A supplement label says each tablet has 2.4 μg of vitamin B₁₂. How many mg is that?"
+       },
+       "options": [
+        {
+         "label": {
+          "zh": "0.0024 mg",
+          "en": "0.0024 mg"
+         }
+        },
+        {
+         "label": {
+          "zh": "2400 mg",
+          "en": "2400 mg"
+         },
+         "tag": "prefix_dir"
+        },
+        {
+         "label": {
+          "zh": "0.024 mg",
+          "en": "0.024 mg"
+         }
+        },
+        {
+         "label": {
+          "zh": "0.00024 mg",
+          "en": "0.00024 mg"
+         }
+        }
+       ],
+       "correct": 0,
+       "hints": [
+        {
+         "zh": "μ 比 m 小 1000 倍。換成較大的單位，數字要變小。",
+         "en": "μ is 1000 times smaller than m. A larger unit needs a smaller number."
+        },
+        {
+         "zh": "2.4 μg × (1 mg / 1000 μg) = ?",
+         "en": "2.4 μg × (1 mg / 1000 μg) = ?"
+        },
+        {
+         "zh": "2.4 μg × (1 mg / 1000 μg) = 0.0024 mg",
+         "en": "2.4 μg × (1 mg / 1000 μg) = 0.0024 mg"
+        }
+       ],
+       "formula": {
+        "zh": "2.4 μg × (1 mg / 1000 μg) = 0.0024 mg",
+        "en": "2.4 μg × (1 mg / 1000 μg) = 0.0024 mg"
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": {
+        "zh": "同一錠的 2.4 μg，等於幾 ng？",
+        "en": "The same 2.4 μg: how many ng?"
+       },
+       "options": [
+        {
+         "label": {
+          "zh": "0.0024 ng",
+          "en": "0.0024 ng"
+         },
+         "tag": "prefix_dir"
+        },
+        {
+         "label": {
+          "zh": "2400 ng",
+          "en": "2400 ng"
+         }
+        },
+        {
+         "label": {
+          "zh": "240 ng",
+          "en": "240 ng"
+         }
+        },
+        {
+         "label": {
+          "zh": "24000 ng",
+          "en": "24000 ng"
+         }
+        }
+       ],
+       "correct": 1,
+       "hints": [
+        {
+         "zh": "n 比 μ 小 1000 倍。換成較小的單位，數字要變大。",
+         "en": "n is 1000 times smaller than μ. A smaller unit needs a bigger number."
+        },
+        {
+         "zh": "2.4 μg × (1000 ng / 1 μg) = ?",
+         "en": "2.4 μg × (1000 ng / 1 μg) = ?"
+        },
+        {
+         "zh": "2.4 μg × (1000 ng / 1 μg) = 2400 ng",
+         "en": "2.4 μg × (1000 ng / 1 μg) = 2400 ng"
+        }
+       ],
+       "formula": {
+        "zh": "2.4 μg × (1000 ng / 1 μg) = 2400 ng",
+        "en": "2.4 μg × (1000 ng / 1 μg) = 2400 ng"
+       }
+      }
+     ]
+    },
+    {
+     "id": "2-3",
+     "title": {
+      "zh": "排水法鑑定金屬",
+      "en": "Identify the metal by water displacement"
+     },
+     "q": 3,
+     "slide": 28,
+     "steps": [
+      {
+       "type": "predict",
+       "prompt": {
+        "zh": "先預測：這塊金屬會比水重還是比水輕？（不計分）",
+        "en": "Predict first: is this metal denser or less dense than water? (not scored)"
+       },
+       "options": [
+        {
+         "zh": "比水重（密度大於 1 g/mL）",
+         "en": "Denser than water (more than 1 g/mL)"
+        },
+        {
+         "zh": "比水輕（密度小於 1 g/mL）",
+         "en": "Less dense than water (less than 1 g/mL)"
+        }
+       ],
+       "result": 0,
+       "resultText": {
+        "zh": "密度 2.7 g/mL，比水重。",
+        "en": "Density 2.7 g/mL: denser than water."
+       }
+      },
+      {
+       "type": "drop",
+       "prompt": {
+        "zh": "金屬塊秤得 17.6 g。把它拖進量筒（或點一下金屬塊），看水位怎麼變。",
+        "en": "The metal block weighs 17.6 g. Drag it into the cylinder (or tap it) and watch the water level."
+       },
+       "mass": 17.6,
+       "before": 20.0,
+       "after": 26.5,
+       "unit": "mL"
+      },
+      {
+       "type": "value",
+       "prompt": {
+        "zh": "水位從 20.0 mL 升到 26.5 mL。金屬的體積是多少？",
+        "en": "The level rose from 20.0 mL to 26.5 mL. What is the metal's volume?"
+       },
+       "unit": "mL",
+       "answer": "6.5",
+       "raw": 6.5,
+       "tol": 0.01,
+       "traps": [
+        {
+         "v": "26.5",
+         "tag": "reading_as_volume"
+        },
+        {
+         "v": "20.0",
+         "tag": "reading_as_volume"
+        },
+        {
+         "v": "20",
+         "tag": "reading_as_volume"
+        }
+       ],
+       "hints": [
+        {
+         "zh": "26.5 mL 是讀值，不是體積。放入後的水位包含原來的水。",
+         "en": "26.5 mL is a reading, not the volume. The level after includes the original water."
+        },
+        {
+         "zh": "體積 = 放入後 − 放入前",
+         "en": "Volume = after − before"
+        },
+        {
+         "zh": "26.5 mL − 20.0 mL = 6.5 mL",
+         "en": "26.5 mL − 20.0 mL = 6.5 mL"
+        }
+       ],
+       "formula": {
+        "zh": "26.5 − 20.0 = 6.5 mL",
+        "en": "26.5 − 20.0 = 6.5 mL"
+       }
+      },
+      {
+       "type": "report",
+       "prompt": {
+        "zh": "密度的報告值是多少？（注意位數）",
+        "en": "What is the reported density? (Mind the digits.)"
+       },
+       "unit": "g/mL",
+       "answer": "2.7",
+       "raw": 2.707692307692308,
+       "rule": "muldiv",
+       "traps": [
+        {
+         "v": "0.664",
+         "tag": "reading_as_volume"
+        },
+        {
+         "v": "0.66",
+         "tag": "reading_as_volume"
+        },
+        {
+         "v": "0.7",
+         "tag": "reading_as_volume"
+        }
+       ],
+       "hints": [
+        {
+         "zh": "乘除的報告值看有效位數最少的那一筆。6.5 mL 有幾位？",
+         "en": "For × and ÷, the result follows the fewest significant figures. How many does 6.5 mL have?"
+        },
+        {
+         "zh": "密度 = 17.6 g ÷ 6.5 mL = 2.707…，報告成 □ 位有效數字",
+         "en": "Density = 17.6 g ÷ 6.5 mL = 2.707…, reported to □ significant figures"
+        },
+        {
+         "zh": "17.6 ÷ 6.5 = 2.707… → 2.7 g/mL（6.5 只有兩位）",
+         "en": "17.6 ÷ 6.5 = 2.707… → 2.7 g/mL (6.5 has only two)"
+        }
+       ],
+       "formula": {
+        "zh": "17.6 g ÷ 6.5 mL = 2.707… → 2.7 g/mL",
+        "en": "17.6 g ÷ 6.5 mL = 2.707… → 2.7 g/mL"
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": {
+        "zh": "對照密度表，這塊金屬最接近哪一種？",
+        "en": "Using the density table, which metal is it closest to?"
+       },
+       "table": [
+        [
+         "鋁 Al",
+         "2.70"
+        ],
+        [
+         "鐵 Fe",
+         "7.87"
+        ],
+        [
+         "銅 Cu",
+         "8.96"
+        ],
+        [
+         "鉛 Pb",
+         "11.3"
+        ]
+       ],
+       "options": [
+        {
+         "label": {
+          "zh": "鋁（2.70 g/mL）",
+          "en": "Aluminum (2.70 g/mL)"
+         }
+        },
+        {
+         "label": {
+          "zh": "鐵（7.87 g/mL）",
+          "en": "Iron (7.87 g/mL)"
+         }
+        },
+        {
+         "label": {
+          "zh": "銅（8.96 g/mL）",
+          "en": "Copper (8.96 g/mL)"
+         }
+        },
+        {
+         "label": {
+          "zh": "鉛（11.3 g/mL）",
+          "en": "Lead (11.3 g/mL)"
+         }
+        }
+       ],
+       "correct": 0,
+       "hints": [
+        {
+         "zh": "用你算出的 2.7 g/mL 去對表。",
+         "en": "Compare your 2.7 g/mL with the table."
+        },
+        {
+         "zh": "哪一個最接近 2.7？",
+         "en": "Which value is closest to 2.7?"
+        },
+        {
+         "zh": "最接近鋁（2.70）。其他金屬或合金也可能接近，還要用其他性質確認。",
+         "en": "Closest to aluminum (2.70). Other metals or alloys could be close too, so confirm with other properties."
+        }
+       ],
+       "formula": {
+        "zh": "2.7 g/mL ≈ 鋁 2.70，還要用其他性質確認",
+        "en": "2.7 g/mL ≈ aluminum 2.70; confirm with other properties"
+       }
+      }
+     ]
+    },
+    {
+     "id": "2-4",
+     "title": {
+      "zh": "殺菌與冷凍",
+      "en": "Pasteurize and freeze"
+     },
+     "q": 3,
+     "slide": 33,
+     "steps": [
+      {
+       "type": "value",
+       "prompt": {
+        "zh": "低溫長時間殺菌用 63 °C。等於幾 K？",
+        "en": "Low-temperature long-time pasteurization uses 63 °C. How many K is that?"
+       },
+       "unit": "K",
+       "answer": "336",
+       "raw": 336.15,
+       "abs": 0.5,
+       "traps": [
+        {
+         "v": "-210",
+         "tag": "temp_order"
+        },
+        {
+         "v": "-210.15",
+         "tag": "temp_order"
+        }
+       ],
+       "hints": [
+        {
+         "zh": "K = °C + 273.15",
+         "en": "K = °C + 273.15"
+        },
+        {
+         "zh": "63 + 273.15 = ?",
+         "en": "63 + 273.15 = ?"
+        },
+        {
+         "zh": "63 + 273.15 = 336.15 → 336 K",
+         "en": "63 + 273.15 = 336.15 → 336 K"
+        }
+       ],
+       "formula": {
+        "zh": "63 + 273.15 = 336 K",
+        "en": "63 + 273.15 = 336 K"
+       }
+      },
+      {
+       "type": "value",
+       "prompt": {
+        "zh": "冷凍庫設定 −18 °C。等於幾 °F？",
+        "en": "A freezer is set to −18 °C. How many °F is that?"
+       },
+       "unit": "°F",
+       "answer": "-0.4",
+       "raw": -0.3999999999999986,
+       "abs": 0.5,
+       "traps": [
+        {
+         "v": "25.2",
+         "tag": "temp_order"
+        },
+        {
+         "v": "64.4",
+         "tag": "temp_order"
+        }
+       ],
+       "hints": [
+        {
+         "zh": "°F = 9/5 × °C + 32，先乘再加，負號要帶著。",
+         "en": "°F = 9/5 × °C + 32: multiply first, then add, and keep the minus sign."
+        },
+        {
+         "zh": "9/5 × (−18) + 32 = ?",
+         "en": "9/5 × (−18) + 32 = ?"
+        },
+        {
+         "zh": "9/5 × (−18) = −32.4，再加 32 得 −0.4 °F（約 0 °F）",
+         "en": "9/5 × (−18) = −32.4, plus 32 gives −0.4 °F (about 0 °F)"
+        }
+       ],
+       "formula": {
+        "zh": "9/5 × (−18) + 32 = −0.4 °F",
+        "en": "9/5 × (−18) + 32 = −0.4 °F"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch3",
+   "title": {
+    "zh": "第 3 章　天平校正",
+    "en": "Chapter 3 · Balance Check"
+   },
+   "sub": {
+    "zh": "準確度與精密度",
+    "en": "Accuracy and precision"
+   },
+   "scene": "bg_balance",
+   "lamp": false,
+   "orders": [
+    {
+     "id": "3-1",
+     "title": {
+      "zh": "四台天平",
+      "en": "Four balances"
+     },
+     "q": 2,
+     "slide": 37,
+     "steps": [
+      {
+       "type": "sort",
+       "prompt": {
+        "zh": "標準砝碼是 25.00 g。四台天平各秤三次（單位 g），把每台放進正確的盒子。",
+        "en": "The standard weight is 25.00 g. Each balance weighed it three times (in g). Put each balance in the right box."
+       },
+       "ref": 25.0,
+       "bins": [
+        {
+         "id": "ap",
+         "label": {
+          "zh": "準確且精密",
+          "en": "Accurate and precise"
+         }
+        },
+        {
+         "id": "pn",
+         "label": {
+          "zh": "精密但不準確",
+          "en": "Precise, not accurate"
+         }
+        },
+        {
+         "id": "an",
+         "label": {
+          "zh": "平均接近但不精密",
+          "en": "Average close, not precise"
+         }
+        },
+        {
+         "id": "no",
+         "label": {
+          "zh": "兩者皆非",
+          "en": "Neither"
+         }
+        }
+       ],
+       "cards": [
+        {
+         "id": "A",
+         "label": {
+          "zh": "A　25.01、24.99、25.00",
+          "en": "A  25.01, 24.99, 25.00"
+         },
+         "bin": "ap",
+         "hint": {
+          "zh": "三次很集中（差 0.02），平均 25.00 也接近參考值：準確且精密。",
+          "en": "Tightly clustered (spread 0.02) and the average 25.00 matches: accurate and precise."
+         },
+         "dots": [
+          25.01,
+          24.99,
+          25.0
+         ]
+        },
+        {
+         "id": "B",
+         "label": {
+          "zh": "B　25.31、25.30、25.32",
+          "en": "B  25.31, 25.30, 25.32"
+         },
+         "bin": "pn",
+         "hint": {
+          "zh": "三次很集中，但平均 25.31 比 25.00 高了約 0.31：精密但不準確。",
+          "en": "Tightly clustered, but the average 25.31 is about 0.31 high: precise, not accurate."
+         },
+         "tag": "precise_is_accurate",
+         "dots": [
+          25.31,
+          25.3,
+          25.32
+         ]
+        },
+        {
+         "id": "C",
+         "label": {
+          "zh": "C　24.62、25.41、24.97",
+          "en": "C  24.62, 25.41, 24.97"
+         },
+         "bin": "an",
+         "hint": {
+          "zh": "平均 25.00 接近，但三次差到 0.79：平均接近但不精密。",
+          "en": "The average 25.00 is close, but the readings spread 0.79: average close, not precise."
+         },
+         "dots": [
+          24.62,
+          25.41,
+          24.97
+         ]
+        },
+        {
+         "id": "D",
+         "label": {
+          "zh": "D　24.40、25.08、24.75",
+          "en": "D  24.40, 25.08, 24.75"
+         },
+         "bin": "no",
+         "hint": {
+          "zh": "平均 24.74 偏離，三次也差到 0.68：兩者皆非。",
+          "en": "The average 24.74 is off and the spread is 0.68: neither."
+         },
+         "dots": [
+          24.4,
+          25.08,
+          24.75
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "3-2",
+     "title": {
+      "zh": "B 天平下一步怎麼辦",
+      "en": "What next for balance B?"
+     },
+     "q": 2,
+     "slide": 37,
+     "steps": [
+      {
+       "type": "choice",
+       "prompt": {
+        "zh": "B 天平每次都偏高約 0.31 g。下一步最該做什麼？",
+        "en": "Balance B reads about 0.31 g high every time. What should you do next?"
+       },
+       "options": [
+        {
+         "label": {
+          "zh": "多秤幾次取平均",
+          "en": "Weigh more times and average"
+         },
+         "tag": "average_fixes_bias"
+        },
+        {
+         "label": {
+          "zh": "檢查歸零並用標準砝碼校正",
+          "en": "Check the zero and calibrate with the standard weight"
+         }
+        },
+        {
+         "label": {
+          "zh": "換一台多一位小數的天平",
+          "en": "Switch to a balance with one more decimal place"
+         },
+         "tag": "precise_is_accurate"
+        },
+        {
+         "label": {
+          "zh": "不用處理",
+          "en": "Do nothing"
+         }
+        }
+       ],
+       "correct": 1,
+       "hints": [
+        {
+         "zh": "每次都偏同一個方向，是隨機誤差還是系統誤差？",
+         "en": "It is off in the same direction every time. Random or systematic error?"
+        },
+        {
+         "zh": "系統誤差要找出原因、修正儀器，取平均沒有幫助。",
+         "en": "A systematic error needs its cause fixed; averaging will not help."
+        },
+        {
+         "zh": "檢查歸零並用標準砝碼校正。多秤幾次只會得到更穩定的錯誤平均。",
+         "en": "Check the zero and calibrate with the standard weight. More weighings just give a steadier wrong average."
+        }
+       ],
+       "formula": {
+        "zh": "系統誤差 → 校正儀器",
+        "en": "Systematic error → calibrate the instrument"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch4",
+   "title": {
+    "zh": "第 4 章　報告桌",
+    "en": "Chapter 4 · Report Desk"
+   },
+   "sub": {
+    "zh": "有效數字",
+    "en": "Significant figures"
+   },
+   "scene": "bg_report",
+   "lamp": true,
+   "orders": [
+    {
+     "id": "4-1",
+     "title": {
+      "zh": "圈出有效數字",
+      "en": "Mark the significant figures"
+     },
+     "q": 2,
+     "slide": 38,
+     "steps": [
+      {
+       "type": "digits",
+       "number": "0.004070",
+       "unit": "g",
+       "sig": [
+        4,
+        5,
+        6,
+        7
+       ],
+       "hints": [
+        {
+         "zh": "開頭的零只是定位，不算。",
+         "en": "Leading zeros only locate the point; they do not count."
+        },
+        {
+         "zh": "從第一個非零數字 4 開始數，小數點後結尾的 0 要算。",
+         "en": "Start counting at the first nonzero digit, 4; a trailing 0 after the decimal point counts."
+        },
+        {
+         "zh": "4、0、7、0：4 位有效數字。",
+         "en": "4, 0, 7, 0: four significant figures."
+        }
+       ],
+       "prompt": {
+        "zh": "點亮有效的數字；結尾的零看不出來是否有效時，按「不明確」。",
+        "en": "Tap the significant digits. If you cannot tell whether trailing zeros count, press \"Ambiguous\"."
+       }
+      },
+      {
+       "type": "digits",
+       "number": "20.05",
+       "unit": "mL",
+       "sig": [
+        0,
+        1,
+        3,
+        4
+       ],
+       "hints": [
+        {
+         "zh": "夾在非零數字中間的零要算。",
+         "en": "Zeros between nonzero digits count."
+        },
+        {
+         "zh": "2 和 5 之間的零都算。",
+         "en": "Both zeros between 2 and 5 count."
+        },
+        {
+         "zh": "2、0、0、5：4 位有效數字。",
+         "en": "2, 0, 0, 5: four significant figures."
+        }
+       ],
+       "prompt": {
+        "zh": "點亮有效的數字；結尾的零看不出來是否有效時，按「不明確」。",
+        "en": "Tap the significant digits. If you cannot tell whether trailing zeros count, press \"Ambiguous\"."
+       }
+      },
+      {
+       "type": "digits",
+       "number": "0.0900",
+       "unit": "L",
+       "sig": [
+        3,
+        4,
+        5
+       ],
+       "hints": [
+        {
+         "zh": "開頭的零不算，小數點後結尾的零要算。",
+         "en": "Leading zeros do not count; trailing zeros after the point do."
+        },
+        {
+         "zh": "從 9 開始數，後面兩個 0 都算。",
+         "en": "Start at 9; both following zeros count."
+        },
+        {
+         "zh": "9、0、0：3 位有效數字。",
+         "en": "9, 0, 0: three significant figures."
+        }
+       ],
+       "prompt": {
+        "zh": "點亮有效的數字；結尾的零看不出來是否有效時，按「不明確」。",
+        "en": "Tap the significant digits. If you cannot tell whether trailing zeros count, press \"Ambiguous\"."
+       }
+      },
+      {
+       "type": "digits",
+       "number": "8200",
+       "unit": "mg",
+       "sig": "ambiguous",
+       "hints": [
+        {
+         "zh": "整數結尾的零，有沒有量到看不出來。",
+         "en": "Trailing zeros in a whole number may or may not be measured."
+        },
+        {
+         "zh": "沒有小數點時，結尾的 0 是否有效無法判斷。",
+         "en": "Without a decimal point, you cannot tell whether trailing zeros count."
+        },
+        {
+         "zh": "不明確。建議寫成科學記號，例如 8.20 × 10³ mg 表示 3 位。",
+         "en": "Ambiguous. Use scientific notation, for example 8.20 × 10³ mg for three figures."
+        }
+       ],
+       "prompt": {
+        "zh": "點亮有效的數字；結尾的零看不出來是否有效時，按「不明確」。",
+        "en": "Tap the significant digits. If you cannot tell whether trailing zeros count, press \"Ambiguous\"."
+       }
+      },
+      {
+       "type": "digits",
+       "number": "1.50",
+       "unit": "kcal",
+       "sig": [
+        0,
+        2,
+        3
+       ],
+       "hints": [
+        {
+         "zh": "科學記號只看係數。",
+         "en": "In scientific notation, look only at the coefficient."
+        },
+        {
+         "zh": "係數 1.50 裡，結尾的 0 在小數點後，要算。",
+         "en": "In 1.50, the trailing 0 is after the point, so it counts."
+        },
+        {
+         "zh": "1、5、0：3 位有效數字。",
+         "en": "1, 5, 0: three significant figures."
+        }
+       ],
+       "prompt": {
+        "zh": "點亮有效的數字；結尾的零看不出來是否有效時，按「不明確」。",
+        "en": "Tap the significant digits. If you cannot tell whether trailing zeros count, press \"Ambiguous\"."
+       },
+       "suffix": "× 10⁴"
+      }
+     ]
+    },
+    {
+     "id": "4-2",
+     "title": {
+      "zh": "乘除：糖漿密度",
+      "en": "× ÷: syrup density"
+     },
+     "q": 2,
+     "slide": 40,
+     "steps": [
+      {
+       "type": "report",
+       "prompt": {
+        "zh": "一份糖漿 15.62 g，體積 12.4 mL。密度的報告值是多少？",
+        "en": "A syrup sample is 15.62 g with a volume of 12.4 mL. What is the reported density?"
+       },
+       "unit": "g/mL",
+       "answer": "1.26",
+       "raw": 1.2596774193548386,
+       "rule": "muldiv",
+       "traps": [],
+       "hints": [
+        {
+         "zh": "乘除：看有效位數最少的那一筆。",
+         "en": "× and ÷: follow the fewest significant figures."
+        },
+        {
+         "zh": "15.62 有 4 位，12.4 有 □ 位；結果報 □ 位。",
+         "en": "15.62 has 4 figures, 12.4 has □; report □ figures."
+        },
+        {
+         "zh": "15.62 ÷ 12.4 = 1.2597… → 1.26 g/mL（12.4 只有三位）",
+         "en": "15.62 ÷ 12.4 = 1.2597… → 1.26 g/mL (12.4 has three)"
+        }
+       ],
+       "formula": {
+        "zh": "15.62 ÷ 12.4 = 1.2597… → 1.26 g/mL",
+        "en": "15.62 ÷ 12.4 = 1.2597… → 1.26 g/mL"
+       }
+      }
+     ]
+    },
+    {
+     "id": "4-3",
+     "title": {
+      "zh": "加減：配方加總",
+      "en": "+ −: recipe total"
+     },
+     "q": 2,
+     "slide": 42,
+     "steps": [
+      {
+       "type": "report",
+       "prompt": {
+        "zh": "麵粉 125.6 g、鹽 3.25 g、酵母 0.418 g。總質量的報告值是多少？",
+        "en": "Flour 125.6 g, salt 3.25 g, yeast 0.418 g. What is the reported total mass?"
+       },
+       "unit": "g",
+       "answer": "129.3",
+       "raw": 129.268,
+       "rule": "addsub",
+       "traps": [
+        {
+         "v": "129",
+         "tag": "addsub_as_muldiv"
+        },
+        {
+         "v": "129.27",
+         "tag": "copy_calc"
+        },
+        {
+         "v": "129.268",
+         "tag": "copy_calc"
+        }
+       ],
+       "hints": [
+        {
+         "zh": "加減：看小數位數最少的那一筆，不是有效位數。",
+         "en": "+ and −: follow the fewest decimal places, not significant figures."
+        },
+        {
+         "zh": "125.6 只記到十分位，所以總和也記到 □ 位。",
+         "en": "125.6 goes only to tenths, so the total goes to □."
+        },
+        {
+         "zh": "125.6 + 3.25 + 0.418 = 129.268 → 129.3 g",
+         "en": "125.6 + 3.25 + 0.418 = 129.268 → 129.3 g"
+        }
+       ],
+       "formula": {
+        "zh": "125.6 + 3.25 + 0.418 = 129.268 → 129.3 g",
+        "en": "125.6 + 3.25 + 0.418 = 129.268 → 129.3 g"
+       }
+      }
+     ]
+    },
+    {
+     "id": "4-4",
+     "title": {
+      "zh": "混合運算",
+      "en": "Mixed operations"
+     },
+     "q": 2,
+     "slide": 44,
+     "steps": [
+      {
+       "type": "report",
+       "prompt": {
+        "zh": "先算括號：(63.84 − 63.27) 的報告值是多少？",
+        "en": "Do the bracket first: what is the reported value of (63.84 − 63.27)?"
+       },
+       "unit": "",
+       "answer": "0.57",
+       "raw": 0.57,
+       "rule": "addsub",
+       "traps": [],
+       "hints": [
+        {
+         "zh": "減法：看小數位數。兩個數都記到百分位。",
+         "en": "Subtraction: look at decimal places. Both go to hundredths."
+        },
+        {
+         "zh": "63.84 − 63.27 = ?，記到百分位",
+         "en": "63.84 − 63.27 = ?, to hundredths"
+        },
+        {
+         "zh": "63.84 − 63.27 = 0.57（只剩兩位有效數字）",
+         "en": "63.84 − 63.27 = 0.57 (only two significant figures left)"
+        }
+       ],
+       "formula": {
+        "zh": "63.84 − 63.27 = 0.57（2 位）",
+        "en": "63.84 − 63.27 = 0.57 (2 figures)"
+       }
+      },
+      {
+       "type": "report",
+       "prompt": {
+        "zh": "再乘：0.57 × 1.405 的最後報告值是多少？",
+        "en": "Then multiply: what is the final reported value of 0.57 × 1.405?"
+       },
+       "unit": "",
+       "answer": "0.80",
+       "raw": 0.8008500000000004,
+       "rule": "muldiv",
+       "traps": [
+        {
+         "v": "0.8",
+         "tag": "trailing_zero"
+        },
+        {
+         "v": "0.801",
+         "tag": "copy_calc"
+        },
+        {
+         "v": "0.8009",
+         "tag": "copy_calc"
+        },
+        {
+         "v": "0.80085",
+         "tag": "copy_calc"
+        }
+       ],
+       "hints": [
+        {
+         "zh": "乘法：0.57 只有兩位有效數字。",
+         "en": "Multiplication: 0.57 has only two significant figures."
+        },
+        {
+         "zh": "0.57 × 1.405 = 0.80085…，報告成 2 位",
+         "en": "0.57 × 1.405 = 0.80085…, report 2 figures"
+        },
+        {
+         "zh": "0.80085… → 0.80。結尾這個 0 也是有效數字，不能省。",
+         "en": "0.80085… → 0.80. That final 0 is significant; keep it."
+        }
+       ],
+       "formula": {
+        "zh": "0.57 × 1.405 = 0.80085… → 0.80",
+        "en": "0.57 × 1.405 = 0.80085… → 0.80"
+       }
+      }
+     ]
+    },
+    {
+     "id": "4-5",
+     "title": {
+      "zh": "改善哪一項（加分題）",
+      "en": "Which to improve (bonus)"
+     },
+     "q": 2,
+     "slide": 41,
+     "bonus": true,
+     "steps": [
+      {
+       "type": "report",
+       "prompt": {
+        "zh": "質量 8.734 g，體積 3.7 mL。密度的報告值是多少？",
+        "en": "Mass 8.734 g, volume 3.7 mL. What is the reported density?"
+       },
+       "unit": "g/mL",
+       "answer": "2.4",
+       "raw": 2.3605405405405406,
+       "rule": "muldiv",
+       "traps": [
+        {
+         "v": "2.36",
+         "tag": "copy_calc"
+        },
+        {
+         "v": "2.361",
+         "tag": "copy_calc"
+        }
+       ],
+       "hints": [
+        {
+         "zh": "乘除看有效位數最少的那一筆。",
+         "en": "× ÷ follows the fewest significant figures."
+        },
+        {
+         "zh": "3.7 mL 只有 □ 位。8.734 ÷ 3.7 = 2.36…",
+         "en": "3.7 mL has only □ figures. 8.734 ÷ 3.7 = 2.36…"
+        },
+        {
+         "zh": "8.734 ÷ 3.7 = 2.36… → 2.4 g/mL",
+         "en": "8.734 ÷ 3.7 = 2.36… → 2.4 g/mL"
+        }
+       ],
+       "formula": {
+        "zh": "8.734 ÷ 3.7 = 2.36… → 2.4 g/mL",
+        "en": "8.734 ÷ 3.7 = 2.36… → 2.4 g/mL"
+       }
+      },
+      {
+       "type": "choice",
+       "prompt": {
+        "zh": "想讓密度多報一位，該重測哪一項？",
+        "en": "To report one more digit of density, which should you remeasure?"
+       },
+       "options": [
+        {
+         "label": {
+          "zh": "質量（換更好的天平）",
+          "en": "Mass (use a better balance)"
+         },
+         "tag": "improve_balance"
+        },
+        {
+         "label": {
+          "zh": "體積（換刻度更細的量器）",
+          "en": "Volume (use a finer measuring tool)"
+         }
+        }
+       ],
+       "correct": 1,
+       "hints": [
+        {
+         "zh": "哪一項的有效位數最少？",
+         "en": "Which quantity has the fewest figures?"
+        },
+        {
+         "zh": "8.734 有 4 位、3.7 只有 2 位。",
+         "en": "8.734 has 4 figures; 3.7 has only 2."
+        },
+        {
+         "zh": "體積。它是限制位數的那一項，天平再好也沒用。",
+         "en": "Volume. It limits the digits; a better balance will not help."
+        }
+       ],
+       "formula": {
+        "zh": "限制位數的是 3.7 mL → 重測體積",
+        "en": "3.7 mL limits the digits → remeasure the volume"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch5",
+   "title": {
+    "zh": "第 5 章　標示室",
+    "en": "Chapter 5 · Label Room"
+   },
+   "sub": {
+    "zh": "因次分析",
+    "en": "Dimensional analysis"
+   },
+   "scene": "bg_label",
+   "lamp": false,
+   "orders": [
+    {
+     "id": "5-1",
+     "title": {
+      "zh": "倒轉因子",
+      "en": "Flip the factor"
+     },
+     "q": 3,
+     "slide": 47,
+     "steps": [
+      {
+       "type": "chain",
+       "prompt": {
+        "zh": "把 0.650 kg 麵粉換成 g。把因子方塊拖進格子，點一下可以翻轉。",
+        "en": "Convert 0.650 kg of flour to g. Drag the factor into the slot; tap it to flip."
+       },
+       "units": {
+        "kg": {
+         "zh": "kg",
+         "en": "kg"
+        },
+        "g": {
+         "zh": "g",
+         "en": "g"
+        }
+       },
+       "start": {
+        "v": 0.65,
+        "text": "0.650",
+        "num": [
+         "kg"
+        ],
+        "den": []
+       },
+       "target": {
+        "num": [
+         "g"
+        ],
+        "den": []
+       },
+       "slots": 1,
+       "tiles": [
+        {
+         "id": "f1",
+         "top": {
+          "v": 1,
+          "text": "1",
+          "u": "kg"
+         },
+         "bot": {
+          "v": 1000,
+          "text": "1000",
+          "u": "g"
+         }
+        }
+       ],
+       "unit": "g",
+       "answer": "650",
+       "raw": 650.0,
+       "tol": 0.01,
+       "traps": [
+        {
+         "v": "0.00065",
+         "tag": "flipped_factor"
+        },
+        {
+         "v": "0.000650",
+         "tag": "flipped_factor"
+        }
+       ],
+       "hints": [
+        {
+         "zh": "要消去 kg，kg 要放在因子的分母。",
+         "en": "To cancel kg, kg must be in the factor's denominator."
+        },
+        {
+         "zh": "0.650 kg × (1000 g / 1 kg) = ?",
+         "en": "0.650 kg × (1000 g / 1 kg) = ?"
+        },
+        {
+         "zh": "0.650 kg × (1000 g / 1 kg) = 650 g",
+         "en": "0.650 kg × (1000 g / 1 kg) = 650 g"
+        }
+       ],
+       "formula": {
+        "zh": "0.650 kg × (1000 g / 1 kg) = 650 g",
+        "en": "0.650 kg × (1000 g / 1 kg) = 650 g"
+       },
+       "tag": "flipped_factor"
+      }
+     ]
+    },
+    {
+     "id": "5-2",
+     "title": {
+      "zh": "輸送帶速度",
+      "en": "Conveyor speed"
+     },
+     "q": 3,
+     "slide": 51,
+     "steps": [
+      {
+       "type": "chain",
+       "prompt": {
+        "zh": "輸送帶速度 0.85 m/s，換成 km/h。分子和分母都要換。",
+        "en": "The conveyor moves at 0.85 m/s. Convert to km/h; both top and bottom must change."
+       },
+       "units": {
+        "m": {
+         "zh": "m",
+         "en": "m"
+        },
+        "s": {
+         "zh": "s",
+         "en": "s"
+        },
+        "km": {
+         "zh": "km",
+         "en": "km"
+        },
+        "h": {
+         "zh": "h",
+         "en": "h"
+        },
+        "min": {
+         "zh": "min",
+         "en": "min"
+        }
+       },
+       "start": {
+        "v": 0.85,
+        "text": "0.85",
+        "num": [
+         "m"
+        ],
+        "den": [
+         "s"
+        ]
+       },
+       "target": {
+        "num": [
+         "km"
+        ],
+        "den": [
+         "h"
+        ]
+       },
+       "slots": 2,
+       "tiles": [
+        {
+         "id": "f1",
+         "top": {
+          "v": 1000,
+          "text": "1000",
+          "u": "m"
+         },
+         "bot": {
+          "v": 1,
+          "text": "1",
+          "u": "km"
+         }
+        },
+        {
+         "id": "f2",
+         "top": {
+          "v": 3600,
+          "text": "3600",
+          "u": "s"
+         },
+         "bot": {
+          "v": 1,
+          "text": "1",
+          "u": "h"
+         }
+        },
+        {
+         "id": "f3",
+         "top": {
+          "v": 60,
+          "text": "60",
+          "u": "s"
+         },
+         "bot": {
+          "v": 1,
+          "text": "1",
+          "u": "min"
+         },
+         "decoy": true
+        }
+       ],
+       "unit": "km/h",
+       "answer": "3.1",
+       "raw": 3.0599999999999996,
+       "tol": 0.01,
+       "traps": [
+        {
+         "v": "0.000236",
+         "tag": "flipped_factor"
+        },
+        {
+         "v": "0.00024",
+         "tag": "flipped_factor"
+        }
+       ],
+       "hints": [
+        {
+         "zh": "m 要消去，放到分母；s 在分母，要放到分子才能消去。",
+         "en": "m must cancel, so put it below; s is below, so put it on top to cancel."
+        },
+        {
+         "zh": "0.85 m/s × (1 km / 1000 m) × (3600 s / 1 h) = ?",
+         "en": "0.85 m/s × (1 km / 1000 m) × (3600 s / 1 h) = ?"
+        },
+        {
+         "zh": "0.85 × 3600 ÷ 1000 = 3.06 → 3.1 km/h",
+         "en": "0.85 × 3600 ÷ 1000 = 3.06 → 3.1 km/h"
+        }
+       ],
+       "formula": {
+        "zh": "0.85 m/s × (1 km/1000 m) × (3600 s/1 h) = 3.1 km/h",
+        "en": "0.85 m/s × (1 km/1000 m) × (3600 s/1 h) = 3.1 km/h"
+       },
+       "tag": "flipped_factor"
+      }
+     ]
+    },
+    {
+     "id": "5-3",
+     "title": {
+      "zh": "一罐汽水幾顆方糖",
+      "en": "How many sugar cubes in a can?"
+     },
+     "q": 3,
+     "slide": 54,
+     "steps": [
+      {
+       "type": "predict",
+       "prompt": {
+        "zh": "先預測：一罐汽水的糖相當於幾顆方糖？（不計分）",
+        "en": "Predict first: the sugar in one can equals how many sugar cubes? (not scored)"
+       },
+       "options": [
+        {
+         "zh": "比 2 顆少",
+         "en": "Fewer than 2"
+        },
+        {
+         "zh": "介於 2 到 20 顆",
+         "en": "Between 2 and 20"
+        },
+        {
+         "zh": "比 20 顆多",
+         "en": "More than 20"
+        }
+       ],
+       "result": 1,
+       "resultText": {
+        "zh": "約 9.4 顆。",
+        "en": "About 9.4 cubes."
+       }
+      },
+      {
+       "type": "chain",
+       "prompt": {
+        "zh": "一罐 355 mL 汽水，標示每 100 mL 含糖 10.6 g；一顆方糖 4.0 g。排出單位路線。",
+        "en": "A 355 mL can of soda; the label says 10.6 g sugar per 100 mL; one sugar cube is 4.0 g. Build the unit path."
+       },
+       "units": {
+        "mL_soda": {
+         "zh": "mL 汽水",
+         "en": "mL soda"
+        },
+        "g_sugar": {
+         "zh": "g 糖",
+         "en": "g sugar"
+        },
+        "cube": {
+         "zh": "顆",
+         "en": "cube"
+        },
+        "mL": {
+         "zh": "mL",
+         "en": "mL"
+        },
+        "g": {
+         "zh": "g",
+         "en": "g"
+        }
+       },
+       "start": {
+        "v": 355,
+        "text": "355",
+        "num": [
+         "mL_soda"
+        ],
+        "den": []
+       },
+       "target": {
+        "num": [
+         "cube"
+        ],
+        "den": []
+       },
+       "slots": 2,
+       "tiles": [
+        {
+         "id": "f1",
+         "top": {
+          "v": 10.6,
+          "text": "10.6",
+          "u": "g_sugar"
+         },
+         "bot": {
+          "v": 100,
+          "text": "100",
+          "u": "mL_soda"
+         }
+        },
+        {
+         "id": "f2",
+         "top": {
+          "v": 4.0,
+          "text": "4.0",
+          "u": "g_sugar"
+         },
+         "bot": {
+          "v": 1,
+          "text": "1",
+          "u": "cube"
+         }
+        },
+        {
+         "id": "f3",
+         "top": {
+          "v": 1,
+          "text": "1",
+          "u": "mL"
+         },
+         "bot": {
+          "v": 1.0,
+          "text": "1.00",
+          "u": "g"
+         },
+         "decoy": true
+        }
+       ],
+       "unit": "顆|cubes",
+       "answer": "9.4",
+       "raw": 9.4075,
+       "tol": 0.01,
+       "traps": [
+        {
+         "v": "0.106",
+         "tag": "flipped_factor"
+        },
+        {
+         "v": "37.6",
+         "tag": "substance_label"
+        },
+        {
+         "v": "37.63",
+         "tag": "substance_label"
+        },
+        {
+         "v": "150",
+         "tag": "flipped_factor"
+        }
+       ],
+       "hints": [
+        {
+         "zh": "每格單位都寫物質。mL 汽水 → g 糖 → 顆。",
+         "en": "Write the substance with every unit: mL soda → g sugar → cubes."
+        },
+        {
+         "zh": "355 mL 汽水 × (10.6 g 糖 / 100 mL 汽水) × (1 顆 / 4.0 g 糖) = ?",
+         "en": "355 mL soda × (10.6 g sugar / 100 mL soda) × (1 cube / 4.0 g sugar) = ?"
+        },
+        {
+         "zh": "355 × 10.6 ÷ 100 ÷ 4.0 = 9.41 → 9.4 顆",
+         "en": "355 × 10.6 ÷ 100 ÷ 4.0 = 9.41 → 9.4 cubes"
+        }
+       ],
+       "formula": {
+        "zh": "355 × (10.6/100) × (1/4.0) = 9.4 顆",
+        "en": "355 × (10.6/100) × (1/4.0) = 9.4 cubes"
+       },
+       "tag": "flipped_factor"
+      }
+     ]
+    },
+    {
+     "id": "5-4",
+     "title": {
+      "zh": "一匙蜂蜜（加分題）",
+      "en": "A spoonful of honey (bonus)"
+     },
+     "q": 3,
+     "slide": 52,
+     "bonus": true,
+     "steps": [
+      {
+       "type": "chain",
+       "prompt": {
+        "zh": "一匙蜂蜜 15.0 mL，密度 1.42 g/mL，每 100 g 蜂蜜含糖 82 g。含糖幾 g？（本題數字為教學設定）",
+        "en": "A spoon of honey is 15.0 mL, density 1.42 g/mL, and 100 g of honey has 82 g sugar. How many g of sugar? (Teaching values.)"
+       },
+       "units": {
+        "mL_honey": {
+         "zh": "mL 蜂蜜",
+         "en": "mL honey"
+        },
+        "g_honey": {
+         "zh": "g 蜂蜜",
+         "en": "g honey"
+        },
+        "g_sugar": {
+         "zh": "g 糖",
+         "en": "g sugar"
+        },
+        "mL": {
+         "zh": "mL",
+         "en": "mL"
+        },
+        "g": {
+         "zh": "g",
+         "en": "g"
+        }
+       },
+       "start": {
+        "v": 15.0,
+        "text": "15.0",
+        "num": [
+         "mL_honey"
+        ],
+        "den": []
+       },
+       "target": {
+        "num": [
+         "g_sugar"
+        ],
+        "den": []
+       },
+       "slots": 2,
+       "tiles": [
+        {
+         "id": "f1",
+         "top": {
+          "v": 1.42,
+          "text": "1.42",
+          "u": "g_honey"
+         },
+         "bot": {
+          "v": 1,
+          "text": "1",
+          "u": "mL_honey"
+         }
+        },
+        {
+         "id": "f2",
+         "top": {
+          "v": 100,
+          "text": "100",
+          "u": "g_honey"
+         },
+         "bot": {
+          "v": 82,
+          "text": "82",
+          "u": "g_sugar"
+         }
+        },
+        {
+         "id": "f3",
+         "top": {
+          "v": 1.0,
+          "text": "1.00",
+          "u": "g"
+         },
+         "bot": {
+          "v": 1,
+          "text": "1",
+          "u": "mL"
+         },
+         "decoy": true
+        }
+       ],
+       "unit": "g",
+       "answer": "17",
+       "raw": 17.465999999999998,
+       "tol": 0.01,
+       "traps": [
+        {
+         "v": "21.3",
+         "tag": "substance_label"
+        },
+        {
+         "v": "0.26",
+         "tag": "flipped_factor"
+        }
+       ],
+       "hints": [
+        {
+         "zh": "先用密度把 mL 蜂蜜換成 g 蜂蜜，再換成 g 糖。",
+         "en": "First use density to turn mL honey into g honey, then into g sugar."
+        },
+        {
+         "zh": "15.0 mL 蜂蜜 × (1.42 g 蜂蜜 / 1 mL 蜂蜜) × (82 g 糖 / 100 g 蜂蜜) = ?",
+         "en": "15.0 mL honey × (1.42 g honey / 1 mL honey) × (82 g sugar / 100 g honey) = ?"
+        },
+        {
+         "zh": "15.0 × 1.42 × 0.82 = 17.47 → 17 g（82 只有兩位）",
+         "en": "15.0 × 1.42 × 0.82 = 17.47 → 17 g (82 has two figures)"
+        }
+       ],
+       "formula": {
+        "zh": "15.0 × 1.42 × 82/100 = 17 g 糖",
+        "en": "15.0 × 1.42 × 82/100 = 17 g sugar"
+       },
+       "tag": "flipped_factor"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "finale": {
+  "title": {
+   "zh": "終局　獨立工單",
+   "en": "Finale · Solo work orders"
+  },
+  "pools": [
+   {
+    "id": "A",
+    "title": {
+     "zh": "有效數字",
+     "en": "Significant figures"
+    },
+    "items": [
+     {
+      "type": "digits",
+      "number": "0.07030",
+      "unit": "g",
+      "sig": [
+       3,
+       4,
+       5,
+       6
+      ],
+      "prompt": {
+       "zh": "0.07030 g 有幾位有效數字？點亮有效的數字。",
+       "en": "How many significant figures in 0.07030 g? Tap the significant digits."
+      },
+      "hints": [
+       {
+        "zh": "7、0、3、0：4 位（開頭的零不算，結尾的零算）",
+        "en": "7, 0, 3, 0: four (leading zeros no, trailing zero yes)"
+       },
+       {
+        "zh": "7、0、3、0：4 位（開頭的零不算，結尾的零算）",
+        "en": "7, 0, 3, 0: four (leading zeros no, trailing zero yes)"
+       },
+       {
+        "zh": "7、0、3、0：4 位（開頭的零不算，結尾的零算）",
+        "en": "7, 0, 3, 0: four (leading zeros no, trailing zero yes)"
+       }
+      ]
+     },
+     {
+      "type": "digits",
+      "number": "405.0",
+      "unit": "mL",
+      "sig": [
+       0,
+       1,
+       2,
+       4
+      ],
+      "prompt": {
+       "zh": "405.0 mL 有幾位有效數字？點亮有效的數字。",
+       "en": "How many significant figures in 405.0 mL? Tap the significant digits."
+      },
+      "hints": [
+       {
+        "zh": "4、0、5、0：4 位",
+        "en": "4, 0, 5, 0: four"
+       },
+       {
+        "zh": "4、0、5、0：4 位",
+        "en": "4, 0, 5, 0: four"
+       },
+       {
+        "zh": "4、0、5、0：4 位",
+        "en": "4, 0, 5, 0: four"
+       }
+      ]
+     },
+     {
+      "type": "digits",
+      "number": "0.000610",
+      "unit": "kg",
+      "sig": [
+       5,
+       6,
+       7
+      ],
+      "prompt": {
+       "zh": "0.000610 kg 有幾位有效數字？點亮有效的數字。",
+       "en": "How many significant figures in 0.000610 kg? Tap the significant digits."
+      },
+      "hints": [
+       {
+        "zh": "6、1、0：3 位",
+        "en": "6, 1, 0: three"
+       },
+       {
+        "zh": "6、1、0：3 位",
+        "en": "6, 1, 0: three"
+       },
+       {
+        "zh": "6、1、0：3 位",
+        "en": "6, 1, 0: three"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "B",
+    "title": {
+     "zh": "乘除報告值",
+     "en": "× ÷ reported value"
+    },
+    "items": [
+     {
+      "type": "report",
+      "prompt": {
+       "zh": "23.48 g ÷ 18.9 mL 的報告值？",
+       "en": "Reported value of 23.48 g ÷ 18.9 mL?"
+      },
+      "unit": "g/mL",
+      "answer": "1.24",
+      "raw": 1.2423280423280425,
+      "rule": "muldiv",
+      "traps": [],
+      "hints": [
+       {
+        "zh": "23.48 ÷ 18.9 = 1.2423… → 1.24 g/mL（18.9 三位）",
+        "en": "23.48 ÷ 18.9 = 1.2423… → 1.24 g/mL (18.9 has three)"
+       },
+       {
+        "zh": "23.48 ÷ 18.9 = 1.2423… → 1.24 g/mL（18.9 三位）",
+        "en": "23.48 ÷ 18.9 = 1.2423… → 1.24 g/mL (18.9 has three)"
+       },
+       {
+        "zh": "23.48 ÷ 18.9 = 1.2423… → 1.24 g/mL（18.9 三位）",
+        "en": "23.48 ÷ 18.9 = 1.2423… → 1.24 g/mL (18.9 has three)"
+       }
+      ],
+      "formula": {
+       "zh": "23.48 ÷ 18.9 = 1.2423… → 1.24 g/mL（18.9 三位）",
+       "en": "23.48 ÷ 18.9 = 1.2423… → 1.24 g/mL (18.9 has three)"
+      }
+     },
+     {
+      "type": "report",
+      "prompt": {
+       "zh": "9.815 g/mL × 0.42 mL 的報告值？",
+       "en": "Reported value of 9.815 g/mL × 0.42 mL?"
+      },
+      "unit": "g",
+      "answer": "4.1",
+      "raw": 4.1223,
+      "rule": "muldiv",
+      "traps": [],
+      "hints": [
+       {
+        "zh": "9.815 × 0.42 = 4.122… → 4.1 g（0.42 兩位）",
+        "en": "9.815 × 0.42 = 4.122… → 4.1 g (0.42 has two)"
+       },
+       {
+        "zh": "9.815 × 0.42 = 4.122… → 4.1 g（0.42 兩位）",
+        "en": "9.815 × 0.42 = 4.122… → 4.1 g (0.42 has two)"
+       },
+       {
+        "zh": "9.815 × 0.42 = 4.122… → 4.1 g（0.42 兩位）",
+        "en": "9.815 × 0.42 = 4.122… → 4.1 g (0.42 has two)"
+       }
+      ],
+      "formula": {
+       "zh": "9.815 × 0.42 = 4.122… → 4.1 g（0.42 兩位）",
+       "en": "9.815 × 0.42 = 4.122… → 4.1 g (0.42 has two)"
+      }
+     },
+     {
+      "type": "report",
+      "prompt": {
+       "zh": "112.6 g ÷ 4.25 份 的報告值？（份數是測量值）",
+       "en": "Reported value of 112.6 g ÷ 4.25 servings? (The servings are measured.)"
+      },
+      "unit": "g/份|g/serving",
+      "answer": "26.5",
+      "raw": 26.49411764705882,
+      "rule": "muldiv",
+      "traps": [],
+      "hints": [
+       {
+        "zh": "112.6 ÷ 4.25 = 26.49… → 26.5 g/份（4.25 三位）",
+        "en": "112.6 ÷ 4.25 = 26.49… → 26.5 g/serving (4.25 has three)"
+       },
+       {
+        "zh": "112.6 ÷ 4.25 = 26.49… → 26.5 g/份（4.25 三位）",
+        "en": "112.6 ÷ 4.25 = 26.49… → 26.5 g/serving (4.25 has three)"
+       },
+       {
+        "zh": "112.6 ÷ 4.25 = 26.49… → 26.5 g/份（4.25 三位）",
+        "en": "112.6 ÷ 4.25 = 26.49… → 26.5 g/serving (4.25 has three)"
+       }
+      ],
+      "formula": {
+       "zh": "112.6 ÷ 4.25 = 26.49… → 26.5 g/份（4.25 三位）",
+       "en": "112.6 ÷ 4.25 = 26.49… → 26.5 g/serving (4.25 has three)"
+      }
+     }
+    ]
+   },
+   {
+    "id": "C",
+    "title": {
+     "zh": "加減報告值",
+     "en": "+ − reported value"
+    },
+    "items": [
+     {
+      "type": "report",
+      "prompt": {
+       "zh": "46.2 g + 0.871 g + 12.05 g 的報告值？",
+       "en": "Reported value of 46.2 g + 0.871 g + 12.05 g?"
+      },
+      "unit": "g",
+      "answer": "59.1",
+      "raw": 59.12100000000001,
+      "rule": "addsub",
+      "traps": [
+       {
+        "v": "59",
+        "tag": "addsub_as_muldiv"
+       }
+      ],
+      "hints": [
+       {
+        "zh": "= 59.121 → 59.1 g（46.2 記到十分位）",
+        "en": "= 59.121 → 59.1 g (46.2 goes to tenths)"
+       },
+       {
+        "zh": "= 59.121 → 59.1 g（46.2 記到十分位）",
+        "en": "= 59.121 → 59.1 g (46.2 goes to tenths)"
+       },
+       {
+        "zh": "= 59.121 → 59.1 g（46.2 記到十分位）",
+        "en": "= 59.121 → 59.1 g (46.2 goes to tenths)"
+       }
+      ],
+      "formula": {
+       "zh": "= 59.121 → 59.1 g（46.2 記到十分位）",
+       "en": "= 59.121 → 59.1 g (46.2 goes to tenths)"
+      }
+     },
+     {
+      "type": "report",
+      "prompt": {
+       "zh": "250.0 mL − 18.37 mL 的報告值？",
+       "en": "Reported value of 250.0 mL − 18.37 mL?"
+      },
+      "unit": "mL",
+      "answer": "231.6",
+      "raw": 231.63,
+      "rule": "addsub",
+      "traps": [],
+      "hints": [
+       {
+        "zh": "= 231.63 → 231.6 mL（250.0 記到十分位）",
+        "en": "= 231.63 → 231.6 mL (250.0 goes to tenths)"
+       },
+       {
+        "zh": "= 231.63 → 231.6 mL（250.0 記到十分位）",
+        "en": "= 231.63 → 231.6 mL (250.0 goes to tenths)"
+       },
+       {
+        "zh": "= 231.63 → 231.6 mL（250.0 記到十分位）",
+        "en": "= 231.63 → 231.6 mL (250.0 goes to tenths)"
+       }
+      ],
+      "formula": {
+       "zh": "= 231.63 → 231.6 mL（250.0 記到十分位）",
+       "en": "= 231.63 → 231.6 mL (250.0 goes to tenths)"
+      }
+     },
+     {
+      "type": "report",
+      "prompt": {
+       "zh": "7.006 g + 14.3 g + 0.62 g 的報告值？",
+       "en": "Reported value of 7.006 g + 14.3 g + 0.62 g?"
+      },
+      "unit": "g",
+      "answer": "21.9",
+      "raw": 21.926000000000002,
+      "rule": "addsub",
+      "traps": [
+       {
+        "v": "22",
+        "tag": "addsub_as_muldiv"
+       },
+       {
+        "v": "22.0",
+        "tag": "addsub_as_muldiv"
+       }
+      ],
+      "hints": [
+       {
+        "zh": "= 21.926 → 21.9 g（14.3 記到十分位）",
+        "en": "= 21.926 → 21.9 g (14.3 goes to tenths)"
+       },
+       {
+        "zh": "= 21.926 → 21.9 g（14.3 記到十分位）",
+        "en": "= 21.926 → 21.9 g (14.3 goes to tenths)"
+       },
+       {
+        "zh": "= 21.926 → 21.9 g（14.3 記到十分位）",
+        "en": "= 21.926 → 21.9 g (14.3 goes to tenths)"
+       }
+      ],
+      "formula": {
+       "zh": "= 21.926 → 21.9 g（14.3 記到十分位）",
+       "en": "= 21.926 → 21.9 g (14.3 goes to tenths)"
+      }
+     }
+    ]
+   },
+   {
+    "id": "D",
+    "title": {
+     "zh": "排水法密度",
+     "en": "Displacement density"
+    },
+    "items": [
+     {
+      "type": "report",
+      "prompt": {
+       "zh": "金屬 26.1 g，水位 30.0 → 33.8 mL。密度報告值？",
+       "en": "Metal 26.1 g; water 30.0 → 33.8 mL. Reported density?"
+      },
+      "unit": "g/mL",
+      "answer": "6.9",
+      "raw": 6.868421052631584,
+      "rule": "muldiv",
+      "traps": [
+       {
+        "v": "0.772",
+        "tag": "reading_as_volume"
+       },
+       {
+        "v": "0.77",
+        "tag": "reading_as_volume"
+       }
+      ],
+      "hints": [
+       {
+        "zh": "V = 3.8 mL；26.1 ÷ 3.8 = 6.87… → 6.9 g/mL",
+        "en": "V = 3.8 mL; 26.1 ÷ 3.8 = 6.87… → 6.9 g/mL"
+       },
+       {
+        "zh": "V = 3.8 mL；26.1 ÷ 3.8 = 6.87… → 6.9 g/mL",
+        "en": "V = 3.8 mL; 26.1 ÷ 3.8 = 6.87… → 6.9 g/mL"
+       },
+       {
+        "zh": "V = 3.8 mL；26.1 ÷ 3.8 = 6.87… → 6.9 g/mL",
+        "en": "V = 3.8 mL; 26.1 ÷ 3.8 = 6.87… → 6.9 g/mL"
+       }
+      ],
+      "formula": {
+       "zh": "V = 3.8 mL；26.1 ÷ 3.8 = 6.87… → 6.9 g/mL",
+       "en": "V = 3.8 mL; 26.1 ÷ 3.8 = 6.87… → 6.9 g/mL"
+      }
+     },
+     {
+      "type": "report",
+      "prompt": {
+       "zh": "金屬 44.8 g，水位 10.0 → 14.6 mL。密度報告值？",
+       "en": "Metal 44.8 g; water 10.0 → 14.6 mL. Reported density?"
+      },
+      "unit": "g/mL",
+      "answer": "9.7",
+      "raw": 9.73913043478261,
+      "rule": "muldiv",
+      "traps": [
+       {
+        "v": "3.07",
+        "tag": "reading_as_volume"
+       },
+       {
+        "v": "3.1",
+        "tag": "reading_as_volume"
+       }
+      ],
+      "hints": [
+       {
+        "zh": "V = 4.6 mL；44.8 ÷ 4.6 = 9.74… → 9.7 g/mL",
+        "en": "V = 4.6 mL; 44.8 ÷ 4.6 = 9.74… → 9.7 g/mL"
+       },
+       {
+        "zh": "V = 4.6 mL；44.8 ÷ 4.6 = 9.74… → 9.7 g/mL",
+        "en": "V = 4.6 mL; 44.8 ÷ 4.6 = 9.74… → 9.7 g/mL"
+       },
+       {
+        "zh": "V = 4.6 mL；44.8 ÷ 4.6 = 9.74… → 9.7 g/mL",
+        "en": "V = 4.6 mL; 44.8 ÷ 4.6 = 9.74… → 9.7 g/mL"
+       }
+      ],
+      "formula": {
+       "zh": "V = 4.6 mL；44.8 ÷ 4.6 = 9.74… → 9.7 g/mL",
+       "en": "V = 4.6 mL; 44.8 ÷ 4.6 = 9.74… → 9.7 g/mL"
+      }
+     },
+     {
+      "type": "report",
+      "prompt": {
+       "zh": "金屬 13.1 g，水位 22.0 → 26.4 mL。密度報告值？",
+       "en": "Metal 13.1 g; water 22.0 → 26.4 mL. Reported density?"
+      },
+      "unit": "g/mL",
+      "answer": "3.0",
+      "raw": 2.977272727272728,
+      "rule": "muldiv",
+      "traps": [
+       {
+        "v": "3",
+        "tag": "trailing_zero"
+       },
+       {
+        "v": "0.496",
+        "tag": "reading_as_volume"
+       },
+       {
+        "v": "0.50",
+        "tag": "reading_as_volume"
+       }
+      ],
+      "hints": [
+       {
+        "zh": "V = 4.4 mL；13.1 ÷ 4.4 = 2.98 → 3.0 g/mL（結尾的 0 要寫）",
+        "en": "V = 4.4 mL; 13.1 ÷ 4.4 = 2.98 → 3.0 g/mL (keep the final 0)"
+       },
+       {
+        "zh": "V = 4.4 mL；13.1 ÷ 4.4 = 2.98 → 3.0 g/mL（結尾的 0 要寫）",
+        "en": "V = 4.4 mL; 13.1 ÷ 4.4 = 2.98 → 3.0 g/mL (keep the final 0)"
+       },
+       {
+        "zh": "V = 4.4 mL；13.1 ÷ 4.4 = 2.98 → 3.0 g/mL（結尾的 0 要寫）",
+        "en": "V = 4.4 mL; 13.1 ÷ 4.4 = 2.98 → 3.0 g/mL (keep the final 0)"
+       }
+      ],
+      "formula": {
+       "zh": "V = 4.4 mL；13.1 ÷ 4.4 = 2.98 → 3.0 g/mL（結尾的 0 要寫）",
+       "en": "V = 4.4 mL; 13.1 ÷ 4.4 = 2.98 → 3.0 g/mL (keep the final 0)"
+      }
+     }
+    ]
+   },
+   {
+    "id": "E",
+    "title": {
+     "zh": "因次分析",
+     "en": "Dimensional analysis"
+    },
+    "items": [
+     {
+      "type": "value",
+      "prompt": {
+       "zh": "1.50 h 等於幾 s？",
+       "en": "How many s is 1.50 h?"
+      },
+      "unit": "s",
+      "answer": "5400",
+      "raw": 5400.0,
+      "tol": 0.01,
+      "traps": [
+       {
+        "v": "0.000417",
+        "tag": "flipped_factor"
+       },
+       {
+        "v": "90",
+        "tag": "flipped_factor"
+       },
+       {
+        "v": "90.0",
+        "tag": "flipped_factor"
+       }
+      ],
+      "hints": [
+       {
+        "zh": "1.50 h × (3600 s / 1 h) = 5400 s",
+        "en": "1.50 h × (3600 s / 1 h) = 5400 s"
+       },
+       {
+        "zh": "1.50 h × (3600 s / 1 h) = 5400 s",
+        "en": "1.50 h × (3600 s / 1 h) = 5400 s"
+       },
+       {
+        "zh": "1.50 h × (3600 s / 1 h) = 5400 s",
+        "en": "1.50 h × (3600 s / 1 h) = 5400 s"
+       }
+      ],
+      "formula": {
+       "zh": "1.50 h × (3600 s / 1 h) = 5400 s",
+       "en": "1.50 h × (3600 s / 1 h) = 5400 s"
+      }
+     },
+     {
+      "type": "value",
+      "prompt": {
+       "zh": "每 100 g 洋芋片含鈉 520 mg。一包 60 g 含鈉幾 mg？",
+       "en": "Chips have 520 mg sodium per 100 g. How many mg in a 60 g bag?"
+      },
+      "unit": "mg",
+      "answer": "312",
+      "raw": 312.0,
+      "tol": 0.01,
+      "traps": [
+       {
+        "v": "867",
+        "tag": "flipped_factor"
+       },
+       {
+        "v": "31200",
+        "tag": "magnitude"
+       }
+      ],
+      "hints": [
+       {
+        "zh": "60 g × (520 mg / 100 g) = 312 mg",
+        "en": "60 g × (520 mg / 100 g) = 312 mg"
+       },
+       {
+        "zh": "60 g × (520 mg / 100 g) = 312 mg",
+        "en": "60 g × (520 mg / 100 g) = 312 mg"
+       },
+       {
+        "zh": "60 g × (520 mg / 100 g) = 312 mg",
+        "en": "60 g × (520 mg / 100 g) = 312 mg"
+       }
+      ],
+      "formula": {
+       "zh": "60 g × (520 mg / 100 g) = 312 mg",
+       "en": "60 g × (520 mg / 100 g) = 312 mg"
+      }
+     },
+     {
+      "type": "value",
+      "prompt": {
+       "zh": "72.0 km/h 等於幾 m/s？",
+       "en": "How many m/s is 72.0 km/h?"
+      },
+      "unit": "m/s",
+      "answer": "20.0",
+      "raw": 20.0,
+      "tol": 0.01,
+      "traps": [
+       {
+        "v": "259200",
+        "tag": "flipped_factor"
+       },
+       {
+        "v": "259000",
+        "tag": "flipped_factor"
+       }
+      ],
+      "hints": [
+       {
+        "zh": "72.0 × 1000 ÷ 3600 = 20.0 m/s",
+        "en": "72.0 × 1000 ÷ 3600 = 20.0 m/s"
+       },
+       {
+        "zh": "72.0 × 1000 ÷ 3600 = 20.0 m/s",
+        "en": "72.0 × 1000 ÷ 3600 = 20.0 m/s"
+       },
+       {
+        "zh": "72.0 × 1000 ÷ 3600 = 20.0 m/s",
+        "en": "72.0 × 1000 ÷ 3600 = 20.0 m/s"
+       }
+      ],
+      "formula": {
+       "zh": "72.0 × 1000 ÷ 3600 = 20.0 m/s",
+       "en": "72.0 × 1000 ÷ 3600 = 20.0 m/s"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}
